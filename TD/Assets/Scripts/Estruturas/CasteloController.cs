@@ -19,7 +19,17 @@ public class CasteloController : EstruturasController
     protected override void Start()
     {
         base.Start();
+        CriarBarraDeVida();
         StartCoroutine(LoopAtaque());
+    }
+
+    private void CriarBarraDeVida()
+    {
+        var sprite = GetComponentInChildren<SpriteRenderer>();
+        Vector3 topo = sprite != null
+            ? new Vector3(sprite.bounds.center.x, sprite.bounds.max.y + 0.4f)
+            : transform.position;
+        BarraDeVida.Criar(transform, topo, new Vector2(5f, 0.3125f), () => (float)vidaAtual / vidaMaxima);
     }
 
     private IEnumerator LoopAtaque()
@@ -56,12 +66,18 @@ public class CasteloController : EstruturasController
 
             _ultimoAtaque[unidade] = agora;
             unidade.NotificarAtaque();
-
-            int danoBase = unidade.GetDanoAtaque();
-            int dano = BestiarioAtaqueInimigo.CalcularDanoAoCastelo(unidade, danoBase, null, out bool critico);
-            var pedido = PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico, critico);
-            ServicoAplicacaoDano.Aplicar(this, transform.position, dano, pedido, dispararProcsRunaBestiario: false);
+            unidade.NoMomentoDoGolpe(() => ReceberGolpe(unidade));
         }
+    }
+
+    private void ReceberGolpe(UnidadeController unidade)
+    {
+        if (destruida) return;
+
+        int danoBase = unidade.GetDanoAtaque();
+        int dano = BestiarioAtaqueInimigo.CalcularDanoAoCastelo(unidade, danoBase, null, out bool critico);
+        var pedido = PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico, critico);
+        ServicoAplicacaoDano.Aplicar(this, transform.position, dano, pedido, dispararProcsRunaBestiario: false);
     }
 
     protected virtual void OnDrawGizmosSelected()

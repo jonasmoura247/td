@@ -61,6 +61,24 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// </summary>
     public void NotificarAtaque() => OnAtaqueExecutado?.Invoke();
 
+    /// <summary>Segundos entre começar o ataque e a arma acertar. Definido pelo AnimadorCriatura; 0 = dano imediato.</summary>
+    public float AtrasoDoGolpe { get; set; }
+
+    /// <summary>Executa o golpe quando a arma acerta. Se esta unidade morrer antes, o golpe não sai.</summary>
+    public void NoMomentoDoGolpe(System.Action golpe)
+    {
+        if (AtrasoDoGolpe <= 0f)
+            golpe();
+        else
+            StartCoroutine(EsperarGolpe(golpe));
+    }
+
+    private System.Collections.IEnumerator EsperarGolpe(System.Action golpe)
+    {
+        yield return new WaitForSeconds(AtrasoDoGolpe);
+        if (estaVivo) golpe();
+    }
+
     protected virtual void Awake()
     {
         NomePrefab = gameObject.name.Replace("(Clone)", "").Trim();
@@ -270,12 +288,17 @@ public class UnidadeController : MonoBehaviour, IDanificavel
 
         OnAtaqueExecutado?.Invoke();
 
-        int dano = GetDanoAtaque();
-        ServicoAplicacaoDano.Aplicar(
-            alvo,
-            alvo.transform.position,
-            dano,
-            PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
-            dispararProcsRunaBestiario: faccao == Faccao.Inimigo);
+        NoMomentoDoGolpe(() =>
+        {
+            if (alvo == null || !alvo.EstaVivo) return;
+
+            int dano = GetDanoAtaque();
+            ServicoAplicacaoDano.Aplicar(
+                alvo,
+                alvo.transform.position,
+                dano,
+                PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
+                dispararProcsRunaBestiario: faccao == Faccao.Inimigo);
+        });
     }
 }

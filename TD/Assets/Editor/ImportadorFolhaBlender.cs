@@ -1,0 +1,110 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+/// <summary>
+/// Lê os pares folha .png + .json exportados do Blender, recorta os sprites com o pivô no pé
+/// e, se o json tiver ações, cria o DadosAnimacaoCriatura ao lado.
+/// </summary>
+public static class ImportadorFolhaBlender
+{
+    public const string Pasta = "Assets/Sprites/Isometrico";
+
+    [Serializable] public class Recorte { public string nome; public int x, y, w, h; public float pivoX, pivoY; }
+    [Serializable] public class Posicao { public string nome; public float x, y; }
+    [Serializable]
+    public class Folha
+    {
+        public int pixelsPorUnidade;
+        public Recorte[] sprites;
+        public Posicao[] posicoes;
+        public int quadrosPorDirecao, quadroDoGolpe;
+        public float velocidadeDoPasso;
+        public DadosAnimacaoCriatura.Acao[] acoes;
+    }
+
+    [MenuItem("TD/Importar Folhas do Blender")]
+    public static void ImportarTudo()
+    {
+        AssetDatabase.Refresh();
+        foreach (string json in Directory.GetFiles(Pasta, "*.json")) Importar(json.Replace('\\', '/'));
+        AssetDatabase.SaveAssets();
+    }
+
+    public static Folha Ler(string json) => JsonUtility.FromJson<Folha>(File.ReadAllText(json));
+
+    public static void Importar(string json)
+    {
+        Folha folha = Ler(json);
+        string png = Path.ChangeExtension(json, ".png");
+        ConfigurarTextura(png, folha.pixelsPorUnidade, SpriteImportMode.Multiple);
+        Recortar(png, folha);
+
+        if (folha.acoes == null || folha.acoes.Length == 0) return;
+
+        var porNome = AssetDatabase.LoadAllAssetsAtPath(png).OfType<Sprite>().ToDictionary(s => s.name);
+        string caminho = Path.ChangeExtension(json, ".asset");
+        var dados = AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>(caminho);
+        if (dados == null)
+        {
+            dados = ScriptableObject.CreateInstance<DadosAnimacaoCriatura>();
+            AssetDatabase.CreateAsset(dados, caminho);
+        }
+        dados.quadros = folha.sprites.Select(r => porNome[r.nome]).ToArray();
+        dados.quadrosPorDirecao = folha.quadrosPorDirecao;
+        dados.quadroDoGolpe = folha.quadroDoGolpe;
+        dados.velocidadeDoPasso = folha.velocidadeDoPasso;
+        dados.acoes = folha.acoes;
+        EditorUtility.SetDirty(dados);
+        Debug.Log($"[ImportadorFolhaBlender] {caminho}: {dados.quadros.Length} quadros");
+    }
+
+    public static void ConfigurarTextura(string png, int pixelsPorUnidade, SpriteImportMode modo)
+    {
+        var importador = (TextureImporter)AssetImporter.GetAtPath(png);
+        importador.textureType = TextureImporterType.Sprite;
+        importador.spriteImportMode = modo;
+        importador.spritePixelsPerUnit = pixelsPorUnidade;
+        importador.filterMode = FilterMode.Point;
+        importador.textureCompression = TextureImporterCompression.Uncompressed;
+        importador.mipmapEnabled = false;
+        importador.maxTextureSize = 4096;
+        var ajustes = new TextureImporterSettings();
+        importador.ReadTextureSettings(ajustes);
+        ajustes.spriteMeshType = SpriteMeshType.FullRect;
+        ajustes.spriteGenerateFallbackPhysicsShape = false;
+        importador.SetTextureSettings(ajustes);
+        importador.SaveAndReimport();
+    }
+
+    private static void Recortar(string png, Folha folha)
+    {
+        AssetImporter importador = AssetImporter.GetAtPath(png);
+        ((TextureImporter)importador).GetSourceTextureWidthAndHeight(out _, out int altura);
+        var fabrica = new SpriteDataProviderFactories();
+        fabrica.Init();
+        ISpriteEditorDataProvider provedor = fabrica.GetSpriteEditorDataProviderFromObject(importador);
+        provedor.InitSpriteEditorDataProvider();
+
+        // Reaproveita o id de quem já existe: reimportar não quebra prefabs.
+        var ids = provedor.GetSpriteRects().ToDictionary(r => r.name, r => r.spriteID);
+        SpriteRect[] rects = folha.sprites.Select(r => new SpriteRect
+        {
+            name = r.nome,
+            spriteID = ids.TryGetValue(r.nome, out GUID id) ? id : GUID.Generate(),
+            rect = new Rect(r.x, altura - r.y - r.h, r.w, r.h),
+            alignment = SpriteAlignment.Custom,
+            pivot = new Vector2(r.pivoX / r.w, 1f - r.pivoY / r.h)
+        }).ToArray();
+        provedor.SetSpriteRects(rects);
+        provedor.GetDataProvider<ISpriteNameFileIdDataProvider>()
+            .SetNameFileIdPairs(rects.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
+        provedor.Apply();
+        importador.SaveAndReimport();
+    }
+}
+#endif

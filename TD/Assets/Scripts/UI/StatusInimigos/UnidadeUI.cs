@@ -1,33 +1,31 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
+/// <summary>Troca a placa antiga (HP/DMG) da unidade pela <see cref="BarraDeVida"/> padrão, logo acima da cabeça.</summary>
 public class UnidadeUI : MonoBehaviour
 {
+    private static readonly Vector2 Tamanho = new Vector2(1.75f, 0.25f);
+    private const float AcimaDaCabeca = 0.35f;
+
     public UnidadeController unidade;
 
-    [Header("Refer�ncias UI")]
+    [Header("Placa antiga (desligada no jogo)")]
     public Image barraVidaFill;
     public TextMeshProUGUI textoInfo;
 
-    private void Update()
-    {
-        if (unidade == null)
-            return;
+    public BarraDeVida Barra { get; private set; }
 
-        AtualizarVida();
-        AtualizarDano();
-    }
-
-    private void AtualizarVida()
+    private void Start()
     {
-        float porcentagem = (float)unidade.GetVidaAtual() / unidade.vidaMaxima;
-        barraVidaFill.fillAmount = porcentagem;
-    }
+        if (unidade == null || barraVidaFill == null) return;
 
-    private void AtualizarDano()
-    {
-        int dano = unidade.GetDanoAtaque();
-        textoInfo.text = $"HP: {unidade.GetVidaAtual()}  DMG: {dano}";
+        var sprite = unidade.GetComponent<SpriteRenderer>();
+        Vector3 posicao = unidade.transform.position;
+        posicao.y = (sprite != null ? sprite.bounds.max.y : barraVidaFill.transform.position.y) + AcimaDaCabeca;
+        // Desliga a placa inteira, inclusive o texto.
+        barraVidaFill.GetComponentInParent<Canvas>(true).gameObject.SetActive(false);
+        Barra = BarraDeVida.Criar(unidade.transform, posicao, Tamanho,
+            () => (float)unidade.GetVidaAtual() / Mathf.Max(1, unidade.vidaMaxima));
     }
 }
