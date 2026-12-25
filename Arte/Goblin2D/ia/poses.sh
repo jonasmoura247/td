@@ -1,0 +1,2 @@
+P="Keep exactly the same goblin character as in the reference image: same face, same spiked leather helmet, same red scarf, same belt, loincloth, bracers and boots, same colors, same pixel art style, same size, facing right, holding the same single curved dagger, plain flat magenta #FF00FF background, no shadow, no ground. Only change the pose:"
+g(){ [ -f k/$1.png ] || bash gera.sh k/$1 ${3:-5} "$P $2" a22.png; }

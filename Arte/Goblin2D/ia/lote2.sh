@@ -1,0 +1,6 @@
+. ./poses.sh
+for s in 7 8 9; do g m2_$s "lying dead flat on the ground on his stomach, body fully horizontal, head on the right side, helmet with only one single spike, eyes shut, limbs limp, dagger lying on the ground in front of him" $s; done
+C="wide side-view battle background for a retro JRPG, premium 16-bit pixel art, crisp chunky pixels, limited rich palette, moonlit forest clearing at dusk, flat grassy dirt ground filling the lower 40 percent, old stone ruins and big twisted trees at the back, distant teal misty forest, warm orange torch light on the left and cool blue moonlight, no characters, no text, no UI"
+sed 's/-W 1024 -H 1024/-W 1344 -H 768/' gera.sh > gera_l.sh
+bash gera_l.sh k/f1 3 "$C"; bash gera_l.sh k/f2 4 "$C"
+bash gera.sh k/alvo 5 "A wooden training dummy: thick log post on a wooden cross base, straw-stuffed burlap torso with rope, a round dented shield nailed to the front, small horned iron pot as a head. Premium 16-bit pixel art game sprite, crisp visible chunky square pixels, limited palette, dark outline, 3-tone cel shading with cool violet shadows and warm highlights lit from the upper left. Full body, single object, centered, generous empty margin. No text, no shadow, no ground. Background: solid flat pure magenta #FF00FF."

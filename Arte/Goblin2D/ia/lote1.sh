@@ -1,0 +1,12 @@
+. ./poses.sh
+g r1 "running fast, side view, body leaning far forward, front leg stretched far ahead with heel about to land, back leg stretched far behind pushing off the toes, wide stride, scarf flying straight back"
+g r2 "running, side view, body leaning forward and low, weight on one bent leg directly under the body, the other leg folded behind with the boot lifted high near the hip, scarf flying back"
+g r3 "running, side view, body leaning forward, standing on one straight leg under the body, the other knee raised high in front, scarf flying back"
+g r4 "leaping in mid-air while running, side view, both feet off the ground, front knee raised high, back leg trailing behind, scarf flying back"
+g a1 "anticipation before an attack, crouched very low, torso twisted back, dagger arm pulled far behind the body, eyes fixed on the enemy to the right"
+g a2 "leaping attack in mid-air, both feet off the ground, knees bent, dagger raised high above and behind the head, mouth open shouting"
+g a3 "finishing a powerful downward slash, deep forward lunge, front knee bent deep, back leg fully extended behind, dagger swung down low in front near the ground, mouth open shouting"
+g a4 "deep forward lunge, dagger arm fully extended straight forward to the right at chest height, body stretched forward, back leg fully extended behind"
+g d1 "being hit hard, body bent backward to the left, head thrown back, eyes shut in pain, mouth open, arms flung out, one foot off the ground"
+g m1 "fallen on both knees, body slumped forward, head hanging down, eyes shut, arms hanging loose, dagger touching the ground, defeated"
+g m2 "lying dead flat on the ground on his stomach, body fully horizontal, head on the right side, eyes shut, limbs limp, dagger lying beside him"
