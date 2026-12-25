@@ -1,0 +1,6 @@
+ID="green skin, big pointed ears, brown stitched leather helmet with a riveted steel brow band and one steel spike on top, fierce glowing red eyes, two small lower tusks, brown leather bracers, ragged brown hide loincloth, belt with a round steel buckle, brown boots"
+EST="Premium hand-made 16-bit pixel art game sprite in the manner of a modern retro JRPG, crisp visible chunky square pixels, limited palette, dark outline, 3-tone cel shading with cool violet shadows and warm highlights lit from the upper left, no gradients, no blur, no 3D render look"
+FIM="Full body, single figure, clearly facing right in three-quarter view, centered, generous empty margin on every side, nothing touching the edges. Two arms, two legs, five clear body masses, readable silhouette. No text, no watermark, no border, no ground, no shadow. Background: solid flat pure magenta #FF00FF."
+A="An agile goblin raider in a low fighting stance, large head, lean body, long torn red scarf streaming behind, holding a curved notched dagger forward"
+B="A stocky goblin brute warrior in a wide stance, thick muscular arms, spiked steel shoulder plate, fur collar, gripping a big crude iron cleaver with both hands"
+C="A small mischievous goblin spearman mid-crouch, very large head, crooked grin, short frayed dark teal cape, gripping a short spear pointing to the right with both hands"
