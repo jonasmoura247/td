@@ -1,0 +1,6 @@
+# ---- as outras doze: paletas menos chapadas, nas mesmas faixas das cinco primeiras
+if bicho in "orc ogro tigre minotauro golem formiga espantalho amazona harpia fada pirata goblin_chefe".split():
+    for _k, _v in {"pele": "10160f 1f3a1c 33602a 4f8a36 78b048 b4d878", "ogro": "0c1814 183424 265238 3f7048 64925a 9cbc80", "tigre": "24100f 5a2618 94481f c87a34 e6a860 f8dca0", "tigreb": "3a2a28 6c5846 a08a6c ccb68e e6dab8 f8f2dc",
+      "mino": "15100f 2b211e 48372f 6a5544 8c765f b8a48a", "mino2": "120c0d 241918 3a2c27 54433a 74604f", "golem": "12141a 2b2e36 4b4f56 74756f 9c9a86 ccc6aa", "pedrao": "1e1614 40302a 685038 907450 b89c74", "formiga": "1a0a0c 3c1214 681c18 96301e c05430 e8905c",
+      "palha": "2a1a14 5a3c1c 8a6428 b48c40 d8b868 f4e09c", "fio": "30323e 5c6272 8c94a2 b8c0c8 e2e6e8", "gente": "3c2020 7c4838 b4745a d89c78 f0c49c fce4c4", "castanho": "1a1014 36221f 5a3c2c 80583c a88058", "cabelo": "120e18 201a2a 3a3040 605468",
+      "verdecab": "0c1e1c 163c28 28602e 48863a 7cac50", "pena": "0a1c26 10383e 1a5a58 2e8474 60b094 a8dcc0", "rocha": "181824 30323e 50545e 787a7c a2a092 ccc6ac", "roxo": "18102a 2e1e48 4c3270 74549a a484c0 d0b8dc", "asa": "3c5478 6484a8 94b4cc c4dce4 f0f8fa"}.items(): _p.RAMPA[_k] = _h(_v)

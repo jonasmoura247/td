@@ -1,0 +1,10 @@
+(()=>{window.gravando=true; mx=960;my=620; let s=0,cx=1200,cy=700,n=0; const m=$('mao'); window.leg=0;
+  const slot=i=>()=>$('slots').querySelectorAll('.slot')[i]; const E=[]; // [tempo, x, y ou elemento, acao]
+  const poe=(t0,i,x,y)=>{E.push([t0,slot(i),()=>slot(i)().click()],[t0+1.3,[x,y],()=>clica(mx,my)])};
+  const car=r=>()=>$('carta_'+r),F=(t0,q,f)=>E.push([t0,q,f]);
+  abre('escolha'); ['humano','elfo','anao','goblin'].forEach((r,i)=>F(1.8+i*1.5,car(r),()=>car(r)().focus())); F(7.3,car('goblin'),()=>car('goblin')().click());
+  const troca=(t0,r,n)=>F(t0,[960,860],()=>{sel=null;setRaca(r);$('a1').textContent=n;$('a2').textContent='A mesma partida, com a HUD da raça';avisoAte=t+2});
+  poe(9,1,1580,740); F(12.6,()=>$('pri').children[2],()=>$('pri').children[2].click()); troca(18,'humano','Humano'); poe(21,0,460,500); F(24.5,()=>$('pri').children[2],()=>$('pri').children[2].click()); troca(30,'elfo','Elfo'); poe(33.5,2,340,740); troca(42,'anao','Anão');
+  F(52,()=>$('bp'),()=>$('bp').click()); F(54.2,()=>$('pausa').querySelector('[data-a]'),()=>$('pausa').querySelector('[data-a]').click()); [1,3,4].forEach((k,i)=>F(56+i*1.5,()=>$('lista').querySelectorAll('button')[k],()=>$('lista').querySelectorAll('button')[k].focus()));
+  window.passoVideo=()=>{const dt=.04;  m.style.display='block'; n++; s+=dt; const e=E[0]; if(e){const q=typeof e[1]==='function'?e[1]():e[1]; if(s>=e[0]-.9&&q){let X,Y; if(Array.isArray(q))[X,Y]=q; else{const r=q.getBoundingClientRect();X=r.left+r.width/2;Y=r.top+r.height*.6} const k=Math.min(1,dt/Math.max(dt,e[0]-s)*2); cx+=(X-cx)*k;cy+=(Y-cy)*k; if(s>=e[0]){cx=X;cy=Y;mx=X;my=Y;e[2]();E.shift()}}}
+   if(document.querySelector('dialog[open]'))document.querySelector('dialog[open]').append(m); else $('palco').append(m); mx=cx;my=cy; vai(dt); const dl=m.parentElement; if(dl.id!=='palco'){const r=dl.getBoundingClientRect();m.style.left=cx-r.left+'px';m.style.top=cy-r.top+'px'}else{m.style.left=cx+'px';m.style.top=cy+'px'} grande(s); return s<61}; })()

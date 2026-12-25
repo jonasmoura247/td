@@ -1,0 +1,8 @@
+(()=>{window.gravando=true;relogio=0;let s=0,cx=1300,cy=950;const m=$('mao'),E=[],F=(t0,q,f)=>E.push([t0,q,f]),car=r=>()=>$('carta_'+r),men=n=>()=>[...$('menu').children].find(b=>b.textContent.includes(n));
+ if(!$('escolha').open)abre('escolha');setRaca('goblin');$('fala');
+ ['humano','elfo','anao','goblin'].forEach((r,i)=>F(1.8+i*1.4,car(r),()=>car(r)().focus()));F(7.2,car('goblin'),()=>car('goblin')().click());
+ const vai2=(t0,r)=>{F(t0,men('Trocar'),()=>men('Trocar')().click());F(t0+1.5,car(r),()=>{car(r)().focus()});F(t0+1.8,car(r),()=>car(r)().click())};
+ vai2(15,'anao');vai2(24.5,'elfo');vai2(34,'humano');F(43,()=>$('jogar'),()=>$('jogar').click());
+ const slot=i=>()=>$('slots').querySelectorAll('.slot')[i];F(46.3,slot(1),()=>slot(1)().click());F(47.8,[1580,740],()=>clica(mx,my));F(54,()=>$('bp'),()=>$('bp').click());F(55.4,()=>$('pausa').querySelector('[data-s]'),()=>$('pausa').querySelector('[data-s]').click());
+ window.passoVideo=()=>{const dt=.04;m.style.display='block';s+=dt;const e=E[0];if(e){const q=typeof e[1]==='function'?e[1]():e[1];if(s>=e[0]-.9&&q){let X,Y;if(Array.isArray(q))[X,Y]=q;else{const r=q.getBoundingClientRect();X=r.left+r.width/2;Y=r.top+r.height*.6}const k=Math.min(1,dt/Math.max(dt,e[0]-s)*2);cx+=(X-cx)*k;cy+=(Y-cy)*k;if(s>=e[0]){cx=X;cy=Y;mx=X;my=Y;e[2]();E.shift()}}}
+  const d=document.querySelector('dialog[open]');(d||$('palco')).append(m);mx=cx;my=cy;vai(dt);const p=m.parentElement;if(p.id!=='palco'){const r=p.getBoundingClientRect();m.style.left=cx-r.left+'px';m.style.top=cy-r.top+'px'}else{m.style.left=cx+'px';m.style.top=cy+'px'}return s<60}})()
