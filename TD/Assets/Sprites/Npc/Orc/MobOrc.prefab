@@ -16,9 +16,10 @@ GameObject:
   - component: {fileID: 2691774321572651215}
   - component: {fileID: 6201646486249282498}
   - component: {fileID: 7387401015586052946}
-  - component: {fileID: 3529405877487354916}
   - component: {fileID: 7464345515876707929}
   - component: {fileID: 1004004004004004004}
+  - component: {fileID: 2101975000225982511}
+  - component: {fileID: 4326392631971970001}
   m_Layer: 3
   m_Name: MobOrc
   m_TagString: NpcGoblin
@@ -36,7 +37,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -70.4, y: 26.4, z: 0}
-  m_LocalScale: {x: 1.19, y: 1.19, z: 1.19}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3082109295563750260}
@@ -92,7 +93,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1676670796149895568, guid: 1eadec19aefca0d49950da507e83b597, type: 3}
+  m_Sprite: {fileID: 1192920429, guid: c6be93757028b4a43abdf0a9cb4a7d58, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -116,7 +117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovimentoUnidade
   velocidade: 8
   distanciaParada: 0.3
-  raioUnidade: 1.5
+  raioUnidade: 0.65
   forcaSeparacao: 25
   layerUnidades:
     serializedVersion: 2
@@ -182,9 +183,9 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.038999557, y: 0}
-  m_Size: {x: 2.6659966, y: 4.94}
-  m_Direction: 0
+  m_Offset: {x: 0, y: 0.25}
+  m_Size: {x: 1.2025, y: 0.702}
+  m_Direction: 1
 --- !u!114 &2691774321572651215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200,6 +201,7 @@ MonoBehaviour:
   vidaMaxima: 100
   danoBase: 1
   faccao: 1
+  intervaloAtaque: 1
   chanceCritico: 0.1
   multiplicadorCritico: 1.5
   multiplicadorDano: 1
@@ -229,64 +231,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RegistoMorteBestiario
   database: {fileID: 0}
---- !u!114 &3529405877487354916
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5570234566293510447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f3a9c2e1b8046d5a1e2f3c4b5d60789, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimacaoSpritePorVelocidade2D
-  spriteRenderer: {fileID: 0}
-  rigidbody2DRef: {fileID: 0}
-  spriteParado: {fileID: 3103252106665866008, guid: 449267d14b4e5fa4c97a2391859dff59, type: 3}
-  spritesAndar:
-  - {fileID: -858327098726748414, guid: afe470d3837ce914f8e2a67e4f2e8d21, type: 3}
-  - {fileID: -6400549761532995820, guid: a17e75b608dd2334c8c228cd56a8ccc7, type: 3}
-  - {fileID: -3651398885032828462, guid: 14df4f0dd479fc1428244e1d3ff13af1, type: 3}
-  - {fileID: -8309794824147411787, guid: 442c61cd41644a24eac95301604c70d0, type: 3}
-  - {fileID: -8090142239239774971, guid: 559f9bbb7cdb0894f8d0f93be7bdb46a, type: 3}
-  - {fileID: -4145153139967826933, guid: e0f49685a20ca3847a1bb3bd7b706a2f, type: 3}
-  - {fileID: 7761307415506793057, guid: 5f7fd6de3cb37c34dbff1a03c3cca1c2, type: 3}
-  - {fileID: -6774438572746126460, guid: e860dcca957b3a149a0357fbc04d6444, type: 3}
-  - {fileID: 6902655665040776365, guid: bdef33ff1db586343b8b77ec8c9077f0, type: 3}
-  - {fileID: 5417954348101350588, guid: 11ce1a504880c094b92caaf824a23389, type: 3}
-  - {fileID: -4674081874110751479, guid: e2f983aad7626094b8c7c887aabc6f71, type: 3}
-  - {fileID: -7580976554892944345, guid: 17240eded3b6d4649a30cd514eaddb7b, type: 3}
-  - {fileID: 1084646877641126022, guid: 9550e2d05d7f0d54bbe81a4668082fa1, type: 3}
-  - {fileID: -1364683116374676818, guid: 37dc994bf9fc29a4d83bfde6dc54f2e6, type: 3}
-  - {fileID: -8777690503589805508, guid: ea5ba86c18e680a42b5c707bde64335e, type: 3}
-  - {fileID: 8796741791380016926, guid: 050fc337655906f47803168f39e0d163, type: 3}
-  - {fileID: -7431050491232783316, guid: f1be14c0c16c7c4438703be516788ee5, type: 3}
-  - {fileID: 6203026654186043025, guid: 069c5fb4ad92cd44a9d648dae0bc5575, type: 3}
-  - {fileID: 7422363991857659037, guid: ea5ab22606a7139499bef93c82797ce8, type: 3}
-  - {fileID: 2732644969270424329, guid: eadd664a76092c346be26e654fe26676, type: 3}
-  - {fileID: 8450784581238617788, guid: 107141aa78616ea49b4a8dfa38202672, type: 3}
-  - {fileID: 2770160963774051276, guid: ee1fc56e25798a9409bb70c94e35464b, type: 3}
-  - {fileID: -1966271425338541996, guid: ecae189a8f457e9459b88e5437ee8f08, type: 3}
-  - {fileID: 3814396900211967308, guid: 66538ca42d1e49f4fb761ebcc05f8b20, type: 3}
-  - {fileID: 1125035458918021604, guid: 4d10e255c2e960a478880df6cd4d5891, type: 3}
-  - {fileID: 4079290137552929520, guid: 16758c24af2be694b939cb896be658c5, type: 3}
-  - {fileID: 4515588940768133773, guid: e76f6c1b420806b4e90fca471f2847a6, type: 3}
-  - {fileID: -5532904476615792487, guid: 94b4d351014d2b645b98191ca6fbd732, type: 3}
-  - {fileID: 3915107752883451900, guid: f54dc6283d7a11c4b8c8e8cc85083301, type: 3}
-  - {fileID: 1130799256026777451, guid: c3884d28bbcb39245b6fffc7fac319e3, type: 3}
-  - {fileID: 615280248961394801, guid: 4cc97b02ef978fd48972d835ab0ae5e2, type: 3}
-  - {fileID: -2948094910811721055, guid: 583e6a2a483b51b409b1fad56f80e24a, type: 3}
-  - {fileID: -1390294059596547014, guid: 9f1de129cee28d444b3d9e834ebc1afa, type: 3}
-  - {fileID: -8345265246309988605, guid: 2c4bbb7009a682b41a23bdb008247637, type: 3}
-  spritesAndarOeste: []
-  spritesAndarNorte: []
-  spritesAndarSul: []
-  usarDirecoesNorteSul: 1
-  multiplicadorDominanciaVertical: 1
-  velocidadeMinima: 0.2
-  limiteDirecaoX: 0.08
-  tempoPorFrame: 0.1
 --- !u!114 &7464345515876707929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,6 +244,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpAoMorrerInimigo
   ehBoss: 0
+--- !u!114 &1004004004004004004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5570234566293510447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3cb29cd19e02c745b0529baf6bcb199, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SistemaIAUnidade
+  alcanceDeteccao: 8.4
+  intervaloScan: 0.143
+  layerAlvos:
+    serializedVersion: 2
+    m_Bits: 192
+  alcanceAtaque: 1.5
+  perseguirAlvo: 1
+  velocidadePerseguicao: 4.86
+  raioSeparacao: 0.89
+  forcaSeparacao: 19.5
+  layerUnidades:
+    serializedVersion: 2
+    m_Bits: 8
+  distanciaMinimaMelee: 0
+  layerObstaculos:
+    serializedVersion: 2
+    m_Bits: 0
+  distanciaDeteccaoBloqueio: 0.5
+  ehRanged: 0
+  distanciaSegurancaKite: 1.5
+  margemTela: 0
+  prioridade: 1
+--- !u!114 &2101975000225982511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5570234566293510447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c490486a4c86544c9d6d12ff938a097, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::AnimadorCriatura
+  dados: {fileID: 11400000, guid: d8d64dd69e6f4b4499b2fc27c02bdc40, type: 2}
+  velocidadeMinima: 0.2
+--- !u!114 &4326392631971970001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5570234566293510447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31dd66ca4107e3e448c15bd61af97939, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::OrdemPorProfundidade
 --- !u!1001 &3982676592743211998
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -582,35 +586,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8414886024472801809, guid: 1c1e157cfe86a074886e10a4a2657e55, type: 3}
   m_PrefabInstance: {fileID: 6774104686180436325}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1004004004004004004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5570234566293510447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3cb29cd19e02c745b0529baf6bcb199, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SistemaIAUnidade
-  alcanceDeteccao: 8.4
-  intervaloScan: 0.143
-  layerAlvos:
-    serializedVersion: 2
-    m_Bits: 192
-  alcanceAtaque: 1.5
-  intervaloAtaque: 0.3
-  perseguirAlvo: 1
-  velocidadePerseguicao: 4.86
-  raioSeparacao: 0.89
-  forcaSeparacao: 19.5
-  layerUnidades:
-    serializedVersion: 2
-    m_Bits: 8
-  layerObstaculos:
-    serializedVersion: 2
-    m_Bits: 0
-  distanciaDeteccaoBloqueio: 0.5
-  margemTela: 0
-  prioridade: 1

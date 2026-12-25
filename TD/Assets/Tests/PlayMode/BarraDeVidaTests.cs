@@ -90,4 +90,16 @@ public class BarraDeVidaTests
         BarraDeVida barra = BarraDeVida.Criar(dono, Vector3.up, new Vector2(2f, 0.2f), () => 1f);
         Assert.AreEqual(1f, barra.transform.lossyScale.x, 0.001f);
     }
+
+    [UnityTest]
+    public IEnumerator Should_DropCopiedBar_WhenLiveUnitIsCloned()
+    {
+        var dono = new GameObject("Dono");
+        BarraDeVida.Criar(dono.transform, Vector3.zero, Vector2.one, () => 1f);
+        GameObject copia = Object.Instantiate(dono);
+        yield return null;
+        yield return null;
+        Assert.IsNotNull(dono.GetComponentInChildren<BarraDeVida>());
+        Assert.IsNull(copia.GetComponentInChildren<BarraDeVida>(), "a barra copiada nao tem de quem ler a vida");
+    }
 }

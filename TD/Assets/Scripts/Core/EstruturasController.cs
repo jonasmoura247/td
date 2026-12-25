@@ -10,6 +10,9 @@ public class EstruturasController : MonoBehaviour, IDanificavel
     [Header("Faccao")]
     public Faccao faccao;
 
+    /// <summary>Avisa a fração de vida (0 a 1) a cada dano, antes de a estrutura ser destruída.</summary>
+    public event System.Action<float> AoMudarVida;
+
     public bool EstaVivo => !destruida;
     public bool EstaDestruida => destruida;
 
@@ -40,6 +43,7 @@ public class EstruturasController : MonoBehaviour, IDanificavel
             return;
 
         vidaAtual -= quantidade;
+        AoMudarVida?.Invoke(Mathf.Clamp01((float)vidaAtual / vidaMaxima));
 
         if (vidaAtual <= 0)
             DestruirEstrutura();

@@ -62,6 +62,12 @@ public class BarraDeVida : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (_fracao == null) // veio junto na cópia de uma unidade viva; a cópia cria a sua
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Fracao = Mathf.Clamp01(_fracao());
         if (Fracao < _anterior) _visivelAte = Time.time + MostrarPor;
         _anterior = Fracao;

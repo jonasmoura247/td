@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>Só para a cena de teste: solta criaturas nas rotas e fere a mais próxima do castelo, para ver a queda.</summary>
 public class OndaTesteIsometrico : MonoBehaviour
 {
-    [SerializeField] private GameObject prefab;
+    [SerializeField] private GameObject[] prefabs;
     [SerializeField] private Transform rotas;
     [SerializeField] private Transform castelo;
     [SerializeField] private float intervalo = 1.1f;
@@ -20,12 +20,12 @@ public class OndaTesteIsometrico : MonoBehaviour
         for (int i = 0; ; i++)
         {
             if (transform.childCount < maximo)
-                StartCoroutine(Soltar(rotas.GetChild(i % rotas.childCount)));
+                StartCoroutine(Soltar(prefabs[i % prefabs.Length], rotas.GetChild(i % rotas.childCount)));
             yield return new WaitForSeconds(intervalo);
         }
     }
 
-    private IEnumerator Soltar(Transform rota)
+    private IEnumerator Soltar(GameObject prefab, Transform rota)
     {
         var unidade = Instantiate(prefab, rota.GetChild(0).position, Quaternion.identity, transform)
             .GetComponent<UnidadeController>();

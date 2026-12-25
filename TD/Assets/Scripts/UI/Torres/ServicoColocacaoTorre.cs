@@ -14,7 +14,6 @@ public class ServicoColocacaoTorre : MonoBehaviour
 
     [Header("Visual")]
     [SerializeField] private Color corFantasma = new Color(1f, 1f, 1f, 0.45f);
-    [SerializeField] private int sortingOrderFantasma = 5;
 
     [Header("Opcional")]
     [SerializeField] private LayerMask camadaBloqueiaColocacao;
@@ -62,7 +61,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
         var goFantasma = new GameObject("Fantasma");
         goFantasma.transform.SetParent(_raizPreview, false);
         _spriteFantasma = goFantasma.AddComponent<SpriteRenderer>();
-        _spriteFantasma.sortingOrder = sortingOrderFantasma;
+        _spriteFantasma.sortingOrder = OrdemPorProfundidade.AcimaDeTudo;
 
         var goAlcance = new GameObject("Alcance");
         goAlcance.transform.SetParent(_raizPreview, false);
@@ -216,6 +215,10 @@ public static class UtilSpritesPrefab
     {
         if (prefab == null)
             return null;
+
+        var visualTorre = prefab.GetComponent<VisualTorre>();
+        if (visualTorre != null && visualTorre.Atual != null)
+            return visualTorre.Atual;
 
         SpriteRenderer sr = prefab.GetComponent<SpriteRenderer>();
         if (sr == null)

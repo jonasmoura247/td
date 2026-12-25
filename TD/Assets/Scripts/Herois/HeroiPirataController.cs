@@ -3,10 +3,9 @@ using UnityEngine;
 /// <summary>
 /// Primeiro herói do jogo: o Pirata.
 /// Reutiliza toda a infraestrutura existente (UnidadeController, SistemaIAUnidade,
-/// MovimentoUnidade, AnimacaoSpritePorVelocidade2D).
+/// MovimentoUnidade, AnimadorCriatura).
 /// Facção: Jogador. Raridade: Azul.
 /// </summary>
-[RequireComponent(typeof(AnimacaoSpritePorVelocidade2D))]
 [RequireComponent(typeof(SistemaIAUnidade))]
 [RequireComponent(typeof(MovimentoUnidade))]
 public class HeroiPirataController : UnidadeController

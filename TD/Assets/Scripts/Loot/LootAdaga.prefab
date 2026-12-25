@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8992107735050941679}
   - component: {fileID: 1016918844837978720}
   - component: {fileID: 3855504164562192551}
+  - component: {fileID: 8114684685274777961}
   m_Layer: 0
   m_Name: LootAdaga
   m_TagString: LootBoss
@@ -144,6 +145,19 @@ MonoBehaviour:
   nomeLoot: Loot
   quantidade: 1
   tempoNoChaoSegundos: 40
+  adicionarComoOuro: 0
   aoColetar:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8114684685274777961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5066884760694113951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31dd66ca4107e3e448c15bd61af97939, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::OrdemPorProfundidade

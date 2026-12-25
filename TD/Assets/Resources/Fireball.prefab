@@ -65,6 +65,7 @@ SpriteRenderer:
     subMeshCount: 0
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
   m_ReceiveGI: 1
   m_PreserveUVs: 0
@@ -79,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 1450
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5353841184698615464, guid: eb145ecccc6ec7c4ab2668df4a0ae0e4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7941040460428803633}
   - component: {fileID: 5735868842877133094}
   - component: {fileID: 6261694342478581839}
+  - component: {fileID: 6491719791485448449}
   m_Layer: 0
   m_Name: Ouro
   m_TagString: MinerioDeOuro
@@ -459,6 +460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinerioDeOuro
   quantidadeMaxima: 10
+  larguraTexto: 4
 --- !u!50 &6261694342478581839
 Rigidbody2D:
   serializedVersion: 5
@@ -486,3 +488,15 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &6491719791485448449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2947673057475326901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31dd66ca4107e3e448c15bd61af97939, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::OrdemPorProfundidade

@@ -1,0 +1,94 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+/// <summary>
+/// Protege o visual por raça:
+/// - o castelo e as torres usam a arte da raça do jogador
+/// - o castelo troca de estado com a vida e deixa a ruína ao cair
+/// - toda unidade é ordenada pelo pé, sem perder a ordem dos sprites filhos
+/// </summary>
+public class VisualPorRacaTests
+{
+    [TearDown]
+    public void Teardown()
+    {
+        PerfilJogadorAtivo.LimparPerfil();
+        foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+            Object.DestroyImmediate(go);
+    }
+
+    private static Sprite[] Sprites(int n)
+    {
+        var tex = new Texture2D(4, 4);
+        return Enumerable.Range(0, n).Select(_ => Sprite.Create(tex, new Rect(0, 0, 4, 4), Vector2.one * 0.5f, 1f)).ToArray();
+    }
+
+    private static void Jogar(TipoRaca raca) => PerfilJogadorAtivo.DefinirPerfil(new DadosSlotSave { ocupado = true, raca = raca });
+
+    [UnityTest]
+    public IEnumerator Should_ShowRaceCastle_ThenDamaged_ThenRuin()
+    {
+        Jogar(TipoRaca.Elfo);
+        Sprite[] castelos = Sprites(12), sombras = Sprites(12);
+        var go = new GameObject("Castelo");
+        go.SetActive(false);
+        go.AddComponent<SpriteRenderer>();
+        var castelo = go.AddComponent<EstruturasController>();
+        castelo.vidaMaxima = 100;
+        castelo.faccao = Faccao.Inimigo; // evita o GameOver
+        go.AddComponent<VisualCastelo>().Configurar(castelos, sombras, Sprites(6));
+        go.SetActive(true);
+        yield return null;
+
+        var sr = go.GetComponent<SpriteRenderer>();
+        Assert.AreEqual(castelos[6], sr.sprite, "elfo inteiro");
+        castelo.AplicarDanoSomenteVida(49);
+        Assert.AreEqual(castelos[6], sr.sprite, "51 de vida ainda e inteiro");
+        castelo.AplicarDanoSomenteVida(1);
+        Assert.AreEqual(castelos[7], sr.sprite, "metade da vida: danificado");
+        castelo.AplicarDanoSomenteVida(50);
+        yield return null;
+
+        Assert.IsTrue(go == null, "o castelo some como antes");
+        GameObject ruina = GameObject.Find("RuinaDoCastelo");
+        Assert.IsNotNull(ruina);
+        CollectionAssert.IsSubsetOf(new[] { castelos[8], sombras[8] }, ruina.GetComponentsInChildren<SpriteRenderer>().Select(s => s.sprite).ToArray());
+    }
+
+    [Test]
+    public void Should_ShowRaceTower_InMapAndInHudIcon([Values] TipoRaca raca)
+    {
+        Jogar(raca);
+        Sprite[] sprites = Sprites(4);
+        var go = new GameObject("Torre");
+        go.SetActive(false);
+        go.AddComponent<SpriteRenderer>();
+        go.AddComponent<VisualTorre>().Configurar(sprites);
+        Assert.AreEqual(sprites[(int)raca], UtilSpritesPrefab.ObterSpritePrincipal(go), "icone e previa");
+        go.SetActive(true);
+        Assert.AreEqual(sprites[(int)raca], go.GetComponent<SpriteRenderer>().sprite);
+    }
+
+    [Test]
+    public void Should_SortEveryUnitByFeet_KeepingChildOrder()
+    {
+        var go = new GameObject("Unidade");
+        go.SetActive(false);
+        go.transform.position = new Vector3(0f, 5f, 0f);
+        go.AddComponent<Rigidbody2D>().gravityScale = 0f;
+        var raiz = go.AddComponent<SpriteRenderer>();
+        raiz.sprite = Sprites(1)[0]; // arte antiga: 4 unidades de altura, pivo no meio
+        raiz.sortingOrder = 1;
+        var filho = new GameObject("Capa").AddComponent<SpriteRenderer>();
+        filho.transform.SetParent(go.transform);
+        filho.sortingOrder = 2;
+        go.AddComponent<UnidadeController>();
+        go.SetActive(true);
+
+        Assert.AreEqual(OrdemPorProfundidade.Calcular(3f), raiz.sortingOrder, "conta pelo pe, nao pelo meio");
+        Assert.AreEqual(raiz.sortingOrder + 1, filho.sortingOrder);
+    }
+}

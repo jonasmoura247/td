@@ -13,7 +13,6 @@ public class ServicoColocacaoUnidade : MonoBehaviour
 
     [Header("Visual")]
     [SerializeField] private Color corFantasma = new Color(1f, 1f, 1f, 0.45f);
-    [SerializeField] private int sortingOrderFantasma = 5;
 
     [Header("Opcional")]
     [SerializeField] private LayerMask camadaBloqueiaColocacao;
@@ -63,7 +62,7 @@ public class ServicoColocacaoUnidade : MonoBehaviour
         var goFantasma = new GameObject("Fantasma");
         goFantasma.transform.SetParent(_raizPreview, false);
         _spriteFantasma = goFantasma.AddComponent<SpriteRenderer>();
-        _spriteFantasma.sortingOrder = sortingOrderFantasma;
+        _spriteFantasma.sortingOrder = OrdemPorProfundidade.AcimaDeTudo;
 
         var goAlcance = new GameObject("Alcance");
         goAlcance.transform.SetParent(_raizPreview, false);

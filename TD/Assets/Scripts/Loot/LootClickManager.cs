@@ -5,7 +5,7 @@ public class LootClickManager : MonoBehaviour
 {
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             DetectarClique();
         }

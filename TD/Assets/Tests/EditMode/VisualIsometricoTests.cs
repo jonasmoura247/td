@@ -50,10 +50,75 @@ public class VisualIsometricoTests
         foreach (Sprite q in d.quadros.Where((_, i) => i % 32 < 14)) // parado e andar
         {
             Assert.AreEqual(32f, q.pixelsPerUnit);
-            Assert.That(q.pivot.y, Is.InRange(0f, 20f), q.name + ": pivo perto do pe");
+            Assert.That(q.pivot.y, Is.InRange(0f, q.rect.height * 0.35f), q.name + ": pivo no pe; so a arma pode passar abaixo dele");
             Assert.That(q.pivot.x, Is.InRange(0f, q.rect.width), q.name);
         }
         Assert.That(d.quadroDoGolpe, Is.InRange(1, d.Obter(AcaoCriatura.Atacar).quantidade - 1));
+    }
+
+    // ── CRIATURAS, CASTELOS E TORRES ──────────────────────────────────────────
+
+    private static readonly string[] Folhas =
+    {
+        "Orc", "Ogro", "Tigre", "Minotauro", "Golem", "Formiga", "Espantalho", "Amazona", "Harpia", "Fada",
+        "Pirata", "ChefeGoblin", "Lobo", "Esqueleto", "Zumbi", "Rato", "Aranha"
+    };
+
+    [Test]
+    public void Should_ImportEveryCreature_WithAllFrames([ValueSource(nameof(Folhas))] string folha)
+    {
+        var d = AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>($"Assets/Sprites/Isometrico/{folha}Isometrico.asset");
+        Assert.IsNotNull(d);
+        Assert.AreEqual(32, d.quadrosPorDirecao);
+        Assert.AreEqual(256, d.quadros.Distinct().Count(q => q != null));
+        Assert.AreEqual(4, d.acoes.Length);
+    }
+
+    [Test]
+    public void Should_DressEveryCreaturePrefab()
+    {
+        var prefabs = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Sprites/Npc", "Assets/Prefabs/Herois" })
+            .Append(AssetDatabase.AssetPathToGUID("Assets/Prefabs/Characters/Goblins/BossGoblinNivel3.prefab"))
+            .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
+            .Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
+        Assert.AreEqual(16, prefabs.Length, "todas as folhas menos a Fada, que ainda nao tem prefab");
+        foreach (GameObject p in prefabs)
+        {
+            Assert.IsNotNull(p.GetComponent<AnimadorCriatura>(), p.name);
+            Assert.IsNull(p.GetComponent<AnimacaoSpritePorVelocidade2D>(), p.name + ": duas animacoes brigando");
+            Assert.IsNull(p.GetComponent<AnimacaoAtaqueSprite>(), p.name);
+        }
+        string[] usadas = prefabs.Select(p => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite)).ToArray();
+        Assert.AreEqual(16, usadas.Distinct().Count(), "cada criatura com a sua folha");
+        Assert.IsTrue(usadas.All(u => u.EndsWith("Isometrico.png")));
+    }
+
+    [TestCase(1f, 0)] [TestCase(0.51f, 0)] [TestCase(0.5f, 1)] [TestCase(0.01f, 1)] [TestCase(0f, 2)]
+    public void Should_PickCastleState_FromHealth(float fracao, int estado) => Assert.AreEqual(estado, VisualCastelo.EstadoPara(fracao));
+
+    [Test]
+    public void Should_HaveCastleAndTowerSprites_ForEveryRace()
+    {
+        var so = new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Castelo/CasteloGoblin/Castelo.prefab").GetComponent<VisualCastelo>());
+        TodosDiferentes(so.FindProperty("castelos"), 12);
+        TodosDiferentes(so.FindProperty("sombras"), 12);
+        TodosDiferentes(so.FindProperty("fogo"), 6);
+        foreach (string t in new[] { "Lanceira", "Fogo", "Veneno" })
+            TodosDiferentes(new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Torres/TorreGoblin{t}.prefab")
+                .GetComponent<VisualTorre>()).FindProperty("porRaca"), 4);
+    }
+
+    private static void TodosDiferentes(SerializedProperty lista, int total)
+    {
+        var itens = Enumerable.Range(0, lista.arraySize).Select(i => lista.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
+        Assert.AreEqual(total, itens.Distinct().Count(i => i != null), lista.propertyPath);
+    }
+
+    [Test]
+    public void Should_KeepCreatures_BetweenGroundAndHealthBar()
+    {
+        Assert.Greater(OrdemPorProfundidade.Calcular(200f), 0);
+        Assert.Less(OrdemPorProfundidade.Calcular(-200f), OrdemPorProfundidade.AcimaDeTudo);
     }
 
     private static DadosAnimacaoCriatura Orc()

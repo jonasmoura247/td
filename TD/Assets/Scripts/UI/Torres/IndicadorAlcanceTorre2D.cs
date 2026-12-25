@@ -9,7 +9,6 @@ public class IndicadorAlcanceTorre2D : MonoBehaviour
     [SerializeField] private int segmentos = 64;
     [SerializeField] private float larguraLinha = 0.07f;
     [SerializeField] private Color cor = new Color(0.25f, 0.85f, 0.35f, 0.65f);
-    [SerializeField] private int sortingOrder = 3;
 
     private LineRenderer _linha;
 
@@ -22,7 +21,7 @@ public class IndicadorAlcanceTorre2D : MonoBehaviour
         _linha.positionCount = Mathf.Max(8, segmentos);
         _linha.startColor = cor;
         _linha.endColor = cor;
-        _linha.sortingOrder = sortingOrder;
+        _linha.sortingOrder = OrdemPorProfundidade.AcimaDeTudo;
 
         Shader shader = Shader.Find("Sprites/Default");
         if (shader != null)

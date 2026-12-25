@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3884702330918406007}
   - component: {fileID: 538386284880384925}
   - component: {fileID: 4776173878925421143}
+  - component: {fileID: 2161949718873229634}
   m_Layer: 6
   m_Name: Castelo
   m_TagString: Castelo
@@ -30,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.54, y: 2.37, z: 0}
-  m_LocalScale: {x: 0.6962478, y: 0.6962478, z: 0.6962478}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -49,7 +50,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CasteloController
   vidaMaxima: 1000
   faccao: 0
-  intervaloAtaqueInimigo: 1
+  raioDeteccao: 8
+  intervaloScan: 0.15
 --- !u!50 &3884702330918406007
 Rigidbody2D:
   serializedVersion: 5
@@ -126,7 +128,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -820487314906731097, guid: 9b1e2620fab8ee1499ab886fde466af2, type: 3}
+  m_Sprite: {fileID: 323079688, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -152,7 +154,7 @@ EdgeCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -173,27 +175,57 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -1.797434, y: -4.736331}
-  - {x: -3.4023175, y: -4.56126}
-  - {x: -5.9399996, y: -3}
-  - {x: -5.153233, y: -0.5349426}
-  - {x: -5.4303555, y: 2.712635}
-  - {x: -3.9934654, y: 2.8465352}
-  - {x: -4.423915, y: 4.6852283}
-  - {x: -2.740026, y: 6.5712824}
-  - {x: -1.3107388, y: 4.253168}
-  - {x: 0.19887352, y: 8.088373}
-  - {x: 1.9739057, y: 4.405777}
-  - {x: 3.1337245, y: 6.1661577}
-  - {x: 4.506187, y: 2.8695805}
-  - {x: 6.4183083, y: 2.6061018}
-  - {x: 5.807814, y: 0.45883584}
-  - {x: 5.8015304, y: -1.7928562}
-  - {x: 6.441591, y: -3.1148381}
-  - {x: 3.274597, y: -4.746773}
-  - {x: 1.2379022, y: -4.8778768}
-  - {x: -1.7503467, y: -4.746042}
+  - {x: 9.6, y: 0}
+  - {x: 0, y: 4.8}
+  - {x: -9.6, y: 0}
+  - {x: 0, y: -4.8}
+  - {x: 9.6, y: 0}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
   m_UseAdjacentEndPoint: 0
+--- !u!114 &2161949718873229634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2981098984540071843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed476ecb1446dde4580cdbbfea6430b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::VisualCastelo
+  castelos:
+  - {fileID: 323079688, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -79926231, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -415908657, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -2047758889, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -1173042097, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -1422537364, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 1975288461, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -2030245080, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -1048609980, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 96147960, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -2027657239, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 1466130949, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  sombras:
+  - {fileID: -841928178, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 449306811, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 1706411442, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 144551293, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -646422496, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 2126589491, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 865009001, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -773051807, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 869342623, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 728986247, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -1944532499, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 1016838300, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  fogo:
+  - {fileID: 2076038872, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
+  - {fileID: 1825819686, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
+  - {fileID: -680835329, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
+  - {fileID: 1385586898, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
+  - {fileID: -860078402, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
+  - {fileID: -1353109304, guid: 36023a4a032ec0c42af234194517eee7, type: 3}

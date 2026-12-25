@@ -86,6 +86,9 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         rb        = GetComponent<Rigidbody2D>();
         col       = GetComponent<Collider2D>();
         movimento = GetComponent<MovimentoUnidade>();
+
+        if (GetComponent<SpriteRenderer>() != null && GetComponent<OrdemPorProfundidade>() == null)
+            gameObject.AddComponent<OrdemPorProfundidade>();
     }
 
     protected virtual void Start()
