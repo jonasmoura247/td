@@ -38,6 +38,9 @@ public static class AplicarVisualIsometrico
         ("Aranha", "Assets/Sprites/Npc/Aranha/MobAranha.prefab", 0.7f),
         ("ChefeGoblin", "Assets/Prefabs/Characters/Goblins/BossGoblinNivel3.prefab", 0.9f),
         ("Pirata", "Assets/Prefabs/Herois/HeroiPirata.prefab", 0.6f),
+        ("Goblin", "Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_Prefab.prefab", 0.55f),
+        ("Goblin", "Assets/Prefabs/Characters/Goblins/GoblinGuerreiroN.prefab", 0.55f),
+        ("Goblin", "Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_AnimTest.prefab", 0.55f),
     };
 
     private static readonly (string prefab, string tipo)[] Torres =

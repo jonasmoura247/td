@@ -47,29 +47,51 @@ def ik(a,b,l1,l2,lado):
     dx,dy=b[0]-a[0],b[1]-a[1]; d=max(1,math.hypot(dx,dy)); m=min(d,l1+l2-2); m=max(m,abs(l1-l2)+2); b=(a[0]+dx/d*m,a[1]+dy/d*m)
     k=math.acos(max(-1,min(1,(l1*l1+m*m-l2*l2)/(2*l1*m)))); t=math.atan2(dy,dx)+lado*k; j=(a[0]+math.cos(t)*l1,a[1]+math.sin(t)*l1); return j,b
 ang=lambda a,b: math.atan2(b[1]-a[1],b[0]-a[0])
-def membro(T,ps,pv,a,b,lado,fim=None):                      # duas pecas entre a e b
-    (p1,p2),(o,j,e)=ps,pv; j2,b2=ik(a,b,math.dist(o,j),math.dist(j,e),lado); poe(T,P[p2],j,j2,ang(j2,b2)-ang(j,e)); 
+def membro(T,ps,pv,a,b,lado,fim=None,D=None):                      # duas pecas entre a e b
+    D=D or P; (p1,p2),(o,j,e)=ps,pv; j2,b2=ik(a,b,math.dist(o,j),math.dist(j,e),lado); poe(T,D[p2],j,j2,ang(j2,b2)-ang(j,e)); 
     if fim: fim(b2)
-    poe(T,P[p1],o,a,ang(a,j2)-ang(o,j)); return b2
+    poe(T,D[p1],o,a,ang(a,j2)-ang(o,j)); return b2
 def ondula(im,fase,forca,puxa):                             # cachecol: onda que cresce da raiz para a ponta
     a=np.asarray(im); o=np.zeros_like(a); x=np.arange(1024); d=np.clip((400-x)/310,0,1); dy=(np.sin(fase+d*4.6)*forca*d+puxa*d**1.4).round().astype(int); y=np.arange(1024)[:,None]-dy[None]
     ok=(y>=0)&(y<1024); o[ok]=a[np.clip(y,0,1023),x[None]][ok]; return Image.fromarray(o)
 BASE=dict(hx=-10,hy=-275,inc=0,cab=0,cx=0,cy=0,np=(-215,-62),na=0,fp=(140,-62),fa=0,nh=(-188,-305),fh=(212,-365),fc=0,cara="cab",fase=0,forca=10,puxa=0,qd=(-62,42),x=0,y=0,saia=0,giro=0,ln=1,lf=1)
+def perna(T,h,q,pe,a,l,D):
+    f=R(a); pe=(pe[0],min(pe[1],-max(rot((125,60),f)[1],rot((-45,60),f)[1])))   # bico e salto nunca furam o chao
+    o=(h[0]+q,h[1]+14); j,b=ik(o,pe,129,127,-1); poe(T,D["pe"+l],(642,865),b,R(a)); poe(T,D["canela"+l],(660,745),j,ang(j,b)-ang((660,745),(642,870))); poe(T,D["coxa"+l],(400,665),o,ang(o,j)-ang((400,665),(325,770)))
 def monta(p):
     T=Image.new("RGBA",(CW,CH)); h=(p["hx"],p["hy"]); i=R(p["inc"]); s=lambda v:(h[0]+rot(v,i)[0],h[1]+rot(v,i)[1])  # v relativo ao centro do quadril (490,650)
     r=lambda x,y:s((x-490,y-650)); c=(r(545,385)[0]+p["cx"],r(545,385)[1]+p["cy"])
     poe(T,ondula(P["pano"],p["fase"],p["forca"],p["puxa"]),(400,330),r(400,330),i*.6)
     def faca(b): poe(T,P["faca"],(712,552),b,R(p["fc"]))
     membro(T,("bt1","bt2"),((612,432),(645,520),(712,555)),r(612,432),p["fh"],p["lf"],faca)
-    def perna(l,q,pe,a):
-        f=R(a); pe=(pe[0],min(pe[1],-max(rot((125,60),f)[1],rot((-45,60),f)[1])))   # bico e salto nunca furam o chao
-        o=(h[0]+q,h[1]+14); j,b=ik(o,pe,129,127,-1); poe(T,P["pe"+l],(642,865),b,R(a)); poe(T,P["canela"+l],(660,745),j,ang(j,b)-ang((660,745),(642,870))); poe(T,P["coxa"+l],(400,665),o,ang(o,j)-ang((400,665),(325,770)))
-    perna("_t",p["qd"][1],p["fp"],p["fa"]); perna("",p["qd"][0],p["np"],p["na"])
+    perna(T,h,p["qd"][1],p["fp"],p["fa"],"_t",P); perna(T,h,p["qd"][0],p["np"],p["na"],"",P)
     poe(T,P["tronco"],(490,650),h,i); poe(T,P["quadril"],(490,600),r(490,600),i*.5+R(p["saia"]))
     poe(T,P[p["cara"]],(545,385),c,i*.35+R(p["cab"])); membro(T,("bp1","bp2"),((388,402),(295,490),(314,622)),r(388,402),p["nh"],p["ln"])
     return T
+# ---- de costas: mesmas poses, outra arte. Quem segura a adaga fica na frente do tronco.
+B=abre("k/v3.png"); _p=lambda pts,**k: peca(pts,fonte=B,**k)
+C=dict(
+ pano=_p([(80,420),(150,330),(165,225),(300,225),(350,285),(412,292),(412,330),(396,388),(362,396),(334,425),(302,500),(256,506),(250,480),(160,520),(80,500)]),
+ cab=_p([(295,150),(420,45),(520,90),(600,108),(665,180),(745,185),(720,250),(662,310),(655,385),(628,390),(600,363),(574,330),(500,297),(420,297),(405,300),(340,262)]),
+ tronco=_p([(396,292),(500,292),(572,326),(604,362),(560,440),(590,500),(576,560),(580,600),(395,600),(405,560),(395,520),(362,500),(356,440),(382,396)],capas=[(590,412,42,PSO),(0,0,((420,300),(580,300),(600,370),(440,380)),VER)]),
+ bt1=_p([(362,396),(392,386),(384,450),(374,470),(372,502),(362,520),(350,552),(300,556),(284,540),(290,510),(305,490),(332,438)],capas=[(372,425,34,PSO),(328,530,34,PSO)]), bt2=_p([(280,505),(312,535),(350,535),(366,505),(374,520),(362,592),(384,625),(374,652),(350,662),(290,657),(288,600)],capas=[(328,532,34,PSO)]),
+ bp1=_p([(556,440),(540,400),(556,366),(602,358),(632,382),(648,440),(662,490),(690,500),(652,542),(626,564),(600,534),(576,490)],capas=[(592,408,38,PEL),(645,528,34,PSO)]), bp2=_p([(655,542),(676,494),(702,498),(736,545),(768,560),(774,592),(762,626),(700,632),(684,610),(690,595),(618,560)],capas=[(650,532,30,COU)]),
+ faca=_p([(733,533),(752,526),(777,545),(850,528),(945,440),(955,460),(922,542),(780,606),(776,626),(757,624),(764,590),(742,560)]),
+ quadril=_p([(388,556),(520,555),(592,574),(593,612),(646,640),(640,656),(595,682),(577,745),(545,782),(495,814),(438,790),(428,745),(398,702),(345,696),(345,680),(390,620)]),
+ canela=_p([(598,745),(632,728),(682,728),(684,775),(693,780),(690,805),(682,862),(678,884),(600,884),(594,800),(582,796),(582,778),(597,772)],capas=[(648,752,40,PEL),(640,868,34,COU)]),
+ pe=_p([(598,852),(690,852),(732,852),(747,890),(737,922),(650,937),(598,932)]))
+C["coxa"]=P["coxa"]
+for n in ("coxa","canela","pe"): C[n+"_t"]=esc(C[n],LON)
+for n in ("grito","dor"): C[n]=C["cab"]
+def monta_costas(p):
+    T=Image.new("RGBA",(CW,CH)); h=(p["hx"],p["hy"]); i=R(p["inc"]); s=lambda v:(h[0]+rot(v,i)[0],h[1]+rot(v,i)[1]); r=lambda x,y:s((x-490,y-650)); c=(r(530,340)[0]+p["cx"],r(530,340)[1]+p["cy"])
+    membro(T,("bt1","bt2"),((375,425),(328,532),(330,630)),r(375,425),p["nh"],p["ln"],D=C)
+    perna(T,h,p["qd"][1],p["fp"],p["fa"],"_t",C); perna(T,h,p["qd"][0],p["np"],p["na"],"",C)
+    poe(T,C["tronco"],(490,650),h,i); poe(T,C["quadril"],(490,590),r(490,590),i*.5+R(p["saia"])); poe(T,ondula(C["pano"],p["fase"],p["forca"],p["puxa"]),(405,330),r(405,330),i*.6)
+    poe(T,C[p["cara"]],(530,340),c,i*.35+R(p["cab"])); m=(p["fh"][0]+18,p["fh"][1]+38)
+    membro(T,("bp1","bp2"),((592,408),(648,530),(735,592)),r(592,408),m,p["lf"],lambda b: poe(T,C["faca"],(735,592),b,R(p["fc"])),D=C); return T
 def paleta(n=36):
-    v=np.concatenate([A[SOL]]+[np.asarray(P[k])[...,:3][np.asarray(P[k])[...,3]>0].astype(int) for k in ("grito","dor","coxa_t","canela_t")]); u,c=np.unique(v//8,axis=0,return_counts=True)
+    v=np.concatenate([A[SOL],B[solido(B)]]+[np.asarray(P[k])[...,:3][np.asarray(P[k])[...,3]>0].astype(int) for k in ("grito","dor","coxa_t","canela_t")]); u,c=np.unique(v//8,axis=0,return_counts=True)
     q=Image.fromarray(np.repeat(u*8+4,np.ceil(np.sqrt(c)).astype(int),0).astype("uint8")[None]).quantize(n,method=Image.Quantize.MEDIANCUT,dither=0); p=np.array(q.getpalette()[:n*3]).reshape(-1,3).astype(float); w=np.sqrt(c); u=u*8+4
     for _ in range(12):                                     # k-medias: cores mais vivas que a media do corte
         i=((u[:,None]-p)**2).sum(-1).argmin(1); s=np.bincount(i,w,n); p=np.where(s[:,None]>0,np.stack([np.bincount(i,w*u[:,k],n) for k in range(3)],1)/np.maximum(s,1e-9)[:,None],p)

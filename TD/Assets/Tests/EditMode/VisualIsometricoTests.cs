@@ -61,7 +61,7 @@ public class VisualIsometricoTests
     private static readonly string[] Folhas =
     {
         "Orc", "Ogro", "Tigre", "Minotauro", "Golem", "Formiga", "Espantalho", "Amazona", "Harpia", "Fada",
-        "Pirata", "ChefeGoblin", "Lobo", "Esqueleto", "Zumbi", "Rato", "Aranha"
+        "Pirata", "ChefeGoblin", "Lobo", "Esqueleto", "Zumbi", "Rato", "Aranha", "Goblin"
     };
 
     [Test]
@@ -91,6 +91,16 @@ public class VisualIsometricoTests
         string[] usadas = prefabs.Select(p => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite)).ToArray();
         Assert.AreEqual(16, usadas.Distinct().Count(), "cada criatura com a sua folha");
         Assert.IsTrue(usadas.All(u => u.EndsWith("Isometrico.png")));
+    }
+
+    [TestCase("GoblinGuerreiro_Prefab")] [TestCase("GoblinGuerreiroN")] [TestCase("GoblinGuerreiro_AnimTest")]
+    public void Should_DressGoblinWarrior(string nome)
+    {
+        var p = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Characters/Goblins/{nome}.prefab");
+        Assert.IsNotNull(p.GetComponent<AnimadorCriatura>());
+        Assert.IsNull(p.GetComponent<AnimacaoSpritePorVelocidade2D>(), "duas animacoes brigando");
+        Assert.AreEqual(Vector3.one, p.transform.localScale);
+        StringAssert.EndsWith("/GoblinIsometrico.png", AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite));
     }
 
     [TestCase(1f, 0)] [TestCase(0.51f, 0)] [TestCase(0.5f, 1)] [TestCase(0.01f, 1)] [TestCase(0f, 2)]
