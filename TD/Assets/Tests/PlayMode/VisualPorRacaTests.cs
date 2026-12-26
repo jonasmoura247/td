@@ -91,4 +91,26 @@ public class VisualPorRacaTests
         Assert.AreEqual(OrdemPorProfundidade.Calcular(3f), raiz.sortingOrder, "conta pelo pe, nao pelo meio");
         Assert.AreEqual(raiz.sortingOrder + 1, filho.sortingOrder);
     }
+
+#if UNITY_EDITOR
+    [UnityTest]
+    public IEnumerator Should_ChaseAndHitEnemy_WhenPlayerPlacesGoblinWarrior()
+    {
+        T Criar<T>(string prefab, Vector3 onde, Faccao faccao) where T : UnidadeController
+        {
+            var u = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(prefab), onde, Quaternion.identity).GetComponent<T>();
+            u.DefinirFaccaoParaSpawn(faccao);
+            return u;
+        }
+        var goblin = Criar<UnidadeController>("Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_Prefab.prefab", Vector3.zero, Faccao.Jogador);
+        var orc = Criar<UnidadeController>("Assets/Sprites/Npc/Orc/MobOrc.prefab", new Vector3(5f, 0f), Faccao.Inimigo);
+        Object.Destroy(orc.GetComponent<SistemaIAUnidade>()); // quem vai atras e o goblin
+        yield return null;
+        int vida = orc.GetVidaAtual();
+        for (float t = 0f; t < 6f && orc.GetVidaAtual() == vida; t += Time.deltaTime) yield return null;
+
+        Assert.Greater(goblin.transform.position.x, 1f, "correu ate o inimigo");
+        Assert.Less(orc.GetVidaAtual(), vida, "acertou o golpe");
+    }
+#endif
 }
