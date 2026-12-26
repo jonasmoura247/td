@@ -282,7 +282,7 @@ MonoBehaviour:
   intervaloScan: 0.143
   layerAlvos:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 0
   alcanceAtaque: 1.5
   intervaloAtaque: 0.3
   perseguirAlvo: 1
@@ -291,7 +291,7 @@ MonoBehaviour:
   forcaSeparacao: 19.5
   layerUnidades:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 0
   layerObstaculos:
     serializedVersion: 2
     m_Bits: 0

@@ -47,10 +47,13 @@ public class VisualIsometricoTests
         Assert.AreEqual(256, d.quadros.Length);
         Assert.IsTrue(d.quadros.All(q => q != null));
         Assert.AreEqual(256, d.quadros.Distinct().Count());
-        foreach (Sprite q in d.quadros.Where((_, i) => i % 32 < 14)) // parado e andar
+        for (int i = 0; i < d.quadros.Length; i++)
         {
+            if (i % 32 >= 14) continue; // so parado e correr
+            Sprite q = d.quadros[i];
+            float pulinho = i % 32 < 6 ? 0f : -4f; // parado pisa no chao; correndo, a passada tira os pes do chao
             Assert.AreEqual(32f, q.pixelsPerUnit);
-            Assert.That(q.pivot.y, Is.InRange(0f, q.rect.height * 0.35f), q.name + ": pivo no pe; so a arma pode passar abaixo dele");
+            Assert.That(q.pivot.y, Is.InRange(pulinho - 0.01f, q.rect.height * 0.35f), q.name + ": pivo no pe; so a arma pode passar abaixo dele");
             Assert.That(q.pivot.x, Is.InRange(0f, q.rect.width), q.name);
         }
         Assert.That(d.quadroDoGolpe, Is.InRange(1, d.Obter(AcaoCriatura.Atacar).quantidade - 1));

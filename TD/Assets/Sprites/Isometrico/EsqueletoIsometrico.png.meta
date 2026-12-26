@@ -881,12 +881,12 @@ TextureImporter:
       name: d0_q00
       rect:
         serializedVersion: 2
-        x: 1370
-        y: 727
-        width: 68
-        height: 104
+        x: 1
+        y: 497
+        width: 73
+        height: 89
       alignment: 9
-      pivot: {x: 0.38235295, y: 0.057692308}
+      pivot: {x: 0.38356164, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -903,12 +903,12 @@ TextureImporter:
       name: d0_q01
       rect:
         serializedVersion: 2
-        x: 92
-        y: 620
-        width: 69
-        height: 103
+        x: 1775
+        y: 407
+        width: 74
+        height: 88
       alignment: 9
-      pivot: {x: 0.3768116, y: 0.058252428}
+      pivot: {x: 0.3783784, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -925,12 +925,12 @@ TextureImporter:
       name: d0_q02
       rect:
         serializedVersion: 2
-        x: 163
-        y: 620
-        width: 69
-        height: 103
+        x: 1851
+        y: 407
+        width: 75
+        height: 88
       alignment: 9
-      pivot: {x: 0.3768116, y: 0.058252428}
+      pivot: {x: 0.37333333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -947,12 +947,12 @@ TextureImporter:
       name: d0_q03
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 727
-        width: 68
-        height: 104
+        x: 76
+        y: 497
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.38235295, y: 0.057692308}
+      pivot: {x: 0.37333333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -969,12 +969,12 @@ TextureImporter:
       name: d0_q04
       rect:
         serializedVersion: 2
-        x: 1019
-        y: 726
-        width: 68
-        height: 105
+        x: 1881
+        y: 773
+        width: 74
+        height: 90
       alignment: 9
-      pivot: {x: 0.3970588, y: 0.057142857}
+      pivot: {x: 0.3783784, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -991,12 +991,12 @@ TextureImporter:
       name: d0_q05
       rect:
         serializedVersion: 2
-        x: 1089
-        y: 726
-        width: 68
-        height: 105
+        x: 1957
+        y: 773
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.3970588, y: 0.057142857}
+      pivot: {x: 0.38356164, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1013,12 +1013,12 @@ TextureImporter:
       name: d0_q06
       rect:
         serializedVersion: 2
-        x: 1159
-        y: 726
-        width: 74
-        height: 105
+        x: 1
+        y: 680
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.4054054, y: 0.07619048}
+      pivot: {x: 0.3561644, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1035,12 +1035,12 @@ TextureImporter:
       name: d0_q07
       rect:
         serializedVersion: 2
-        x: 577
-        y: 622
-        width: 75
-        height: 101
+        x: 76
+        y: 680
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.4, y: 0.03960396}
+      pivot: {x: 0.3283582, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1057,12 +1057,12 @@ TextureImporter:
       name: d0_q08
       rect:
         serializedVersion: 2
-        x: 1417
-        y: 624
-        width: 75
-        height: 99
+        x: 145
+        y: 680
+        width: 62
+        height: 90
       alignment: 9
-      pivot: {x: 0.38666666, y: 0.02020202}
+      pivot: {x: 0.30645162, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1079,12 +1079,12 @@ TextureImporter:
       name: d0_q09
       rect:
         serializedVersion: 2
-        x: 1494
-        y: 624
-        width: 74
-        height: 99
+        x: 153
+        y: 497
+        width: 58
+        height: 89
       alignment: 9
-      pivot: {x: 0.3783784, y: 0.01010101}
+      pivot: {x: 0.31034482, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1101,12 +1101,12 @@ TextureImporter:
       name: d0_q10
       rect:
         serializedVersion: 2
-        x: 1510
-        y: 727
-        width: 71
-        height: 104
+        x: 209
+        y: 680
+        width: 59
+        height: 90
       alignment: 9
-      pivot: {x: 0.3802817, y: 0.03846154}
+      pivot: {x: 0.3220339, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1123,12 +1123,12 @@ TextureImporter:
       name: d0_q11
       rect:
         serializedVersion: 2
-        x: 180
-        y: 834
-        width: 70
-        height: 108
+        x: 270
+        y: 680
+        width: 61
+        height: 90
       alignment: 9
-      pivot: {x: 0.4, y: 0.083333336}
+      pivot: {x: 0.29508197, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1145,12 +1145,12 @@ TextureImporter:
       name: d0_q12
       rect:
         serializedVersion: 2
-        x: 856
-        y: 835
-        width: 69
-        height: 107
+        x: 333
+        y: 680
+        width: 70
+        height: 90
       alignment: 9
-      pivot: {x: 0.4057971, y: 0.08411215}
+      pivot: {x: 0.34285715, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1167,12 +1167,12 @@ TextureImporter:
       name: d0_q13
       rect:
         serializedVersion: 2
-        x: 1
-        y: 725
-        width: 71
-        height: 106
+        x: 213
+        y: 497
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.4084507, y: 0.094339624}
+      pivot: {x: 0.37333333, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1189,12 +1189,12 @@ TextureImporter:
       name: d0_q14
       rect:
         serializedVersion: 2
-        x: 252
-        y: 834
-        width: 74
-        height: 108
+        x: 1493
+        y: 232
+        width: 70
+        height: 82
       alignment: 9
-      pivot: {x: 0.4054054, y: 0.09259259}
+      pivot: {x: 0.4, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1211,12 +1211,12 @@ TextureImporter:
       name: d0_q15
       rect:
         serializedVersion: 2
-        x: 606
-        y: 946
-        width: 77
-        height: 110
+        x: 310
+        y: 144
+        width: 70
+        height: 80
       alignment: 9
-      pivot: {x: 0.44155845, y: 0.07272727}
+      pivot: {x: 0.4, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1233,12 +1233,12 @@ TextureImporter:
       name: d0_q16
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 1075
-        width: 84
-        height: 113
+        x: 290
+        y: 497
+        width: 62
+        height: 89
       alignment: 9
-      pivot: {x: 0.5119048, y: 0.061946902}
+      pivot: {x: 0.46774194, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1255,12 +1255,12 @@ TextureImporter:
       name: d0_q17
       rect:
         serializedVersion: 2
-        x: 574
-        y: 1073
-        width: 84
-        height: 115
+        x: 1
+        y: 772
+        width: 65
+        height: 91
       alignment: 9
-      pivot: {x: 0.52380955, y: 0.060869563}
+      pivot: {x: 0.4923077, y: -0.0989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1277,12 +1277,12 @@ TextureImporter:
       name: d0_q18
       rect:
         serializedVersion: 2
-        x: 660
-        y: 1073
-        width: 84
-        height: 115
+        x: 405
+        y: 680
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.52380955, y: 0.060869563}
+      pivot: {x: 0.5074627, y: -0.12222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1299,12 +1299,12 @@ TextureImporter:
       name: d0_q19
       rect:
         serializedVersion: 2
-        x: 328
-        y: 834
-        width: 74
-        height: 108
+        x: 354
+        y: 497
+        width: 85
+        height: 89
       alignment: 9
-      pivot: {x: 0.3918919, y: 0.09259259}
+      pivot: {x: 0.25882354, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1321,12 +1321,12 @@ TextureImporter:
       name: d0_q20
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 1076
-        width: 69
-        height: 112
+        x: 1905
+        y: 149
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.26086956, y: 0.16964285}
+      pivot: {x: 0.25842696, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1343,12 +1343,12 @@ TextureImporter:
       name: d0_q21
       rect:
         serializedVersion: 2
-        x: 147
-        y: 1062
-        width: 58
-        height: 126
+        x: 1
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.2413793, y: 0.26984128}
+      pivot: {x: 0.25842696, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1365,12 +1365,12 @@ TextureImporter:
       name: d0_q22
       rect:
         serializedVersion: 2
-        x: 207
-        y: 1063
-        width: 60
-        height: 125
+        x: 1928
+        y: 407
+        width: 70
+        height: 88
       alignment: 9
-      pivot: {x: 0.25, y: 0.264}
+      pivot: {x: 0.35714287, y: -0.056818184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1387,12 +1387,12 @@ TextureImporter:
       name: d0_q23
       rect:
         serializedVersion: 2
-        x: 1583
-        y: 727
-        width: 68
-        height: 104
+        x: 474
+        y: 680
+        width: 72
+        height: 90
       alignment: 9
-      pivot: {x: 0.3382353, y: 0.086538464}
+      pivot: {x: 0.375, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1409,12 +1409,12 @@ TextureImporter:
       name: d0_q24
       rect:
         serializedVersion: 2
-        x: 1398
-        y: 1075
-        width: 79
-        height: 113
+        x: 1
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.48101267, y: 0.10619469}
+      pivot: {x: 0.5897436, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1431,12 +1431,12 @@ TextureImporter:
       name: d0_q25
       rect:
         serializedVersion: 2
-        x: 685
-        y: 946
-        width: 86
-        height: 110
+        x: 81
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.55813956, y: 0.10909091}
+      pivot: {x: 0.5769231, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1453,12 +1453,12 @@ TextureImporter:
       name: d0_q26
       rect:
         serializedVersion: 2
-        x: 654
-        y: 622
-        width: 88
-        height: 101
+        x: 833
+        y: 231
+        width: 79
+        height: 83
       alignment: 9
-      pivot: {x: 0.6818182, y: 0.089108914}
+      pivot: {x: 0.5063291, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1475,12 +1475,12 @@ TextureImporter:
       name: d0_q27
       rect:
         serializedVersion: 2
-        x: 253
-        y: 153
-        width: 95
-        height: 83
+        x: 670
+        y: 148
+        width: 74
+        height: 76
       alignment: 9
-      pivot: {x: 0.75789475, y: 0.060240965}
+      pivot: {x: 0.4189189, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1497,12 +1497,12 @@ TextureImporter:
       name: d0_q28
       rect:
         serializedVersion: 2
-        x: 358
-        y: 73
-        width: 96
-        height: 77
+        x: 820
+        y: 66
+        width: 74
+        height: 74
       alignment: 9
-      pivot: {x: 0.8020833, y: 0.051948052}
+      pivot: {x: 0.4189189, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1519,12 +1519,12 @@ TextureImporter:
       name: d0_q29
       rect:
         serializedVersion: 2
-        x: 1281
-        y: 75
-        width: 97
-        height: 75
+        x: 1458
+        y: 78
+        width: 85
+        height: 62
       alignment: 9
-      pivot: {x: 0.814433, y: 0.053333335}
+      pivot: {x: 0.3529412, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1541,12 +1541,12 @@ TextureImporter:
       name: d0_q30
       rect:
         serializedVersion: 2
-        x: 1065
-        y: 74
-        width: 96
-        height: 76
+        x: 175
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.8125, y: 0.05263158}
+      pivot: {x: 0.47572815, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1563,12 +1563,12 @@ TextureImporter:
       name: d0_q31
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 75
-        width: 97
-        height: 75
+        x: 280
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.814433, y: 0.053333335}
+      pivot: {x: 0.47572815, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1585,12 +1585,12 @@ TextureImporter:
       name: d1_q00
       rect:
         serializedVersion: 2
-        x: 330
-        y: 621
-        width: 71
-        height: 102
+        x: 441
+        y: 497
+        width: 73
+        height: 89
       alignment: 9
-      pivot: {x: 0.4084507, y: 0.11764706}
+      pivot: {x: 0.38356164, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1607,12 +1607,12 @@ TextureImporter:
       name: d1_q01
       rect:
         serializedVersion: 2
-        x: 744
-        y: 622
-        width: 73
-        height: 101
+        x: 161
+        y: 316
+        width: 74
+        height: 88
       alignment: 9
-      pivot: {x: 0.39726028, y: 0.11881188}
+      pivot: {x: 0.3783784, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1629,12 +1629,12 @@ TextureImporter:
       name: d1_q02
       rect:
         serializedVersion: 2
-        x: 819
-        y: 622
-        width: 73
-        height: 101
+        x: 237
+        y: 316
+        width: 75
+        height: 88
       alignment: 9
-      pivot: {x: 0.39726028, y: 0.11881188}
+      pivot: {x: 0.37333333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1651,12 +1651,12 @@ TextureImporter:
       name: d1_q03
       rect:
         serializedVersion: 2
-        x: 403
-        y: 621
-        width: 71
-        height: 102
+        x: 516
+        y: 497
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.4084507, y: 0.11764706}
+      pivot: {x: 0.37333333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1673,12 +1673,12 @@ TextureImporter:
       name: d1_q04
       rect:
         serializedVersion: 2
-        x: 894
-        y: 622
-        width: 70
-        height: 101
+        x: 548
+        y: 680
+        width: 74
+        height: 90
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.10891089}
+      pivot: {x: 0.3783784, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1695,12 +1695,12 @@ TextureImporter:
       name: d1_q05
       rect:
         serializedVersion: 2
-        x: 966
-        y: 622
-        width: 70
-        height: 101
+        x: 624
+        y: 680
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.10891089}
+      pivot: {x: 0.38356164, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1717,12 +1717,12 @@ TextureImporter:
       name: d1_q06
       rect:
         serializedVersion: 2
-        x: 1213
-        y: 425
-        width: 66
-        height: 93
+        x: 699
+        y: 680
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.4848485, y: 0.07526882}
+      pivot: {x: 0.3561644, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1739,12 +1739,12 @@ TextureImporter:
       name: d1_q07
       rect:
         serializedVersion: 2
-        x: 296
-        y: 424
-        width: 66
-        height: 94
+        x: 774
+        y: 680
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.4848485, y: 0.08510638}
+      pivot: {x: 0.3283582, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1761,12 +1761,12 @@ TextureImporter:
       name: d1_q08
       rect:
         serializedVersion: 2
-        x: 1598
-        y: 522
-        width: 67
-        height: 95
+        x: 843
+        y: 680
+        width: 62
+        height: 90
       alignment: 9
-      pivot: {x: 0.47761193, y: 0.08421053}
+      pivot: {x: 0.30645162, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1783,12 +1783,12 @@ TextureImporter:
       name: d1_q09
       rect:
         serializedVersion: 2
-        x: 1
-        y: 520
-        width: 66
-        height: 97
+        x: 593
+        y: 497
+        width: 58
+        height: 89
       alignment: 9
-      pivot: {x: 0.4848485, y: 0.082474224}
+      pivot: {x: 0.31034482, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1805,12 +1805,12 @@ TextureImporter:
       name: d1_q10
       rect:
         serializedVersion: 2
-        x: 1570
-        y: 624
-        width: 66
-        height: 99
+        x: 907
+        y: 680
+        width: 59
+        height: 90
       alignment: 9
-      pivot: {x: 0.4848485, y: 0.08080808}
+      pivot: {x: 0.3220339, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1827,12 +1827,12 @@ TextureImporter:
       name: d1_q11
       rect:
         serializedVersion: 2
-        x: 69
-        y: 520
-        width: 69
-        height: 97
+        x: 968
+        y: 680
+        width: 61
+        height: 90
       alignment: 9
-      pivot: {x: 0.46376812, y: 0.072164945}
+      pivot: {x: 0.29508197, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1849,12 +1849,12 @@ TextureImporter:
       name: d1_q12
       rect:
         serializedVersion: 2
-        x: 1494
-        y: 426
-        width: 69
-        height: 92
+        x: 1031
+        y: 680
+        width: 70
+        height: 90
       alignment: 9
-      pivot: {x: 0.46376812, y: 0.04347826}
+      pivot: {x: 0.34285715, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1871,12 +1871,12 @@ TextureImporter:
       name: d1_q13
       rect:
         serializedVersion: 2
-        x: 1565
-        y: 426
-        width: 68
-        height: 92
+        x: 653
+        y: 497
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.47058824, y: 0.06521739}
+      pivot: {x: 0.37333333, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1893,12 +1893,12 @@ TextureImporter:
       name: d1_q14
       rect:
         serializedVersion: 2
-        x: 511
-        y: 521
-        width: 68
-        height: 96
+        x: 1565
+        y: 232
+        width: 70
+        height: 82
       alignment: 9
-      pivot: {x: 0.4852941, y: 0.09375}
+      pivot: {x: 0.4, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1915,12 +1915,12 @@ TextureImporter:
       name: d1_q15
       rect:
         serializedVersion: 2
-        x: 581
-        y: 521
-        width: 72
-        height: 96
+        x: 382
+        y: 144
+        width: 70
+        height: 80
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.072916664}
+      pivot: {x: 0.4, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1937,12 +1937,12 @@ TextureImporter:
       name: d1_q16
       rect:
         serializedVersion: 2
-        x: 655
-        y: 521
-        width: 87
-        height: 96
+        x: 730
+        y: 497
+        width: 62
+        height: 89
       alignment: 9
-      pivot: {x: 0.6436782, y: 0.0625}
+      pivot: {x: 0.46774194, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1959,12 +1959,12 @@ TextureImporter:
       name: d1_q17
       rect:
         serializedVersion: 2
-        x: 744
-        y: 521
-        width: 91
-        height: 96
+        x: 68
+        y: 772
+        width: 65
+        height: 91
       alignment: 9
-      pivot: {x: 0.6703297, y: 0.0625}
+      pivot: {x: 0.4923077, y: -0.0989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1981,12 +1981,12 @@ TextureImporter:
       name: d1_q18
       rect:
         serializedVersion: 2
-        x: 837
-        y: 521
-        width: 90
-        height: 96
+        x: 1103
+        y: 680
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.6666667, y: 0.0625}
+      pivot: {x: 0.5074627, y: -0.12222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2003,12 +2003,12 @@ TextureImporter:
       name: d1_q19
       rect:
         serializedVersion: 2
-        x: 1667
-        y: 522
-        width: 67
-        height: 95
+        x: 794
+        y: 497
+        width: 85
+        height: 89
       alignment: 9
-      pivot: {x: 0.49253732, y: 0.08421053}
+      pivot: {x: 0.25882354, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2025,12 +2025,12 @@ TextureImporter:
       name: d1_q20
       rect:
         serializedVersion: 2
-        x: 1638
-        y: 624
-        width: 107
-        height: 99
+        x: 92
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.1682243, y: 0.08080808}
+      pivot: {x: 0.25842696, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2047,12 +2047,12 @@ TextureImporter:
       name: d1_q21
       rect:
         serializedVersion: 2
-        x: 1038
-        y: 623
-        width: 93
-        height: 100
+        x: 183
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.15053764, y: 0.08}
+      pivot: {x: 0.25842696, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2069,12 +2069,12 @@ TextureImporter:
       name: d1_q22
       rect:
         serializedVersion: 2
-        x: 1133
-        y: 623
-        width: 95
-        height: 100
+        x: 314
+        y: 316
+        width: 70
+        height: 88
       alignment: 9
-      pivot: {x: 0.15789473, y: 0.08}
+      pivot: {x: 0.35714287, y: -0.056818184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2091,12 +2091,12 @@ TextureImporter:
       name: d1_q23
       rect:
         serializedVersion: 2
-        x: 140
-        y: 520
-        width: 95
-        height: 97
+        x: 1172
+        y: 680
+        width: 72
+        height: 90
       alignment: 9
-      pivot: {x: 0.25263157, y: 0.082474224}
+      pivot: {x: 0.375, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2113,12 +2113,12 @@ TextureImporter:
       name: d1_q24
       rect:
         serializedVersion: 2
-        x: 364
-        y: 424
-        width: 82
-        height: 94
+        x: 386
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.5609756, y: 0.10638298}
+      pivot: {x: 0.5897436, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2135,12 +2135,12 @@ TextureImporter:
       name: d1_q25
       rect:
         serializedVersion: 2
-        x: 1073
-        y: 241
-        width: 82
-        height: 86
+        x: 466
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.76829267, y: 0.11627907}
+      pivot: {x: 0.5769231, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2157,12 +2157,12 @@ TextureImporter:
       name: d1_q26
       rect:
         serializedVersion: 2
-        x: 1155
-        y: 157
-        width: 103
-        height: 79
+        x: 914
+        y: 231
+        width: 79
+        height: 83
       alignment: 9
-      pivot: {x: 0.80582523, y: 0.101265825}
+      pivot: {x: 0.5063291, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2179,12 +2179,12 @@ TextureImporter:
       name: d1_q27
       rect:
         serializedVersion: 2
-        x: 1163
-        y: 74
-        width: 116
+        x: 746
+        y: 148
+        width: 74
         height: 76
       alignment: 9
-      pivot: {x: 0.86206895, y: 0.10526316}
+      pivot: {x: 0.4189189, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2201,12 +2201,12 @@ TextureImporter:
       name: d1_q28
       rect:
         serializedVersion: 2
-        x: 456
-        y: 73
-        width: 119
-        height: 77
+        x: 896
+        y: 66
+        width: 74
+        height: 74
       alignment: 9
-      pivot: {x: 0.90756303, y: 0.23376623}
+      pivot: {x: 0.4189189, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2223,12 +2223,12 @@ TextureImporter:
       name: d1_q29
       rect:
         serializedVersion: 2
-        x: 577
-        y: 73
-        width: 117
-        height: 77
+        x: 1545
+        y: 78
+        width: 85
+        height: 62
       alignment: 9
-      pivot: {x: 0.9230769, y: 0.2857143}
+      pivot: {x: 0.3529412, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2245,12 +2245,12 @@ TextureImporter:
       name: d1_q30
       rect:
         serializedVersion: 2
-        x: 696
-        y: 73
-        width: 117
-        height: 77
+        x: 385
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.9230769, y: 0.27272728}
+      pivot: {x: 0.47572815, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2267,12 +2267,12 @@ TextureImporter:
       name: d1_q31
       rect:
         serializedVersion: 2
-        x: 815
-        y: 73
-        width: 117
-        height: 77
+        x: 490
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.9230769, y: 0.2857143}
+      pivot: {x: 0.47572815, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2289,12 +2289,12 @@ TextureImporter:
       name: d2_q00
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 522
-        width: 97
-        height: 95
+        x: 1246
+        y: 680
+        width: 79
+        height: 90
       alignment: 9
-      pivot: {x: 0.28865978, y: 0.10526316}
+      pivot: {x: 0.35443038, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2311,12 +2311,12 @@ TextureImporter:
       name: d2_q01
       rect:
         serializedVersion: 2
-        x: 448
-        y: 424
-        width: 98
-        height: 94
+        x: 881
+        y: 497
+        width: 80
+        height: 89
       alignment: 9
-      pivot: {x: 0.2857143, y: 0.10638298}
+      pivot: {x: 0.35, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2333,12 +2333,12 @@ TextureImporter:
       name: d2_q02
       rect:
         serializedVersion: 2
-        x: 548
-        y: 424
-        width: 98
-        height: 94
+        x: 963
+        y: 497
+        width: 81
+        height: 89
       alignment: 9
-      pivot: {x: 0.2857143, y: 0.10638298}
+      pivot: {x: 0.34567901, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2355,12 +2355,12 @@ TextureImporter:
       name: d2_q03
       rect:
         serializedVersion: 2
-        x: 1835
-        y: 522
-        width: 97
-        height: 95
+        x: 1046
+        y: 497
+        width: 81
+        height: 89
       alignment: 9
-      pivot: {x: 0.28865978, y: 0.10526316}
+      pivot: {x: 0.34567901, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2377,12 +2377,12 @@ TextureImporter:
       name: d2_q04
       rect:
         serializedVersion: 2
-        x: 1934
-        y: 522
-        width: 95
-        height: 95
+        x: 135
+        y: 772
+        width: 81
+        height: 91
       alignment: 9
-      pivot: {x: 0.29473683, y: 0.10526316}
+      pivot: {x: 0.34567901, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2399,12 +2399,12 @@ TextureImporter:
       name: d2_q05
       rect:
         serializedVersion: 2
-        x: 1
-        y: 423
-        width: 95
-        height: 95
+        x: 218
+        y: 772
+        width: 79
+        height: 91
       alignment: 9
-      pivot: {x: 0.29473683, y: 0.10526316}
+      pivot: {x: 0.35443038, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2421,12 +2421,12 @@ TextureImporter:
       name: d2_q06
       rect:
         serializedVersion: 2
-        x: 587
-        y: 240
-        width: 94
-        height: 87
+        x: 1327
+        y: 680
+        width: 77
+        height: 90
       alignment: 9
-      pivot: {x: 0.28723404, y: 0.04597701}
+      pivot: {x: 0.33766234, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2443,12 +2443,12 @@ TextureImporter:
       name: d2_q07
       rect:
         serializedVersion: 2
-        x: 1018
-        y: 331
-        width: 94
-        height: 90
+        x: 299
+        y: 772
+        width: 71
+        height: 91
       alignment: 9
-      pivot: {x: 0.29787233, y: 0.08888889}
+      pivot: {x: 0.29577464, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2465,12 +2465,12 @@ TextureImporter:
       name: d2_q08
       rect:
         serializedVersion: 2
-        x: 247
-        y: 330
-        width: 93
+        x: 372
+        y: 772
+        width: 65
         height: 91
       alignment: 9
-      pivot: {x: 0.30107528, y: 0.0989011}
+      pivot: {x: 0.26153848, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2487,12 +2487,12 @@ TextureImporter:
       name: d2_q09
       rect:
         serializedVersion: 2
-        x: 648
-        y: 424
-        width: 95
-        height: 94
+        x: 386
+        y: 227
+        width: 66
+        height: 87
       alignment: 9
-      pivot: {x: 0.30526316, y: 0.11702128}
+      pivot: {x: 0.28787878, y: -0.03448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2509,12 +2509,12 @@ TextureImporter:
       name: d2_q10
       rect:
         serializedVersion: 2
-        x: 1635
-        y: 426
-        width: 96
-        height: 92
+        x: 439
+        y: 772
+        width: 68
+        height: 91
       alignment: 9
-      pivot: {x: 0.3125, y: 0.07608695}
+      pivot: {x: 0.30882353, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2531,12 +2531,12 @@ TextureImporter:
       name: d2_q11
       rect:
         serializedVersion: 2
-        x: 1157
-        y: 241
-        width: 96
-        height: 86
+        x: 509
+        y: 772
+        width: 64
+        height: 91
       alignment: 9
-      pivot: {x: 0.3125, y: 0.023255814}
+      pivot: {x: 0.25, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2553,12 +2553,12 @@ TextureImporter:
       name: d2_q12
       rect:
         serializedVersion: 2
-        x: 1904
-        y: 243
-        width: 96
-        height: 84
+        x: 575
+        y: 772
+        width: 73
+        height: 91
       alignment: 9
-      pivot: {x: 0.30208334, y: 0.011904762}
+      pivot: {x: 0.31506848, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2575,12 +2575,12 @@ TextureImporter:
       name: d2_q13
       rect:
         serializedVersion: 2
-        x: 1
-        y: 152
-        width: 95
-        height: 84
+        x: 454
+        y: 227
+        width: 79
+        height: 87
       alignment: 9
-      pivot: {x: 0.29473683, y: 0.023809524}
+      pivot: {x: 0.35443038, y: -0.03448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2597,12 +2597,12 @@ TextureImporter:
       name: d2_q14
       rect:
         serializedVersion: 2
-        x: 1255
-        y: 241
-        width: 70
-        height: 86
+        x: 1637
+        y: 232
+        width: 78
+        height: 82
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.058139537}
+      pivot: {x: 0.35897437, y: 0.0121951215}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2619,12 +2619,12 @@ TextureImporter:
       name: d2_q15
       rect:
         serializedVersion: 2
-        x: 98
-        y: 152
-        width: 75
-        height: 84
+        x: 73
+        y: 143
+        width: 77
+        height: 81
       alignment: 9
-      pivot: {x: 0.46666667, y: 0.04761905}
+      pivot: {x: 0.36363637, y: 0.012345679}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2641,12 +2641,12 @@ TextureImporter:
       name: d2_q16
       rect:
         serializedVersion: 2
-        x: 608
-        y: 154
-        width: 58
-        height: 82
+        x: 546
+        y: 316
+        width: 61
+        height: 88
       alignment: 9
-      pivot: {x: 0.70689654, y: 0.048780486}
+      pivot: {x: 0.47540984, y: -0.07954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2663,12 +2663,12 @@ TextureImporter:
       name: d2_q17
       rect:
         serializedVersion: 2
-        x: 786
-        y: 155
-        width: 59
-        height: 81
+        x: 1129
+        y: 497
+        width: 64
+        height: 89
       alignment: 9
-      pivot: {x: 0.7288136, y: 0.049382716}
+      pivot: {x: 0.5, y: -0.11235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2685,12 +2685,12 @@ TextureImporter:
       name: d2_q18
       rect:
         serializedVersion: 2
-        x: 847
-        y: 155
-        width: 59
-        height: 81
+        x: 1195
+        y: 497
+        width: 64
+        height: 89
       alignment: 9
-      pivot: {x: 0.7288136, y: 0.049382716}
+      pivot: {x: 0.5, y: -0.13483146}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2707,12 +2707,12 @@ TextureImporter:
       name: d2_q19
       rect:
         serializedVersion: 2
-        x: 1844
-        y: 625
-        width: 74
-        height: 98
+        x: 609
+        y: 316
+        width: 90
+        height: 88
       alignment: 9
-      pivot: {x: 0.3918919, y: 0.05102041}
+      pivot: {x: 0.23333333, y: -0.07954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2729,12 +2729,12 @@ TextureImporter:
       name: d2_q20
       rect:
         serializedVersion: 2
-        x: 98
-        y: 423
-        width: 99
-        height: 95
+        x: 822
+        y: 148
+        width: 98
+        height: 76
       alignment: 9
-      pivot: {x: 0.23232323, y: 0.042105265}
+      pivot: {x: 0.24489796, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2751,12 +2751,12 @@ TextureImporter:
       name: d2_q21
       rect:
         serializedVersion: 2
-        x: 929
-        y: 521
-        width: 92
-        height: 96
+        x: 922
+        y: 148
+        width: 97
+        height: 76
       alignment: 9
-      pivot: {x: 0.25, y: 0.041666668}
+      pivot: {x: 0.24742268, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2773,12 +2773,12 @@ TextureImporter:
       name: d2_q22
       rect:
         serializedVersion: 2
-        x: 1023
-        y: 521
-        width: 93
-        height: 96
+        x: 1261
+        y: 497
+        width: 74
+        height: 89
       alignment: 9
-      pivot: {x: 0.24731183, y: 0.041666668}
+      pivot: {x: 0.3243243, y: -0.04494382}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2795,12 +2795,12 @@ TextureImporter:
       name: d2_q23
       rect:
         serializedVersion: 2
-        x: 342
-        y: 330
-        width: 89
-        height: 91
+        x: 1406
+        y: 680
+        width: 77
+        height: 90
       alignment: 9
-      pivot: {x: 0.26966292, y: 0.043956045}
+      pivot: {x: 0.33766234, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2817,12 +2817,12 @@ TextureImporter:
       name: d2_q24
       rect:
         serializedVersion: 2
-        x: 998
-        y: 156
-        width: 80
-        height: 80
+        x: 701
+        y: 316
+        width: 77
+        height: 88
       alignment: 9
-      pivot: {x: 0.475, y: 0.075}
+      pivot: {x: 0.5584416, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2839,12 +2839,12 @@ TextureImporter:
       name: d2_q25
       rect:
         serializedVersion: 2
-        x: 89
-        y: 2
-        width: 82
-        height: 68
+        x: 1337
+        y: 497
+        width: 78
+        height: 89
       alignment: 9
-      pivot: {x: 0.58536583, y: 0.05882353}
+      pivot: {x: 0.5641026, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2861,12 +2861,12 @@ TextureImporter:
       name: d2_q26
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1
-        width: 86
-        height: 69
+        x: 995
+        y: 231
+        width: 83
+        height: 83
       alignment: 9
-      pivot: {x: 0.6976744, y: 0.13043478}
+      pivot: {x: 0.4698795, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2883,12 +2883,12 @@ TextureImporter:
       name: d2_q27
       rect:
         serializedVersion: 2
-        x: 1773
-        y: 78
-        width: 95
-        height: 72
+        x: 1021
+        y: 148
+        width: 84
+        height: 76
       alignment: 9
-      pivot: {x: 0.75789475, y: 0.3611111}
+      pivot: {x: 0.39285713, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2905,12 +2905,12 @@ TextureImporter:
       name: d2_q28
       rect:
         serializedVersion: 2
-        x: 1479
-        y: 75
-        width: 97
-        height: 75
+        x: 972
+        y: 66
+        width: 84
+        height: 74
       alignment: 9
-      pivot: {x: 0.7938144, y: 0.58666664}
+      pivot: {x: 0.39285713, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2927,12 +2927,12 @@ TextureImporter:
       name: d2_q29
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 157
-        width: 97
-        height: 79
+        x: 1632
+        y: 78
+        width: 94
+        height: 62
       alignment: 9
-      pivot: {x: 0.814433, y: 0.6075949}
+      pivot: {x: 0.34042552, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2949,12 +2949,12 @@ TextureImporter:
       name: d2_q30
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 158
-        width: 96
-        height: 78
+        x: 595
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.8125, y: 0.61538464}
+      pivot: {x: 0.47572815, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2971,12 +2971,12 @@ TextureImporter:
       name: d2_q31
       rect:
         serializedVersion: 2
-        x: 1578
-        y: 158
-        width: 97
-        height: 78
+        x: 700
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.814433, y: 0.61538464}
+      pivot: {x: 0.47572815, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2993,12 +2993,12 @@ TextureImporter:
       name: d3_q00
       rect:
         serializedVersion: 2
-        x: 745
-        y: 424
-        width: 101
-        height: 94
+        x: 1485
+        y: 680
+        width: 79
+        height: 90
       alignment: 9
-      pivot: {x: 0.43564355, y: 0.04255319}
+      pivot: {x: 0.35443038, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3015,12 +3015,12 @@ TextureImporter:
       name: d3_q01
       rect:
         serializedVersion: 2
-        x: 1118
-        y: 521
-        width: 101
-        height: 96
+        x: 1417
+        y: 497
+        width: 80
+        height: 89
       alignment: 9
-      pivot: {x: 0.43564355, y: 0.041666668}
+      pivot: {x: 0.35, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3037,12 +3037,12 @@ TextureImporter:
       name: d3_q02
       rect:
         serializedVersion: 2
-        x: 1221
-        y: 521
-        width: 101
-        height: 96
+        x: 1499
+        y: 497
+        width: 81
+        height: 89
       alignment: 9
-      pivot: {x: 0.43564355, y: 0.041666668}
+      pivot: {x: 0.34567901, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3059,12 +3059,12 @@ TextureImporter:
       name: d3_q03
       rect:
         serializedVersion: 2
-        x: 848
-        y: 424
-        width: 101
-        height: 94
+        x: 1582
+        y: 497
+        width: 81
+        height: 89
       alignment: 9
-      pivot: {x: 0.43564355, y: 0.04255319}
+      pivot: {x: 0.34567901, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3081,12 +3081,12 @@ TextureImporter:
       name: d3_q04
       rect:
         serializedVersion: 2
-        x: 433
-        y: 330
-        width: 101
+        x: 650
+        y: 772
+        width: 81
         height: 91
       alignment: 9
-      pivot: {x: 0.43564355, y: 0.032967035}
+      pivot: {x: 0.34567901, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3103,12 +3103,12 @@ TextureImporter:
       name: d3_q05
       rect:
         serializedVersion: 2
-        x: 536
-        y: 330
-        width: 101
+        x: 733
+        y: 772
+        width: 79
         height: 91
       alignment: 9
-      pivot: {x: 0.43564355, y: 0.032967035}
+      pivot: {x: 0.35443038, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3125,12 +3125,12 @@ TextureImporter:
       name: d3_q06
       rect:
         serializedVersion: 2
-        x: 1591
-        y: 332
-        width: 102
-        height: 89
+        x: 1566
+        y: 680
+        width: 77
+        height: 90
       alignment: 9
-      pivot: {x: 0.4019608, y: 0.033707865}
+      pivot: {x: 0.33766234, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3147,12 +3147,12 @@ TextureImporter:
       name: d3_q07
       rect:
         serializedVersion: 2
-        x: 1695
-        y: 332
-        width: 101
-        height: 89
+        x: 814
+        y: 772
+        width: 71
+        height: 91
       alignment: 9
-      pivot: {x: 0.37623763, y: 0.04494382}
+      pivot: {x: 0.29577464, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3169,12 +3169,12 @@ TextureImporter:
       name: d3_q08
       rect:
         serializedVersion: 2
-        x: 1114
-        y: 331
-        width: 101
-        height: 90
+        x: 887
+        y: 772
+        width: 65
+        height: 91
       alignment: 9
-      pivot: {x: 0.37623763, y: 0.055555556}
+      pivot: {x: 0.26153848, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3191,12 +3191,12 @@ TextureImporter:
       name: d3_q09
       rect:
         serializedVersion: 2
-        x: 951
-        y: 424
-        width: 102
-        height: 94
+        x: 535
+        y: 227
+        width: 66
+        height: 87
       alignment: 9
-      pivot: {x: 0.39215687, y: 0.08510638}
+      pivot: {x: 0.28787878, y: -0.03448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3213,12 +3213,12 @@ TextureImporter:
       name: d3_q10
       rect:
         serializedVersion: 2
-        x: 1733
-        y: 426
-        width: 102
-        height: 92
+        x: 954
+        y: 772
+        width: 68
+        height: 91
       alignment: 9
-      pivot: {x: 0.4117647, y: 0.032608695}
+      pivot: {x: 0.30882353, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3235,12 +3235,12 @@ TextureImporter:
       name: d3_q11
       rect:
         serializedVersion: 2
-        x: 1837
-        y: 426
-        width: 102
-        height: 92
+        x: 1024
+        y: 772
+        width: 64
+        height: 91
       alignment: 9
-      pivot: {x: 0.42156863, y: 0.04347826}
+      pivot: {x: 0.25, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3257,12 +3257,12 @@ TextureImporter:
       name: d3_q12
       rect:
         serializedVersion: 2
-        x: 639
-        y: 330
-        width: 102
+        x: 1090
+        y: 772
+        width: 73
         height: 91
       alignment: 9
-      pivot: {x: 0.43137255, y: 0.054945055}
+      pivot: {x: 0.31506848, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3279,12 +3279,12 @@ TextureImporter:
       name: d3_q13
       rect:
         serializedVersion: 2
-        x: 1281
-        y: 425
-        width: 102
-        height: 93
+        x: 603
+        y: 227
+        width: 79
+        height: 87
       alignment: 9
-      pivot: {x: 0.42156863, y: 0.086021505}
+      pivot: {x: 0.35443038, y: -0.03448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3301,12 +3301,12 @@ TextureImporter:
       name: d3_q14
       rect:
         serializedVersion: 2
-        x: 1327
-        y: 241
-        width: 73
-        height: 86
+        x: 1717
+        y: 232
+        width: 78
+        height: 82
       alignment: 9
-      pivot: {x: 0.56164384, y: 0.011627907}
+      pivot: {x: 0.35897437, y: 0.0121951215}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3323,12 +3323,12 @@ TextureImporter:
       name: d3_q15
       rect:
         serializedVersion: 2
-        x: 1080
-        y: 156
-        width: 73
-        height: 80
+        x: 152
+        y: 143
+        width: 77
+        height: 81
       alignment: 9
-      pivot: {x: 0.5205479, y: 0.0375}
+      pivot: {x: 0.36363637, y: 0.012345679}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3345,12 +3345,12 @@ TextureImporter:
       name: d3_q16
       rect:
         serializedVersion: 2
-        x: 1677
-        y: 158
-        width: 68
-        height: 78
+        x: 780
+        y: 316
+        width: 61
+        height: 88
       alignment: 9
-      pivot: {x: 0.5441176, y: 0.06410257}
+      pivot: {x: 0.47540984, y: -0.07954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3367,12 +3367,12 @@ TextureImporter:
       name: d3_q17
       rect:
         serializedVersion: 2
-        x: 934
-        y: 73
+        x: 1665
+        y: 497
         width: 64
-        height: 77
+        height: 89
       alignment: 9
-      pivot: {x: 0.5625, y: 0.064935066}
+      pivot: {x: 0.5, y: -0.11235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3389,12 +3389,12 @@ TextureImporter:
       name: d3_q18
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 73
-        width: 63
-        height: 77
+        x: 1731
+        y: 497
+        width: 64
+        height: 89
       alignment: 9
-      pivot: {x: 0.5714286, y: 0.064935066}
+      pivot: {x: 0.5, y: -0.13483146}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3411,12 +3411,12 @@ TextureImporter:
       name: d3_q19
       rect:
         serializedVersion: 2
-        x: 773
-        y: 946
-        width: 73
-        height: 110
+        x: 843
+        y: 316
+        width: 90
+        height: 88
       alignment: 9
-      pivot: {x: 0.56164384, y: 0}
+      pivot: {x: 0.23333333, y: -0.07954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3433,12 +3433,12 @@ TextureImporter:
       name: d3_q20
       rect:
         serializedVersion: 2
-        x: 1217
-        y: 331
-        width: 72
-        height: 90
+        x: 1107
+        y: 148
+        width: 98
+        height: 76
       alignment: 9
-      pivot: {x: 0.625, y: -0.011111111}
+      pivot: {x: 0.24489796, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3455,12 +3455,12 @@ TextureImporter:
       name: d3_q21
       rect:
         serializedVersion: 2
-        x: 1941
-        y: 426
-        width: 71
-        height: 92
+        x: 1207
+        y: 148
+        width: 97
+        height: 76
       alignment: 9
-      pivot: {x: 0.63380283, y: -0.010869565}
+      pivot: {x: 0.24742268, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3477,12 +3477,12 @@ TextureImporter:
       name: d3_q22
       rect:
         serializedVersion: 2
-        x: 1
-        y: 329
-        width: 71
-        height: 92
+        x: 1797
+        y: 497
+        width: 74
+        height: 89
       alignment: 9
-      pivot: {x: 0.63380283, y: -0.010869565}
+      pivot: {x: 0.3243243, y: -0.04494382}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3499,12 +3499,12 @@ TextureImporter:
       name: d3_q23
       rect:
         serializedVersion: 2
-        x: 1798
-        y: 332
-        width: 73
-        height: 89
+        x: 1645
+        y: 680
+        width: 77
+        height: 90
       alignment: 9
-      pivot: {x: 0.5890411, y: 0}
+      pivot: {x: 0.33766234, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3521,12 +3521,12 @@ TextureImporter:
       name: d3_q24
       rect:
         serializedVersion: 2
-        x: 175
-        y: 152
-        width: 76
-        height: 84
+        x: 935
+        y: 316
+        width: 77
+        height: 88
       alignment: 9
-      pivot: {x: 0.56578946, y: 0.035714287}
+      pivot: {x: 0.5584416, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3543,12 +3543,12 @@ TextureImporter:
       name: d3_q25
       rect:
         serializedVersion: 2
-        x: 350
-        y: 153
-        width: 84
-        height: 83
+        x: 1873
+        y: 497
+        width: 78
+        height: 89
       alignment: 9
-      pivot: {x: 0.54761904, y: 0.072289154}
+      pivot: {x: 0.5641026, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3565,12 +3565,12 @@ TextureImporter:
       name: d3_q26
       rect:
         serializedVersion: 2
-        x: 1870
-        y: 78
-        width: 94
-        height: 72
+        x: 1080
+        y: 231
+        width: 83
+        height: 83
       alignment: 9
-      pivot: {x: 0.5319149, y: 0.16666667}
+      pivot: {x: 0.4698795, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3587,12 +3587,12 @@ TextureImporter:
       name: d3_q27
       rect:
         serializedVersion: 2
-        x: 173
-        y: 4
-        width: 104
-        height: 66
+        x: 1306
+        y: 148
+        width: 84
+        height: 76
       alignment: 9
-      pivot: {x: 0.50961536, y: 0.59090906}
+      pivot: {x: 0.39285713, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3609,12 +3609,12 @@ TextureImporter:
       name: d3_q28
       rect:
         serializedVersion: 2
-        x: 1402
-        y: 241
-        width: 109
-        height: 86
+        x: 1058
+        y: 66
+        width: 84
+        height: 74
       alignment: 9
-      pivot: {x: 0.5045872, y: 0.68604654}
+      pivot: {x: 0.39285713, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3631,12 +3631,12 @@ TextureImporter:
       name: d3_q29
       rect:
         serializedVersion: 2
-        x: 1873
-        y: 332
-        width: 109
-        height: 89
+        x: 1728
+        y: 78
+        width: 94
+        height: 62
       alignment: 9
-      pivot: {x: 0.5045872, y: 0.7078652}
+      pivot: {x: 0.34042552, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3653,12 +3653,12 @@ TextureImporter:
       name: d3_q30
       rect:
         serializedVersion: 2
-        x: 1
-        y: 238
-        width: 109
-        height: 89
+        x: 805
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.5045872, y: 0.7078652}
+      pivot: {x: 0.47572815, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3675,12 +3675,12 @@ TextureImporter:
       name: d3_q31
       rect:
         serializedVersion: 2
-        x: 112
-        y: 238
-        width: 109
-        height: 89
+        x: 910
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.5045872, y: 0.7078652}
+      pivot: {x: 0.47572815, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3697,12 +3697,12 @@ TextureImporter:
       name: d4_q00
       rect:
         serializedVersion: 2
-        x: 76
-        y: 945
-        width: 68
-        height: 111
+        x: 1724
+        y: 680
+        width: 79
+        height: 90
       alignment: 9
-      pivot: {x: 0.61764705, y: 0.036036037}
+      pivot: {x: 0.6455696, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3719,12 +3719,12 @@ TextureImporter:
       name: d4_q01
       rect:
         serializedVersion: 2
-        x: 954
-        y: 1074
-        width: 69
-        height: 114
+        x: 1953
+        y: 497
+        width: 80
+        height: 89
       alignment: 9
-      pivot: {x: 0.6231884, y: 0.04385965}
+      pivot: {x: 0.65, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3741,12 +3741,12 @@ TextureImporter:
       name: d4_q02
       rect:
         serializedVersion: 2
-        x: 1025
-        y: 1074
-        width: 69
-        height: 114
+        x: 1
+        y: 406
+        width: 81
+        height: 89
       alignment: 9
-      pivot: {x: 0.6231884, y: 0.04385965}
+      pivot: {x: 0.654321, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3763,12 +3763,12 @@ TextureImporter:
       name: d4_q03
       rect:
         serializedVersion: 2
-        x: 146
-        y: 945
-        width: 68
-        height: 111
+        x: 84
+        y: 406
+        width: 81
+        height: 89
       alignment: 9
-      pivot: {x: 0.61764705, y: 0.036036037}
+      pivot: {x: 0.654321, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3785,12 +3785,12 @@ TextureImporter:
       name: d4_q04
       rect:
         serializedVersion: 2
-        x: 848
-        y: 946
-        width: 68
-        height: 110
+        x: 1165
+        y: 772
+        width: 81
+        height: 91
       alignment: 9
-      pivot: {x: 0.60294116, y: 0.036363635}
+      pivot: {x: 0.654321, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3807,12 +3807,12 @@ TextureImporter:
       name: d4_q05
       rect:
         serializedVersion: 2
-        x: 918
-        y: 946
-        width: 68
-        height: 110
+        x: 1248
+        y: 772
+        width: 79
+        height: 91
       alignment: 9
-      pivot: {x: 0.60294116, y: 0.036363635}
+      pivot: {x: 0.6455696, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3829,12 +3829,12 @@ TextureImporter:
       name: d4_q06
       rect:
         serializedVersion: 2
-        x: 1479
-        y: 1075
-        width: 74
-        height: 113
+        x: 1805
+        y: 680
+        width: 77
+        height: 90
       alignment: 9
-      pivot: {x: 0.5945946, y: 0.061946902}
+      pivot: {x: 0.66233766, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3851,12 +3851,12 @@ TextureImporter:
       name: d4_q07
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 947
-        width: 75
-        height: 109
+        x: 1329
+        y: 772
+        width: 71
+        height: 91
       alignment: 9
-      pivot: {x: 0.6, y: 0.018348623}
+      pivot: {x: 0.70422536, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3873,12 +3873,12 @@ TextureImporter:
       name: d4_q08
       rect:
         serializedVersion: 2
-        x: 404
-        y: 834
-        width: 75
-        height: 108
+        x: 1402
+        y: 772
+        width: 65
+        height: 91
       alignment: 9
-      pivot: {x: 0.61333334, y: 0.009259259}
+      pivot: {x: 0.73846155, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3895,12 +3895,12 @@ TextureImporter:
       name: d4_q09
       rect:
         serializedVersion: 2
-        x: 1349
-        y: 947
-        width: 74
-        height: 109
+        x: 684
+        y: 227
+        width: 66
+        height: 87
       alignment: 9
-      pivot: {x: 0.6216216, y: 0.018348623}
+      pivot: {x: 0.7121212, y: -0.03448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3917,12 +3917,12 @@ TextureImporter:
       name: d4_q10
       rect:
         serializedVersion: 2
-        x: 1555
-        y: 1075
-        width: 71
-        height: 113
+        x: 1469
+        y: 772
+        width: 68
+        height: 91
       alignment: 9
-      pivot: {x: 0.6197183, y: 0.03539823}
+      pivot: {x: 0.6911765, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3939,12 +3939,12 @@ TextureImporter:
       name: d4_q11
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 1074
-        width: 70
-        height: 114
+        x: 1539
+        y: 772
+        width: 64
+        height: 91
       alignment: 9
-      pivot: {x: 0.6, y: 0.06140351}
+      pivot: {x: 0.75, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3961,12 +3961,12 @@ TextureImporter:
       name: d4_q12
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 1074
-        width: 69
-        height: 114
+        x: 1605
+        y: 772
+        width: 73
+        height: 91
       alignment: 9
-      pivot: {x: 0.5942029, y: 0.078947365}
+      pivot: {x: 0.6849315, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3983,12 +3983,12 @@ TextureImporter:
       name: d4_q13
       rect:
         serializedVersion: 2
-        x: 1239
-        y: 1074
-        width: 71
-        height: 114
+        x: 752
+        y: 227
+        width: 79
+        height: 87
       alignment: 9
-      pivot: {x: 0.5915493, y: 0.0877193}
+      pivot: {x: 0.6455696, y: -0.03448276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4005,12 +4005,12 @@ TextureImporter:
       name: d4_q14
       rect:
         serializedVersion: 2
-        x: 74
-        y: 329
-        width: 74
-        height: 92
+        x: 1797
+        y: 232
+        width: 78
+        height: 82
       alignment: 9
-      pivot: {x: 0.5945946, y: 0.054347824}
+      pivot: {x: 0.64102566, y: 0.0121951215}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4027,12 +4027,12 @@ TextureImporter:
       name: d4_q15
       rect:
         serializedVersion: 2
-        x: 397
-        y: 239
+        x: 231
+        y: 143
         width: 77
-        height: 88
+        height: 81
       alignment: 9
-      pivot: {x: 0.5584416, y: 0.06818182}
+      pivot: {x: 0.6363636, y: 0.012345679}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4049,12 +4049,12 @@ TextureImporter:
       name: d4_q16
       rect:
         serializedVersion: 2
-        x: 223
-        y: 238
-        width: 84
-        height: 89
+        x: 1014
+        y: 316
+        width: 61
+        height: 88
       alignment: 9
-      pivot: {x: 0.48809522, y: 0.08988764}
+      pivot: {x: 0.52459013, y: -0.07954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4071,12 +4071,12 @@ TextureImporter:
       name: d4_q17
       rect:
         serializedVersion: 2
-        x: 436
-        y: 153
-        width: 84
-        height: 83
+        x: 167
+        y: 406
+        width: 64
+        height: 89
       alignment: 9
-      pivot: {x: 0.47619048, y: 0.09638554}
+      pivot: {x: 0.5, y: -0.11235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4093,12 +4093,12 @@ TextureImporter:
       name: d4_q18
       rect:
         serializedVersion: 2
-        x: 522
-        y: 153
-        width: 84
-        height: 83
+        x: 233
+        y: 406
+        width: 64
+        height: 89
       alignment: 9
-      pivot: {x: 0.47619048, y: 0.09638554}
+      pivot: {x: 0.5, y: -0.13483146}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4115,12 +4115,12 @@ TextureImporter:
       name: d4_q19
       rect:
         serializedVersion: 2
-        x: 338
-        y: 1065
-        width: 74
-        height: 123
+        x: 1077
+        y: 316
+        width: 90
+        height: 88
       alignment: 9
-      pivot: {x: 0.6081081, y: 0.024390243}
+      pivot: {x: 0.76666665, y: -0.07954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4137,12 +4137,12 @@ TextureImporter:
       name: d4_q20
       rect:
         serializedVersion: 2
-        x: 1513
-        y: 241
-        width: 69
-        height: 86
+        x: 1392
+        y: 148
+        width: 98
+        height: 76
       alignment: 9
-      pivot: {x: 0.73913044, y: -0.023255814}
+      pivot: {x: 0.75510204, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4159,12 +4159,12 @@ TextureImporter:
       name: d4_q21
       rect:
         serializedVersion: 2
-        x: 1782
-        y: 242
-        width: 58
-        height: 85
+        x: 1492
+        y: 148
+        width: 97
+        height: 76
       alignment: 9
-      pivot: {x: 0.7586207, y: -0.03529412}
+      pivot: {x: 0.7525773, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4181,12 +4181,12 @@ TextureImporter:
       name: d4_q22
       rect:
         serializedVersion: 2
-        x: 1842
-        y: 242
-        width: 60
-        height: 85
+        x: 299
+        y: 406
+        width: 74
+        height: 89
       alignment: 9
-      pivot: {x: 0.75, y: -0.03529412}
+      pivot: {x: 0.6756757, y: -0.04494382}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4203,12 +4203,12 @@ TextureImporter:
       name: d4_q23
       rect:
         serializedVersion: 2
-        x: 683
-        y: 240
-        width: 68
-        height: 87
+        x: 1884
+        y: 680
+        width: 77
+        height: 90
       alignment: 9
-      pivot: {x: 0.6617647, y: 0.011494253}
+      pivot: {x: 0.66233766, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4225,12 +4225,12 @@ TextureImporter:
       name: d4_q24
       rect:
         serializedVersion: 2
-        x: 743
-        y: 330
-        width: 79
-        height: 91
+        x: 1169
+        y: 316
+        width: 77
+        height: 88
       alignment: 9
-      pivot: {x: 0.51898736, y: 0.06593407}
+      pivot: {x: 0.44155845, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4247,12 +4247,12 @@ TextureImporter:
       name: d4_q25
       rect:
         serializedVersion: 2
-        x: 309
-        y: 238
-        width: 86
+        x: 375
+        y: 406
+        width: 78
         height: 89
       alignment: 9
-      pivot: {x: 0.44186047, y: 0.056179777}
+      pivot: {x: 0.43589744, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4269,12 +4269,12 @@ TextureImporter:
       name: d4_q26
       rect:
         serializedVersion: 2
-        x: 908
-        y: 155
-        width: 88
-        height: 81
+        x: 1165
+        y: 231
+        width: 83
+        height: 83
       alignment: 9
-      pivot: {x: 0.3181818, y: 0.09876543}
+      pivot: {x: 0.5301205, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4291,12 +4291,12 @@ TextureImporter:
       name: d4_q27
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 77
-        width: 95
-        height: 73
+        x: 1591
+        y: 148
+        width: 84
+        height: 76
       alignment: 9
-      pivot: {x: 0.24210526, y: 0.3561644}
+      pivot: {x: 0.60714287, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4313,12 +4313,12 @@ TextureImporter:
       name: d4_q28
       rect:
         serializedVersion: 2
-        x: 1578
-        y: 76
-        width: 96
+        x: 1144
+        y: 66
+        width: 84
         height: 74
       alignment: 9
-      pivot: {x: 0.19791667, y: 0.5945946}
+      pivot: {x: 0.60714287, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4335,12 +4335,12 @@ TextureImporter:
       name: d4_q29
       rect:
         serializedVersion: 2
-        x: 1747
-        y: 158
-        width: 97
-        height: 78
+        x: 1824
+        y: 78
+        width: 94
+        height: 62
       alignment: 9
-      pivot: {x: 0.185567, y: 0.61538464}
+      pivot: {x: 0.65957445, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4357,12 +4357,12 @@ TextureImporter:
       name: d4_q30
       rect:
         serializedVersion: 2
-        x: 1846
-        y: 158
-        width: 96
-        height: 78
+        x: 1015
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.1875, y: 0.61538464}
+      pivot: {x: 0.52427185, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4379,12 +4379,12 @@ TextureImporter:
       name: d4_q31
       rect:
         serializedVersion: 2
-        x: 1944
-        y: 158
-        width: 97
-        height: 78
+        x: 1120
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.185567, y: 0.61538464}
+      pivot: {x: 0.52427185, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4401,12 +4401,12 @@ TextureImporter:
       name: d5_q00
       rect:
         serializedVersion: 2
-        x: 988
-        y: 946
-        width: 71
-        height: 110
+        x: 455
+        y: 406
+        width: 73
+        height: 89
       alignment: 9
-      pivot: {x: 0.5915493, y: 0.09090909}
+      pivot: {x: 0.6164383, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4423,12 +4423,12 @@ TextureImporter:
       name: d5_q01
       rect:
         serializedVersion: 2
-        x: 216
-        y: 945
-        width: 73
-        height: 111
+        x: 1248
+        y: 316
+        width: 74
+        height: 88
       alignment: 9
-      pivot: {x: 0.60273975, y: 0.0990991}
+      pivot: {x: 0.6216216, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4445,12 +4445,12 @@ TextureImporter:
       name: d5_q02
       rect:
         serializedVersion: 2
-        x: 291
-        y: 945
-        width: 73
-        height: 111
+        x: 1324
+        y: 316
+        width: 75
+        height: 88
       alignment: 9
-      pivot: {x: 0.60273975, y: 0.0990991}
+      pivot: {x: 0.62666667, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4467,12 +4467,12 @@ TextureImporter:
       name: d5_q03
       rect:
         serializedVersion: 2
-        x: 1061
-        y: 946
-        width: 71
-        height: 110
+        x: 530
+        y: 406
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.5915493, y: 0.09090909}
+      pivot: {x: 0.62666667, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4489,12 +4489,12 @@ TextureImporter:
       name: d5_q04
       rect:
         serializedVersion: 2
-        x: 1425
-        y: 947
-        width: 70
-        height: 109
+        x: 1963
+        y: 680
+        width: 74
+        height: 90
       alignment: 9
-      pivot: {x: 0.5714286, y: 0.09174312}
+      pivot: {x: 0.6216216, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4511,12 +4511,12 @@ TextureImporter:
       name: d5_q05
       rect:
         serializedVersion: 2
-        x: 1497
-        y: 947
-        width: 70
-        height: 109
+        x: 1
+        y: 588
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.5714286, y: 0.09174312}
+      pivot: {x: 0.6164383, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4533,12 +4533,12 @@ TextureImporter:
       name: d5_q06
       rect:
         serializedVersion: 2
-        x: 1134
-        y: 946
-        width: 66
-        height: 110
+        x: 76
+        y: 588
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.5151515, y: 0.06363636}
+      pivot: {x: 0.6438356, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4555,12 +4555,12 @@ TextureImporter:
       name: d5_q07
       rect:
         serializedVersion: 2
-        x: 1851
-        y: 1076
-        width: 66
-        height: 112
+        x: 151
+        y: 588
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.5151515, y: 0.0625}
+      pivot: {x: 0.67164177, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4577,12 +4577,12 @@ TextureImporter:
       name: d5_q08
       rect:
         serializedVersion: 2
-        x: 1202
-        y: 946
-        width: 68
-        height: 110
+        x: 220
+        y: 588
+        width: 62
+        height: 90
       alignment: 9
-      pivot: {x: 0.5294118, y: 0.036363635}
+      pivot: {x: 0.6935484, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4599,12 +4599,12 @@ TextureImporter:
       name: d5_q09
       rect:
         serializedVersion: 2
-        x: 366
-        y: 945
-        width: 66
-        height: 111
+        x: 607
+        y: 406
+        width: 58
+        height: 89
       alignment: 9
-      pivot: {x: 0.5151515, y: 0.054054055}
+      pivot: {x: 0.6896552, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4621,12 +4621,12 @@ TextureImporter:
       name: d5_q10
       rect:
         serializedVersion: 2
-        x: 1919
-        y: 1076
-        width: 66
-        height: 112
+        x: 284
+        y: 588
+        width: 59
+        height: 90
       alignment: 9
-      pivot: {x: 0.5151515, y: 0.0625}
+      pivot: {x: 0.6779661, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4643,12 +4643,12 @@ TextureImporter:
       name: d5_q11
       rect:
         serializedVersion: 2
-        x: 1569
-        y: 947
-        width: 69
-        height: 109
+        x: 345
+        y: 588
+        width: 61
+        height: 90
       alignment: 9
-      pivot: {x: 0.5362319, y: 0.07339449}
+      pivot: {x: 0.704918, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4665,12 +4665,12 @@ TextureImporter:
       name: d5_q12
       rect:
         serializedVersion: 2
-        x: 74
-        y: 725
-        width: 69
-        height: 106
+        x: 408
+        y: 588
+        width: 70
+        height: 90
       alignment: 9
-      pivot: {x: 0.5362319, y: 0.06603774}
+      pivot: {x: 0.6571429, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4687,12 +4687,12 @@ TextureImporter:
       name: d5_q13
       rect:
         serializedVersion: 2
-        x: 145
-        y: 725
-        width: 68
-        height: 106
+        x: 667
+        y: 406
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.5294118, y: 0.06603774}
+      pivot: {x: 0.62666667, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4709,12 +4709,12 @@ TextureImporter:
       name: d5_q14
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 521
-        width: 68
-        height: 96
+        x: 1877
+        y: 232
+        width: 70
+        height: 82
       alignment: 9
-      pivot: {x: 0.5147059, y: 0.09375}
+      pivot: {x: 0.6, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4731,12 +4731,12 @@ TextureImporter:
       name: d5_q15
       rect:
         serializedVersion: 2
-        x: 1055
-        y: 424
-        width: 72
-        height: 94
+        x: 454
+        y: 144
+        width: 70
+        height: 80
       alignment: 9
-      pivot: {x: 0.44444445, y: 0.08510638}
+      pivot: {x: 0.6, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4753,12 +4753,12 @@ TextureImporter:
       name: d5_q16
       rect:
         serializedVersion: 2
-        x: 237
-        y: 520
-        width: 87
-        height: 97
+        x: 744
+        y: 406
+        width: 62
+        height: 89
       alignment: 9
-      pivot: {x: 0.35632184, y: 0.082474224}
+      pivot: {x: 0.5322581, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4775,12 +4775,12 @@ TextureImporter:
       name: d5_q17
       rect:
         serializedVersion: 2
-        x: 326
-        y: 520
-        width: 91
-        height: 97
+        x: 1680
+        y: 772
+        width: 65
+        height: 91
       alignment: 9
-      pivot: {x: 0.32967034, y: 0.082474224}
+      pivot: {x: 0.50769234, y: -0.0989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4797,12 +4797,12 @@ TextureImporter:
       name: d5_q18
       rect:
         serializedVersion: 2
-        x: 419
-        y: 520
-        width: 90
-        height: 97
+        x: 480
+        y: 588
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.33333334, y: 0.082474224}
+      pivot: {x: 0.49253732, y: -0.12222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4819,12 +4819,12 @@ TextureImporter:
       name: d5_q19
       rect:
         serializedVersion: 2
-        x: 269
-        y: 1064
-        width: 67
-        height: 124
+        x: 808
+        y: 406
+        width: 85
+        height: 89
       alignment: 9
-      pivot: {x: 0.5074627, y: 0.06451613}
+      pivot: {x: 0.7411765, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4841,12 +4841,12 @@ TextureImporter:
       name: d5_q20
       rect:
         serializedVersion: 2
-        x: 1385
-        y: 425
-        width: 107
-        height: 93
+        x: 274
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.8317757, y: 0.05376344}
+      pivot: {x: 0.74157304, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4863,12 +4863,12 @@ TextureImporter:
       name: d5_q21
       rect:
         serializedVersion: 2
-        x: 824
-        y: 330
-        width: 93
-        height: 91
+        x: 365
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.8494624, y: 0.054945055}
+      pivot: {x: 0.74157304, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4885,12 +4885,12 @@ TextureImporter:
       name: d5_q22
       rect:
         serializedVersion: 2
-        x: 150
-        y: 329
-        width: 95
-        height: 92
+        x: 1401
+        y: 316
+        width: 70
+        height: 88
       alignment: 9
-      pivot: {x: 0.84210527, y: 0.054347824}
+      pivot: {x: 0.64285713, y: -0.056818184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4907,12 +4907,12 @@ TextureImporter:
       name: d5_q23
       rect:
         serializedVersion: 2
-        x: 1394
-        y: 521
-        width: 96
-        height: 96
+        x: 549
+        y: 588
+        width: 72
+        height: 90
       alignment: 9
-      pivot: {x: 0.75, y: 0.072916664}
+      pivot: {x: 0.625, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4929,12 +4929,12 @@ TextureImporter:
       name: d5_q24
       rect:
         serializedVersion: 2
-        x: 1129
-        y: 424
-        width: 82
-        height: 94
+        x: 1473
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.4390244, y: 0.10638298}
+      pivot: {x: 0.41025642, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4951,12 +4951,12 @@ TextureImporter:
       name: d5_q25
       rect:
         serializedVersion: 2
-        x: 1291
-        y: 331
-        width: 82
-        height: 90
+        x: 1553
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.23170732, y: 0.1}
+      pivot: {x: 0.42307693, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4973,12 +4973,12 @@ TextureImporter:
       name: d5_q26
       rect:
         serializedVersion: 2
-        x: 1375
-        y: 331
-        width: 103
-        height: 90
+        x: 1250
+        y: 231
+        width: 79
+        height: 83
       alignment: 9
-      pivot: {x: 0.19417475, y: 0.07777778}
+      pivot: {x: 0.49367088, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4995,12 +4995,12 @@ TextureImporter:
       name: d5_q27
       rect:
         serializedVersion: 2
-        x: 668
-        y: 154
-        width: 116
-        height: 82
+        x: 1677
+        y: 148
+        width: 74
+        height: 76
       alignment: 9
-      pivot: {x: 0.13793103, y: 0.09756097}
+      pivot: {x: 0.5810811, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5017,12 +5017,12 @@ TextureImporter:
       name: d5_q28
       rect:
         serializedVersion: 2
-        x: 1359
-        y: 157
-        width: 119
-        height: 79
+        x: 1230
+        y: 66
+        width: 74
+        height: 74
       alignment: 9
-      pivot: {x: 0.09243698, y: 0.2658228}
+      pivot: {x: 0.5810811, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5039,12 +5039,12 @@ TextureImporter:
       name: d5_q29
       rect:
         serializedVersion: 2
-        x: 1
-        y: 72
-        width: 117
-        height: 78
+        x: 1920
+        y: 78
+        width: 85
+        height: 62
       alignment: 9
-      pivot: {x: 0.07692308, y: 0.32051283}
+      pivot: {x: 0.64705884, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5061,12 +5061,12 @@ TextureImporter:
       name: d5_q30
       rect:
         serializedVersion: 2
-        x: 120
-        y: 72
-        width: 117
-        height: 78
+        x: 1225
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.07692308, y: 0.30769232}
+      pivot: {x: 0.52427185, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5083,12 +5083,12 @@ TextureImporter:
       name: d5_q31
       rect:
         serializedVersion: 2
-        x: 239
-        y: 72
-        width: 117
-        height: 78
+        x: 1330
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.07692308, y: 0.32051283}
+      pivot: {x: 0.52427185, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5105,12 +5105,12 @@ TextureImporter:
       name: d6_q00
       rect:
         serializedVersion: 2
-        x: 927
-        y: 835
-        width: 97
-        height: 107
+        x: 895
+        y: 406
+        width: 73
+        height: 89
       alignment: 9
-      pivot: {x: 0.7113402, y: 0.10280374}
+      pivot: {x: 0.6164383, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5127,12 +5127,12 @@ TextureImporter:
       name: d6_q01
       rect:
         serializedVersion: 2
-        x: 215
-        y: 725
-        width: 98
-        height: 106
+        x: 1633
+        y: 316
+        width: 74
+        height: 88
       alignment: 9
-      pivot: {x: 0.71428573, y: 0.10377359}
+      pivot: {x: 0.6216216, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5149,12 +5149,12 @@ TextureImporter:
       name: d6_q02
       rect:
         serializedVersion: 2
-        x: 315
-        y: 725
-        width: 98
-        height: 106
+        x: 1709
+        y: 316
+        width: 75
+        height: 88
       alignment: 9
-      pivot: {x: 0.71428573, y: 0.10377359}
+      pivot: {x: 0.62666667, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5171,12 +5171,12 @@ TextureImporter:
       name: d6_q03
       rect:
         serializedVersion: 2
-        x: 1026
-        y: 835
-        width: 97
-        height: 107
+        x: 970
+        y: 406
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.7113402, y: 0.10280374}
+      pivot: {x: 0.62666667, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5193,12 +5193,12 @@ TextureImporter:
       name: d6_q04
       rect:
         serializedVersion: 2
-        x: 1125
-        y: 835
-        width: 95
-        height: 107
+        x: 623
+        y: 588
+        width: 74
+        height: 90
       alignment: 9
-      pivot: {x: 0.70526314, y: 0.093457945}
+      pivot: {x: 0.6216216, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5215,12 +5215,12 @@ TextureImporter:
       name: d6_q05
       rect:
         serializedVersion: 2
-        x: 1222
-        y: 835
-        width: 95
-        height: 107
+        x: 699
+        y: 588
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.70526314, y: 0.093457945}
+      pivot: {x: 0.6164383, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5237,12 +5237,12 @@ TextureImporter:
       name: d6_q06
       rect:
         serializedVersion: 2
-        x: 234
-        y: 620
-        width: 94
-        height: 103
+        x: 774
+        y: 588
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.71276593, y: 0.029126214}
+      pivot: {x: 0.6438356, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5259,12 +5259,12 @@ TextureImporter:
       name: d6_q07
       rect:
         serializedVersion: 2
-        x: 481
-        y: 834
-        width: 94
-        height: 108
+        x: 849
+        y: 588
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.70212764, y: 0.083333336}
+      pivot: {x: 0.67164177, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5281,12 +5281,12 @@ TextureImporter:
       name: d6_q08
       rect:
         serializedVersion: 2
-        x: 1319
-        y: 835
-        width: 94
-        height: 107
+        x: 918
+        y: 588
+        width: 62
+        height: 90
       alignment: 9
-      pivot: {x: 0.70212764, y: 0.08411215}
+      pivot: {x: 0.6935484, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5303,12 +5303,12 @@ TextureImporter:
       name: d6_q09
       rect:
         serializedVersion: 2
-        x: 415
-        y: 725
-        width: 95
-        height: 106
+        x: 1047
+        y: 406
+        width: 58
+        height: 89
       alignment: 9
-      pivot: {x: 0.69473684, y: 0.094339624}
+      pivot: {x: 0.6896552, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5325,12 +5325,12 @@ TextureImporter:
       name: d6_q10
       rect:
         serializedVersion: 2
-        x: 1653
-        y: 727
-        width: 96
-        height: 104
+        x: 982
+        y: 588
+        width: 59
+        height: 90
       alignment: 9
-      pivot: {x: 0.6875, y: 0.067307696}
+      pivot: {x: 0.6779661, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5347,12 +5347,12 @@ TextureImporter:
       name: d6_q11
       rect:
         serializedVersion: 2
-        x: 1230
-        y: 623
-        width: 97
-        height: 100
+        x: 1043
+        y: 588
+        width: 61
+        height: 90
       alignment: 9
-      pivot: {x: 0.69072163, y: 0.03}
+      pivot: {x: 0.704918, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5369,12 +5369,12 @@ TextureImporter:
       name: d6_q12
       rect:
         serializedVersion: 2
-        x: 1920
-        y: 625
-        width: 96
-        height: 98
+        x: 1106
+        y: 588
+        width: 70
+        height: 90
       alignment: 9
-      pivot: {x: 0.6979167, y: 0.010204081}
+      pivot: {x: 0.6571429, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5391,12 +5391,12 @@ TextureImporter:
       name: d6_q13
       rect:
         serializedVersion: 2
-        x: 1747
-        y: 624
-        width: 95
-        height: 99
+        x: 1107
+        y: 406
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.70526314, y: 0.01010101}
+      pivot: {x: 0.62666667, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5413,12 +5413,12 @@ TextureImporter:
       name: d6_q14
       rect:
         serializedVersion: 2
-        x: 577
-        y: 834
+        x: 1949
+        y: 232
         width: 70
-        height: 108
+        height: 82
       alignment: 9
-      pivot: {x: 0.5714286, y: 0.09259259}
+      pivot: {x: 0.6, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5435,12 +5435,12 @@ TextureImporter:
       name: d6_q15
       rect:
         serializedVersion: 2
-        x: 1415
-        y: 835
-        width: 75
-        height: 107
+        x: 526
+        y: 144
+        width: 70
+        height: 80
       alignment: 9
-      pivot: {x: 0.53333336, y: 0.06542056}
+      pivot: {x: 0.6, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5457,12 +5457,12 @@ TextureImporter:
       name: d6_q16
       rect:
         serializedVersion: 2
-        x: 1235
-        y: 726
-        width: 58
-        height: 105
+        x: 1184
+        y: 406
+        width: 62
+        height: 89
       alignment: 9
-      pivot: {x: 0.29310346, y: 0.03809524}
+      pivot: {x: 0.5322581, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5479,12 +5479,12 @@ TextureImporter:
       name: d6_q17
       rect:
         serializedVersion: 2
-        x: 1751
-        y: 727
-        width: 59
-        height: 104
+        x: 1747
+        y: 772
+        width: 65
+        height: 91
       alignment: 9
-      pivot: {x: 0.27118644, y: 0.028846154}
+      pivot: {x: 0.50769234, y: -0.0989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5501,12 +5501,12 @@ TextureImporter:
       name: d6_q18
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 727
-        width: 59
-        height: 104
+        x: 1178
+        y: 588
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.27118644, y: 0.028846154}
+      pivot: {x: 0.49253732, y: -0.12222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5523,12 +5523,12 @@ TextureImporter:
       name: d6_q19
       rect:
         serializedVersion: 2
-        x: 434
-        y: 945
-        width: 74
-        height: 111
+        x: 1248
+        y: 406
+        width: 85
+        height: 89
       alignment: 9
-      pivot: {x: 0.6081081, y: 0.09009009}
+      pivot: {x: 0.7411765, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5545,12 +5545,12 @@ TextureImporter:
       name: d6_q20
       rect:
         serializedVersion: 2
-        x: 476
-        y: 621
-        width: 99
-        height: 102
+        x: 456
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.7676768, y: 0.10784314}
+      pivot: {x: 0.74157304, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5567,12 +5567,12 @@ TextureImporter:
       name: d6_q21
       rect:
         serializedVersion: 2
-        x: 512
-        y: 725
-        width: 93
-        height: 106
+        x: 547
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.75268817, y: 0.16981132}
+      pivot: {x: 0.74157304, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5589,12 +5589,12 @@ TextureImporter:
       name: d6_q22
       rect:
         serializedVersion: 2
-        x: 1873
-        y: 727
-        width: 94
-        height: 104
+        x: 1786
+        y: 316
+        width: 70
+        height: 88
       alignment: 9
-      pivot: {x: 0.7553192, y: 0.15384616}
+      pivot: {x: 0.64285713, y: -0.056818184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5611,12 +5611,12 @@ TextureImporter:
       name: d6_q23
       rect:
         serializedVersion: 2
-        x: 1
-        y: 619
-        width: 89
-        height: 104
+        x: 1247
+        y: 588
+        width: 72
+        height: 90
       alignment: 9
-      pivot: {x: 0.7303371, y: 0.09615385}
+      pivot: {x: 0.625, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5633,12 +5633,12 @@ TextureImporter:
       name: d6_q24
       rect:
         serializedVersion: 2
-        x: 1628
-        y: 1075
-        width: 80
-        height: 113
+        x: 1858
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.525, y: 0.10619469}
+      pivot: {x: 0.41025642, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5655,12 +5655,12 @@ TextureImporter:
       name: d6_q25
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 947
-        width: 83
-        height: 109
+        x: 1938
+        y: 316
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.42168674, y: 0.10091743}
+      pivot: {x: 0.42307693, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5677,12 +5677,12 @@ TextureImporter:
       name: d6_q26
       rect:
         serializedVersion: 2
-        x: 1329
-        y: 623
-        width: 86
-        height: 100
+        x: 1331
+        y: 231
+        width: 79
+        height: 83
       alignment: 9
-      pivot: {x: 0.30232558, y: 0.08}
+      pivot: {x: 0.49367088, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5699,12 +5699,12 @@ TextureImporter:
       name: d6_q27
       rect:
         serializedVersion: 2
-        x: 199
-        y: 423
-        width: 95
-        height: 95
+        x: 1753
+        y: 148
+        width: 74
+        height: 76
       alignment: 9
-      pivot: {x: 0.24210526, y: 0.031578947}
+      pivot: {x: 0.5810811, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5721,12 +5721,12 @@ TextureImporter:
       name: d6_q28
       rect:
         serializedVersion: 2
-        x: 919
-        y: 330
-        width: 97
-        height: 91
+        x: 1306
+        y: 66
+        width: 74
+        height: 74
       alignment: 9
-      pivot: {x: 0.20618556, y: 0.054945055}
+      pivot: {x: 0.5810811, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5743,12 +5743,12 @@ TextureImporter:
       name: d6_q29
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 241
-        width: 97
-        height: 86
+        x: 1
+        y: 1
+        width: 85
+        height: 62
       alignment: 9
-      pivot: {x: 0.185567, y: 0.046511628}
+      pivot: {x: 0.64705884, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5765,12 +5765,12 @@ TextureImporter:
       name: d6_q30
       rect:
         serializedVersion: 2
-        x: 753
-        y: 240
-        width: 96
-        height: 87
+        x: 1435
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.1875, y: 0.04597701}
+      pivot: {x: 0.52427185, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5787,12 +5787,12 @@ TextureImporter:
       name: d6_q31
       rect:
         serializedVersion: 2
-        x: 1683
-        y: 241
-        width: 97
-        height: 86
+        x: 1540
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.185567, y: 0.046511628}
+      pivot: {x: 0.52427185, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5809,12 +5809,12 @@ TextureImporter:
       name: d7_q00
       rect:
         serializedVersion: 2
-        x: 607
-        y: 725
-        width: 101
-        height: 106
+        x: 1335
+        y: 406
+        width: 73
+        height: 89
       alignment: 9
-      pivot: {x: 0.56435645, y: 0.056603774}
+      pivot: {x: 0.38356164, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5831,12 +5831,12 @@ TextureImporter:
       name: d7_q01
       rect:
         serializedVersion: 2
-        x: 710
-        y: 725
-        width: 101
-        height: 106
+        x: 1
+        y: 226
+        width: 74
+        height: 88
       alignment: 9
-      pivot: {x: 0.56435645, y: 0.056603774}
+      pivot: {x: 0.3783784, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5853,12 +5853,12 @@ TextureImporter:
       name: d7_q02
       rect:
         serializedVersion: 2
-        x: 813
-        y: 725
-        width: 101
-        height: 106
+        x: 77
+        y: 226
+        width: 75
+        height: 88
       alignment: 9
-      pivot: {x: 0.56435645, y: 0.056603774}
+      pivot: {x: 0.37333333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5875,12 +5875,12 @@ TextureImporter:
       name: d7_q03
       rect:
         serializedVersion: 2
-        x: 916
-        y: 725
-        width: 101
-        height: 106
+        x: 1410
+        y: 406
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.56435645, y: 0.056603774}
+      pivot: {x: 0.37333333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5897,12 +5897,12 @@ TextureImporter:
       name: d7_q04
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 835
-        width: 101
-        height: 107
+        x: 1321
+        y: 588
+        width: 74
+        height: 90
       alignment: 9
-      pivot: {x: 0.56435645, y: 0.056074765}
+      pivot: {x: 0.3783784, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5919,12 +5919,12 @@ TextureImporter:
       name: d7_q05
       rect:
         serializedVersion: 2
-        x: 1595
-        y: 835
-        width: 101
-        height: 107
+        x: 1397
+        y: 588
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.56435645, y: 0.056074765}
+      pivot: {x: 0.38356164, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5941,12 +5941,12 @@ TextureImporter:
       name: d7_q06
       rect:
         serializedVersion: 2
-        x: 1698
-        y: 835
-        width: 102
-        height: 107
+        x: 1472
+        y: 588
+        width: 73
+        height: 90
       alignment: 9
-      pivot: {x: 0.5980392, y: 0.037383176}
+      pivot: {x: 0.3561644, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5963,12 +5963,12 @@ TextureImporter:
       name: d7_q07
       rect:
         serializedVersion: 2
-        x: 649
-        y: 834
-        width: 102
-        height: 108
+        x: 1547
+        y: 588
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.61764705, y: 0.055555556}
+      pivot: {x: 0.3283582, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5985,12 +5985,12 @@ TextureImporter:
       name: d7_q08
       rect:
         serializedVersion: 2
-        x: 1725
-        y: 947
-        width: 101
-        height: 109
+        x: 1616
+        y: 588
+        width: 62
+        height: 90
       alignment: 9
-      pivot: {x: 0.62376237, y: 0.06422018}
+      pivot: {x: 0.30645162, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6007,12 +6007,12 @@ TextureImporter:
       name: d7_q09
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 947
-        width: 102
-        height: 109
+        x: 1487
+        y: 406
+        width: 58
+        height: 89
       alignment: 9
-      pivot: {x: 0.60784316, y: 0.07339449}
+      pivot: {x: 0.31034482, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6029,12 +6029,12 @@ TextureImporter:
       name: d7_q10
       rect:
         serializedVersion: 2
-        x: 1802
-        y: 835
-        width: 102
-        height: 107
+        x: 1680
+        y: 588
+        width: 59
+        height: 90
       alignment: 9
-      pivot: {x: 0.5882353, y: 0.037383176}
+      pivot: {x: 0.3220339, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6051,12 +6051,12 @@ TextureImporter:
       name: d7_q11
       rect:
         serializedVersion: 2
-        x: 753
-        y: 834
-        width: 101
-        height: 108
+        x: 1741
+        y: 588
+        width: 61
+        height: 90
       alignment: 9
-      pivot: {x: 0.57425743, y: 0.055555556}
+      pivot: {x: 0.29508197, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6073,12 +6073,12 @@ TextureImporter:
       name: d7_q12
       rect:
         serializedVersion: 2
-        x: 1932
-        y: 947
-        width: 102
-        height: 109
+        x: 1804
+        y: 588
+        width: 70
+        height: 90
       alignment: 9
-      pivot: {x: 0.5686275, y: 0.06422018}
+      pivot: {x: 0.34285715, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6095,12 +6095,12 @@ TextureImporter:
       name: d7_q13
       rect:
         serializedVersion: 2
-        x: 1
-        y: 833
-        width: 102
-        height: 109
+        x: 1547
+        y: 406
+        width: 75
+        height: 89
       alignment: 9
-      pivot: {x: 0.57843137, y: 0.07339449}
+      pivot: {x: 0.37333333, y: -0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6117,12 +6117,12 @@ TextureImporter:
       name: d7_q14
       rect:
         serializedVersion: 2
-        x: 1906
-        y: 835
-        width: 73
-        height: 107
+        x: 1
+        y: 142
+        width: 70
+        height: 82
       alignment: 9
-      pivot: {x: 0.43835616, y: 0.056074765}
+      pivot: {x: 0.4, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6139,12 +6139,12 @@ TextureImporter:
       name: d7_q15
       rect:
         serializedVersion: 2
-        x: 1
-        y: 944
-        width: 73
-        height: 112
+        x: 598
+        y: 144
+        width: 70
+        height: 80
       alignment: 9
-      pivot: {x: 0.47945204, y: 0.04464286}
+      pivot: {x: 0.4, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6161,12 +6161,12 @@ TextureImporter:
       name: d7_q16
       rect:
         serializedVersion: 2
-        x: 1710
-        y: 1075
-        width: 68
-        height: 113
+        x: 1624
+        y: 406
+        width: 62
+        height: 89
       alignment: 9
-      pivot: {x: 0.45588234, y: 0.026548672}
+      pivot: {x: 0.46774194, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6183,12 +6183,12 @@ TextureImporter:
       name: d7_q17
       rect:
         serializedVersion: 2
-        x: 746
-        y: 1073
-        width: 63
-        height: 115
+        x: 1814
+        y: 772
+        width: 65
+        height: 91
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.026086956}
+      pivot: {x: 0.4923077, y: -0.0989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6205,12 +6205,12 @@ TextureImporter:
       name: d7_q18
       rect:
         serializedVersion: 2
-        x: 811
-        y: 1073
-        width: 63
-        height: 115
+        x: 1876
+        y: 588
+        width: 67
+        height: 90
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.026086956}
+      pivot: {x: 0.5074627, y: -0.12222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6227,12 +6227,12 @@ TextureImporter:
       name: d7_q19
       rect:
         serializedVersion: 2
-        x: 105
-        y: 833
-        width: 73
-        height: 109
+        x: 1688
+        y: 406
+        width: 85
+        height: 89
       alignment: 9
-      pivot: {x: 0.43835616, y: 0.06422018}
+      pivot: {x: 0.25882354, y: -0.06741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6249,12 +6249,12 @@ TextureImporter:
       name: d7_q20
       rect:
         serializedVersion: 2
-        x: 414
-        y: 1068
-        width: 72
-        height: 120
+        x: 638
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.375, y: 0.225}
+      pivot: {x: 0.25842696, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6271,12 +6271,12 @@ TextureImporter:
       name: d7_q21
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1058
-        width: 71
-        height: 130
+        x: 729
+        y: 65
+        width: 89
+        height: 75
       alignment: 9
-      pivot: {x: 0.36619717, y: 0.30769232}
+      pivot: {x: 0.25842696, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6293,12 +6293,12 @@ TextureImporter:
       name: d7_q22
       rect:
         serializedVersion: 2
-        x: 74
-        y: 1060
-        width: 71
-        height: 128
+        x: 154
+        y: 226
+        width: 70
+        height: 88
       alignment: 9
-      pivot: {x: 0.36619717, y: 0.296875}
+      pivot: {x: 0.35714287, y: -0.056818184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6315,12 +6315,12 @@ TextureImporter:
       name: d7_q23
       rect:
         serializedVersion: 2
-        x: 1295
-        y: 726
-        width: 73
-        height: 105
+        x: 1945
+        y: 588
+        width: 72
+        height: 90
       alignment: 9
-      pivot: {x: 0.41095892, y: 0.07619048}
+      pivot: {x: 0.375, y: -0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6337,12 +6337,12 @@ TextureImporter:
       name: d7_q24
       rect:
         serializedVersion: 2
-        x: 876
-        y: 1073
-        width: 76
-        height: 115
+        x: 226
+        y: 226
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.43421054, y: 0.069565214}
+      pivot: {x: 0.5897436, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6359,12 +6359,12 @@ TextureImporter:
       name: d7_q25
       rect:
         serializedVersion: 2
-        x: 488
-        y: 1072
-        width: 84
-        height: 116
+        x: 306
+        y: 226
+        width: 78
+        height: 88
       alignment: 9
-      pivot: {x: 0.45238096, y: 0.06896552}
+      pivot: {x: 0.5769231, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6381,12 +6381,12 @@ TextureImporter:
       name: d7_q26
       rect:
         serializedVersion: 2
-        x: 510
-        y: 945
-        width: 94
-        height: 111
+        x: 1412
+        y: 231
+        width: 79
+        height: 83
       alignment: 9
-      pivot: {x: 0.4680851, y: 0.045045044}
+      pivot: {x: 0.5063291, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6403,12 +6403,12 @@ TextureImporter:
       name: d7_q27
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 521
-        width: 104
-        height: 96
+        x: 1829
+        y: 148
+        width: 74
+        height: 76
       alignment: 9
-      pivot: {x: 0.4903846, y: 0.010416667}
+      pivot: {x: 0.4189189, y: 0.09210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6425,12 +6425,12 @@ TextureImporter:
       name: d7_q28
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 331
-        width: 109
-        height: 90
+        x: 1382
+        y: 66
+        width: 74
+        height: 74
       alignment: 9
-      pivot: {x: 0.49541286, y: 0.011111111}
+      pivot: {x: 0.4189189, y: 0.0945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6447,12 +6447,12 @@ TextureImporter:
       name: d7_q29
       rect:
         serializedVersion: 2
-        x: 851
-        y: 240
-        width: 109
-        height: 87
+        x: 88
+        y: 1
+        width: 85
+        height: 62
       alignment: 9
-      pivot: {x: 0.49541286, y: 0.011494253}
+      pivot: {x: 0.3529412, y: 0.09677419}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6469,12 +6469,12 @@ TextureImporter:
       name: d7_q30
       rect:
         serializedVersion: 2
-        x: 476
-        y: 239
-        width: 109
-        height: 88
+        x: 1645
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.49541286, y: 0.011363637}
+      pivot: {x: 0.47572815, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6491,12 +6491,12 @@ TextureImporter:
       name: d7_q31
       rect:
         serializedVersion: 2
-        x: 962
-        y: 240
-        width: 109
-        height: 87
+        x: 1750
+        y: 3
+        width: 103
+        height: 60
       alignment: 9
-      pivot: {x: 0.49541286, y: 0.011494253}
+      pivot: {x: 0.47572815, y: 0.11666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Faz o mob voar diretamente ao castelo ignorando waypoints.
-/// Requer MovimentoUnidade — ativa modo livre no Start e persegue o castelo pelo SistemaIAUnidade.
+/// A rota vira um ponto só, o castelo; perto dele o SistemaIAUnidade assume como em qualquer mob.
 /// </summary>
 [RequireComponent(typeof(MovimentoUnidade))]
 public class ComportamentoVoador : MonoBehaviour
@@ -16,6 +16,7 @@ public class ComportamentoVoador : MonoBehaviour
 
     private void Start()
     {
-        _movimento.EntrarModoLivre();
+        var castelo = FindFirstObjectByType<CasteloController>();
+        if (castelo != null) _movimento.DefinirDestino(castelo.transform);
     }
 }

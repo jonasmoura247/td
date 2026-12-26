@@ -47,6 +47,14 @@ public class MovimentoUnidade : MonoBehaviour
         movimentando = true;
     }
 
+    /// <summary>Vai reto a um único ponto, ignorando a estrada (voadores).</summary>
+    public void DefinirDestino(Transform destino)
+    {
+        pontos = new[] { destino };
+        pontoAtual = 0;
+        movimentando = true;
+    }
+
     void FixedUpdate()
     {
         // Modo livre: SistemaIAUnidade controla a velocidade; não interferir.

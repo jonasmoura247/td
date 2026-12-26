@@ -14,6 +14,7 @@ public static class AplicarVisualIsometrico
 {
     public const string PrefabCastelo = "Assets/Sprites/Castelo/CasteloGoblin/Castelo.prefab";
     private const string GuerreiroGoblin = "Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_Prefab.prefab";
+    private const string GuerreiroAnao = "Assets/Prefabs/Characters/Anoes/AnaoGuerreiro.prefab";
     public static readonly Vector2 CentroCastelo = new Vector2(0f, -1.25f);
 
     private const string Pasta = ImportadorFolhaBlender.Pasta;
@@ -56,6 +57,7 @@ public static class AplicarVisualIsometrico
     {
         ImportarSprites();
         foreach (var c in Criaturas) Editar(c.prefab, raiz => VestirCriatura(raiz, c.folha, c.raio));
+        Editar(GuerreiroAnao, raiz => EscolherAlvoPelaFaccao(raiz.GetComponent<SistemaIAUnidade>()));
         Editar(GuerreiroGoblin, LigarCombate);
         Editar(PrefabCastelo, VestirCastelo);
         foreach (var t in Torres) Editar(t.prefab, raiz => VestirTorre(raiz, t.tipo));
@@ -108,10 +110,16 @@ public static class AplicarVisualIsometrico
     // O guerreiro goblin não tinha IA e ficava parado; luta com os mesmos valores do anão guerreiro.
     private static void LigarCombate(GameObject raiz)
     {
-        var modelo = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Anoes/AnaoGuerreiro.prefab");
+        var modelo = AssetDatabase.LoadAssetAtPath<GameObject>(GuerreiroAnao);
         var ia = Garantir<SistemaIAUnidade>(raiz);
         EditorUtility.CopySerialized(modelo.GetComponent<SistemaIAUnidade>(), ia);
-        // As camadas do anão são as de monstro (alvo = Jogador/Castelo). Vazio = a IA escolhe pela facção.
+        EscolherAlvoPelaFaccao(ia);
+    }
+
+    // Os guerreiros vinham com as camadas de monstro (alvo = Jogador/Castelo) e ficavam parados do lado do jogador.
+    // Vazio = a IA escolhe pela facção.
+    private static void EscolherAlvoPelaFaccao(SistemaIAUnidade ia)
+    {
         ia.layerAlvos = 0;
         ia.layerUnidades = 0;
     }

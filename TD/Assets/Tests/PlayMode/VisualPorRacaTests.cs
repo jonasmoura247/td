@@ -94,7 +94,8 @@ public class VisualPorRacaTests
 
 #if UNITY_EDITOR
     [UnityTest]
-    public IEnumerator Should_ChaseAndHitEnemy_WhenPlayerPlacesGoblinWarrior()
+    public IEnumerator Should_ChaseAndHitEnemy_WhenPlayerPlacesWarrior(
+        [Values("Goblins/GoblinGuerreiro_Prefab", "Anoes/AnaoGuerreiro")] string guerreiro)
     {
         T Criar<T>(string prefab, Vector3 onde, Faccao faccao) where T : UnidadeController
         {
@@ -102,7 +103,7 @@ public class VisualPorRacaTests
             u.DefinirFaccaoParaSpawn(faccao);
             return u;
         }
-        var goblin = Criar<UnidadeController>("Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_Prefab.prefab", Vector3.zero, Faccao.Jogador);
+        var goblin = Criar<UnidadeController>($"Assets/Prefabs/Characters/{guerreiro}.prefab", Vector3.zero, Faccao.Jogador);
         var orc = Criar<UnidadeController>("Assets/Sprites/Npc/Orc/MobOrc.prefab", new Vector3(5f, 0f), Faccao.Inimigo);
         Object.Destroy(orc.GetComponent<SistemaIAUnidade>()); // quem vai atras e o goblin
         yield return null;
