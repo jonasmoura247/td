@@ -105,5 +105,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LancaProjetil
   velocidade: 60
+  distanciaImpacto: 0.5
   tempoVidaMaximo: 0
   registrarImpactoNoConsole: 0

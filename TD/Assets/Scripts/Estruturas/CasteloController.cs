@@ -57,7 +57,7 @@ public class CasteloController : EstruturasController
             if (_buffer[i] == null) continue;
 
             UnidadeController unidade = _buffer[i].GetComponentInParent<UnidadeController>();
-            if (unidade == null || unidade.faccao == faccao || !unidade.EstaVivo)
+            if (unidade == null || unidade.faccao == faccao || !unidade.EstaVivo || unidade.AtacaCasteloDeLonge)
                 continue;
 
             if (_ultimoAtaque.TryGetValue(unidade, out float ultimo) &&
@@ -70,7 +70,7 @@ public class CasteloController : EstruturasController
         }
     }
 
-    private void ReceberGolpe(UnidadeController unidade)
+    public void ReceberGolpe(UnidadeController unidade)
     {
         if (destruida) return;
 

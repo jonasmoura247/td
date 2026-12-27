@@ -3,6 +3,7 @@ using UnityEngine;
 public class LancaProjetil : MonoBehaviour
 {
     public float velocidade = 8f;
+    public float distanciaImpacto = 0.5f;
 
     [Tooltip("0 = sem limite. Evita projéteis presos se o alvo fugir ou for destruído de forma anómala.")]
     public float tempoVidaMaximo = 0f;
@@ -15,17 +16,20 @@ public class LancaProjetil : MonoBehaviour
     private string origemNome;
     private float tempoCriacao;
     private DefinicaoDanoPorTempoSO definicaoDot;
+    private System.Action aoAcertar;
 
     public void Inicializar(
         Transform novoAlvo,
         int novoDano,
         string nomeOrigem = null,
-        DefinicaoDanoPorTempoSO dotAoAcertar = null)
+        DefinicaoDanoPorTempoSO dotAoAcertar = null,
+        System.Action aoAcertar = null) // no lugar do dano direto: quem lançou resolve o golpe
     {
         alvo = novoAlvo;
         dano = novoDano;
         origemNome = nomeOrigem;
         definicaoDot = dotAoAcertar;
+        this.aoAcertar = aoAcertar;
         tempoCriacao = Time.time;
     }
 
@@ -60,9 +64,10 @@ public class LancaProjetil : MonoBehaviour
 
         float distancia = Vector2.Distance(transform.position, alvo.position);
 
-        if (distancia <= 0.5f)
+        if (distancia <= distanciaImpacto)
         {
-            if (vidaAlvo != null && vidaAlvo.EstaVivo)
+            if (aoAcertar != null) aoAcertar();
+            else if (vidaAlvo != null && vidaAlvo.EstaVivo)
             {
                 Vector3 posFeedback = alvo.position;
                 ServicoAplicacaoDano.Aplicar(

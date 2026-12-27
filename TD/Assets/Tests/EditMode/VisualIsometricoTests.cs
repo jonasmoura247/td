@@ -36,22 +36,22 @@ public class VisualIsometricoTests
     {
         DadosAnimacaoCriatura d = Orc();
         Assert.AreEqual(d.Indice(AcaoCriatura.Andar, 2, 0f), d.Indice(AcaoCriatura.Andar, 2, d.Obter(AcaoCriatura.Andar).Duracao + 0.001f));
-        Assert.AreEqual(2 * 32 + 23, d.Indice(AcaoCriatura.Atacar, 2, 99f));
-        Assert.AreEqual(7 * 32 + 31, d.Indice(AcaoCriatura.Morrer, 7, 99f));
+        Assert.AreEqual(2 * 36 + 23, d.Indice(AcaoCriatura.Atacar, 2, 99f));
+        Assert.AreEqual(7 * 36 + 35, d.Indice(AcaoCriatura.Morrer, 7, 99f));
     }
 
     [Test]
     public void Should_ImportAllOrcFrames_WithFootPivot()
     {
         DadosAnimacaoCriatura d = Orc();
-        Assert.AreEqual(256, d.quadros.Length);
+        Assert.AreEqual(288, d.quadros.Length);
         Assert.IsTrue(d.quadros.All(q => q != null));
-        Assert.AreEqual(256, d.quadros.Distinct().Count());
+        Assert.AreEqual(288, d.quadros.Distinct().Count());
         for (int i = 0; i < d.quadros.Length; i++)
         {
-            if (i % 32 >= 14) continue; // so parado e correr
+            if (i % 36 >= 14) continue; // so parado e correr
             Sprite q = d.quadros[i];
-            float pulinho = i % 32 < 6 ? 0f : -4f; // parado pisa no chao; correndo, a passada tira os pes do chao
+            float pulinho = i % 36 < 6 ? 0f : -4f; // parado pisa no chao; correndo, a passada tira os pes do chao
             Assert.AreEqual(32f, q.pixelsPerUnit);
             Assert.That(q.pivot.y, Is.InRange(pulinho - 0.01f, q.rect.height * 0.35f), q.name + ": pivo no pe; so a arma pode passar abaixo dele");
             Assert.That(q.pivot.x, Is.InRange(0f, q.rect.width), q.name);
@@ -72,8 +72,9 @@ public class VisualIsometricoTests
     {
         var d = AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>($"Assets/Sprites/Isometrico/{folha}Isometrico.asset");
         Assert.IsNotNull(d);
-        Assert.AreEqual(32, d.quadrosPorDirecao);
-        Assert.AreEqual(256, d.quadros.Distinct().Count(q => q != null));
+        int porDirecao = folha == "Goblin" ? 32 : 36; // o goblin jogável ainda é o desenhado em 2D
+        Assert.AreEqual(porDirecao, d.quadrosPorDirecao);
+        Assert.AreEqual(porDirecao * 8, d.quadros.Distinct().Count(q => q != null));
         Assert.AreEqual(4, d.acoes.Length);
     }
 

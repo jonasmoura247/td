@@ -79,6 +79,9 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (estaVivo) golpe();
     }
 
+    /// <summary>Quem atira no castelo por conta própria não leva o golpe automático de quem encosta na muralha.</summary>
+    public virtual bool AtacaCasteloDeLonge => false;
+
     protected virtual void Awake()
     {
         NomePrefab = gameObject.name.Replace("(Clone)", "").Trim();

@@ -97,9 +97,10 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
 
     private void OlharParaAlvo()
     {
-        if (_ia != null && _ia.AlvoAtual != null)
-            Direcao = DirecaoIsometrica.De(_ia.AlvoAtual.transform.position - transform.position, Direcao);
+        if (_ia != null && _ia.AlvoAtual != null) OlharPara(_ia.AlvoAtual.transform.position);
     }
+
+    public void OlharPara(Vector2 ponto) => Direcao = DirecaoIsometrica.De(ponto - (Vector2)transform.position, Direcao);
 
     /// <summary>O corpo é um objeto à parte: a unidade some na hora de sempre e a onda não espera a animação.</summary>
     public void OnMorte(UnidadeController unidade)

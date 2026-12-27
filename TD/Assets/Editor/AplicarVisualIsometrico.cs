@@ -15,6 +15,8 @@ public static class AplicarVisualIsometrico
     public const string PrefabCastelo = "Assets/Sprites/Castelo/CasteloGoblin/Castelo.prefab";
     private const string GuerreiroGoblin = "Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_Prefab.prefab";
     private const string GuerreiroAnao = "Assets/Prefabs/Characters/Anoes/AnaoGuerreiro.prefab";
+    private const string Harpia = "Assets/Sprites/Npc/Harpia/MobHarpia.prefab";
+    private const string Lanca = "Assets/Sprites/Racas/Goblins/LancaProjetil.prefab";
     public static readonly Vector2 CentroCastelo = new Vector2(0f, -1.25f);
 
     private const string Pasta = ImportadorFolhaBlender.Pasta;
@@ -59,6 +61,7 @@ public static class AplicarVisualIsometrico
         foreach (var c in Criaturas) Editar(c.prefab, raiz => VestirCriatura(raiz, c.folha, c.raio));
         Editar(GuerreiroAnao, raiz => EscolherAlvoPelaFaccao(raiz.GetComponent<SistemaIAUnidade>()));
         Editar(GuerreiroGoblin, LigarCombate);
+        Editar(Harpia, ArmarHarpia);
         Editar(PrefabCastelo, VestirCastelo);
         foreach (var t in Torres) Editar(t.prefab, raiz => VestirTorre(raiz, t.tipo));
         OrdenarProjeteisERecursos();
@@ -105,6 +108,18 @@ public static class AplicarVisualIsometrico
         colisor.offset = new Vector2(0f, 0.25f);
         colisor.size = new Vector2(raio * 1.85f, raio * 1.08f);
         raiz.GetComponent<MovimentoUnidade>().raioUnidade = raio;
+    }
+
+    // Arremessa de longe e não recua.
+    private static void ArmarHarpia(GameObject raiz)
+    {
+        var so = new SerializedObject(raiz.GetComponent<MobHarpia>());
+        so.FindProperty("lancaPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(Lanca);
+        so.ApplyModifiedPropertiesWithoutUndo();
+        var ia = raiz.GetComponent<SistemaIAUnidade>();
+        ia.alcanceAtaque = 7f;
+        ia.ehRanged = true;
+        ia.distanciaSegurancaKite = 0f;
     }
 
     // O guerreiro goblin não tinha IA e ficava parado; luta com os mesmos valores do anão guerreiro.
