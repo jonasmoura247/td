@@ -393,6 +393,8 @@ public static class AplicarVisualIsometrico
     }
 
     // Torre não pode ficar na estrada, no rio nem no castelo.
+    private const int PontaDaPonte = 31; // ponto da estrada logo antes da ponte
+
     private static void ProibirConstrucao(ImportadorFolhaBlender.Folha mapa)
     {
         GameObject antiga = GameObject.Find("SemConstrucao");
@@ -408,6 +410,13 @@ public static class AplicarVisualIsometrico
         var castelo = area.AddComponent<PolygonCollider2D>();
         castelo.points = Losango(9.1f).Take(4).Select(p => p + CentroCastelo).ToArray();
         castelo.isTrigger = true;
+
+        GameObject antigo = GameObject.Find("Rio");
+        if (antigo != null) Object.DestroyImmediate(antigo);
+        Vector2[] rota = mapa.rota.Select(Lugar).ToArray(), agua = mapa.rio.Select(Lugar).ToArray();
+        // A água desenhada começa na cachoeira; a barreira sobe até fora da tela.
+        agua = agua.Prepend(new Vector2(agua[0].x, 25f)).ToArray();
+        new GameObject("Rio") { layer = area.layer }.AddComponent<Rio>().Configurar(agua, rota[PontaDaPonte], rota[PontaDaPonte + 4]);
 
         var servico = new SerializedObject(Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include));
         servico.FindProperty("camadaBloqueiaColocacao").intValue = LayerMask.GetMask("Water");

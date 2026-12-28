@@ -203,7 +203,7 @@ public class PatrulhaUnidade : MonoBehaviour
         var rb = GetComponent<Rigidbody2D>();
         if (rb == null) { Debug.LogWarning($"[PatrulhaUnidade] {name} — sem Rigidbody2D!"); return; }
 
-        Vector2 direcao = ((Vector2)_destinoAtual.position - rb.position).normalized;
+        Vector2 direcao = (Rio.Caminho(rb.position, _destinoAtual.position) - rb.position).normalized;
         float vel = velocidadePatrulha > 0f ? velocidadePatrulha : _movimento.velocidade;
         rb.linearVelocity = direcao * vel;
     }

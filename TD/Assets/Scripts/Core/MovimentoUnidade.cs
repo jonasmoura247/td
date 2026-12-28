@@ -26,6 +26,9 @@ public class MovimentoUnidade : MonoBehaviour
     /// </summary>
     private bool _modoLivre = false;
 
+    /// <summary>Voador: passa por cima do rio.</summary>
+    public bool Voa { get; private set; }
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -53,6 +56,8 @@ public class MovimentoUnidade : MonoBehaviour
     public void DefinirDestino(Transform destino)
     {
         pontos = new[] { destino };
+        Voa = true;
+        rb.excludeLayers = LayerMask.GetMask("Water");
         pontoAtual = 0;
         movimentando = true;
     }
@@ -79,6 +84,7 @@ public class MovimentoUnidade : MonoBehaviour
             return;
         }
 
+        if (!Voa) destino = Rio.Caminho(posicaoAtual, destino);
         Vector2 direcao = (destino - posicaoAtual).normalized;
 
         Vector2 repulsao = CalcularSeparacao();

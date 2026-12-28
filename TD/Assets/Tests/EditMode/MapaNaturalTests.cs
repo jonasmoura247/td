@@ -31,6 +31,20 @@ public class MapaNaturalTests
     }
 
     [Test]
+    public void Should_CrossRiver_OnlyByTheBridge()
+    {
+        var rio = Achar<Rio>();
+        Vector2[] p = Rotas().GetChild(0).Cast<Transform>().Select(t => (Vector2)t.position).ToArray();
+        for (int i = 1; i < p.Length; i++) Assert.AreEqual(p[i], rio.Desviar(p[i - 1], p[i]), "a estrada nao desvia: ponto " + i);
+        Physics2D.SyncTransforms();
+        EdgeCollider2D[] margens = rio.GetComponents<EdgeCollider2D>();
+        Assert.AreEqual(2, margens.Length);
+        foreach (Vector2 ponto in p) Assert.IsFalse(margens.Any(m => m.OverlapPoint(ponto) || Vector2.Distance(m.ClosestPoint(ponto), ponto) < 0.5f), "ponte livre");
+        Vector2 castelo = Achar<CasteloController>().transform.position;
+        Assert.AreNotEqual(castelo, rio.Desviar(NoMapa(1100, 330), castelo), "do outro lado vai pela ponte");
+    }
+
+    [Test]
     public void Should_KeepCastleInsideScreen()
     {
         Vector2 c = Achar<CasteloController>().transform.position;

@@ -669,6 +669,12 @@ public class SistemaIAUnidade : MonoBehaviour
             if (desvio.sqrMagnitude > maxDesvio * maxDesvio)
                 destino = posAlvo + desvio.normalized * maxDesvio;
         }
+        // Alvo na outra margem do rio: primeiro a ponte.
+        if (_movimento == null || !_movimento.Voa)
+        {
+            Vector2 passo = Rio.Caminho(_rb.position, posAlvo);
+            if (passo != posAlvo) destino = passo;
+        }
         Vector2 direcaoBase = (destino - _rb.position).normalized;
         float vel = velocidadePerseguicao > 0f
             ? velocidadePerseguicao
