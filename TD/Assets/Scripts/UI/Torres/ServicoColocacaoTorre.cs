@@ -192,9 +192,6 @@ public class ServicoColocacaoTorre : MonoBehaviour
         if (EventSystem.current == null)
             return false;
 
-        if (Mouse.current != null)
-            return EventSystem.current.IsPointerOverGameObject(Mouse.current.deviceId);
-
         return EventSystem.current.IsPointerOverGameObject();
     }
 

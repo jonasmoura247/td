@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine.SceneManagement;
 
 public class WaveManager : MonoBehaviour
@@ -105,6 +106,31 @@ public class WaveManager : MonoBehaviour
 
     private bool partidaFinalizada;
 
+    // Sorteada já ao definir a próxima wave, para a HUD mostrar exatamente quem vem.
+    private List<(GameObject prefab, GameObject feminino)> _fila = new List<(GameObject, GameObject)>();
+    private int _faltaNascer;
+
+    public int NumeroDaOnda => Mathf.Min(waveAtiva || numeroWave >= TotalOndas ? numeroWave : numeroWave + 1, TotalOndas);
+    public bool OndaAtiva => waveAtiva;
+    public bool Venceu => partidaFinalizada;
+    public float TempoAteOnda => Mathf.Max(0f, tempoAtual);
+    public int InimigosRestantes => _faltaNascer + inimigosVivos.Count;
+    /// <summary>Composição da onda atual (ou da próxima), chefe primeiro.</summary>
+    public List<(string nome, int quantidade)> ResumoDaOnda() => Resumir(_fila.Where(f => f.prefab != null).Select(f => f.prefab));
+
+    /// <summary>Junta os repetidos, mantendo a ordem em que aparecem.</summary>
+    public static List<(string nome, int quantidade)> Resumir(IEnumerable<GameObject> prefabs)
+    {
+        var resumo = new List<(string nome, int quantidade)>();
+        foreach (GameObject p in prefabs)
+        {
+            int i = resumo.FindIndex(r => r.nome == p.name);
+            if (i < 0) resumo.Add((p.name, 1));
+            else resumo[i] = (p.name, resumo[i].quantidade + 1);
+        }
+        return resumo;
+    }
+
     private void Awake()
     {
         if (FindFirstObjectByType<RunExpPartida>(FindObjectsInactive.Include) == null)
@@ -157,6 +183,7 @@ public class WaveManager : MonoBehaviour
     {
         configRacaAtual = SortearConfigRacaInimiga();
         configWaveAtual = ObterConfigWave(numeroWave + 1);
+        SortearFila();
 
         _proximoLadoSpawn = configWaveAtual.modoWave == ModoWave.Aleatoria
             ? SortearLado(rotasPai != null ? rotasPai.childCount : 1)
@@ -328,8 +355,6 @@ public class WaveManager : MonoBehaviour
         spawnDestaWaveConcluido = false;
         numeroWave++;
 
-        configWaveAtual = ObterConfigWave(numeroWave);
-
         botaoPlay.interactable = false;
 
         OnWaveIniciada?.Invoke();
@@ -356,50 +381,12 @@ public class WaveManager : MonoBehaviour
             yield break;
         }
 
-        int qtdBoss = Mathf.Max(0, configWaveAtual.quantidadeBoss);
-        int qtdComuns = Mathf.Max(0, configWaveAtual.quantidadeComuns);
-
-        for (int i = 0; i < qtdBoss; i++)
+        _faltaNascer = _fila.Count;
+        foreach ((GameObject prefab, GameObject feminino) in _fila)
         {
-            GameObject prefabBoss = ObterPrefabBossParaSpawn();
-            if (prefabBoss != null)
-            {
-                GameObject prefabBossFem = ObterPrefabBossFemininoParaSpawn();
-                Spawnar(prefabBoss, prefabBossFem, rota);
-                yield return new WaitForSeconds(intervaloEntreSpawns);
-            }
-            else
-            {
-                Debug.LogWarning($"Wave {numeroWave}: quantidadeBoss={qtdBoss} mas nenhum bossPrefab (wave nem raca).");
-            }
-        }
-
-        GameObject[] prefabsComuns = ObterPrefabsComuns();
-        GameObject[] prefabsComunsFem = ObterPrefabsComunsFemininos();
-        if (prefabsComuns == null || prefabsComuns.Length == 0)
-        {
-            if (qtdComuns > 0)
-                Debug.LogWarning($"Wave {numeroWave}: Nenhum prefab de inimigo comum disponivel.");
-        }
-        else
-        {
-            for (int i = 0; i < qtdComuns; i++)
-            {
-                int idx = configWaveAtual.modoWave == ModoWave.Fixa
-                    ? i % prefabsComuns.Length
-                    : Random.Range(0, prefabsComuns.Length);
-
-                GameObject prefab = prefabsComuns[idx];
-                GameObject prefabFem = prefabsComunsFem != null && idx < prefabsComunsFem.Length
-                    ? prefabsComunsFem[idx]
-                    : null;
-
-                if (prefab != null)
-                {
-                    Spawnar(prefab, prefabFem, rota);
-                    yield return new WaitForSeconds(intervaloEntreSpawns);
-                }
-            }
+            Spawnar(prefab, feminino, rota);
+            _faltaNascer--;
+            yield return new WaitForSeconds(intervaloEntreSpawns);
         }
 
         spawnDestaWaveConcluido = true;
@@ -407,6 +394,34 @@ public class WaveManager : MonoBehaviour
 
         if (inimigosVivos.Count == 0 && waveAtiva)
             FinalizarWave();
+    }
+
+    private void SortearFila()
+    {
+        _fila = new List<(GameObject, GameObject)>();
+        int numero = numeroWave + 1;
+
+        GameObject boss = ObterPrefabBossParaSpawn();
+        if (configWaveAtual.quantidadeBoss > 0 && boss == null)
+            Debug.LogWarning($"Wave {numero}: quantidadeBoss={configWaveAtual.quantidadeBoss} mas nenhum bossPrefab (wave nem raca).");
+        for (int i = 0; boss != null && i < configWaveAtual.quantidadeBoss; i++)
+            _fila.Add((boss, ObterPrefabBossFemininoParaSpawn()));
+
+        GameObject[] comuns = ObterPrefabsComuns();
+        GameObject[] femininos = ObterPrefabsComunsFemininos();
+        if (comuns == null || comuns.Length == 0)
+        {
+            if (configWaveAtual.quantidadeComuns > 0)
+                Debug.LogWarning($"Wave {numero}: Nenhum prefab de inimigo comum disponivel.");
+            return;
+        }
+
+        for (int i = 0; i < configWaveAtual.quantidadeComuns; i++)
+        {
+            int idx = configWaveAtual.modoWave == ModoWave.Fixa ? i % comuns.Length : Random.Range(0, comuns.Length);
+            if (comuns[idx] != null)
+                _fila.Add((comuns[idx], femininos != null && idx < femininos.Length ? femininos[idx] : null));
+        }
     }
 
     private GameObject[] ObterPrefabsComuns()

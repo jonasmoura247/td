@@ -1,0 +1,148 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+/// <summary>Protege a HUD da batalha rodando no Mapa_1 de verdade, com as 4 raças.</summary>
+public class HudPartidaTests
+{
+    private HudPartida _hud;
+    private WaveManager _ondas;
+
+    private IEnumerator Abrir(TipoRaca raca, int ouro = 100, DadosSlotSave perfil = null)
+    {
+        LogAssert.ignoreFailingMessages = true; // avisos antigos do mapa não são assunto destes testes
+        PerfilJogadorAtivo.DefinirPerfil(perfil ?? new DadosSlotSave { ocupado = true, raca = raca });
+        yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Scenes/Mapas/Mapa_1/Mapa_1.unity", new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+        yield return null;
+        _hud = Object.FindFirstObjectByType<HudPartida>();
+        _ondas = Object.FindFirstObjectByType<WaveManager>();
+        OuroManager.Instance.SetOuro(ouro);
+        yield return null;
+    }
+
+    [TearDown]
+    public void Limpar()
+    {
+        Time.timeScale = 1f;
+        PerfilJogadorAtivo.LimparPerfil();
+        foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+            if (go != null) Object.DestroyImmediate(go);
+    }
+
+    private Button Botao(string nome) => _hud.GetComponentsInChildren<Button>(true).First(b => b.name == nome);
+    private bool Mostra(string texto) => _hud.GetComponentsInChildren<Text>().Any(t => t.text == texto);
+    private static int Ouro => OuroManager.Instance.GetOuro();
+
+    [UnityTest]
+    public IEnumerator Should_OfferOnlyTroopsThatExist([Values] TipoRaca raca)
+    {
+        yield return Abrir(raca);
+        int tropas = raca == TipoRaca.Anao ? 1 : raca == TipoRaca.Elfo ? 2 : 3;
+        for (int i = 0; i < 8; i++)
+        {
+            bool existe = i < 3 + tropas || i == 6; // 3 torres, as tropas e o mineiro
+            Assert.AreEqual(!existe, _hud.Bloqueado(i), "quadrinho " + (i + 1));
+        }
+        Assert.IsTrue(_hud.GetComponentsInChildren<Image>(true).All(i => i.sprite == null || i.sprite.name.EndsWith("_" + raca.ToString().ToLowerInvariant()) || !i.sprite.name.StartsWith("obra_")), "moldura da raca");
+        Assert.IsTrue(Mostra("Onda 1/8"));
+        Assert.IsTrue(Mostra("100"), "ouro");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_PlaceTroopOnMap_AndMinerSpendsGold()
+    {
+        yield return Abrir(TipoRaca.Goblin);
+        Botao("Slot4").onClick.Invoke();
+        Assert.IsTrue(ServicoColocacaoUnidade.Instancia.ModoColocacaoAtivo);
+        Assert.AreEqual(3, ServicoColocacaoUnidade.Instancia.IndiceSlotSelecionado);
+        Assert.AreEqual(100, Ouro, "so paga ao colocar");
+        ServicoColocacaoUnidade.Instancia.CancelarColocacao();
+
+        Botao("Slot7").onClick.Invoke();
+        Assert.AreEqual(30, Ouro);
+        Assert.IsNotNull(Object.FindFirstObjectByType<MineiroAliadoController>());
+        Botao("Slot7").onClick.Invoke();
+        Assert.AreEqual(30, Ouro, "sem ouro nao compra nem fica negativo");
+        yield return null;
+        Assert.IsTrue(Mostra("30"));
+    }
+
+    [UnityTest]
+    public IEnumerator Should_PlaceTower_NeverTogetherWithTroop()
+    {
+        yield return Abrir(TipoRaca.Humano);
+        Botao("Slot4").onClick.Invoke();
+        Botao("Slot2").onClick.Invoke();
+        Assert.IsFalse(ServicoColocacaoUnidade.Instancia.ModoColocacaoAtivo);
+        Assert.IsTrue(ServicoColocacaoTorre.Instancia.ModoColocacaoAtivo);
+        Assert.AreEqual(1, ServicoColocacaoTorre.Instancia.IndiceSlotSelecionado);
+        Botao("Slot4").onClick.Invoke();
+        Assert.IsFalse(ServicoColocacaoTorre.Instancia.ModoColocacaoAtivo);
+        Assert.IsNull(GameObject.Find("BotaoSeta_HUDSlide"), "aba antiga");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ShowHiredHero_AndKeepFogUnderHud()
+    {
+        var perfil = new DadosSlotSave { ocupado = true, raca = TipoRaca.Goblin };
+        perfil.heroisContratados.Add(HeroiIds.Pirata);
+        perfil.reliquiasPossuidas.Add(ReliquiaIds.OlhoQueNadaVe);
+        perfil.reliquiasPorSlot = new[] { ReliquiaIds.OlhoQueNadaVe, "", "", "", "" };
+        yield return Abrir(TipoRaca.Goblin, 100, perfil);
+        Assert.AreEqual(1, _hud.GetComponentsInChildren<Image>().Count(i => i.name == "Pirata_46"));
+        Assert.AreEqual(1, _hud.GetComponentsInChildren<Image>().Count(i => i.name == "reliq_olho_41"));
+        Assert.Less(GameObject.Find("FogGuerra_OlhoQueNadaVe").GetComponent<Canvas>().sortingOrder, _hud.GetComponent<Canvas>().sortingOrder);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_SpawnExactlyTheAnnouncedWave()
+    {
+        yield return Abrir(TipoRaca.Humano);
+        for (int i = 0; i < 40 && _ondas.ResumoDaOnda().Count == 0; i++) Chamar("DefinirProximaWave"); // há raça ainda sem tropa inimiga
+        var anunciada = _ondas.ResumoDaOnda();
+        int total = anunciada.Sum(t => t.quantidade);
+        Assert.Greater(total, 0);
+        typeof(WaveManager).GetField("intervaloEntreSpawns", Privado).SetValue(_ondas, 0f);
+
+        Botao("BotaoOnda").onClick.Invoke();
+        Assert.IsTrue(_ondas.OndaAtiva);
+        Assert.AreEqual(total, _ondas.InimigosRestantes);
+        for (int i = 0; i < total + 2; i++) yield return null;
+        var vivos = (System.Collections.Generic.List<GameObject>)typeof(WaveManager).GetField("inimigosVivos", Privado).GetValue(_ondas);
+        CollectionAssert.AreEquivalent(anunciada.SelectMany(t => Enumerable.Repeat(t.nome + "(Clone)", t.quantidade)), vivos.Select(v => v.name));
+        Assert.IsFalse(Botao("BotaoOnda").interactable, "nao chama outra no meio");
+    }
+
+    private const System.Reflection.BindingFlags Privado = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+    private void Chamar(string metodo) => typeof(WaveManager).GetMethod(metodo, Privado).Invoke(_ondas, null);
+
+    [UnityTest]
+    public IEnumerator Should_PauseBlockBuying_AndResume()
+    {
+        yield return Abrir(TipoRaca.Anao);
+        Botao("BotaoPausa").onClick.Invoke();
+        Assert.AreEqual(0f, Time.timeScale);
+        Assert.IsTrue(Botao("Continuar").gameObject.activeInHierarchy);
+        _hud.Usar(6);
+        Assert.AreEqual(100, Ouro);
+        Botao("Continuar").onClick.Invoke();
+        Assert.AreEqual(1f, Time.timeScale);
+        Assert.IsFalse(Botao("Continuar").gameObject.activeInHierarchy);
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ShowCastleDamage()
+    {
+        yield return Abrir(TipoRaca.Elfo);
+        var castelo = Object.FindFirstObjectByType<CasteloController>();
+        castelo.AplicarDanoSomenteVida(1);
+        yield return null;
+        Assert.IsTrue(Mostra($"{castelo.vidaMaxima - 1}/{castelo.vidaMaxima}"));
+    }
+}

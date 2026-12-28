@@ -25,6 +25,8 @@ public class ControladorHUDConstrucaoTorres : MonoBehaviour
     [SerializeField] private Color corBotaoNormal = Color.white;
     [SerializeField] private Color corBotaoSelecionado = new Color(0.7f, 0.95f, 0.75f, 1f);
 
+    public DadosSlotConstrucaoTorre[] Definicoes => definicoesSlots;
+
     private int _slotVisualDestacado = -1;
     private UnityAction[] _listenersSlots;
 

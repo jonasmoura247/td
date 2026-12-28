@@ -41,7 +41,9 @@ public class BotaoUnidadesMineiroHumanoController : MonoBehaviour
             textoCusto.text = custoOuro.ToString();
     }
 
-    private void TentarSpawnarMineiro()
+    public int Custo => custoOuro;
+
+    public void TentarSpawnarMineiro()
     {
         if (OuroManager.Instance == null)
             return;

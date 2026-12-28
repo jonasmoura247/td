@@ -24,6 +24,8 @@ public class ControladorHUDColocacaoUnidades : MonoBehaviour
     [SerializeField] private Color corBotaoNormal = Color.white;
     [SerializeField] private Color corBotaoSelecionado = new Color(0.7f, 0.85f, 0.95f, 1f);
 
+    public DadosSlotConstrucaoUnidade[] Definicoes => definicoesSlots;
+
     private int _slotVisualDestacado = -1;
     private UnityAction[] _listenersSlots;
 

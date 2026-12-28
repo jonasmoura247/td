@@ -47,6 +47,8 @@ public class EfeitoOlhoQueNadaVe : MonoBehaviour, IReliquiaEfeito
         rtRaiz.offsetMin = Vector2.zero;
         rtRaiz.offsetMax = Vector2.zero;
         rtRaiz.SetAsLastSibling();
+        var camada = raizUi.AddComponent<Canvas>();
+        (camada.overrideSorting, camada.sortingOrder) = (true, HudPartida.OrdemNaTela - 1); // a névoa cobre o mapa, não a HUD
 
         Shader fog = shaderFog != null ? shaderFog : Shader.Find("UI/FogOfWarCutout");
         if (fog == null)
