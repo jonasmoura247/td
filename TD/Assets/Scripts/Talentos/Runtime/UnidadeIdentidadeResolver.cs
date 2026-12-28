@@ -25,6 +25,10 @@ public static class UnidadeIdentidadeResolver
                 raca = TipoRaca.Goblin;
                 sub = UnidadeSubtipo.Lanceiro;
                 return;
+            case GoblinFeiticeiro:
+                raca = TipoRaca.Goblin;
+                sub = UnidadeSubtipo.Feiticeira;
+                return;
             case BossGoblinNivel3:
                 raca = TipoRaca.Goblin;
                 sub = UnidadeSubtipo.Boss;

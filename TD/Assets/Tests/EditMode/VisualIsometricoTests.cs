@@ -64,7 +64,12 @@ public class VisualIsometricoTests
     private static readonly string[] Folhas =
     {
         "Orc", "Ogro", "Tigre", "Minotauro", "Golem", "Formiga", "Espantalho", "Amazona", "Harpia", "Fada",
-        "Pirata", "ChefeGoblin", "Lobo", "Esqueleto", "Zumbi", "Rato", "Aranha", "Goblin"
+        "Pirata", "ChefeGoblin", "Lobo", "Esqueleto", "Zumbi", "Rato", "Aranha",
+        "Goblin", "GoblinFeminina", "GoblinFeiticeiro", "GoblinFeiticeiroFeminina", "GoblinLanceiro", "GoblinLanceiroFeminina", "GoblinMineiro", "GoblinMineiroFeminina",
+        "AnaoGuerreiro", "AnaoGuerreiroFeminina", "AnaoMineiro", "AnaoMineiroFeminina",
+        "ElfoMago", "ElfoMagoFeminina", "ElfoAssassino", "ElfoAssassinoFeminina", "ElfoMineiro", "ElfoMineiroFeminina",
+        "HumanoGuerreiro", "HumanoGuerreiroFeminina", "HumanoMineiro", "HumanoMineiroFeminina",
+        "HumanoArqueiro", "HumanoArqueiroFeminina", "HumanoFeiticeiro", "HumanoFeiticeiroFeminina"
     };
 
     [Test]
@@ -72,9 +77,8 @@ public class VisualIsometricoTests
     {
         var d = AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>($"Assets/Sprites/Isometrico/{folha}Isometrico.asset");
         Assert.IsNotNull(d);
-        int porDirecao = folha == "Goblin" ? 32 : 36; // o goblin jogável ainda é o desenhado em 2D
-        Assert.AreEqual(porDirecao, d.quadrosPorDirecao);
-        Assert.AreEqual(porDirecao * 8, d.quadros.Distinct().Count(q => q != null));
+        Assert.AreEqual(36, d.quadrosPorDirecao);
+        Assert.AreEqual(288, d.quadros.Distinct().Count(q => q != null));
         Assert.AreEqual(4, d.acoes.Length);
     }
 
@@ -106,6 +110,46 @@ public class VisualIsometricoTests
         Assert.AreEqual(Vector3.one, p.transform.localScale);
         StringAssert.EndsWith("/GoblinIsometrico.png", AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite));
     }
+
+    /// <summary>Toda unidade que o jogador compra ou que está no Mapa_1 usa a arte nova, com homem e mulher.</summary>
+    [Test]
+    public void Should_DressEveryUnit_UsedInMap()
+    {
+        var unidades = AssetDatabase.GetDependencies("Assets/Scenes/Mapas/Mapa_1/Mapa_1.unity", true).Where(c => c.EndsWith(".prefab"))
+            .Select(AssetDatabase.LoadAssetAtPath<GameObject>).Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
+        Assert.GreaterOrEqual(unidades.Length, 24);
+        foreach (GameObject p in unidades)
+        {
+            Assert.IsNotNull(p.GetComponent<AnimadorCriatura>(), p.name);
+            Assert.IsNull(p.GetComponent<AnimacaoSpritePorVelocidade2D>(), p.name + ": duas animacoes brigando");
+            Assert.AreEqual(1, p.GetComponents<Collider2D>().Length, p.name);
+            Assert.AreEqual(Vector3.one, p.transform.localScale, p.name);
+            StringAssert.EndsWith("Isometrico.png", AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite), p.name);
+        }
+    }
+
+    [Test]
+    public void Should_OfferManAndWoman_OfSameClass_InEverySlot()
+    {
+        var cena = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Mapas/Mapa_1/Mapa_1.unity");
+        foreach (var hud in cena.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<ControladorHUDColocacaoUnidades>(true)))
+        {
+            var so = new SerializedObject(hud);
+            SerializedProperty slots = so.FindProperty("definicoesSlots"), botoes = so.FindProperty("botoesSlots");
+            Assert.AreEqual(hud.name == "GrupoUnidadesGoblin" ? 3 : 2, slots.arraySize, hud.name);
+            Assert.AreEqual(slots.arraySize, Enumerable.Range(0, botoes.arraySize).Select(i => botoes.GetArrayElementAtIndex(i).objectReferenceValue).Where(b => b != null).Distinct().Count());
+            for (int i = 0; i < slots.arraySize; i++)
+            {
+                var homem = (GameObject)slots.GetArrayElementAtIndex(i).FindPropertyRelative("prefabUnidade").objectReferenceValue;
+                var mulher = (GameObject)slots.GetArrayElementAtIndex(i).FindPropertyRelative("prefabUnidadeFeminina").objectReferenceValue;
+                Assert.AreEqual(homem.GetComponent<UnidadeController>().GetType(), mulher.GetComponent<UnidadeController>().GetType(), hud.name + i);
+                string h = Folha(homem), m = Folha(mulher);
+                Assert.AreEqual(h.Replace("Isometrico.png", "FemininaIsometrico.png"), m);
+            }
+        }
+    }
+
+    private static string Folha(GameObject p) => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite);
 
     [TestCase(1f, 0)] [TestCase(0.51f, 0)] [TestCase(0.5f, 1)] [TestCase(0.01f, 1)] [TestCase(0f, 2)]
     public void Should_PickCastleState_FromHealth(float fracao, int estado) => Assert.AreEqual(estado, VisualCastelo.EstadoPara(fracao));

@@ -79,6 +79,34 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (estaVivo) golpe();
     }
 
+    private static readonly Vector3 AlturaDaMao = new Vector3(0f, 1.6f);
+    private const float VelocidadeDoTiro = 25f; // dá para ver a flecha voando
+
+    /// <summary>Vira para o alvo e começa a animação; o golpe sai quando a arma acerta.</summary>
+    protected void Golpear(Transform alvo, System.Action golpe)
+    {
+        NotificarAtaque();
+        if (TryGetComponent(out AnimadorCriatura animador)) animador.OlharPara(alvo.position);
+        NoMomentoDoGolpe(() => { if (alvo != null) golpe(); });
+    }
+
+    /// <summary>Solta a flecha, a lança ou a magia da mão, no momento do golpe.</summary>
+    protected void Atirar(GameObject prefab, Transform alvo, int dano, float escala = 1f)
+    {
+        if (prefab == null || alvo == null) return;
+        Golpear(alvo, () =>
+        {
+            GameObject tiro = Instantiate(prefab, transform.position + AlturaDaMao, Quaternion.identity);
+            tiro.transform.localScale *= escala;
+            if (tiro.TryGetComponent(out LancaProjetil lanca))
+            {
+                lanca.velocidade = VelocidadeDoTiro;
+                lanca.Inicializar(alvo, dano, name);
+            }
+            else if (tiro.TryGetComponent(out FireballProjetil magia)) magia.Inicializar(alvo, dano, name);
+        });
+    }
+
     /// <summary>Quem atira no castelo por conta própria não leva o golpe automático de quem encosta na muralha.</summary>
     public virtual bool AtacaCasteloDeLonge => false;
 

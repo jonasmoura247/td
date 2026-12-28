@@ -2,7 +2,8 @@
 import sys,os,json,glob,numpy as np
 from PIL import Image
 B=6; PPU=32; ACOES=[("parado",0,6,.2),("correr",6,8,.07),("atacar",14,10,.09),("morrer",24,12,.1)]; GOLPE=6
-NOME=dict(orc="Orc",ogro="Ogro",minotauro="Minotauro",golem="Golem",espantalho="Espantalho",amazona="Amazona",pirata="Pirata",chefe="ChefeGoblin",esqueleto="Esqueleto",zumbi="Zumbi",tigre="Tigre",rato="Rato",harpia="Harpia",fada="Fada",lobo="Lobo",formiga="Formiga",aranha="Aranha")
+NOME=dict(orc="Orc",ogro="Ogro",minotauro="Minotauro",golem="Golem",espantalho="Espantalho",amazona="Amazona",pirata="Pirata",chefe="ChefeGoblin",esqueleto="Esqueleto",zumbi="Zumbi",tigre="Tigre",rato="Rato",harpia="Harpia",fada="Fada",lobo="Lobo",formiga="Formiga",aranha="Aranha",
+    anao_g="AnaoGuerreiro",anao_gf="AnaoGuerreiroFeminina",anao_m="AnaoMineiro",anao_mf="AnaoMineiroFeminina",elfo_c="ElfoMago",elfo_cf="ElfoMagoFeminina",elfo_a="ElfoAssassino",elfo_af="ElfoAssassinoFeminina",elfo_m="ElfoMineiro",elfo_mf="ElfoMineiroFeminina",gob_l="GoblinLanceiro",gob_lf="GoblinLanceiroFeminina",gob_m="GoblinMineiro",gob_mf="GoblinMineiroFeminina",hum_g="HumanoGuerreiro",hum_gf="HumanoGuerreiroFeminina",hum_m="HumanoMineiro",hum_mf="HumanoMineiroFeminina",hum_a="HumanoArqueiro",hum_af="HumanoArqueiroFeminina",hum_f="HumanoFeiticeiro",hum_ff="HumanoFeiticeiroFeminina",gob_g="Goblin",gob_gf="GoblinFeminina",gob_bm="GoblinFeiticeiro",gob_b="GoblinFeiticeiroFeminina")
 CHAO=dict(harpia=.24,fada=.24,lobo=.32,aranha=.38,formiga=.38); VOA=("harpia","fada")
 def quadro(n,q,d):
     f=f"q{q:02}_d{d}.png"; m=f"novos/j6_{n}_m/{f}"; a=np.asarray(Image.open(m if os.path.exists(m) else f"novos/j6_{n}/{f}").convert("RGBA")); h0=344 if n in VOA else 312
@@ -33,4 +34,4 @@ def exporta(n,out):
 if __name__=="__main__":
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as x:
-        for r in x.map(exporta,sys.argv[2:] or NOME,[sys.argv[1]]*17): print(r)
+        for r in x.map(exporta,sys.argv[2:] or NOME,[sys.argv[1]]*len(NOME)): print(r)

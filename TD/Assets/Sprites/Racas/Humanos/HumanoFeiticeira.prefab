@@ -11,9 +11,11 @@ GameObject:
   - component: {fileID: 8000000010000000002}
   - component: {fileID: 8000000010000000003}
   - component: {fileID: 8000000010000000004}
-  - component: {fileID: 8000000010000000005}
   - component: {fileID: 8000000010000000006}
   - component: {fileID: 8000000010000000007}
+  - component: {fileID: 2708987530237996886}
+  - component: {fileID: 8543762431771302895}
+  - component: {fileID: 5836659556758493543}
   m_Layer: 0
   m_Name: HumanoFeiticeira
   m_TagString: Untagged
@@ -85,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7827980798259440246, guid: 6563ef094e53e3b4abcbdabe0ed5f48f, type: 3}
+  m_Sprite: {fileID: 940368846, guid: 02414a917ff1fdc499aca44656e3c99e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -122,14 +124,81 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!60 &8000000010000000005
-PolygonCollider2D:
+--- !u!114 &8000000010000000006
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8000000010000000001}
-  m_Enabled: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HumanoFeiticeiraController
+  vidaMaxima: 100
+  danoBase: 1
+  faccao: 0
+  intervaloAtaque: 5
+  chanceCritico: 0.1
+  multiplicadorCritico: 1.5
+  multiplicadorDanoRacial: 1
+  rangeDeAtaque: 30
+  fireballPrefab: {fileID: 1793985736851988554, guid: 22fddb6e3c18e0a45865de020943920b, type: 3}
+  somFireball: {fileID: 0, guid: 2e393960c2173dc4592462dd10b4e436, type: 3}
+--- !u!114 &8000000010000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000000010000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1322d417736ce9640a5856107293c60a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovimentoUnidade
+  velocidade: 8
+  distanciaParada: 0.3
+  raioUnidade: 0.55
+  forcaSeparacao: 25
+  layerUnidades:
+    serializedVersion: 2
+    m_Bits: 0
+--- !u!114 &2708987530237996886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000000010000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c490486a4c86544c9d6d12ff938a097, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::AnimadorCriatura
+  dados: {fileID: 11400000, guid: 4dd802a35e83ffd4e9f7ac7bae54f8b5, type: 2}
+  velocidadeMinima: 0.2
+--- !u!114 &8543762431771302895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000000010000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31dd66ca4107e3e448c15bd61af97939, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::OrdemPorProfundidade
+--- !u!70 &5836659556758493543
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000000010000000001}
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -156,86 +225,6 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 7.65, y: 6.67}
-    newSize: {x: 7.65, y: 6.67}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -3.2, y: -3.15}
-      - {x: 3.2, y: -3.15}
-      - {x: 3.2, y: 3.15}
-      - {x: -3.2, y: 3.15}
-  m_UseDelaunayMesh: 1
---- !u!114 &8000000010000000006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8000000010000000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HumanoFeiticeiraController
-  vidaMaxima: 100
-  danoBase: 1
-  faccao: 0
-  distanciaRecuo: 1
-  duracaoRecuo: 0.2
-  rangeDeAtaque: 30
-  intervaloAtaque: 5
-  fireballPrefab: {fileID: 1122334455667788, guid: e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2, type: 3}
-  somFireball: {fileID: 0, guid: 2e393960c2173dc4592462dd10b4e436, type: 3}
-  curvaRecuo:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  multiplicadorDanoRacial: 1
-  tempoInvulnerabilidade: 0
---- !u!114 &8000000010000000007
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8000000010000000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1322d417736ce9640a5856107293c60a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovimentoUnidade
-  velocidade: 8
-  distanciaParada: 0.3
-  raioUnidade: 1.5
-  forcaSeparacao: 25
-  layerUnidades:
-    serializedVersion: 2
-    m_Bits: 0
+  m_Offset: {x: 0, y: 0.25}
+  m_Size: {x: 1.0175, y: 0.59400004}
+  m_Direction: 1

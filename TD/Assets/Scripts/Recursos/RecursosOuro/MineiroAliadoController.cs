@@ -17,6 +17,7 @@ public abstract class MineiroAliadoController : UnidadeController
     private EstadoMineiro estado = EstadoMineiro.IndoMinerio;
     private float proximaBusca;
     private float tempoFimMineracao;
+    private float proximaPicaretada;
     private int ouroAcumulado;
     private MinerioDeOuro minerioAtual;
     private Transform castelo;
@@ -102,6 +103,11 @@ public abstract class MineiroAliadoController : UnidadeController
                 int coletado = minerioAtual.Coletar(quantidadePorColeta);
                 ouroAcumulado += coletado;
                 IrParaBase();
+            }
+            else if (Time.time >= proximaPicaretada)
+            {
+                proximaPicaretada = Time.time + GetIntervaloAtaque();
+                Golpear(minerioAtual.transform, () => { }); // só a animação
             }
         }
         else if (estado == EstadoMineiro.IndoBase)

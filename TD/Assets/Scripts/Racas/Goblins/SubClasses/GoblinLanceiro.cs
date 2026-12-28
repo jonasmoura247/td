@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class GoblinLanceiro : GoblinController
 {
+    private const float EscalaDaLanca = 0.6f; // do tamanho da que ele segura
+
     [Header("Configuracao de Ataque")]
     public float distanciaDeAtaque = 25f;
     public int danoFlecha = 2;
     public GameObject projetilPrefab;
-    public Transform pontoDisparo;
 
     private float proximoAtaque;
     private SistemaIAUnidade _ia;
@@ -71,13 +72,7 @@ public class GoblinLanceiro : GoblinController
     public override void ExecutarAtaqueIA(UnidadeController alvo)
     {
         if (alvo == null) return;
-        CarregarFlechaSeNecessario();
-        if (projetilPrefab == null) return;
-
-        Vector3 origem = pontoDisparo != null ? pontoDisparo.position : transform.position;
-        GameObject proj = Instantiate(projetilPrefab, origem, Quaternion.identity);
-        LancaProjetil p = proj.GetComponent<LancaProjetil>();
-        if (p != null) p.Inicializar(alvo.transform, danoFlecha, gameObject.name);
+        Atirar(projetilPrefab, alvo.transform, danoFlecha, EscalaDaLanca);
     }
 
     // ── Ataque ao castelo (ranged fallback) ─────────────────────────────
@@ -94,13 +89,7 @@ public class GoblinLanceiro : GoblinController
         if (_casteloCache == null || !_casteloCache.EstaVivo) return;
 
         proximoAtaque = Time.time + GetIntervaloAtaque();
-        CarregarFlechaSeNecessario();
-        if (projetilPrefab == null) return;
-
-        Vector3 origem = pontoDisparo != null ? pontoDisparo.position : transform.position;
-        GameObject proj = Instantiate(projetilPrefab, origem, Quaternion.identity);
-        LancaProjetil p = proj.GetComponent<LancaProjetil>();
-        if (p != null) p.Inicializar(_casteloCache.transform, danoFlecha, gameObject.name);
+        Atirar(projetilPrefab, _casteloCache.transform, danoFlecha, EscalaDaLanca);
     }
 
     // ── Legado ───────────────────────────────────────────────────────────
@@ -109,13 +98,7 @@ public class GoblinLanceiro : GoblinController
     {
         if (Time.time < proximoAtaque || alvo == null) return;
         proximoAtaque = Time.time + GetIntervaloAtaque();
-        CarregarFlechaSeNecessario();
-        if (projetilPrefab == null) return;
-
-        Vector3 origem = pontoDisparo != null ? pontoDisparo.position : transform.position;
-        GameObject proj = Instantiate(projetilPrefab, origem, Quaternion.identity);
-        LancaProjetil p = proj.GetComponent<LancaProjetil>();
-        if (p != null) p.Inicializar(alvo, danoFlecha, gameObject.name);
+        Atirar(projetilPrefab, alvo, danoFlecha, EscalaDaLanca);
     }
 
     // ── Utilitários ─────────────────────────────────────────────────────

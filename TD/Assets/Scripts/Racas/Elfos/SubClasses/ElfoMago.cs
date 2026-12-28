@@ -1,15 +1,15 @@
 using UnityEngine;
 
+/// <summary>Do lado inimigo ataca o castelo; do lado do jogador, o inimigo mais próximo.</summary>
 public class ElfoMago : UnidadeController
 {
-    [Header("Configura��o de Ataque")]
+    [Header("Configuração de Ataque")]
     public float distanciaAtaque = 4f;
 
     public GameObject magiaPrefab;
-    public Transform pontoDisparo;
 
     private float proximoAtaque;
-    private Transform alvo;
+    private Transform castelo;
 
     protected override void Start()
     {
@@ -18,57 +18,32 @@ public class ElfoMago : UnidadeController
         base.Start();
 
         GameObject goCastelo = GameObject.FindGameObjectWithTag("Castelo");
-        if (goCastelo != null)
-        {
-            EstruturasController castelo = goCastelo.GetComponent<EstruturasController>();
-            if (castelo != null && castelo.faccao != faccao)
-                alvo = goCastelo.transform;
-        }
+        if (goCastelo != null && goCastelo.TryGetComponent(out EstruturasController c) && c.faccao != faccao)
+            castelo = goCastelo.transform;
     }
 
     private void Update()
     {
-        if (!estaVivo || alvo == null)
-            return;
+        if (!estaVivo) return;
 
-        float distancia = Vector2.Distance(transform.position, alvo.position);
-
-        if (distancia <= distanciaAtaque)
+        Transform alvo = castelo;
+        if (alvo == null)
         {
-            if (movimento != null)
-                movimento.PararMovimento();
-
-            Atacar();
+            UnidadeController inimigo = EncontrarInimigoMaisProximo(distanciaAtaque);
+            if (inimigo == null) return;
+            alvo = inimigo.transform;
         }
-        else
+
+        if (Vector2.Distance(transform.position, alvo.position) > distanciaAtaque)
         {
-            if (movimento != null)
-                movimento.ContinuarMovimento();
-        }
-    }
-
-    private void Atacar()
-    {
-        if (Time.time < proximoAtaque)
+            movimento?.ContinuarMovimento();
             return;
+        }
 
+        movimento?.PararMovimento();
+        if (Time.time < proximoAtaque) return;
         proximoAtaque = Time.time + GetIntervaloAtaque();
-
-        if (magiaPrefab == null || pontoDisparo == null)
-            return;
-
-        GameObject magia = Instantiate(
-            magiaPrefab,
-            pontoDisparo.position,
-            Quaternion.identity
-        );
-
-        LancaProjetil proj = magia.GetComponent<LancaProjetil>();
-
-        if (proj != null)
-        {
-            proj.Inicializar(alvo, danoBase);
-        }
+        Atirar(magiaPrefab, alvo, GetDanoAtaque());
     }
 
     private void OnDrawGizmosSelected()

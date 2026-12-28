@@ -54,13 +54,13 @@ public class HumanoFeiticeiraController : HumanoController
     public override void ExecutarAtaqueIA(UnidadeController alvo)
     {
         if (alvo == null) return;
+        LancarMagia(alvo.transform);
+    }
+
+    private void LancarMagia(Transform alvo)
+    {
         CarregarRecursos();
-        if (fireballPrefab == null) return;
-
-        GameObject fb = Instantiate(fireballPrefab, transform.position, Quaternion.identity);
-        FireballProjetil proj = fb.GetComponent<FireballProjetil>();
-        if (proj != null) proj.Inicializar(alvo.transform, GetDanoAtaque(), gameObject.name);
-
+        Atirar(fireballPrefab, alvo, GetDanoAtaque());
         if (somFireball != null)
             AudioSource.PlayClipAtPoint(somFireball, transform.position);
     }
@@ -70,17 +70,8 @@ public class HumanoFeiticeiraController : HumanoController
     private void AtacarLegado(Transform alvo)
     {
         if (Time.time < proximoAtaque || alvo == null) return;
-        CarregarRecursos();
-        if (fireballPrefab == null) return;
-
         proximoAtaque = Time.time + GetIntervaloAtaque();
-
-        GameObject fb = Instantiate(fireballPrefab, transform.position, Quaternion.identity);
-        FireballProjetil proj = fb.GetComponent<FireballProjetil>();
-        if (proj != null) proj.Inicializar(alvo, GetDanoAtaque(), gameObject.name);
-
-        if (somFireball != null)
-            AudioSource.PlayClipAtPoint(somFireball, transform.position);
+        LancarMagia(alvo);
     }
 
     private void CarregarRecursos()

@@ -14,11 +14,11 @@ GameObject:
   - component: {fileID: 6237535114773482883}
   - component: {fileID: 1572983423761139912}
   - component: {fileID: 2284745321517769358}
-  - component: {fileID: 5257818179321644868}
   - component: {fileID: 4735281215588635717}
   - component: {fileID: 3947261038471920476}
   - component: {fileID: 6158293746182039471}
-  - component: {fileID: 9283746201938471024}
+  - component: {fileID: 637257465686911273}
+  - component: {fileID: 6192714115872412116}
   m_Layer: 7
   m_Name: ElfoAssassinoFemininaAliado
   m_TagString: Player
@@ -36,7 +36,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 9, y: 32, z: 0}
-  m_LocalScale: {x: 0.41164207, y: 0.4366715, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 215113525542448992}
@@ -93,7 +93,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8970186627208470298, guid: 3dd57aeac8fc7aa4e8511eb2b0d19e00, type: 3}
+  m_Sprite: {fileID: 1145286020, guid: 52c00749fab530440835320d21725147, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -117,7 +117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovimentoUnidade
   velocidade: 21
   distanciaParada: 0.4
-  raioUnidade: 1.6
+  raioUnidade: 0.55
   forcaSeparacao: 2
   layerUnidades:
     serializedVersion: 2
@@ -183,9 +183,9 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 5.67, y: 7.42}
-  m_Direction: 0
+  m_Offset: {x: 0, y: 0.25}
+  m_Size: {x: 1.0175, y: 0.59400004}
+  m_Direction: 1
 --- !u!114 &2284745321517769358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,32 +209,7 @@ MonoBehaviour:
   multiplicadorDanoAssassino: 1
   alcanceAtaque: 25
   danoFlecha: 2
-  prefabFlecha: {fileID: 0}
-  pontoDisparo: {fileID: 215113525542448992}
---- !u!114 &5257818179321644868
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 920676454821785081}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f3a9c2e1b8046d5a1e2f3c4b5d60789, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimacaoSpritePorVelocidade2D
-  spriteRenderer: {fileID: 0}
-  rigidbody2DRef: {fileID: 0}
-  spriteParado: {fileID: 0}
-  spritesAndar: []
-  spritesAndarOeste: []
-  spritesAndarNorte: []
-  spritesAndarSul: []
-  usarDirecoesNorteSul: 1
-  multiplicadorDominanciaVertical: 1
-  velocidadeMinima: 0.15
-  limiteDirecaoX: 0.05
-  tempoPorFrame: 0.12
+  prefabFlecha: {fileID: 8837702568623846129, guid: 21e27ae125a0bd2468f021921102d8d0, type: 3}
 --- !u!114 &4735281215588635717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,7 +236,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3cb29cd19e02c745b0529baf6bcb199, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SistemaIAUnidade
   alcanceDeteccao: 12
   intervaloScan: 0.15
@@ -287,6 +262,7 @@ MonoBehaviour:
   prioridade: 0
 --- !u!120 &6158293746182039471
 LineRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -332,6 +308,7 @@ LineRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
+  m_MaskInteraction: 0
   m_Positions: []
   m_Parameters:
     serializedVersion: 3
@@ -362,21 +339,13 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0Time: 0
       key0: {r: 0.2, g: 0.8, b: 1, a: 0.55}
-      key1Time: 1
       key1: {r: 0.2, g: 0.8, b: 1, a: 0.55}
-      key2Time: 0
       key2: {r: 0, g: 0, b: 0, a: 0}
-      key3Time: 0
       key3: {r: 0, g: 0, b: 0, a: 0}
-      key4Time: 0
       key4: {r: 0, g: 0, b: 0, a: 0}
-      key5Time: 0
       key5: {r: 0, g: 0, b: 0, a: 0}
-      key6Time: 0
       key6: {r: 0, g: 0, b: 0, a: 0}
-      key7Time: 0
       key7: {r: 0, g: 0, b: 0, a: 0}
       ctime0: 0
       ctime1: 65535
@@ -395,6 +364,7 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
+      m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
@@ -404,14 +374,10 @@ LineRenderer:
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0
-    useWorldSpace: 1
-    loop: 1
-  m_NumChunks: 0
-  m_NumMappedVertexCount: 0
-  m_BakedMesh: {fileID: 0}
   m_UseWorldSpace: 1
   m_Loop: 1
---- !u!114 &9283746201938471024
+  m_ApplyActiveColorSpace: 0
+--- !u!114 &637257465686911273
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -420,13 +386,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 920676454821785081}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03ad8c6d049c99a46bdb67948f6f7476, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::VisualizadorAlcanceUnidade
-  segmentos: 48
-  larguraLinha: 0.06
-  corAlcance: {r: 0.2, g: 0.8, b: 1, a: 0.55}
-  alcanceFixo: 0
+  m_Script: {fileID: 11500000, guid: 9c490486a4c86544c9d6d12ff938a097, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::AnimadorCriatura
+  dados: {fileID: 11400000, guid: a1bc548562a136c40ace5125e1ae9aee, type: 2}
+  velocidadeMinima: 0.2
+--- !u!114 &6192714115872412116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920676454821785081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31dd66ca4107e3e448c15bd61af97939, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TD.GameCode::OrdemPorProfundidade
 --- !u!1 &5965443174348443189
 GameObject:
   m_ObjectHideFlags: 0

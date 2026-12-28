@@ -11,7 +11,6 @@ public class HumanoArqueiroController : HumanoController
     [SerializeField] private float alcanceAtaque = 25f;
     [SerializeField] private int danoFlecha = 2;
     [SerializeField] private GameObject prefabFlecha;
-    [SerializeField] private Transform pontoDisparo;
 
     private float proximoAtaque;
     private SistemaIAUnidade _ia;
@@ -59,12 +58,7 @@ public class HumanoArqueiroController : HumanoController
     {
         if (alvo == null) return;
         CarregarPrefabFlechaSeNecessario();
-        if (prefabFlecha == null) return;
-
-        Vector3 origem = pontoDisparo != null ? pontoDisparo.position : transform.position;
-        GameObject flecha = Instantiate(prefabFlecha, origem, Quaternion.identity);
-        LancaProjetil p = flecha.GetComponent<LancaProjetil>();
-        if (p != null) p.Inicializar(alvo.transform, danoFlecha, gameObject.name);
+        Atirar(prefabFlecha, alvo.transform, danoFlecha);
     }
 
     // ── Usado pelo Update() legado (com cooldown próprio) ──────────────────
@@ -73,14 +67,8 @@ public class HumanoArqueiroController : HumanoController
     {
         if (Time.time < proximoAtaque || alvo == null) return;
         CarregarPrefabFlechaSeNecessario();
-        if (prefabFlecha == null) return;
-
         proximoAtaque = Time.time + GetIntervaloAtaque();
-
-        Vector3 origem = pontoDisparo != null ? pontoDisparo.position : transform.position;
-        GameObject flecha = Instantiate(prefabFlecha, origem, Quaternion.identity);
-        LancaProjetil p = flecha.GetComponent<LancaProjetil>();
-        if (p != null) p.Inicializar(alvo, danoFlecha, gameObject.name);
+        Atirar(prefabFlecha, alvo, danoFlecha);
     }
 
     private void CarregarPrefabFlechaSeNecessario()

@@ -7,7 +7,6 @@ public class ElfoAssassino : ElfoController
     [SerializeField] private float alcanceAtaque = 25f;
     [SerializeField] private int danoFlecha = 2;
     [SerializeField] private GameObject prefabFlecha;
-    [SerializeField] private Transform pontoDisparo;
 
     private float proximoAtaque;
     private SistemaIAUnidade _ia;
@@ -53,12 +52,7 @@ public class ElfoAssassino : ElfoController
     {
         if (alvo == null) return;
         CarregarPrefabFlechaSeNecessario();
-        if (prefabFlecha == null) return;
-
-        Vector3 origem = pontoDisparo != null ? pontoDisparo.position : transform.position;
-        GameObject flecha = Instantiate(prefabFlecha, origem, Quaternion.identity);
-        LancaProjetil p = flecha.GetComponent<LancaProjetil>();
-        if (p != null) p.Inicializar(alvo.transform, danoFlecha, gameObject.name);
+        Atirar(prefabFlecha, alvo.transform, danoFlecha);
     }
 
     // ── Legado ──────────────────────────────────────────────────────────
@@ -67,14 +61,8 @@ public class ElfoAssassino : ElfoController
     {
         if (Time.time < proximoAtaque || alvo == null) return;
         CarregarPrefabFlechaSeNecessario();
-        if (prefabFlecha == null) return;
-
         proximoAtaque = Time.time + GetIntervaloAtaque();
-
-        Vector3 origem = pontoDisparo != null ? pontoDisparo.position : transform.position;
-        GameObject flecha = Instantiate(prefabFlecha, origem, Quaternion.identity);
-        LancaProjetil p = flecha.GetComponent<LancaProjetil>();
-        if (p != null) p.Inicializar(alvo, danoFlecha, gameObject.name);
+        Atirar(prefabFlecha, alvo, danoFlecha);
     }
 
     private void CarregarPrefabFlechaSeNecessario()

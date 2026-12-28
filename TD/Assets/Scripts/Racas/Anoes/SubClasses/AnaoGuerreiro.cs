@@ -36,19 +36,7 @@ public class AnaoGuerreiro : AnoesController
     {
         if (Time.time < _proximoAtaque) return;
         _proximoAtaque = Time.time + GetIntervaloAtaque();
-        alvo.ReceberDano(GetDanoAtaque());
-    }
-
-    public override void ExecutarAtaqueIA(UnidadeController alvo)
-    {
-        if (alvo == null || !alvo.EstaVivo) return;
-        int dano = GetDanoAtaque();
-        ServicoAplicacaoDano.Aplicar(
-            alvo,
-            alvo.transform.position,
-            dano,
-            PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
-            dispararProcsRunaBestiario: faccao == Faccao.Inimigo);
+        ExecutarAtaqueIA(alvo);
     }
 
     public override int GetDanoFinal()
