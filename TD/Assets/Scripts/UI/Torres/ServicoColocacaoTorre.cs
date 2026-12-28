@@ -14,6 +14,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
 
     [Header("Visual")]
     [SerializeField] private Color corFantasma = new Color(1f, 1f, 1f, 0.45f);
+    [SerializeField] private Color corProibida = new Color(1f, 0.25f, 0.2f, 0.55f);
 
     [Header("Opcional")]
     [SerializeField] private LayerMask camadaBloqueiaColocacao;
@@ -139,6 +140,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
         if (_raizPreview == null)
             return;
         _raizPreview.position = posicaoMundo;
+        _spriteFantasma.color = PosicaoValida(posicaoMundo) ? corFantasma : corProibida;
     }
 
     private void TentarConfirmarColocacao(Vector3 posicaoMundo)
@@ -159,7 +161,8 @@ public class ServicoColocacaoTorre : MonoBehaviour
         CancelarColocacao();
     }
 
-    private bool PosicaoValida(Vector3 posicaoMundo)
+    /// <summary>Falso na estrada, no rio e no castelo.</summary>
+    public bool PosicaoValida(Vector3 posicaoMundo)
     {
         if (camadaBloqueiaColocacao.value == 0)
             return true;

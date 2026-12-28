@@ -15,13 +15,13 @@ public static class ImportadorFolhaBlender
     public const string Pasta = "Assets/Sprites/Isometrico";
 
     [Serializable] public class Recorte { public string nome; public int x, y, w, h; public float pivoX, pivoY; }
-    [Serializable] public class Posicao { public string nome; public float x, y; }
+    [Serializable] public class Posicao { public string nome; public float x, y, pe; }
     [Serializable]
     public class Folha
     {
         public int pixelsPorUnidade;
         public Recorte[] sprites;
-        public Posicao[] posicoes;
+        public Posicao[] posicoes, rota, rio, fogos;
         public int quadrosPorDirecao, quadroDoGolpe;
         public float velocidadeDoPasso;
         public DadosAnimacaoCriatura.Acao[] acoes;

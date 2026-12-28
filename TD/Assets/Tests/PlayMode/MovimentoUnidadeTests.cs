@@ -104,6 +104,30 @@ public class MovimentoUnidadeTests
             "Unidade deve estar se movendo em direção ao segundo waypoint");
     }
 
+    [UnityTest]
+    public IEnumerator Should_AdvanceWaypoint_WhenPushedPastIt()
+    {
+        var (mov, _) = CriarUnidade(new Vector3(5.5f, 1f)); // passou do ponto pelo lado, empurrada pelas outras
+        mov.DefinirRota(CriarRota(Vector3.zero, new Vector3(5f, 0), new Vector3(10f, 0)));
+        typeof(MovimentoUnidade).GetField("pontoAtual", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(mov, 1);
+
+        yield return new WaitForFixedUpdate();
+
+        Assert.AreEqual(2, mov.IndiceWaypointAtual, "segue em frente em vez de voltar");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ReturnToRoad_WhenFarFromWaypoint()
+    {
+        var (mov, _) = CriarUnidade(new Vector3(5.5f, 6f)); // saiu para lutar no mato
+        mov.DefinirRota(CriarRota(Vector3.zero, new Vector3(5f, 0), new Vector3(10f, 0)));
+        typeof(MovimentoUnidade).GetField("pontoAtual", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(mov, 1);
+
+        yield return new WaitForFixedUpdate();
+
+        Assert.AreEqual(1, mov.IndiceWaypointAtual, "volta para a estrada antes de seguir");
+    }
+
     // ── PARADA AO ESGOTAR ROTA (COMPORTAMENTO CORRETO NO TD) ─────────────────
 
     [UnityTest]

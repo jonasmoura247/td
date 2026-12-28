@@ -12,6 +12,8 @@ public class MovimentoUnidade : MonoBehaviour
     public float forcaSeparacao = 25f;
     public LayerMask layerUnidades;
 
+    private const float MeiaEstrada = 1.7f;
+
     private Transform[] pontos;
     private int pontoAtual = 0;
 
@@ -71,7 +73,7 @@ public class MovimentoUnidade : MonoBehaviour
 
         float distancia = Vector2.Distance(posicaoAtual, destino);
 
-        if (distancia <= distanciaParada)
+        if (distancia <= distanciaParada || PassouDoPonto(posicaoAtual, destino, distancia))
         {
             pontoAtual++;
             return;
@@ -85,6 +87,11 @@ public class MovimentoUnidade : MonoBehaviour
 
         rb.linearVelocity = velocidadeFinal;
     }
+
+    // Empurrada pelas outras, a unidade pode passar ao lado do ponto; voltar faria a fila travar na curva.
+    private bool PassouDoPonto(Vector2 posicao, Vector2 destino, float distancia)
+        => pontoAtual > 0 && distancia <= MeiaEstrada
+           && Vector2.Dot(destino - posicao, destino - (Vector2)pontos[pontoAtual - 1].position) <= 0f;
 
     private Vector2 CalcularSeparacao()
     {

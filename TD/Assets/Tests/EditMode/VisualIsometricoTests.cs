@@ -160,7 +160,7 @@ public class VisualIsometricoTests
         var so = new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Castelo/CasteloGoblin/Castelo.prefab").GetComponent<VisualCastelo>());
         TodosDiferentes(so.FindProperty("castelos"), 12);
         TodosDiferentes(so.FindProperty("sombras"), 12);
-        TodosDiferentes(so.FindProperty("fogo"), 6);
+        TodosDiferentes(so.FindProperty("fogo"), 8);
         foreach (string t in new[] { "Lanceira", "Fogo", "Veneno" })
             TodosDiferentes(new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Torres/TorreGoblin{t}.prefab")
                 .GetComponent<VisualTorre>()).FindProperty("porRaca"), 4);

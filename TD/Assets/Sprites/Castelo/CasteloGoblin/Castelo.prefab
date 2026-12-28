@@ -175,11 +175,11 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: 9.6, y: 0}
-  - {x: 0, y: 4.8}
-  - {x: -9.6, y: 0}
-  - {x: 0, y: -4.8}
-  - {x: 9.6, y: 0}
+  - {x: 9.1, y: 0}
+  - {x: 0, y: 4.55}
+  - {x: -9.1, y: 0}
+  - {x: 0, y: -4.55}
+  - {x: 9.1, y: 0}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
@@ -223,9 +223,80 @@ MonoBehaviour:
   - {fileID: -1944532499, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
   - {fileID: 1016838300, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
   fogo:
-  - {fileID: 2076038872, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
-  - {fileID: 1825819686, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
-  - {fileID: -680835329, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
-  - {fileID: 1385586898, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
-  - {fileID: -860078402, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
-  - {fileID: -1353109304, guid: 36023a4a032ec0c42af234194517eee7, type: 3}
+  - {fileID: 1641265140, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 442309564, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -1775160599, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -1681653069, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 2050755929, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -791046969, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: -1008113789, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  - {fileID: 909077724, guid: 7ee53200670c708479505a9002b2ca6a, type: 3}
+  chamas:
+  - indice: 0
+    posicao: {x: -5.785, y: 0.5419}
+  - indice: 0
+    posicao: {x: -3.9218, y: -0.3897}
+  - indice: 1
+    posicao: {x: -5.785, y: 0.5419}
+  - indice: 1
+    posicao: {x: -3.9218, y: -0.3897}
+  - indice: 1
+    posicao: {x: -0.601, y: 4.8127}
+  - indice: 1
+    posicao: {x: 0.4508, y: 0.266}
+  - indice: 2
+    posicao: {x: -1.0518, y: 1.0139}
+  - indice: 2
+    posicao: {x: 0.601, y: -1.6343}
+  - indice: 2
+    posicao: {x: -5.5596, y: 0.2685}
+  - indice: 3
+    posicao: {x: -6.1005, y: 0.6583}
+  - indice: 3
+    posicao: {x: -3.6964, y: -0.5438}
+  - indice: 4
+    posicao: {x: -6.1005, y: 0.6583}
+  - indice: 4
+    posicao: {x: -3.6964, y: -0.5438}
+  - indice: 4
+    posicao: {x: -0.601, y: 4.8127}
+  - indice: 4
+    posicao: {x: 0.4508, y: 0.266}
+  - indice: 5
+    posicao: {x: -1.0518, y: 1.0139}
+  - indice: 5
+    posicao: {x: 0.601, y: -1.6343}
+  - indice: 5
+    posicao: {x: -5.5596, y: 0.2685}
+  - indice: 7
+    posicao: {x: -0.601, y: 4.8127}
+  - indice: 7
+    posicao: {x: 0.4508, y: 0.266}
+  - indice: 8
+    posicao: {x: -1.0518, y: 1.0139}
+  - indice: 8
+    posicao: {x: 0.601, y: -1.6343}
+  - indice: 8
+    posicao: {x: -5.5596, y: 0.2685}
+  - indice: 9
+    posicao: {x: -6.6114, y: 2.3185}
+  - indice: 9
+    posicao: {x: -2.9451, y: 0.4853}
+  - indice: 9
+    posicao: {x: 4.1321, y: 9.0244}
+  - indice: 10
+    posicao: {x: -6.6114, y: 2.3185}
+  - indice: 10
+    posicao: {x: -2.9451, y: 0.4853}
+  - indice: 10
+    posicao: {x: 4.1321, y: 9.0244}
+  - indice: 10
+    posicao: {x: -0.601, y: 4.8127}
+  - indice: 10
+    posicao: {x: 0.4508, y: 0.266}
+  - indice: 11
+    posicao: {x: -1.0518, y: 1.0139}
+  - indice: 11
+    posicao: {x: 0.601, y: -1.6343}
+  - indice: 11
+    posicao: {x: -5.5596, y: 0.2685}

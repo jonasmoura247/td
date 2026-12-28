@@ -159,13 +159,16 @@ public class WaveManager : MonoBehaviour
         configWaveAtual = ObterConfigWave(numeroWave + 1);
 
         _proximoLadoSpawn = configWaveAtual.modoWave == ModoWave.Aleatoria
-            ? (LadoSpawn)Random.Range(0, 4)
+            ? SortearLado(rotasPai != null ? rotasPai.childCount : 1)
             : configWaveAtual.ladoSpawn;
 
         OnProximaWaveDefinida?.Invoke(_proximoLadoSpawn);
 
         AtualizarHudOndas();
     }
+
+    /// <summary>Sorteia só entre as entradas que o mapa tem.</summary>
+    public static LadoSpawn SortearLado(int rotas) => (LadoSpawn)Random.Range(0, Mathf.Clamp(rotas, 1, 4));
 
     private WaveConfig ObterConfigWave(int waveNumero)
     {
@@ -197,7 +200,6 @@ public class WaveManager : MonoBehaviour
         return new WaveConfig
         {
             modoWave = ModoWave.Aleatoria,
-            ladoSpawn = (LadoSpawn)Random.Range(0, 4),
             quantidadeBoss = bosses,
             bossPrefab = raca.bossPrefab,
             quantidadeComuns = comuns,

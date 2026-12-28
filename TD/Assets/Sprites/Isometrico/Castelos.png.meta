@@ -1046,12 +1046,12 @@ TextureImporter:
       name: castelo_goblin_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1011
-        width: 719
-        height: 594
+        x: 2401
+        y: 657
+        width: 600
+        height: 637
       alignment: 9
-      pivot: {x: 0.49652296, y: 0.2946128}
+      pivot: {x: 0.49789998, y: 0.21871273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1068,12 +1068,12 @@ TextureImporter:
       name: castelo_goblin_1
       rect:
         serializedVersion: 2
-        x: 3297
-        y: 1640
-        width: 731
-        height: 617
+        x: 0
+        y: 620
+        width: 600
+        height: 674
       alignment: 9
-      pivot: {x: 0.50615597, y: 0.32090762}
+      pivot: {x: 0.49789998, y: 0.26160237}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1090,12 +1090,12 @@ TextureImporter:
       name: castelo_goblin_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1
-        width: 711
-        height: 449
+        x: 2357
+        y: 225
+        width: 586
+        height: 393
       alignment: 9
-      pivot: {x: 0.50914204, y: 0.47438753}
+      pivot: {x: 0.52686006, y: 0.41048348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1112,12 +1112,12 @@ TextureImporter:
       name: castelo_humano_0
       rect:
         serializedVersion: 2
-        x: 3140
-        y: 2296
-        width: 718
-        height: 651
+        x: 3003
+        y: 660
+        width: 590
+        height: 634
       alignment: 9
-      pivot: {x: 0.5, y: 0.2749616}
+      pivot: {x: 0.5131186, y: 0.21817036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1134,12 +1134,12 @@ TextureImporter:
       name: castelo_humano_1
       rect:
         serializedVersion: 2
-        x: 871
-        y: 2263
-        width: 718
-        height: 684
+        x: 602
+        y: 621
+        width: 590
+        height: 673
       alignment: 9
-      pivot: {x: 0.5, y: 0.30994153}
+      pivot: {x: 0.5131186, y: 0.26347697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1156,12 +1156,12 @@ TextureImporter:
       name: castelo_humano_2
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 542
-        width: 767
-        height: 467
+        x: 1758
+        y: 221
+        width: 597
+        height: 397
       alignment: 9
-      pivot: {x: 0.494133, y: 0.43254817}
+      pivot: {x: 0.5506533, y: 0.421461}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1178,12 +1178,12 @@ TextureImporter:
       name: castelo_elfo_0
       rect:
         serializedVersion: 2
-        x: 871
-        y: 1619
-        width: 676
-        height: 638
+        x: 0
+        y: 0
+        width: 555
+        height: 618
       alignment: 9
-      pivot: {x: 0.5, y: 0.26645768}
+      pivot: {x: 0.50043243, y: 0.22381878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1200,12 +1200,12 @@ TextureImporter:
       name: castelo_elfo_1
       rect:
         serializedVersion: 2
-        x: 1591
-        y: 2285
-        width: 676
-        height: 662
+        x: 1816
+        y: 647
+        width: 583
+        height: 647
       alignment: 9
-      pivot: {x: 0.5, y: 0.29305136}
+      pivot: {x: 0.5244254, y: 0.25860897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1222,12 +1222,12 @@ TextureImporter:
       name: castelo_elfo_2
       rect:
         serializedVersion: 2
-        x: 2198
-        y: 7
-        width: 725
-        height: 443
+        x: 2945
+        y: 230
+        width: 588
+        height: 388
       alignment: 9
-      pivot: {x: 0.52965516, y: 0.4650113}
+      pivot: {x: 0.5590816, y: 0.42092785}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1244,12 +1244,12 @@ TextureImporter:
       name: castelo_anao_0
       rect:
         serializedVersion: 2
-        x: 3204
-        y: 1047
-        width: 738
-        height: 558
+        x: 557
+        y: 16
+        width: 587
+        height: 602
       alignment: 9
-      pivot: {x: 0.5, y: 0.3315412}
+      pivot: {x: 0.5004088, y: 0.2380731}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1266,12 +1266,12 @@ TextureImporter:
       name: castelo_anao_1
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 1024
-        width: 738
-        height: 581
+        x: 1194
+        y: 646
+        width: 620
+        height: 648
       alignment: 9
-      pivot: {x: 0.5, y: 0.35800344}
+      pivot: {x: 0.527, y: 0.2921605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1288,12 +1288,12 @@ TextureImporter:
       name: castelo_anao_2
       rect:
         serializedVersion: 2
-        x: 3196
-        y: 548
-        width: 738
-        height: 461
+        x: 1146
+        y: 200
+        width: 610
+        height: 418
       alignment: 9
-      pivot: {x: 0.5, y: 0.46203905}
+      pivot: {x: 0.53727865, y: 0.41942585}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1310,12 +1310,12 @@ TextureImporter:
       name: sombra_goblin_0
       rect:
         serializedVersion: 2
-        x: 722
-        y: 1022
-        width: 862
-        height: 583
+        x: 0
+        y: 2058
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.41183296, y: 0.27958834}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1332,12 +1332,12 @@ TextureImporter:
       name: sombra_goblin_1
       rect:
         serializedVersion: 2
-        x: 2420
-        y: 1639
-        width: 875
-        height: 618
+        x: 632
+        y: 2058
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.42171428, y: 0.32038835}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1354,12 +1354,12 @@ TextureImporter:
       name: sombra_goblin_2
       rect:
         serializedVersion: 2
-        x: 714
-        y: 1
-        width: 726
-        height: 449
+        x: 1264
+        y: 2058
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.49449036, y: 0.47216037}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1376,12 +1376,12 @@ TextureImporter:
       name: sombra_humano_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1607
-        width: 868
-        height: 650
+        x: 1896
+        y: 2058
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.41129032, y: 0.2723077}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1398,12 +1398,12 @@ TextureImporter:
       name: sombra_humano_1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2259
-        width: 868
-        height: 688
+        x: 2528
+        y: 2058
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.41129032, y: 0.3125}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1420,12 +1420,12 @@ TextureImporter:
       name: sombra_humano_2
       rect:
         serializedVersion: 2
-        x: 879
-        y: 539
-        width: 771
-        height: 470
+        x: 3160
+        y: 2058
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.48897535, y: 0.43404254}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1442,12 +1442,12 @@ TextureImporter:
       name: sombra_elfo_0
       rect:
         serializedVersion: 2
-        x: 1549
-        y: 1635
-        width: 869
-        height: 622
+        x: 0
+        y: 1296
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.38319907, y: 0.24598071}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1464,12 +1464,12 @@ TextureImporter:
       name: sombra_elfo_1
       rect:
         serializedVersion: 2
-        x: 2269
-        y: 2285
-        width: 869
-        height: 662
+        x: 632
+        y: 1296
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.38319907, y: 0.29154077}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1486,12 +1486,12 @@ TextureImporter:
       name: sombra_elfo_2
       rect:
         serializedVersion: 2
-        x: 1442
-        y: 6
-        width: 754
-        height: 444
+        x: 1264
+        y: 1296
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.50530505, y: 0.46396396}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1508,12 +1508,12 @@ TextureImporter:
       name: sombra_anao_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 452
-        width: 876
-        height: 557
+        x: 1896
+        y: 1296
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.41894978, y: 0.32854578}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1530,12 +1530,12 @@ TextureImporter:
       name: sombra_anao_1
       rect:
         serializedVersion: 2
-        x: 1586
-        y: 1023
-        width: 876
-        height: 582
+        x: 2528
+        y: 1296
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.41894978, y: 0.35738832}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1552,12 +1552,12 @@ TextureImporter:
       name: sombra_anao_2
       rect:
         serializedVersion: 2
-        x: 2421
-        y: 547
-        width: 773
-        height: 462
+        x: 3160
+        y: 1296
+        width: 630
+        height: 760
       alignment: 9
-      pivot: {x: 0.47477362, y: 0.46103895}
+      pivot: {x: 0.5218095, y: 0.3096316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1566,6 +1566,182 @@ TextureImporter:
       bones: []
       spriteID: 57482e60034617144893d9879ad210af
       internalID: 1016838300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_0
+      rect:
+        serializedVersion: 2
+        x: 3535
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 942be69b0baaef74686252bef6aab5fa
+      internalID: 1641265140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_1
+      rect:
+        serializedVersion: 2
+        x: 3585
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a780f9d1076330448be352fd66c148e
+      internalID: 442309564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_2
+      rect:
+        serializedVersion: 2
+        x: 3635
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b11c2658df8c7d246880ca645e53342c
+      internalID: -1775160599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_3
+      rect:
+        serializedVersion: 2
+        x: 3685
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1bbedf80847d61438b5ff5c75abebe5
+      internalID: -1681653069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_4
+      rect:
+        serializedVersion: 2
+        x: 3735
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc40cb801772aea4da34166c8cfadef0
+      internalID: 2050755929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_5
+      rect:
+        serializedVersion: 2
+        x: 3785
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b059a725fbce9854aae12b63557df789
+      internalID: -791046969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_6
+      rect:
+        serializedVersion: 2
+        x: 3835
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c51955234eca44649909bf77e7a7e7ec
+      internalID: -1008113789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_7
+      rect:
+        serializedVersion: 2
+        x: 3885
+        y: 558
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5ba69047b289124694aa8cf7dc5a883
+      internalID: 909077724
       vertices: []
       indices: 
       edges: []
@@ -1596,6 +1772,14 @@ TextureImporter:
       castelo_humano_0: -2047758889
       castelo_humano_1: -1173042097
       castelo_humano_2: -1422537364
+      fogo_0: 1641265140
+      fogo_1: 442309564
+      fogo_2: -1775160599
+      fogo_3: -1681653069
+      fogo_4: 2050755929
+      fogo_5: -791046969
+      fogo_6: -1008113789
+      fogo_7: 909077724
       sombra_anao_0: 728986247
       sombra_anao_1: -1944532499
       sombra_anao_2: 1016838300

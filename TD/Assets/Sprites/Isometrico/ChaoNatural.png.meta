@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7d93dee6c1dd96849bf6ea8dd7b2b8f7
+guid: 71a33f14b66e8104892de8a1395b18e6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4366307731963413500
-    second: ChaoIsometrico_0
+      213: -6441961976857026773
+    second: ChaoNatural_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ChaoIsometrico_0
+      name: ChaoNatural_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 40c77406042c763c0800000000000000
-      internalID: -4366307731963413500
+      spriteID: b2f1dd886bd8996a0800000000000000
+      internalID: -6441961976857026773
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ChaoIsometrico_0: -4366307731963413500
+      ChaoNatural_0: -6441961976857026773
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

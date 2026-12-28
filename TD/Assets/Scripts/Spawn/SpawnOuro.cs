@@ -44,19 +44,26 @@ public class SpawnOuro : MonoBehaviour
         }
     }
 
+    /// <summary>Em volta da base, mas sempre dentro da area do mapa.</summary>
+    public static Vector2 Sortear(Vector2 centro, float minimo, float maximo, Rect area)
+    {
+        for (int i = 0; i < 50; i++)
+        {
+            float angulo = Random.Range(0f, 2f * Mathf.PI);
+            Vector2 p = centro + new Vector2(Mathf.Cos(angulo), Mathf.Sin(angulo)) * Random.Range(minimo, maximo);
+            if (area.Contains(p)) return p;
+        }
+        return new Vector2(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax));
+    }
+
     private void SpawnarMinerio()
     {
         Vector2 posicaoAleatoria;
 
         if (baseTransform != null)
         {
-            Vector2 centroBase = baseTransform.position;
-            Vector2 direcao = Random.insideUnitCircle;
-            if (direcao.sqrMagnitude < 0.01f)
-                direcao = Vector2.up;
-            direcao.Normalize();
-            float distancia = Random.Range(distanciaMinimaBase, distanciaMaximaBase);
-            posicaoAleatoria = centroBase + direcao * distancia;
+            posicaoAleatoria = Sortear(baseTransform.position, distanciaMinimaBase, distanciaMaximaBase,
+                Rect.MinMaxRect(areaMin.x, areaMin.y, areaMax.x, areaMax.y));
         }
         else
         {

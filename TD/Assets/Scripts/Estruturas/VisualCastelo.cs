@@ -14,6 +14,10 @@ public class VisualCastelo : MonoBehaviour
     [SerializeField] private Sprite[] castelos;
     [SerializeField] private Sprite[] sombras;
     [SerializeField] private Sprite[] fogo;
+    [SerializeField] private Chama[] chamas;
+
+    /// <summary>Tocha ou incêndio de um castelo; o índice é o mesmo da lista de castelos.</summary>
+    [System.Serializable] public struct Chama { public int indice; public Vector2 posicao; }
 
     private EstruturasController _estrutura;
     private SpriteRenderer _castelo, _sombra;
@@ -22,11 +26,12 @@ public class VisualCastelo : MonoBehaviour
     public TipoRaca Raca { get; private set; }
     public int Estado { get; private set; } = -1;
 
-    public void Configurar(Sprite[] novosCastelos, Sprite[] novasSombras, Sprite[] novoFogo)
+    public void Configurar(Sprite[] novosCastelos, Sprite[] novasSombras, Sprite[] novoFogo, Chama[] novasChamas = null)
     {
         castelos = novosCastelos;
         sombras = novasSombras;
         fogo = novoFogo;
+        chamas = novasChamas;
     }
 
     public static int EstadoPara(float fracaoDaVida) => fracaoDaVida <= 0f ? 2 : fracaoDaVida <= 0.5f ? 1 : 0;
@@ -80,36 +85,15 @@ public class VisualCastelo : MonoBehaviour
         }
     }
 
-    // Posições no chão isométrico + altura, iguais às do desenho no Blender.
     private void AcenderFogos()
     {
         if (_fogos != null) Destroy(_fogos.gameObject);
-        if (fogo == null || fogo.Length == 0) return;
+        if (fogo == null || fogo.Length == 0 || chamas == null) return;
 
         _fogos = new GameObject("Fogos").transform;
         _fogos.SetParent(transform, false);
-        if (Estado > 0)
-        {
-            Acender(1.3f, -0.2f, Estado == 1 ? 2.75f : 0.9f);
-            Acender(2.4f, -2.2f, 1.2f);
-        }
-        if (Estado == Estados - 1) return;
-
-        float altura = Raca == TipoRaca.Goblin ? 3.3f : Raca == TipoRaca.Humano ? 3.5f : Raca == TipoRaca.Anao ? 3.2f : 0f;
-        if (altura > 0f)
-        {
-            if (Estado == 0) Acender(3f, -3f, altura); // a torre da frente é a primeira a cair
-            Acender(3f, 3f, altura);
-            Acender(-3f, -3f, altura);
-            Acender(-3f, 3f, altura);
-        }
-        if (Raca == TipoRaca.Anao)
-        {
-            Acender(0f, 0f, 5.34f);
-            Acender(1.35f, 0.95f, 3.33f);
-        }
+        foreach (Chama c in chamas)
+            if (c.indice == (int)Raca * Estados + Estado)
+                FogoAnimado.Criar(_fogos, c.posicao, fogo, _castelo.sortingOrder + 1, c.posicao.x * 1.7f + 20f);
     }
-
-    private void Acender(float x, float y, float z) => FogoAnimado.Criar(
-        _fogos, new Vector3((x + y) * 1.5025f, (y - x) * 0.7513f + z * 1.8404f), fogo, _castelo.sortingOrder + 1, x * 1.7f + y + 9f);
 }
