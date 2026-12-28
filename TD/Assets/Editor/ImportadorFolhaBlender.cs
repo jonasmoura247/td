@@ -21,7 +21,7 @@ public static class ImportadorFolhaBlender
     {
         public int pixelsPorUnidade;
         public Recorte[] sprites;
-        public Posicao[] posicoes, rota, rio, fogos;
+        public Posicao[] posicoes, rota, rotaB, rio, lago, penhasco, fogos;
         public int quadrosPorDirecao, quadroDoGolpe;
         public float velocidadeDoPasso;
         public DadosAnimacaoCriatura.Acao[] acoes;
@@ -71,7 +71,8 @@ public static class ImportadorFolhaBlender
         importador.spritePixelsPerUnit = pixelsPorUnidade;
         importador.filterMode = FilterMode.Point;
         importador.textureCompression = TextureImporterCompression.Uncompressed;
-        importador.mipmapEnabled = false;
+        importador.mipmapEnabled = true; // câmera longe: a versão menor da arte, já com a média dos pixels, em vez de pular pixels
+        importador.mipMapBias = -0.25f;  // só troca perto da metade do tamanho; tela um pouco menor que 1080 continua nítida
         importador.maxTextureSize = 4096;
         var ajustes = new TextureImporterSettings();
         importador.ReadTextureSettings(ajustes);

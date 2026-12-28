@@ -30,7 +30,8 @@ public class EfeitoOlhoQueNadaVe : MonoBehaviour, IReliquiaEfeito
         {
             alterouOrtho  = true;
             orthoOriginal = cam.orthographicSize;
-            cam.orthographicSize = orthoOriginal * multiplicadorOrtho;
+            if (cam.TryGetComponent(out CameraResponsiva olho)) olho.Aproximacao = multiplicadorOrtho;
+            else cam.orthographicSize = orthoOriginal * multiplicadorOrtho;
         }
 
         castelo = EncontrarCastelo();
@@ -74,7 +75,10 @@ public class EfeitoOlhoQueNadaVe : MonoBehaviour, IReliquiaEfeito
     public void Encerrar()
     {
         if (cam != null && alterouOrtho)
-            cam.orthographicSize = orthoOriginal;
+        {
+            if (cam.TryGetComponent(out CameraResponsiva olho)) olho.Aproximacao = 1f;
+            else cam.orthographicSize = orthoOriginal;
+        }
 
         cam          = null;
         alterouOrtho = false;
@@ -95,6 +99,10 @@ public class EfeitoOlhoQueNadaVe : MonoBehaviour, IReliquiaEfeito
         matEscuro.SetFloat(IdCenterY, vp.y);
         matNevoa.SetFloat(IdCenterX,  vp.x);
         matNevoa.SetFloat(IdCenterY,  vp.y);
+        // A clareira cobre o mesmo pedaço do mapa com a câmera perto ou longe.
+        float raio = raioReveal * orthoOriginal * multiplicadorOrtho / cam.orthographicSize;
+        matEscuro.SetFloat("_Radius", raio);
+        matNevoa.SetFloat("_Radius", raio);
     }
 
     private Material CriarMaterial(Shader fog, Color cor)

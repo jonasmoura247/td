@@ -34,6 +34,13 @@ public class VisualCastelo : MonoBehaviour
         chamas = novasChamas;
     }
 
+    /// <summary>Troca os desenhos pelos do mapa da fase; o fogo é o mesmo em todos.</summary>
+    public void Vestir(Sprite[] novosCastelos, Sprite[] novasSombras, Chama[] novasChamas)
+    {
+        Configurar(novosCastelos, novasSombras, fogo, novasChamas);
+        if (_castelo != null) Mostrar(Raca, Mathf.Max(0, Estado));
+    }
+
     public static int EstadoPara(float fracaoDaVida) => fracaoDaVida <= 0f ? 2 : fracaoDaVida <= 0.5f ? 1 : 0;
 
     private void Awake()
@@ -44,7 +51,6 @@ public class VisualCastelo : MonoBehaviour
         _sombra.transform.SetParent(transform, false);
         _sombra.sharedMaterial = _castelo.sharedMaterial;
         _sombra.sortingOrder = OrdemDaSombra;
-        _castelo.sortingOrder = OrdemPorProfundidade.Calcular(transform.position.y);
         Mostrar(PerfilJogadorAtivo.Raca, 0);
     }
 
@@ -66,6 +72,7 @@ public class VisualCastelo : MonoBehaviour
         Estado = estado;
         int i = (int)raca * Estados + estado;
         _castelo.sprite = castelos[i];
+        _castelo.sortingOrder = OrdemPorProfundidade.Calcular(transform.position.y);
         _sombra.sprite = sombras[i];
         AcenderFogos();
     }

@@ -21,7 +21,7 @@ public class CenarioAnimado : MonoBehaviour
 
     private void Start()
     {
-        FogoAnimado.Criar(transform, posicaoDaAgua, agua, OrdemDaAgua, 0f);
+        if (agua != null && agua.Length > 0) FogoAnimado.Criar(transform, posicaoDaAgua, agua, OrdemDaAgua, 0f);
         foreach (Vector3 t in tochas)
             FogoAnimado.Criar(transform, (Vector2)t, fogo, OrdemPorProfundidade.Calcular(t.z) + FrenteDoPilar, t.x * 1.7f + 60f);
     }

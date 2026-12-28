@@ -47,6 +47,7 @@ public partial class HudPartida : TelaPixel
         MontarReliquias();
         MontarMenuTorre();
         MontarPausa();
+        MontarAvisos();
 
         RunExpPartida.OnExpTemporariaAlterada += MostrarNivel;
         WaveManager.OnProximaWaveDefinida += AoDefinirOnda;
@@ -253,6 +254,7 @@ public partial class HudPartida : TelaPixel
         int vida = _castelo != null ? Mathf.Max(0, _castelo.GetVidaAtual()) : 0;
         if (vida != _vidaMostrada)
         {
+            if (vida < _vidaMostrada) _apanhou = Time.time;
             _vidaMostrada = vida;
             int maxima = _castelo != null ? Mathf.Max(1, _castelo.vidaMaxima) : 1;
             _vida.text = _castelo != null ? vida + "/" + maxima : "0";

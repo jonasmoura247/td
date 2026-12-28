@@ -11,7 +11,7 @@ TROCA={}                                                  # troca de material en
 def add(mat,V,F,tom,oid=None,N=None,suave=False):
     mat=TROCA.get(mat,mat)
     V=np.asarray(V,np.float32).reshape(-1,3); n=len(V); d=L.setdefault((mat,N is not None,suave),dict(V=[],F=[],t=[],o=[],N=[],n=0))
-    d["V"].append(V); d["F"].append([np.asarray(f,np.int64)+d["n"] for f in F]); d["t"].append(np.broadcast_to(np.asarray(tom,np.float32),(n,))); d["o"].append(np.broadcast_to(np.asarray(oid if oid is not None else novo(),np.float32),(n,))); d["n"]+=n
+    d["V"].append(V); d["F"].append([np.asarray(f,np.int32)+d["n"] for f in F]); d["t"].append(np.broadcast_to(np.asarray(tom,np.float32),(n,))); d["o"].append(np.broadcast_to(np.asarray(oid if oid is not None else novo(),np.float32),(n,))); d["n"]+=n
     if N is not None: d["N"].append(np.asarray(N,np.float32))
 # ---------------- modelos
 def _caixa():
@@ -77,8 +77,22 @@ def copa(c,r,mat,n=90,comp=.26,tom=.5,centro=None,oid=None):
     V,F=bola(14,9); add(mat,V*r*.80+c,[F],.20+tom-.5+.16*V[:,2],o,V,True)
     Dr=D*[1,1,.55]+[0,0,-.38]+rng.normal(0,.20,(n,3)); folhas(mat,c+D*r*.78,Dr,comp*rng.uniform(.8,1.2,n),comp*.36,tom+.20*z+rng.uniform(-.08,.08,n),o,D*.8+[0,0,.2])
 # ---------------- saida
-def monta():
+def recorta(d,area,folga=420):
+    """so as pecas que caem no pedaco da tela (com folga para a sombra); o chao, que e uma peca so, e cortado por face"""
+    r=dict(V=[],F=[],t=[],o=[],N=[],n=0); n0=0; x0,y0,x1,y1=area; x0-=folga; y0-=folga; x1+=folga; y1+=folga
+    for i,V in enumerate(d["V"]):
+        n=len(V); X,Y=tela(V[:,0],V[:,1],V[:,2]); fs=[f-n0 for f in d["F"][i] if len(f)]; n0+=n
+        if X.max()<x0 or X.min()>x1 or Y.max()<y0 or Y.min()>y1: continue
+        q=slice(None)
+        if n>50000: den=(X>x0)&(X<x1)&(Y>y0)&(Y<y1); fs=[f[den[f].any(1)] for f in fs]; q=np.zeros(n,bool); [q.__setitem__(f.ravel(),True) for f in fs]; nv=np.cumsum(q)-1; fs=[nv[f] for f in fs]
+        if not sum(map(len,fs)): continue
+        r["F"].append([f+r["n"] for f in fs]); r["V"].append(V[q]); r["n"]+=len(r["V"][-1]); [r[k].append(d[k][i][q]) for k in "to"]
+        if d["N"]: r["N"].append(d["N"][i][q])
+    return r
+def monta(area=None):
     for (mat,cn,sv),d in L.items():
+        if area: d=recorta(d,area)
+        if not d["n"]: continue
         V=np.concatenate(d["V"]); fs=[f for F in d["F"] for f in F if len(f)]; me=bpy.data.meshes.new(mat); lt=np.concatenate([np.full(len(f),f.shape[1]) for f in fs]); ls=np.concatenate([[0],np.cumsum(lt)[:-1]]); li=np.concatenate([f.ravel() for f in fs])
         me.vertices.add(len(V)); me.vertices.foreach_set("co",V.ravel()); me.loops.add(len(li)); me.loops.foreach_set("vertex_index",li.astype(np.int32)); me.polygons.add(len(lt)); me.polygons.foreach_set("loop_start",ls.astype(np.int32)); me.polygons.foreach_set("loop_total",lt.astype(np.int32)); me.update(calc_edges=True)
         me.polygons.foreach_set("use_smooth",[sv]*len(lt))
@@ -105,7 +119,8 @@ def foto(saida,K_=3,area=None):
     dr=Vector((math.sqrt(.375),-math.sqrt(.375),.5)); cam=bpy.data.cameras.new("c"); cam.type="ORTHO"; cam.ortho_scale=W/PPU; cam.clip_end=200; co=bpy.data.objects.new("c",cam); s.collection.objects.link(co); s.camera=co; co.rotation_euler=dr.to_track_quat("Z","Y").to_euler(); co.location=dr*70
     sol=bpy.data.lights.new("sol","SUN"); sol.energy=2.35; sol.angle=.02; so=bpy.data.objects.new("sol",sol); s.collection.objects.link(so); so.rotation_euler=Vector((-.30,-.72,.95)).to_track_quat("Z","Y").to_euler()
     s.world=bpy.data.worlds.new("w"); s.world.use_nodes=True; bg=s.world.node_tree.nodes["Background"]; bg.inputs[0].default_value=(1,1,1,1); bg.inputs[1].default_value=.24
-    if area: r.use_border=r.use_crop_to_border=True; x0,y0,x1,y1=area; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=x0/W,x1/W,1-y1/H,1-y0/H
+    if area:                                                 # leva a camera ate o pedaco (recortar longe do centro estraga a sombra do sol)
+        x0,y0,x1,y1=area; r.resolution_x,r.resolution_y=(x1-x0)*K_,(y1-y0)*K_; cam.ortho_scale=max(x1-x0,y1-y0)/PPU; q=co.rotation_euler.to_matrix(); co.location+=(q@Vector(((x0+x1-W)/2,(H-y0-y1)/2,0)))/PPU
     vl=bpy.context.view_layer; mb=passe_b(); mc=passe_c()
     for nome,mt,am in(("a",None,8),("b",mb,1),("c",mc,1)): vl.material_override=mt; s.eevee.taa_render_samples=am; r.filepath=saida+"_"+nome+".exr"; bpy.ops.render.render(write_still=True); print("passe",nome,flush=True)
     import json; json.dump([[n,*v[:2]] for n,v in PAL.items()],open(saida+".json","w"))

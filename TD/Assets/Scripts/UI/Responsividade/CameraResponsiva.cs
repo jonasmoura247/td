@@ -1,140 +1,139 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 /// <summary>
-/// Ajusta o orthographicSize da Camera principal para que o mapa sempre caiba
-/// na tela independente do aspect ratio e da resolucao.
-///
-/// Como usar:
-///   1. Adicione este script ao GameObject da Camera principal do Mapa_1.
-///   2. Configure larguraMapaMundial e alturaMapaMundial com as dimensoes do seu mapa em unidades do mundo.
-///   3. O script calcula automaticamente o orthographicSize ideal ao iniciar e quando a resolucao muda.
-///
-/// Comportamento por aspect ratio:
-///   - Widescreen (16:9): orthographicSize baseado na altura do mapa.
-///   - Ultrawide (21:9+): adiciona margem horizontal; orthographicSize reduzido proporcionalmente.
-///   - Portrait/Tablet:   orthographicSize baseado na largura, garantindo que o mapa caiba horizontalmente.
+/// Câmera da partida. De perto mostra sempre a mesma altura do mapa e a largura que a tela tiver; de longe mostra o mapa inteiro.
+/// Anda com WASD ou setas, com o mouse na borda da tela ou arrastando; a roda do mouse afasta e aproxima; C volta ao castelo.
 /// </summary>
+[DefaultExecutionOrder(-50)] // antes da HUD, que segue pontos do mapa
 [RequireComponent(typeof(Camera))]
 public class CameraResponsiva : MonoBehaviour
 {
-    [Header("Dimensoes do mapa em unidades do mundo")]
-    [Tooltip("Largura total do mapa jogavel em unidades Unity (world units).")]
-    [SerializeField] private float larguraMapaMundial = 20f;
+    public const float AlturaDePerto = 33.75f;  // 1080 pixels, a 32 por unidade: um pixel da arte por pixel da tela em Full HD
+    private const float LarguraMinima = 45f;    // tela em pé afasta até caber isto de lado
+    private const float Velocidade = 34f, TempoDoZoom = 0.25f, Borda = 0.012f, FolgaDoArrasto = 0.012f;
 
-    [Tooltip("Altura total do mapa jogavel em unidades Unity (world units).")]
-    [SerializeField] private float alturaMapaMundial  = 12f;
-
-    [Header("Margem de seguranca")]
-    [Tooltip("Percentual de margem adicionado em volta do mapa (0.05 = 5%). Evita que elementos fiquem colados na borda.")]
-    [Range(0f, 0.3f)]
-    [SerializeField] private float margemRelativa = 0.05f;
-
-    [Header("Limites de orthographicSize")]
-    [SerializeField] private float tamanhoMinimo = 3f;
-    [SerializeField] private float tamanhoMaximo = 30f;
-
-    [Header("Debug")]
-    [SerializeField] private bool mostrarGizmo = true;
+    [Tooltip("Tamanho do mapa em unidades do mundo, com o centro no zero.")]
+    [SerializeField] private float larguraMapaMundial = 60f;
+    [SerializeField] private float alturaMapaMundial = 33.75f;
 
     private Camera _camera;
-    private int    _larguraAnterior;
-    private int    _alturaAnterior;
+    private Vector2 _centro, _pegou;
+    private float _afastado, _alvo; // 0 = perto, 1 = mapa inteiro
+    private bool _segurando, _arrastando;
 
-    // ─── Ciclo de vida ───────────────────────────────────────────────────────
-    private void Awake()
+    public Vector2 Mapa => new Vector2(larguraMapaMundial, alturaMapaMundial);
+    public Rect Limites => new Rect(-Mapa / 2f, Mapa);
+    public bool Afastada => _alvo > 0f;
+    /// <summary>Zoom extra de relíquia: menor que 1 aproxima.</summary>
+    public float Aproximacao { get; set; } = 1f;
+
+    /// <summary>Metade da altura visível de perto e de longe para este formato de tela (largura / altura).</summary>
+    public static (float perto, float longe) Tamanhos(Vector2 mapa, float aspecto)
     {
-        _camera = GetComponent<Camera>();
+        float longe = Mathf.Max(mapa.y, mapa.x / aspecto) / 2f;
+        float perto = Mathf.Max(AlturaDePerto, LarguraMinima / aspecto) / 2f;
+        return (Mathf.Min(perto, longe), longe);
     }
 
-    private void Start()
+    /// <summary>Não deixa a tela sair do mapa; no sentido em que o mapa cabe inteiro, centraliza.</summary>
+    public static Vector2 Prender(Vector2 centro, float tamanho, float aspecto, Vector2 mapa)
     {
-        _larguraAnterior = Screen.width;
-        _alturaAnterior  = Screen.height;
-        AjustarCamera();
-
-        // Registra no manager centralizado se existir
-        UIResponsividadeManager.OnLayoutAtualizado += AjustarCamera;
+        float x = Mathf.Max(0f, mapa.x / 2f - tamanho * aspecto), y = Mathf.Max(0f, mapa.y / 2f - tamanho);
+        return new Vector2(Mathf.Clamp(centro.x, -x, x), Mathf.Clamp(centro.y, -y, y));
     }
 
-    private void OnDestroy()
+    private void Awake() => _camera = GetComponent<Camera>();
+
+    private void Start() => IrAoCastelo();
+
+    public void DefinirDimensoesMapa(float largura, float altura) => (larguraMapaMundial, alturaMapaMundial) = (largura, altura);
+
+    public void Olhar(Vector2 ponto)
     {
-        UIResponsividadeManager.OnLayoutAtualizado -= AjustarCamera;
+        _centro = ponto;
+        Aplicar();
     }
 
-    private void Update()
+    public void Afastar(bool longe) => _alvo = longe ? 1f : 0f;
+
+    private void IrAoCastelo()
     {
-        // Fallback: detecta mudanca de resolucao sem depender do manager
-        if (Screen.width != _larguraAnterior || Screen.height != _alturaAnterior)
+        var castelo = FindFirstObjectByType<CasteloController>();
+        Olhar(castelo != null ? castelo.transform.position : Vector3.zero);
+    }
+
+    private void LateUpdate()
+    {
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+        if (Time.timeScale > 0f) LerEntradas(dt);
+        if (_afastado != _alvo)
         {
-            _larguraAnterior = Screen.width;
-            _alturaAnterior  = Screen.height;
-            AjustarCamera();
+            // O ponto embaixo do mouse fica parado enquanto o zoom muda.
+            Vector2 antes = NoMouse();
+            _afastado = Mathf.MoveTowards(_afastado, _alvo, dt / TempoDoZoom);
+            Aplicar();
+            _centro += antes - NoMouse();
         }
+        Aplicar();
     }
 
-    // ─── Logica de ajuste ────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Calcula e aplica o orthographicSize correto para o aspect ratio atual.
-    /// </summary>
-    public void AjustarCamera()
+    private void LerEntradas(float dt)
     {
-        if (_camera == null || !_camera.orthographic)
-            return;
+        Vector2 mouse = Input.mousePosition;
+        bool naTela = mouse.x >= 0f && mouse.y >= 0f && mouse.x <= Screen.width && mouse.y <= Screen.height;
+        bool naHud = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 
-        float aspectAtual = (float)Screen.width / Mathf.Max(Screen.height, 1);
-        float novoTamanho = CalcularOrthographicSize(aspectAtual);
+        if (naTela && !naHud && Input.mouseScrollDelta.y != 0f) Afastar(Input.mouseScrollDelta.y < 0f);
+        if (Input.GetKeyDown(KeyCode.C)) IrAoCastelo();
 
-        novoTamanho = Mathf.Clamp(novoTamanho, tamanhoMinimo, tamanhoMaximo);
-        _camera.orthographicSize = novoTamanho;
+        var anda = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        if (anda == Vector2.zero && naTela && Application.isFocused && Input.mousePresent && !_segurando) anda = NaBorda(mouse, new Vector2(Screen.width, Screen.height));
+        _centro += Vector2.ClampMagnitude(anda, 1f) * (Velocidade * dt * _camera.orthographicSize / (AlturaDePerto / 2f));
+
+        Arrastar(mouse, naHud);
     }
 
-    /// <summary>
-    /// Calcula o orthographicSize necessario para que o mapa inteiro caiba na tela
-    /// com o aspect ratio informado, respeitando a margem configurada.
-    /// </summary>
-    private float CalcularOrthographicSize(float aspect)
+    /// <summary>Para onde andar com o mouse encostado na borda desta tela.</summary>
+    public static Vector2 NaBorda(Vector2 mouse, Vector2 tela)
     {
-        float larguraComMargem = larguraMapaMundial  * (1f + margemRelativa);
-        float alturaComMargem  = alturaMapaMundial   * (1f + margemRelativa);
-
-        // orthographicSize = metade da altura visivel
-        // Para caber a altura do mapa: size = alturaComMargem / 2
-        float sizePelaAltura   = alturaComMargem / 2f;
-
-        // Para caber a largura do mapa: size = (larguraComMargem / 2) / aspect
-        float sizePelaLargura  = (larguraComMargem / 2f) / Mathf.Max(aspect, 0.01f);
-
-        // Usa o maior dos dois para garantir que o mapa sempre caiba inteiro
-        return Mathf.Max(sizePelaAltura, sizePelaLargura);
+        float b = tela.y * Borda;
+        return new Vector2(mouse.x <= b ? -1f : mouse.x >= tela.x - b ? 1f : 0f, mouse.y <= b ? -1f : mouse.y >= tela.y - b ? 1f : 0f);
     }
 
-    // ─── API publica ─────────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Atualiza as dimensoes do mapa em tempo de execucao e recalcula a camera.
-    /// Util se o mapa for gerado proceduralmente.
-    /// </summary>
-    public void DefinirDimensoesMapa(float largura, float altura)
+    // Qualquer botão (ou o dedo) arrasta; com tropa ou torre na mão, só o do meio, porque os outros colocam e cancelam.
+    private void Arrastar(Vector2 mouse, bool naHud)
     {
-        larguraMapaMundial = largura;
-        alturaMapaMundial  = altura;
-        AjustarCamera();
+        bool colocando = (ServicoColocacaoTorre.Instancia != null && ServicoColocacaoTorre.Instancia.ModoColocacaoAtivo) || (ServicoColocacaoUnidade.Instancia != null && ServicoColocacaoUnidade.Instancia.ModoColocacaoAtivo);
+        bool apertado = Input.GetMouseButton(2) || (!colocando && (Input.GetMouseButton(0) || Input.GetMouseButton(1)));
+        if (!apertado) _segurando = _arrastando = false;
+        else if (!_segurando && !naHud && (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))) (_segurando, _pegou) = (true, mouse);
+        if (!_segurando) return;
+        if (!_arrastando && (mouse - _pegou).magnitude < Screen.height * FolgaDoArrasto) return; // clique com a mão tremida não é arrasto
+        if (_arrastando) _centro -= (mouse - _pegou) * (2f * _camera.orthographicSize / Screen.height);
+        (_arrastando, _pegou) = (true, mouse);
     }
 
-    // ─── Gizmos ─────────────────────────────────────────────────────────────
+    private Vector2 NoMouse() => _camera.ScreenToWorldPoint(Input.mousePosition);
+
+    private void Aplicar()
+    {
+        if (_camera == null) _camera = GetComponent<Camera>();
+        float aspecto = _camera.aspect;
+        (float perto, float longe) = Tamanhos(Mapa, aspecto);
+        float tamanho = perto * Mathf.Pow(longe / perto, Mathf.SmoothStep(0f, 1f, _afastado)) * Aproximacao;
+        _centro = Prender(_centro, tamanho, aspecto, Mapa);
+
+        // Anda de pixel em pixel da tela: a arte não treme.
+        float pixel = 2f * tamanho / Mathf.Max(1, _camera.pixelHeight);
+        var parado = new Vector2(Mathf.Round(_centro.x / pixel), Mathf.Round(_centro.y / pixel)) * pixel;
+        _camera.orthographicSize = tamanho;
+        transform.position = new Vector3(parado.x, parado.y, transform.position.z) + TremorDaCamera.Desvio;
+    }
+
     private void OnDrawGizmosSelected()
     {
-        if (!mostrarGizmo) return;
-
-        // Desenha os limites do mapa no editor
         Gizmos.color = new Color(0f, 1f, 0.5f, 0.4f);
-        Gizmos.DrawWireCube(transform.position, new Vector3(larguraMapaMundial, alturaMapaMundial, 0f));
-
-        // Dimensoes com margem
-        Gizmos.color = new Color(1f, 1f, 0f, 0.25f);
-        Gizmos.DrawWireCube(transform.position,
-            new Vector3(larguraMapaMundial  * (1f + margemRelativa),
-                        alturaMapaMundial   * (1f + margemRelativa), 0f));
+        Gizmos.DrawWireCube(Vector3.zero, Mapa);
     }
 }

@@ -1,5 +1,6 @@
 """mapa Natural: estrada em zigue-zague, rio com ponte, castelo no plato. blender -b --python natural.py -- saida [x0,y0,x1,y1]"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); ARG=sys.argv[sys.argv.index("--")+1:]
+AQUI=os.path.dirname(os.path.abspath(__file__))
 from kit import *; bpy.ops.wm.read_factory_settings(use_empty=True); LISO=((1,1,1),0)
 PED=(.52,.95,.06,8,.22); VEG=(.62,.95,0,1,.06)
 PAL.update(dict(
@@ -14,23 +15,12 @@ PAL.update(dict(
  trigo=("4e2c26 7c4a2c ab7234 d29c44 ebc460 fae692",VEG,LISO), florb=("8c9cc8 dfe6f4 ffffff",(.3,.7,0,1,0),LISO), flor=("8a3058 d25a80 f7a0b0",(.3,.7,0,1,0),LISO), escuro=("0e0a1c 1a1430 2c2442",(.2,.6,0,1,.1),LISO),
  fxjanela=("e87830 ffb648 ffe88c",(0,1,0,1,0),LISO), fxfogo=("f05a28 ffa038 ffe070 fffbd0",(0,1,0,1,0),LISO), cogu=("5c1428 a02434 d84c40 f49070",(.5,.9,.2,20,.2),LISO), pano=("3a1a34 74283c b0443c dc7450 f4ac7c",(.46,.95,0,1,.14),LISO)))
 # ---------------- tracado
-def curva(P,r,passo=.12):
-    """linha quebrada com os cantos arredondados"""
-    P=[A(*p) for p in P]; Q=[P[0]]
-    for a,b,c in zip(P,P[1:],P[2:]):
-        u=(a-b)/np.linalg.norm(a-b); v=(c-b)/np.linalg.norm(c-b); p0=b+u*r; p2=b+v*r; Q+=[(1-t)**2*p0+2*t*(1-t)*b+t*t*p2 for t in np.linspace(0,1,44)]
-    Q.append(P[-1]); Q=np.array(Q); s=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=1))]); t=np.arange(0,s[-1],passo); return np.stack([np.interp(t,s,Q[:,i]) for i in(0,1)],-1)
-def dist(P,C):
-    """distancia a linha e posicao ao longo dela"""
-    P=np.atleast_2d(P); d=np.empty(len(P)); k=np.empty(len(P),int)
-    for i in range(0,len(P),20000): q=((P[i:i+20000,None]-C[None])**2).sum(-1); k[i:i+20000]=q.argmin(1); d[i:i+20000]=np.sqrt(q.min(1))
-    return d,k
+exec(open(os.path.join(AQUI,"comum.py"),encoding="utf8").read())
 CX,CY=7.45,6.25; ROTA=curva([(-19,1.9),(-13.1,1.9),(-1.0,1.9),(-1.0,-7.2),(7.45,-7.2),(7.45,3.2)],2.0)
 ROTA=curva([mundo(-160,470),mundo(420,186),mundo(1010,478),mundo(560,700),mundo(980,905),(7.45,-1.),(7.45,3.6)],2.5); RIO=curva([(-6.2,13.2),(-4.6,10.6),(.2,7.2),(2.2,2.6),(6.2,-1.4),(9.8,-4.2),(12.4,-5.2),(19,-10.5)],1.6)
 LR=1.12; LA=1.02                                              # meia largura da estrada e do rio
 PONTE=A(7.45,-2.62)
 def cliff(x,y): d=x-y; s=x+y; return -(d+17.2+1.1*np.sin(s*.42+.6)+.5*np.sin(s*1.13)+np.where(s<-2,(-2-s)*.34,0))   # >0 = la em cima
-sm=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 PLAT=.75
 def plato(x,y): q=np.maximum(np.abs(x-CX)-3.1,np.abs(y-CY)-3.1); return q+.22*ruido(np.stack([x,y,0*x],-1),.8,4,2)
 def altura(x,y,dr=None,da=None):
@@ -52,40 +42,8 @@ f=(da<LA+.35)&(cliff(X,Y)<.0); f=f[F].all(1); Fa=F[f]; u,iv=np.unique(Fa,return_
 add("agua",np.stack([X[u],Y[u],0*ao-.42],-1),[iv.reshape(-1,4)],ta,novo(),None,True)
 ALT=lambda x,y:altura(np.atleast_1d(np.asarray(x,float)),np.atleast_1d(np.asarray(y,float)))
 livre=lambda x,y,fr=1.6,fa=1.5,pl=.3:(dist(A([x,y]),ROTA)[0][0]>fr) and (dist(A([x,y]),RIO)[0][0]>fa) and plato(A(x),A(y))[0]>pl
-# ---------------- estrada: lajes irregulares e meio-fio
-def poligono(mat,pts,z0,h,tom,b=.045,oid=None):
-    pts=np.asarray(pts); c=pts.mean(0); n=len(pts); d=c-pts; l=np.linalg.norm(d,axis=1,keepdims=True); den=pts+d/np.maximum(l,1e-6)*np.minimum(b,l*.4); z=ALT(pts[:,0],pts[:,1])*0+z0
-    V=np.concatenate([np.c_[pts,z-.05],np.c_[pts,z+h*.55],np.c_[den,z+h]]); k=np.arange(n); k1=(k+1)%n; add(mat,V,[np.concatenate([np.stack([k,k1,k1+n,k+n],-1),np.stack([k+n,k1+n,k1+2*n,k+2*n],-1)]),np.stack([0*k[1:-1]+2*n,2*n+k[1:-1],2*n+k[1:-1]+1],-1)],np.r_[np.full(2*n,tom-.12),np.full(n,tom)],oid)
-def corta(pol,a,n):
-    out=[]
-    for p,q in zip(pol,pol[1:]+pol[:1]):
-        s,t=(p-a)@n,(q-a)@n
-        if s<=0: out.append(p)
-        if s*t<0: out.append(p+(q-p)*(s/(s-t)))
-    return out
 na_ponte=lambda x,y:abs(y-PONTE[1])<1.62 and abs(x-PONTE[0])<1.4
-T=np.gradient(ROTA,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); Nn=np.stack([-T[:,1],T[:,0]],-1)
-st=np.arange(len(ROTA))*.12; S=[]
-for a_ in np.arange(0,st[-1],.52):
-    for l in np.arange(-.72,.8,.48): S.append((a_+rng.uniform(-.17,.17)+.26*(int(round(l/.48))%2),l+rng.uniform(-.13,.13)))
-S=np.array(S); k=np.clip((S[:,0]/.12).astype(int),0,len(ROTA)-1); C=ROTA[k]+Nn[k]*S[:,1:2]
-for i,c in enumerate(C):
-    if na_ponte(*c) or c[1]>1.4 and c[0]>6 or cliff(*c)>-.2: continue
-    fal=ruido(A([c[0],c[1],0]),.9,31)[0]
-    if fal>.42+.0*abs(S[i,1]) or rng.random()<.04: continue
-    pol=[c+A(*o) for o in((-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5))]
-    for j in np.nonzero(np.abs(C-c).max(1)<1.1)[0]:
-        if j!=i and len(pol)>2: v=C[j]-c; l=np.linalg.norm(v); pol=corta(pol,c+v/2-v/max(l,1e-6)*.035,v/max(l,1e-6)) if l>.05 else pol
-    if len(pol)>2:
-        pp=np.array(pol); dd,kk=dist(pp,ROTA); f_=np.minimum(1,(LR-.13)/np.maximum(dd,1e-6))[:,None]; pol=ROTA[kk]+(pp-ROTA[kk])*f_
-        poligono("laje",pol,ALT(*c)[0],.05,.56+rng.uniform(-.14,.14)+.06*fal)
-for lado in(-1,1):
-    s=.2
-    while s<st[-1]-.3:
-        c=rng.uniform(.30,.52); k=min(int((s+c/2)/.12),len(ROTA)-1); p=ROTA[k]+Nn[k]*lado*(LR-.02+rng.uniform(-.04,.04)); s+=c*.98
-        if na_ponte(*p) or p[1]>1.5 and p[0]>6 or cliff(*p)>-.2: continue
-        if dist(p,ROTA)[0][0]<LR-.20: continue
-        blocos("meiofio",[p[0],p[1],ALT(*p)[0]+.07],(c*.96,.25,.25+rng.uniform(0,.07)),.55+rng.uniform(-.12,.12),math.atan2(T[k,1],T[k,0])+rng.uniform(-.08,.08),.05,treme=.012)
+estrada([ROTA],lambda p,f:na_ponte(*p) or p[1]>f and p[0]>6 or cliff(*p)>-.2)
 # ---------------- ponte de pedra em arco
 def ponte():
     c=PONTE; L_=1.72; arco=lambda y:.30*(1-(y/L_)**2)
@@ -98,27 +56,10 @@ def ponte():
         for a_ in np.linspace(.12,math.pi-.12,11): blocos("muro",[x+sx*.03,c[1]-math.cos(a_)*1.12,-.62+math.sin(a_)*.74],(.30,.30,.26),.50+rng.uniform(-.14,.14),R=np.array([[1,0,0],[0,math.cos(a_-math.pi/2),math.sin(a_-math.pi/2)],[0,-math.sin(a_-math.pi/2),math.cos(a_-math.pi/2)]]),b=.03)
         blocos("escuro",[x-sx*.06,c[1],-.30],(.1,2.2,.6),.4)
         for sy in(-1,1): pilar(x,c[1]+sy*(L_+.12),0,.52,.98,True)
-def tocha(x,y,z,e=1.):
-    torno("ferro",(x,y,z),(x,y,z+.16*e),[(0,.05*e),(.5,.07*e),(1,.17*e)],.55,8,suave=False); chama(x,y,z+.14*e,e)
-def chama(x,y,z,e=1.):
-    o=novo(); torno("fxfogo",(x,y,z),(x-.03*e,y+.02*e,z+.44*e),[(0,.08*e),(.22,.13*e),(.6,.075*e),(1,.005)],(.62,.30),7,o); torno("fxfogo",(x+.09*e,y-.09*e,z),(x+.07*e,y-.07*e,z+.26*e),[(0,.05*e),(.3,.085*e),(1,.005)],(1.3,.95),7,o)
-def pilar(x,y,z,l,h,fogo=False,mat="muro"):
-    blocos(mat,[x,y,z+.07],(l*1.25,l*1.25,.26),.42,0,.04); n=max(1,round((h-.2)/.24))
-    for i in range(n): blocos(mat,[x,y,z+.2+(i+.5)*(h-.2)/n],(l,l,(h-.2)/n*.95),.52+rng.uniform(-.1,.1),0,.035)
-    blocos("meiofio",[x,y,z+h+.05],(l*1.28,l*1.28,.12),.66,0,.03)
-    if fogo: tocha(x,y,z+h+.10,1.1)
 TR=np.array(tela(ROTA[:,0],ROTA[:,1])).T
 def tapa(x,y,z=0,l=62,a=205):
     """arvore aqui esconderia estrada, castelo, ponte ou lavoura?"""
     X_,Y_=tela(x,y,z); r=(np.abs(TR[:,0]-X_)<l+62)&(TR[:,1]<Y_+40)&(TR[:,1]>Y_-a-34); return r.any() or (230<X_<640 and 250<Y_<620) or (1300<X_<1910 and 60<Y_<900) or (1430<X_<1850 and 800<Y_<1200)
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"castelo.py"),encoding="utf8").read()); exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"racas.py"),encoding="utf8").read())
-FOGOS=[]; _chama=chama
-def chama(x,y,z,e=1.): FOGOS.append((x,y,z)); _chama(x,y,z,e)
-def limpa(luz=True):
-    for o in [o for o in bpy.data.objects if o.type in("CAMERA","LIGHT")]: bpy.data.objects.remove(o)
-def faz(r,est):
-    """monta so o castelo; devolve os objetos e as chamas"""
-    global rng; L.clear(); FOGOS.clear(); s=rng.bit_generator.state; rng.bit_generator.state=RS; RACAS[r](CX,CY,PLAT); rng.bit_generator.state=s; estrago(est,CX,CY,PLAT,r); [L.pop(c) for c in list(L) if c[0]=="fxfogo"]; a=set(bpy.data.objects); monta(); return [o for o in bpy.data.objects if o not in a]
 ponte(); RS=rng.bit_generator.state
 MODO=ARG[1] if len(ARG)>1 else "base"; AC=[1290,0,1920,760]
 if MODO=="previa":                                          # so chao + castelos pedidos: raca:estado,...

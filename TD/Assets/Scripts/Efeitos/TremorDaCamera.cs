@@ -1,35 +1,21 @@
 using UnityEngine;
 
-/// <summary>Balanço curto e leve da câmera nas explosões grandes.</summary>
-public class TremorDaCamera : MonoBehaviour
+/// <summary>Balanço curto e leve da câmera nas explosões grandes. Quem move a câmera (CameraResponsiva) soma o desvio.</summary>
+public static class TremorDaCamera
 {
     private const float Duracao = 0.28f, Pixel = 1f / 32f;
 
-    private Vector3 _parada;
-    private float _tempo;
+    private static float _inicio = -1f;
 
-    public static void Tremer()
-    {
-        Camera cam = Camera.main;
-        if (cam == null) return;
-        if (!cam.TryGetComponent(out TremorDaCamera t)) t = cam.gameObject.AddComponent<TremorDaCamera>();
-        if (!t.enabled || t._tempo == 0f) t._parada = cam.transform.position;
-        t._tempo = 0.0001f;
-        t.enabled = true;
-    }
+    public static void Tremer() => _inicio = Time.time;
 
-    private void Update()
+    public static Vector3 Desvio => Em(Time.time - _inicio);
+
+    public static Vector3 Em(float tempo)
     {
-        _tempo += Time.deltaTime;
-        if (_tempo > Duracao)
-        {
-            transform.position = _parada;
-            _tempo = 0f;
-            enabled = false;
-            return;
-        }
-        float forca = Pixel * Mathf.Ceil(3f * (1f - _tempo / Duracao));
-        int passo = (int)(_tempo * 30f);
-        transform.position = _parada + new Vector3(passo % 2 == 0 ? forca : -forca, passo / 2 % 2 == 0 ? forca : -forca);
+        if (tempo < 0f || tempo >= Duracao) return Vector3.zero;
+        float forca = Pixel * Mathf.Ceil(3f * (1f - tempo / Duracao));
+        int passo = (int)(tempo * 30f);
+        return new Vector3(passo % 2 == 0 ? forca : -forca, passo / 2 % 2 == 0 ? forca : -forca);
     }
 }

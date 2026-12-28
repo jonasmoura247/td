@@ -932,8 +932,14 @@ public class SistemaIAUnidade : MonoBehaviour
     {
         if (Camera.main == null) return;
 
-        _limiteMin = Camera.main.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
-        _limiteMax = Camera.main.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));
+        // A câmera anda: o limite é o mapa, não o que aparece na tela.
+        if (Camera.main.TryGetComponent(out CameraResponsiva olho))
+            (_limiteMin, _limiteMax) = (olho.Limites.min, olho.Limites.max);
+        else
+        {
+            _limiteMin = Camera.main.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
+            _limiteMax = Camera.main.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));
+        }
         _limitesCacheValidos = true;
     }
 

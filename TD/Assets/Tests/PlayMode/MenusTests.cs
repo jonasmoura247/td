@@ -270,7 +270,7 @@ public class MenusTests
     [UnityTest]
     public IEnumerator Should_HireHeroAndTakeRelic_InTent()
     {
-        Jornada(TipoRaca.Goblin);
+        Jornada(TipoRaca.Goblin).uuid = "tenda_mista_1"; // o tipo da tenda sai deste código: fixo, a tenda tem sempre herói e relíquia
         yield return Abrir("LobbyGoblin");
         yield return Clicar("Batalhar");
         yield return Clicar("Tenda");

@@ -107,8 +107,8 @@ public partial class HudPartida
             return p;
         }
         Vector2 cima = Na(new Vector3(b.center.x, b.max.y)) + Vector2.up * 50f, baixo = Na(new Vector3(b.center.x, b.min.y));
-        const float Topo = 150f; // faixa da HUD de cima
-        float y = cima.y + AlturaDoMenu < tela.rect.yMax - Topo ? cima.y : baixo.y - AlturaDoMenu - 10f;
+        const float FaixaDeCima = 150f;
+        float y = cima.y + AlturaDoMenu < tela.rect.yMax - FaixaDeCima ? cima.y : baixo.y - AlturaDoMenu - 10f;
         float limite = tela.rect.xMax - LarguraDoMenu / 2f - 10f;
         _menuTorre.anchoredPosition = new Vector2(Mathf.Round(Mathf.Clamp(cima.x, -limite, limite)), Mathf.Round(y));
     }

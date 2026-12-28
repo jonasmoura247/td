@@ -21,6 +21,8 @@ public class SpawnOuro : MonoBehaviour
     private float temporizador = 0f;
     private Transform baseTransform;
 
+    public void UsarArea(Rect area) => (areaMin, areaMax) = (area.min, area.max);
+
     private void Start()
     {
         GameObject baseObj = GameObject.FindWithTag("Castelo");

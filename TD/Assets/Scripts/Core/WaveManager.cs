@@ -120,6 +120,7 @@ public class WaveManager : MonoBehaviour
     public bool OndaAtiva => waveAtiva;
     public bool Venceu => partidaFinalizada;
     public float TempoAteOnda => Mathf.Max(0f, tempoAtual);
+    public IReadOnlyList<GameObject> InimigosVivos => inimigosVivos;
     public int InimigosRestantes => _faltaNascer + inimigosVivos.Count;
     /// <summary>Composição da onda atual (ou da próxima), chefe primeiro.</summary>
     public List<(string nome, int quantidade)> ResumoDaOnda() => Resumir(_fila.Where(f => f.prefab != null).Select(f => f.prefab));
@@ -139,6 +140,8 @@ public class WaveManager : MonoBehaviour
 
     private void Awake()
     {
+        rotasPai = MapaDaFase.Colocar(FaseIdentificacao.FaseAtualId) ?? rotasPai;
+
         if (FindFirstObjectByType<RunExpPartida>(FindObjectsInactive.Include) == null)
         {
             var go = new GameObject("RunExpPartida");

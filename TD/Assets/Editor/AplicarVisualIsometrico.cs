@@ -150,7 +150,7 @@ public static class AplicarVisualIsometrico
             ImportadorFolhaBlender.ConfigurarTextura($"{Pasta}/{tiro}.png", 32, SpriteImportMode.Single);
     }
 
-    private static Vector2 Lugar(ImportadorFolhaBlender.Posicao p) => new Vector2(p.x, p.y);
+    internal static Vector2 Lugar(ImportadorFolhaBlender.Posicao p) => new Vector2(p.x, p.y);
 
     private static void Editar(string caminho, System.Action<GameObject> mudanca)
     {
@@ -344,13 +344,10 @@ public static class AplicarVisualIsometrico
     private static void VestirCastelo(GameObject raiz)
     {
         Dictionary<string, Sprite> s = Sprites("Castelos");
-        var chamas = ImportadorFolhaBlender.Ler(Pasta + "/Castelos.json").fogos.Select(f => new VisualCastelo.Chama
-            { indice = System.Array.IndexOf(Racas, f.nome[..^2]) * VisualCastelo.Estados + (f.nome[^1] - '0'), posicao = Lugar(f) }).ToArray();
-        Sprite[] Por(string tipo) => Racas.SelectMany(r => Enumerable.Range(0, VisualCastelo.Estados).Select(e => s[$"{tipo}_{r}_{e}"])).ToArray();
 
         raiz.transform.localScale = Vector3.one;
         raiz.GetComponent<SpriteRenderer>().sprite = s["castelo_goblin_0"];
-        Garantir<VisualCastelo>(raiz).Configurar(Por("castelo"), Por("sombra"), Quadros(s, "fogo_"), chamas);
+        Garantir<VisualCastelo>(raiz).Configurar(PorRaca(s, "castelo"), PorRaca(s, "sombra"), Quadros(s, "fogo_"), Chamas("Castelos"));
 
         // Losango da muralha no chão. As unidades do jogador nascem no centro e precisam atravessar.
         var muralha = raiz.GetComponent<EdgeCollider2D>();
@@ -359,9 +356,15 @@ public static class AplicarVisualIsometrico
         DefinirRaio(raiz.GetComponent<CasteloController>());
     }
 
-    private static Vector2[] Losango(float l) => new[] { new Vector2(l, 0f), new Vector2(0f, l / 2f), new Vector2(-l, 0f), new Vector2(0f, -l / 2f), new Vector2(l, 0f) };
+    /// <summary>Desenhos do castelo na ordem raça x 3 + estado.</summary>
+    internal static Sprite[] PorRaca(Dictionary<string, Sprite> s, string tipo) => Racas.SelectMany(r => Enumerable.Range(0, VisualCastelo.Estados).Select(e => s[$"{tipo}_{r}_{e}"])).ToArray();
 
-    private static Sprite[] Quadros(Dictionary<string, Sprite> s, string nome) => Enumerable.Range(0, 8).Select(i => s[nome + i]).ToArray();
+    internal static VisualCastelo.Chama[] Chamas(string folha) => ImportadorFolhaBlender.Ler($"{Pasta}/{folha}.json").fogos.Select(f => new VisualCastelo.Chama
+        { indice = System.Array.IndexOf(Racas, f.nome[..^2]) * VisualCastelo.Estados + (f.nome[^1] - '0'), posicao = Lugar(f) }).ToArray();
+
+    internal static Vector2[] Losango(float l) => new[] { new Vector2(l, 0f), new Vector2(0f, l / 2f), new Vector2(-l, 0f), new Vector2(0f, -l / 2f), new Vector2(l, 0f) };
+
+    internal static Sprite[] Quadros(Dictionary<string, Sprite> s, string nome) => Enumerable.Range(0, 8).Select(i => s[nome + i]).ToArray();
 
     // A face da muralha fica a até 6,6 unidades do centro.
     private static void DefinirRaio(CasteloController castelo)
@@ -428,7 +431,6 @@ public static class AplicarVisualIsometrico
         var camera = new SerializedObject(Garantir<CameraResponsiva>(Camera.main.gameObject));
         camera.FindProperty("larguraMapaMundial").floatValue = 60f;
         camera.FindProperty("alturaMapaMundial").floatValue = 33.75f;
-        camera.FindProperty("margemRelativa").floatValue = 0f;
         camera.ApplyModifiedPropertiesWithoutUndo();
 
         EditorSceneManager.MarkSceneDirty(cena);
@@ -488,24 +490,32 @@ public static class AplicarVisualIsometrico
 
         GameObject antigos = GameObject.Find("Enfeites");
         if (antigos != null) Object.DestroyImmediate(antigos);
+        CriarEnfeites("MapaNatural", chao.sharedMaterial);
+    }
+
+    /// <summary>Árvores, pedras e tudo que tem altura no mapa, com as tochas acesas e a água, se houver.</summary>
+    internal static Transform CriarEnfeites(string folha, Material material)
+    {
         Transform enfeites = new GameObject("Enfeites").transform;
-        Dictionary<string, Sprite> sprites = Sprites("MapaNatural");
-        ImportadorFolhaBlender.Folha mapa = ImportadorFolhaBlender.Ler(Pasta + "/MapaNatural.json");
+        Dictionary<string, Sprite> sprites = Sprites(folha);
+        ImportadorFolhaBlender.Folha mapa = ImportadorFolhaBlender.Ler($"{Pasta}/{folha}.json");
         // Cada faixa é um pedaço do que tem altura, na profundidade do próprio pé: dá para passar atrás.
         foreach (var p in mapa.posicoes.Where(p => p.nome != "agua"))
         {
             var sr = new GameObject(p.nome).AddComponent<SpriteRenderer>();
             sr.transform.SetParent(enfeites);
             sr.transform.position = Lugar(p);
-            sr.sharedMaterial = chao.sharedMaterial;
+            sr.sharedMaterial = material;
             sr.sprite = sprites[p.nome];
             sr.sortingOrder = OrdemPorProfundidade.Calcular(p.y);
         }
-        enfeites.gameObject.AddComponent<CenarioAnimado>().Configurar(Quadros(sprites, "agua_"), Lugar(mapa.posicoes.Single(p => p.nome == "agua")),
+        var agua = mapa.posicoes.FirstOrDefault(p => p.nome == "agua");
+        enfeites.gameObject.AddComponent<CenarioAnimado>().Configurar(agua != null ? Quadros(sprites, "agua_") : null, agua != null ? Lugar(agua) : Vector2.zero,
             Quadros(Sprites("Castelos"), "fogo_"), mapa.fogos.Select(f => new Vector3(f.x, f.y, f.pe)).ToArray());
+        return enfeites;
     }
 
-    private static Dictionary<string, Sprite> Sprites(string folha)
+    internal static Dictionary<string, Sprite> Sprites(string folha)
         => AssetDatabase.LoadAllAssetsAtPath($"{Pasta}/{folha}.png").OfType<Sprite>().ToDictionary(x => x.name);
 
     public static void Preencher(SerializedProperty lista, Object[] itens)
