@@ -70,7 +70,7 @@ public static class BestiarioUIPrefabGenerator
     private static TMP_FontAsset FontePadrao()
     {
         return AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
-            "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+            "Assets/Resources/Hud/Fonte/Jersey10 SDF.asset");
     }
 
     private static void AplicarFonte(TextMeshProUGUI tmp)

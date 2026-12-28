@@ -14,52 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BibliotecaEstilosTipoDanoSO
   entradas:
   - tipo: 0
-    corTexto: {r: 0.92, g: 0.15, b: 0.12, a: 1}
-    tamanhoFonteBase: 56
-    tamanhoFonteCritico: 72
-    sufixoSeCritico: '!'
-    prefixoOpcional: 
-    idPresetVisualFuturo: 
+    corTexto: {r: 1, g: 0.9569, b: 0.8157, a: 1}
   - tipo: 1
-    corTexto: {r: 1, g: 0.42, b: 0.1, a: 1}
-    tamanhoFonteBase: 56
-    tamanhoFonteCritico: 72
-    sufixoSeCritico: '!'
-    prefixoOpcional: 
-    idPresetVisualFuturo: 
+    corTexto: {r: 1, g: 0.6039, b: 0.2039, a: 1}
   - tipo: 2
-    corTexto: {r: 0.35, g: 0.95, b: 0.4, a: 1}
-    tamanhoFonteBase: 56
-    tamanhoFonteCritico: 72
-    sufixoSeCritico: '!'
-    prefixoOpcional: 
-    idPresetVisualFuturo: 
+    corTexto: {r: 0.7059, g: 0.9255, b: 0.2667, a: 1}
   - tipo: 3
-    corTexto: {r: 1, g: 0.78, b: 0.12, a: 1}
-    tamanhoFonteBase: 56
-    tamanhoFonteCritico: 76
-    sufixoSeCritico: '!'
-    prefixoOpcional: 
-    idPresetVisualFuturo: 
+    corTexto: {r: 1, g: 0.8863, b: 0.2902, a: 1}
   - tipo: 4
-    corTexto: {r: 0.55, g: 0.38, b: 0.95, a: 1}
-    tamanhoFonteBase: 56
-    tamanhoFonteCritico: 72
-    sufixoSeCritico: '!'
-    prefixoOpcional: 
-    idPresetVisualFuturo: 
+    corTexto: {r: 0.7686, g: 0.6118, b: 1, a: 1}
   - tipo: 5
-    corTexto: {r: 0.72, g: 0.62, b: 0.48, a: 1}
-    tamanhoFonteBase: 54
-    tamanhoFonteCritico: 68
-    sufixoSeCritico: '!'
-    prefixoOpcional: 
-    idPresetVisualFuturo: 
-  fallback:
-    tipo: 0
-    corTexto: {r: 1, g: 1, b: 1, a: 1}
-    tamanhoFonteBase: 56
-    tamanhoFonteCritico: 72
-    sufixoSeCritico: '!'
-    prefixoOpcional: 
-    idPresetVisualFuturo: 
+    corTexto: {r: 0.8471, g: 0.7373, b: 0.5804, a: 1}

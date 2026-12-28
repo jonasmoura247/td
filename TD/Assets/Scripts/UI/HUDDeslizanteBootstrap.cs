@@ -234,12 +234,7 @@ public class HUDDeslizanteBootstrap : MonoBehaviour
 
     // ── utilitários ─────────────────────────────────────────────────────
 
-    private static Font BuscarFonte()
-    {
-        Font f = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        if (f != null) return f;
-        return Resources.GetBuiltinResource<Font>("Arial.ttf");
-    }
+    private static Font BuscarFonte() => Resources.Load<Font>(TextoDanoFlutuante.CaminhoDaFonte);
 
     // Gizmo visual para ajudar a ver o lado escolhido no editor
     private void OnDrawGizmosSelected()

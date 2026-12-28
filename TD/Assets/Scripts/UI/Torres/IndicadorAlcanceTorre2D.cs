@@ -7,8 +7,8 @@ using UnityEngine;
 public class IndicadorAlcanceTorre2D : MonoBehaviour
 {
     [SerializeField] private int segmentos = 64;
-    [SerializeField] private float larguraLinha = 0.07f;
-    [SerializeField] private Color cor = new Color(0.25f, 0.85f, 0.35f, 0.65f);
+    [SerializeField] private float larguraLinha = 0.125f;
+    [SerializeField] private Color cor = new Color(0.8f, 1f, 0.55f, 1f);
 
     private LineRenderer _linha;
 

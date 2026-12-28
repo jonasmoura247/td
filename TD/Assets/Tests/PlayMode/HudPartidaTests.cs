@@ -86,6 +86,77 @@ public class HudPartidaTests
         Assert.IsNull(GameObject.Find("BotaoSeta_HUDSlide"), "aba antiga");
     }
 
+    private static readonly Vector2 Clareira = new Vector2((420f - 960f) / 32f, (540f - 420f) / 32f);
+
+    private IEnumerator Construir(int slot, Vector2 onde)
+    {
+        Botao("Slot" + slot).onClick.Invoke();
+        ServicoColocacaoTorre.Instancia.TentarConfirmarColocacao(onde);
+        ServicoColocacaoTorre.Instancia.CancelarColocacao();
+        yield return null;
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator Should_PayForTower_AndRefuseWithoutGoldOrOnTopOfAnother()
+    {
+        yield return Abrir(TipoRaca.Anao, 130);
+        yield return Construir(1, Clareira);
+        Assert.AreEqual(70, Ouro);
+        yield return Construir(1, Clareira + Vector2.right);
+        Assert.AreEqual(70, Ouro, "em cima de outra");
+        yield return Construir(2, Clareira + Vector2.right * 4f);
+        Assert.AreEqual(70, Ouro, "falta ouro");
+        Assert.AreEqual(1, TorresManager.Instancia.TorresRegistadas.Count);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_UpgradeThreeTimes_ThenSell([Values(1, 2, 3)] int slot)
+    {
+        yield return Abrir(TipoRaca.Elfo, 1000);
+        yield return Construir(slot, Clareira);
+        TorreController torre = TorresManager.Instancia.TorresRegistadas[0];
+        Assert.AreEqual(torre, HudPartida.TorreEm(Clareira + Vector2.up), "clicar no desenho acha a torre");
+        Assert.IsNull(HudPartida.TorreEm(Clareira + Vector2.right * 6f));
+        _hud.Escolher(torre);
+        float alcance = torre.Alcance;
+        for (int n = 0; n < 3; n++)
+        {
+            int antes = Ouro, custo = torre.CustoDaMelhoria;
+            Assert.IsTrue(Mostra(custo.ToString()));
+            Botao("MelhorarTorre").onClick.Invoke();
+            Assert.AreEqual(antes - custo, Ouro);
+            Assert.AreEqual(n + 1, torre.Nivel);
+        }
+        Assert.Greater(torre.Alcance, alcance);
+        Assert.IsFalse(Botao("MelhorarTorre").gameObject.activeInHierarchy, "no maximo o botao some");
+        Assert.IsTrue(Mostra("Nível máximo"));
+        int ouro = Ouro, venda = torre.ValorDeVenda;
+        torre.Vender();
+        Botao("VenderTorre").onClick.Invoke();
+        Assert.AreEqual(ouro + venda, Ouro, "vende uma vez so");
+        yield return null;
+        yield return null;
+        Assert.IsTrue(torre == null);
+        Assert.IsNull(_hud.TorreEscolhida);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_AimAndHitEnemy_WithEveryTower([Values(1, 2, 3)] int slot)
+    {
+        yield return Abrir(TipoRaca.Humano, 1000);
+        _ondas.enabled = false;
+        yield return Construir(slot, Clareira);
+        var orc = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Npc/Orc/MobOrc.prefab"), Clareira + new Vector2(-4f, -3f), Quaternion.identity).GetComponent<UnidadeController>();
+        orc.DefinirFaccaoParaSpawn(Faccao.Inimigo);
+        yield return null;
+        int vida = orc.GetVidaAtual();
+        for (float t = 0f; t < 4f && orc.GetVidaAtual() == vida; t += Time.deltaTime) yield return null;
+        Assert.Less(orc.GetVidaAtual(), vida);
+        Assert.AreEqual(slot == 2, orc.TryGetComponent(out ControladorEfeitosStatusUnidade a) && a.Tem(TipoEfeitoStatusDot.Queimadura));
+        Assert.AreEqual(slot == 3, orc.TryGetComponent(out ControladorEfeitosStatusUnidade b) && b.Tem(TipoEfeitoStatusDot.Veneno));
+    }
+
     [UnityTest]
     public IEnumerator Should_ShowHiredHero_AndKeepFogUnderHud()
     {

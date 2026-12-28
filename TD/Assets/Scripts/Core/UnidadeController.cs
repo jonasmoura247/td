@@ -200,7 +200,12 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             BestiarioDanoEcoRuna.TentarAposDanoDoJogador(this, quantidade);
 
         if (vidaAtual <= 0)
+        {
+            if (TryGetComponent(out ClaraoDeDano clarao)) clarao.enabled = false; // o corpo caído copia o material
             Morrer();
+        }
+        else
+            ClaraoDeDano.Piscar(this);
     }
 
     /// <summary>

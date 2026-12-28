@@ -13,9 +13,3 @@ MonoBehaviour:
   m_Name: ConfiguracaoExplosaoCarvaoEnxofreSalitre
   m_EditorClassIdentifier: Assembly-CSharp::ConfiguracaoExplosaoCarvaoEnxofreSalitreSO
   danoExplosao: 30
-  tipoDano: 3
-  chanceProc: 1
-  cooldownPorAlvoSegundos: 0
-  usarCorPersonalizada: 0
-  corTextoExplosao: {r: 1, g: 0.78, b: 0.12, a: 1}
-  raioAreaFuturo: 0

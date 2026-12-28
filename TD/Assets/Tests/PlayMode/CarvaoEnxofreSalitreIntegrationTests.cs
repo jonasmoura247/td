@@ -5,9 +5,9 @@ using System.Collections;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// Testa a sinergia de explosão alquímica da relíquia Carvão-Enxofre-Salitre:
-/// - Explosão dispara quando Queimadura + Veneno estão ativos simultaneamente.
-/// - Explosão NÃO dispara sem a relíquia equipada.
+/// Testa a relíquia Carvão-Enxofre-Salitre na explosão de veneno + fogo:
+/// - Com ela, a explosão causa 30 a mais.
+/// - Sem ela, a explosão causa o dano normal.
 /// - Explosão NÃO dispara com apenas um DoT ativo.
 /// - Ambos os DoTs são removidos após a explosão (verificado por ciclo de re-aplicação).
 /// </summary>
@@ -20,6 +20,8 @@ public class CarvaoEnxofreSalitreIntegrationTests
         foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
             Object.DestroyImmediate(go);
     }
+
+    private const int ComReliquia = Combinacoes.DanoDaExplosao + 30;
 
     // ── HELPERS ────────────────────────────────────────────────────────────
 
@@ -77,17 +79,17 @@ public class CarvaoEnxofreSalitreIntegrationTests
         int vidaAntesExplosao = uc.GetVidaAtual();
         Assert.AreEqual(200, vidaAntesExplosao, "Pré-condição: Queimadura sozinha não causa dano imediato.");
 
-        dots.AplicarOuRenovar(defV); // segundo DoT → aciona explosão (30 dano padrão)
+        dots.AplicarOuRenovar(defV); // segundo DoT → aciona explosão
         yield return null;
 
-        Assert.AreEqual(200 - 30, uc.GetVidaAtual(),
-            "Explosão deve causar 30 de dano ao aplicar segundo DoT com relíquia equipada.");
+        Assert.AreEqual(200 - ComReliquia, uc.GetVidaAtual(),
+            "A relíquia soma 30 à explosão.");
     }
 
-    // ── EXPLOSÃO NÃO DISPARA SEM RELÍQUIA ─────────────────────────────────
+    // ── SEM RELÍQUIA, SEM BÔNUS ─────────────────────────────────
 
     [UnityTest]
-    public IEnumerator Should_NotTriggerExplosion_WhenRelicNotEquipped()
+    public IEnumerator Should_ExplodeWithoutBonus_WhenRelicNotEquipped()
     {
         // Sem chamar EquiparReliquiaCarvao → ReliquiasManager.Instance == null
         var (uc, dots) = CriarAlvo(200);
@@ -100,8 +102,7 @@ public class CarvaoEnxofreSalitreIntegrationTests
         dots.AplicarOuRenovar(defV);
         yield return null;
 
-        Assert.AreEqual(200, uc.GetVidaAtual(),
-            "Sem relíquia equipada, nenhuma explosão deve ser disparada.");
+        Assert.AreEqual(200 - Combinacoes.DanoDaExplosao, uc.GetVidaAtual(), "Sem relíquia, só o dano normal da explosão.");
     }
 
     // ── EXPLOSÃO NÃO DISPARA COM APENAS UM DoT ────────────────────────────
@@ -130,14 +131,14 @@ public class CarvaoEnxofreSalitreIntegrationTests
         var defQ = CriarDot(TipoEfeitoStatusDot.Queimadura);
         var defV = CriarDot(TipoEfeitoStatusDot.Veneno);
 
-        // Primeiro ciclo: Queimadura + Veneno → explosão (30 dano)
+        // Primeiro ciclo: Queimadura + Veneno → explosão
         dots.AplicarOuRenovar(defQ);
         yield return null;
         dots.AplicarOuRenovar(defV);
         yield return null;
 
         int vidaApos1aExplosao = uc.GetVidaAtual();
-        Assert.AreEqual(500 - 30, vidaApos1aExplosao, "Primeira explosão deve causar 30 de dano.");
+        Assert.AreEqual(500 - ComReliquia, vidaApos1aExplosao, "Primeira explosão.");
 
         // Após explosão, ambos os DoTs foram removidos.
         // Aplicar apenas Queimadura novamente NÃO deve explodir (Veneno ausente).
@@ -151,7 +152,7 @@ public class CarvaoEnxofreSalitreIntegrationTests
         dots.AplicarOuRenovar(defV);
         yield return null;
 
-        Assert.AreEqual(vidaApos1aExplosao - 30, uc.GetVidaAtual(),
-            "Segunda explosão (novo ciclo Q+V) deve causar mais 30 de dano.");
+        Assert.AreEqual(vidaApos1aExplosao - ComReliquia, uc.GetVidaAtual(),
+            "Segunda explosão (novo ciclo Q+V) deve causar o mesmo dano.");
     }
 }

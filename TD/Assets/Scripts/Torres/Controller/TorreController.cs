@@ -5,10 +5,6 @@ public class TorreController : MonoBehaviour, IDanificavel
     [Header("Dados")]
     [SerializeField] protected TorreDadosSO dados;
 
-    [Header("Referências")]
-    [SerializeField] protected Transform pontoDisparo;
-    [SerializeField] protected Animator animatorOpcional;
-
     [Header("Prioridade de alvo")]
     [Tooltip("Usado quando o inimigo não tem MovimentoUnidade (fallback por distância ao objetivo).")]
     [SerializeField] protected Transform referenciaObjetivoTrajetoFallback;
@@ -19,8 +15,8 @@ public class TorreController : MonoBehaviour, IDanificavel
     private TorreSistemaModificadoresCore _mods;
     private TorreAtributosCore _atributos;
     private TorreAlvejamentoCore _alvejamento;
-    private TorreAnimacaoDisparoBridge _animBridge;
-    private TorreAtaqueCore _ataque;
+    private VisualTorre _visual;
+    private float _proximoTiro;
 
     public TorreDadosSO Dados => dados;
     public TorreSistemaModificadoresCore Modificadores => _mods;
@@ -28,26 +24,40 @@ public class TorreController : MonoBehaviour, IDanificavel
     public bool EstaViva => _vida != null && _vida.EstaViva;
     public bool EstaVivo => EstaViva;
 
+    public int Nivel { get; private set; }
+    public float Alcance => _atributos.ObterAlcanceEfetivo();
+    public int CustoDaMelhoria => TorreEconomia.CustoDaMelhoria(dados.custoConstrucao, Nivel);
+    public int ValorDeVenda => TorreEconomia.ValorDeVenda(dados.custoConstrucao, Nivel);
+
+    /// <summary>Paga e sobe um nível. Falso se já está no máximo ou falta ouro.</summary>
+    public bool Melhorar()
+    {
+        if (Nivel >= TorreEconomia.NivelMaximo || !OuroManager.Instance.GastarOuro(CustoDaMelhoria)) return false;
+        Nivel++;
+        SomarNivel(TipoStatTorre.Dano, TorreEconomia.Forca(Nivel) / TorreEconomia.Forca(Nivel - 1));
+        SomarNivel(TipoStatTorre.Alcance, TorreEconomia.Alcance(Nivel) / TorreEconomia.Alcance(Nivel - 1));
+        _visual.Nivel = Nivel;
+        return true;
+    }
+
+    private void SomarNivel(TipoStatTorre stat, float vezes) => _mods.Adicionar(new ModificadorTorreEntrada { tipo = stat, multiplicador = vezes });
+
+    public void Vender()
+    {
+        if (!EstaViva) return;
+        OuroManager.Instance.AdicionarOuro(ValorDeVenda);
+        _vida.ReceberDano(int.MaxValue); // só rende uma vez
+    }
+
     protected virtual void Awake()
     {
-        if (pontoDisparo == null)
-        {
-            Transform encontrado = transform.Find("PontoDisparo");
-            if (encontrado != null)
-                pontoDisparo = encontrado;
-        }
-
+        _visual = GetComponent<VisualTorre>();
         _vida = new TorreBaseCore();
         _mods = new TorreSistemaModificadoresCore();
         _atributos = new TorreAtributosCore();
         _atributos.Configurar(dados, _mods);
 
         _alvejamento = new TorreAlvejamentoCore();
-        _animBridge = new TorreAnimacaoDisparoBridge();
-        _animBridge.Configurar(animatorOpcional, dados);
-
-        _ataque = new TorreAtaqueCore();
-        _ataque.Configurar(pontoDisparo, _atributos, _animBridge, gameObject.name);
 
         if (dados != null)
             _vida.Inicializar(_atributos.ObterVidaMaximaEfetiva());
@@ -91,8 +101,12 @@ public class TorreController : MonoBehaviour, IDanificavel
             return;
 
         _alvejamento.AtualizarAlvo();
-        if (_alvejamento.AlvoAtual != null)
-            _ataque.TentarAtacar(_alvejamento.AlvoAtual);
+        Transform alvo = _alvejamento.AlvoAtual;
+        if (alvo == null || !_visual.Mirar(alvo.position + Vector3.up * TiroDeTorre.AlturaDoPeito) || Time.time < _proximoTiro)
+            return;
+
+        _proximoTiro = Time.time + _atributos.ObterIntervaloEfetivo();
+        TiroDeTorre.Criar(_visual.Disparar(), alvo, dados.tipo, _atributos.ObterDanoEfetivo(), _atributos.ObterDefinicaoDot(), TorreEconomia.Forca(Nivel));
     }
 
     public virtual void ReceberDano(int quantidade)
@@ -127,12 +141,6 @@ public class TorreController : MonoBehaviour, IDanificavel
         _alvejamento?.DefinirPrioridade(prioridade);
     }
 
-    /// <summary>Animation Event no clip de ataque: dispara o projétil no timing da animação.</summary>
-    public void AnimacaoEventoDisparo()
-    {
-        _ataque?.ExecutarDisparoPendentePorAnimacao();
-    }
-
     protected virtual void OnDrawGizmosSelected()
     {
         if (dados == null || !dados.mostrarGizmos)
@@ -141,12 +149,6 @@ public class TorreController : MonoBehaviour, IDanificavel
         float r = dados.alcanceAtaque;
         Gizmos.color = new Color(0.25f, 0.85f, 0.35f, 0.9f);
         Gizmos.DrawWireSphere(transform.position, r);
-
-        if (pontoDisparo != null)
-        {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(pontoDisparo.position, 0.12f);
-        }
 
 #if UNITY_EDITOR
         if (!Application.isPlaying)

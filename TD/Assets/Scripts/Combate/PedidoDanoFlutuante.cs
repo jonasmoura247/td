@@ -8,9 +8,11 @@ public struct PedidoDanoFlutuante
     public int ValorExibicao;
     public TipoDanoCombate Tipo;
     public bool Critico;
-    [Tooltip("Se true, usa CorOverride em vez da biblioteca (exceto se o mapa forçar cor).")]
+    [Tooltip("Se true, usa CorOverride em vez da biblioteca.")]
     public bool UsarCorOverride;
     public Color CorOverride;
+    /// <summary>-1 = a armadura segurou parte; 0 = normal; 1 = pegou na fraqueza.</summary>
+    public int Armadura;
 
     public static PedidoDanoFlutuante Criar(int valor, TipoDanoCombate tipo, bool critico = false)
     {

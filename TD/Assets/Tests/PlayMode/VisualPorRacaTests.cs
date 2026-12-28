@@ -62,14 +62,21 @@ public class VisualPorRacaTests
     public void Should_ShowRaceTower_InMapAndInHudIcon([Values] TipoRaca raca)
     {
         Jogar(raca);
-        Sprite[] sprites = Sprites(4);
         var go = new GameObject("Torre");
         go.SetActive(false);
         go.AddComponent<SpriteRenderer>();
-        go.AddComponent<VisualTorre>().Configurar(sprites);
-        Assert.AreEqual(sprites[(int)raca], UtilSpritesPrefab.ObterSpritePrincipal(go), "icone e previa");
+        var arma = new GameObject("Arma").AddComponent<SpriteRenderer>();
+        arma.transform.SetParent(go.transform);
+        var visual = go.AddComponent<VisualTorre>();
+        visual.Configurar(TipoTorre.Fogo, arma);
+        Sprite corpo = FolhaDeSprites.Um("Torres/" + raca.ToString().ToLowerInvariant(), "corpo_fogo_0");
+        Assert.IsNotNull(corpo);
+        Assert.AreEqual(corpo, UtilSpritesPrefab.ObterSpritePrincipal(go), "icone e previa");
         go.SetActive(true);
-        Assert.AreEqual(sprites[(int)raca], go.GetComponent<SpriteRenderer>().sprite);
+        Assert.AreEqual(corpo, go.GetComponent<SpriteRenderer>().sprite);
+        Assert.IsNotNull(arma.sprite);
+        visual.Nivel = 3;
+        Assert.AreNotEqual(corpo, go.GetComponent<SpriteRenderer>().sprite, "muda ao melhorar");
     }
 
     [Test]

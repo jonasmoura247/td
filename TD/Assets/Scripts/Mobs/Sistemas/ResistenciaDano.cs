@@ -12,8 +12,22 @@ public class ResistenciaDano : MonoBehaviour
     [Range(-1f, 1f)] public float resistenciaVeneno;
     [Range(-1f, 1f)] public float resistenciaMagica;
 
-    public bool EhImuneVeneno => resistenciaVeneno >= 1f;
-    public bool EhImuneFogo   => resistenciaFogo   >= 1f;
+    private float _rachadaAte = -1f;
+
+    /// <summary>Armadura rachada não segura nada; as fraquezas continuam.</summary>
+    public bool Rachada => Time.time < _rachadaAte;
+
+    /// <summary>Verdadeiro se havia o que rachar e ela estava inteira.</summary>
+    public bool Rachar(float segundos)
+    {
+        if (Mathf.Max(resistenciaFisica, resistenciaFogo, resistenciaVeneno, resistenciaMagica) <= 0f) return false;
+        bool inteira = !Rachada;
+        _rachadaAte = Time.time + segundos;
+        return inteira;
+    }
+
+    public bool EhImuneVeneno => !Rachada && resistenciaVeneno >= 1f;
+    public bool EhImuneFogo   => !Rachada && resistenciaFogo >= 1f;
 
     public int CalcularDanoFinal(int danoOriginal, TipoDanoCombate tipo)
     {
@@ -25,6 +39,7 @@ public class ResistenciaDano : MonoBehaviour
             TipoDanoCombate.Magico  => resistenciaMagica,
             _                       => 0f
         };
+        if (Rachada) res = Mathf.Min(res, 0f);
         return ResistenciaDanoLogica.AplicarResistencia(danoOriginal, res);
     }
 }

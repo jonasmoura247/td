@@ -13,9 +13,4 @@ public class DefinicaoDanoPorTempoSO : ScriptableObject
 
     [Header("Visual unidade (multiplicador por SpriteRenderer.color)")]
     public Color corTint = Color.white;
-
-    [Header("Texto flutuante")]
-    [Tooltip("Prefab com TextoDanoFlutuante na raiz (Canvas world space + TMP).")]
-    public GameObject prefabTextoFlutuante;
-    public Color corDoTexto = Color.white;
 }

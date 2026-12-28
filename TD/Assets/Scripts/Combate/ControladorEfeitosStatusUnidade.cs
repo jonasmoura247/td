@@ -1,238 +1,123 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
-/// <summary>Gerencia DoT, tint composta em SpriteRenderer e números flutuantes por tick.</summary>
+/// <summary>Veneno e fogo grudados na unidade: o dano por segundo, a cor e a marca no corpo.</summary>
 [RequireComponent(typeof(UnidadeController))]
 public class ControladorEfeitosStatusUnidade : MonoBehaviour
 {
+    private class Efeito
+    {
+        public DefinicaoDanoPorTempoSO def;
+        public int ticks;
+        public float forca;
+        public Coroutine rotina;
+        public EfeitoVisual marca;
+    }
+
     private UnidadeController _unidade;
     private SpriteRenderer[] _renderers;
     private Color[] _coresBase;
-    private bool _cacheInicializado;
 
-    private readonly Dictionary<TipoEfeitoStatusDot, Coroutine> _rotinasPorTipo = new();
-    private readonly Dictionary<TipoEfeitoStatusDot, (DefinicaoDanoPorTempoSO def, int ticks)> _restante = new();
-    private readonly Dictionary<TipoEfeitoStatusDot, Color> _tintsAtivasPorTipo = new();
+    private readonly Dictionary<TipoEfeitoStatusDot, Efeito> _ativos = new();
 
-    private bool _resolvendoExplosaoCarvao;
-    private float _proximaExplosaoCarvaoPermitidaEm;
+    private void Awake() => _unidade = GetComponent<UnidadeController>();
+    private void OnDisable() => Limpar();
 
-    private void Awake()
-    {
-        _unidade = GetComponent<UnidadeController>();
-    }
+    public bool Tem(TipoEfeitoStatusDot tipo) => _ativos.ContainsKey(tipo);
 
-    private void OnDisable()
-    {
-        foreach (var kv in _rotinasPorTipo)
-        {
-            if (kv.Value != null)
-                StopCoroutine(kv.Value);
-        }
-
-        _rotinasPorTipo.Clear();
-        _tintsAtivasPorTipo.Clear();
-        RestaurarCoresBase();
-    }
-
-    public void AplicarOuRenovar(DefinicaoDanoPorTempoSO definicao)
+    /// <summary>Gruda o efeito ou repõe a duração. Se o outro já estiver no corpo, os dois viram explosão.</summary>
+    /// <param name="forca">Multiplica o dano por segundo (torre melhorada).</param>
+    /// <param name="ticks">0 = a duração cheia.</param>
+    public void AplicarOuRenovar(DefinicaoDanoPorTempoSO definicao, float forca = 1f, int ticks = 0)
     {
         if (definicao == null || _unidade == null || !_unidade.EstaVivo)
             return;
 
-        var resistencia = _unidade.GetComponent<ResistenciaDano>();
-        if (resistencia != null)
+        TipoEfeitoStatusDot tipo = definicao.tipoEfeito;
+        if (TryGetComponent(out ResistenciaDano r) && (tipo == TipoEfeitoStatusDot.Veneno ? r.EhImuneVeneno : r.EhImuneFogo)) return;
+
+        TipoEfeitoStatusDot outro = tipo == TipoEfeitoStatusDot.Veneno ? TipoEfeitoStatusDot.Queimadura : TipoEfeitoStatusDot.Veneno;
+        if (_ativos.TryGetValue(outro, out Efeito presente))
         {
-            if (definicao.tipoEfeito == TipoEfeitoStatusDot.Veneno && resistencia.EhImuneVeneno) return;
-            if (definicao.tipoEfeito == TipoEfeitoStatusDot.Queimadura && resistencia.EhImuneFogo) return;
-        }
-
-        GarantirCacheRenderers();
-
-        if (!_resolvendoExplosaoCarvao && TentarExplosaoCarvaoAntesDeAplicarDot(definicao))
+            Combinacoes.Explodir(_unidade, Mathf.Max(forca, presente.forca));
             return;
-
-        var tipo = definicao.tipoEfeito;
-        _restante[tipo] = (definicao, definicao.quantidadeTicks);
-        _tintsAtivasPorTipo[tipo] = definicao.corTint;
-        AplicarTintComposta();
+        }
 
         // Renovar só repõe a duração: recomeçar a contagem faria uma torre rápida nunca queimar.
-        if (!_rotinasPorTipo.ContainsKey(tipo))
-            _rotinasPorTipo[tipo] = StartCoroutine(ExecutarDotCoroutine(tipo));
+        if (!_ativos.TryGetValue(tipo, out Efeito e))
+        {
+            _ativos[tipo] = e = new Efeito();
+            bool veneno = tipo == TipoEfeitoStatusDot.Veneno;
+            e.marca = EfeitoVisual.Tocar(veneno ? "tox" : "queima", transform.position, veneno ? 8f : 10f, 2, float.MaxValue, 0f, transform);
+        }
+        (e.def, e.forca, e.ticks) = (definicao, Mathf.Max(forca, e.forca), Mathf.Max(e.ticks, ticks > 0 ? ticks : definicao.quantidadeTicks));
+        Pintar();
+        e.rotina ??= StartCoroutine(TirarVida(tipo, e));
     }
 
-    private bool TentarExplosaoCarvaoAntesDeAplicarDot(DefinicaoDanoPorTempoSO definicao)
+    /// <summary>Passa o que resta do efeito para quem está perto e ainda não tem. Devolve quantos pegaram.</summary>
+    public int Espalhar(TipoEfeitoStatusDot tipo, float raio)
     {
-        if (!ReliquiaCarvaoEquipada())
-            return false;
-
-        var tipoNovo = definicao.tipoEfeito;
-        if (tipoNovo != TipoEfeitoStatusDot.Queimadura && tipoNovo != TipoEfeitoStatusDot.Veneno)
-            return false;
-
-        TipoEfeitoStatusDot tipoOutro = ObterOutroDot(tipoNovo);
-        if (!_rotinasPorTipo.ContainsKey(tipoOutro))
-            return false;
-
-        if (Time.time < _proximaExplosaoCarvaoPermitidaEm)
-            return false;
-
-        ConfiguracaoExplosaoCarvaoEnxofreSalitreSO cfg = EfeitoCarvaoEnxofreSalitre.ConfiguracaoAtiva;
-        float chance = cfg != null ? cfg.chanceProc : 1f;
-        if (Random.value > chance)
-            return false;
-
-        int dano = cfg != null ? cfg.danoExplosao : 30;
-        TipoDanoCombate tipoDano = cfg != null ? cfg.tipoDano : TipoDanoCombate.ExplosaoAlquimica;
-
-        PedidoDanoFlutuante pedido;
-        if (cfg != null && cfg.usarCorPersonalizada)
-            pedido = PedidoDanoFlutuante.CriarComCorOverride(dano, tipoDano, cfg.corTextoExplosao);
-        else
-            pedido = PedidoDanoFlutuante.Criar(dano, tipoDano);
-
-        _resolvendoExplosaoCarvao = true;
-        try
+        if (!_ativos.TryGetValue(tipo, out Efeito e)) return 0;
+        (DefinicaoDanoPorTempoSO def, float forca, int ticks) = (e.def, e.forca, e.ticks); // passar adiante pode explodir e limpar este
+        int pegaram = 0;
+        if (ticks <= 0) return 0;
+        foreach (UnidadeController u in Combinacoes.Vizinhos(transform.position, raio, _unidade.faccao))
         {
-            RemoverDoTInternoSemExplosao(TipoEfeitoStatusDot.Queimadura);
-            RemoverDoTInternoSemExplosao(TipoEfeitoStatusDot.Veneno);
-
-            ServicoAplicacaoDano.Aplicar(
-                _unidade,
-                transform.position,
-                dano,
-                pedido,
-                dispararProcsRunaBestiario: false);
-
-            float cd = cfg != null ? cfg.cooldownPorAlvoSegundos : 0f;
-            _proximaExplosaoCarvaoPermitidaEm = Time.time + Mathf.Max(0f, cd);
+            if (u == _unidade || !u.EstaVivo) continue;
+            ControladorEfeitosStatusUnidade dele = De(u);
+            if (dele.Tem(tipo)) continue;
+            dele.AplicarOuRenovar(def, forca, ticks);
+            pegaram++;
         }
-        finally
-        {
-            _resolvendoExplosaoCarvao = false;
-        }
-
-        return true;
+        return pegaram;
     }
 
-    private static TipoEfeitoStatusDot ObterOutroDot(TipoEfeitoStatusDot tipo) =>
-        tipo == TipoEfeitoStatusDot.Queimadura ? TipoEfeitoStatusDot.Veneno : TipoEfeitoStatusDot.Queimadura;
+    public static ControladorEfeitosStatusUnidade De(UnidadeController u) =>
+        u.TryGetComponent(out ControladorEfeitosStatusUnidade c) ? c : u.gameObject.AddComponent<ControladorEfeitosStatusUnidade>();
 
-    private static bool ReliquiaCarvaoEquipada()
+    public void Limpar()
     {
-        if (ReliquiasManager.Instance == null)
-            return false;
-        IReadOnlyList<string> eq = ReliquiasManager.Instance.GetReliquiasEquipadasParaEfeitos();
-        for (int i = 0; i < eq.Count; i++)
-        {
-            if (eq[i] == ReliquiaIds.CarvaoEnxofreSalitre)
-                return true;
-        }
-
-        return false;
+        foreach (TipoEfeitoStatusDot tipo in _ativos.Keys.ToArray()) Tirar(tipo);
     }
 
-    private void RemoverDoTInternoSemExplosao(TipoEfeitoStatusDot tipo)
+    private void Tirar(TipoEfeitoStatusDot tipo)
     {
-        if (_rotinasPorTipo.TryGetValue(tipo, out Coroutine c) && c != null)
-            StopCoroutine(c);
-
-        _rotinasPorTipo.Remove(tipo);
-        _tintsAtivasPorTipo.Remove(tipo);
-        AplicarTintComposta();
+        Efeito e = _ativos[tipo];
+        _ativos.Remove(tipo);
+        if (e.rotina != null) StopCoroutine(e.rotina);
+        if (e.marca != null) Destroy(e.marca.gameObject);
+        Pintar();
     }
 
-    private IEnumerator ExecutarDotCoroutine(TipoEfeitoStatusDot tipo)
+    private IEnumerator TirarVida(TipoEfeitoStatusDot tipo, Efeito e)
     {
-        while (_restante[tipo].ticks > 0)
+        while (e.ticks > 0)
         {
-            yield return new WaitForSeconds(_restante[tipo].def.intervaloSegundos);
-
-            DefinicaoDanoPorTempoSO def = _restante[tipo].def;
-            _restante[tipo] = (def, _restante[tipo].ticks - 1);
-
-            if (_unidade == null || !_unidade.EstaVivo)
-                yield break;
-
-            TipoDanoCombate tipoDano = TipoDoDano(def.tipoEfeito);
-            var pedido = PedidoDanoFlutuante.Criar(def.danoPorTick, tipoDano);
-            ServicoAplicacaoDano.Aplicar(
-                _unidade,
-                transform.position,
-                def.danoPorTick,
-                pedido,
-                dispararProcsRunaBestiario: false);
+            yield return new WaitForSeconds(e.def.intervaloSegundos);
+            e.ticks--;
+            if (!_unidade.EstaVivo) yield break;
+            int dano = Mathf.Max(1, Mathf.RoundToInt(e.def.danoPorTick * e.forca));
+            ServicoAplicacaoDano.Aplicar(_unidade, transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDoDano(tipo)), dispararProcsRunaBestiario: false);
         }
-
-        _tintsAtivasPorTipo.Remove(tipo);
-        _rotinasPorTipo.Remove(tipo);
-        AplicarTintComposta();
+        e.rotina = null;
+        if (_ativos.TryGetValue(tipo, out Efeito atual) && atual == e) Tirar(tipo);
     }
 
     public static TipoDanoCombate TipoDoDano(TipoEfeitoStatusDot dot) =>
         dot == TipoEfeitoStatusDot.Queimadura ? TipoDanoCombate.Fogo : TipoDanoCombate.Veneno;
 
-    private void GarantirCacheRenderers()
+    private void Pintar()
     {
-        if (_cacheInicializado)
-            return;
-
-        var lista = new List<SpriteRenderer>();
-        foreach (var sr in GetComponentsInChildren<SpriteRenderer>(true))
+        if (_renderers == null)
         {
-            if (sr == null)
-                continue;
-            string n = sr.gameObject.name;
-            if (n.IndexOf("Aura", System.StringComparison.OrdinalIgnoreCase) >= 0)
-                continue;
-            lista.Add(sr);
+            _renderers = GetComponentsInChildren<SpriteRenderer>(true).Where(s => !s.name.Contains("Aura")).ToArray();
+            _coresBase = System.Array.ConvertAll(_renderers, s => s.color);
         }
-
-        _renderers = lista.ToArray();
-        _coresBase = new Color[_renderers.Length];
+        Color fator = _ativos.Values.Where(e => e.def != null).Aggregate(Color.white, (c, e) => c * e.def.corTint);
         for (int i = 0; i < _renderers.Length; i++)
-            _coresBase[i] = _renderers[i].color;
-
-        _cacheInicializado = true;
-    }
-
-    private void AplicarTintComposta()
-    {
-        if (!_cacheInicializado || _renderers == null)
-            return;
-
-        Color fator = Color.white;
-        foreach (var kv in _tintsAtivasPorTipo)
-            fator = MultiplicarCores(fator, kv.Value);
-
-        for (int i = 0; i < _renderers.Length; i++)
-        {
-            if (_renderers[i] == null)
-                continue;
-            _renderers[i].color = MultiplicarCores(_coresBase[i], fator);
-        }
-    }
-
-    private void RestaurarCoresBase()
-    {
-        if (!_cacheInicializado || _renderers == null || _coresBase == null)
-            return;
-
-        for (int i = 0; i < _renderers.Length; i++)
-        {
-            if (_renderers[i] != null)
-                _renderers[i].color = _coresBase[i];
-        }
-    }
-
-    private static Color MultiplicarCores(Color a, Color b)
-    {
-        return new Color(
-            Mathf.Clamp01(a.r * b.r),
-            Mathf.Clamp01(a.g * b.g),
-            Mathf.Clamp01(a.b * b.b),
-            Mathf.Clamp01(a.a * b.a));
+            if (_renderers[i] != null) _renderers[i].color = _coresBase[i] * fator;
     }
 }

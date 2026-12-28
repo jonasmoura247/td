@@ -15,20 +15,17 @@ public class LancaProjetil : MonoBehaviour
     private int dano;
     private string origemNome;
     private float tempoCriacao;
-    private DefinicaoDanoPorTempoSO definicaoDot;
     private System.Action aoAcertar;
 
     public void Inicializar(
         Transform novoAlvo,
         int novoDano,
         string nomeOrigem = null,
-        DefinicaoDanoPorTempoSO dotAoAcertar = null,
         System.Action aoAcertar = null) // no lugar do dano direto: quem lançou resolve o golpe
     {
         alvo = novoAlvo;
         dano = novoDano;
         origemNome = nomeOrigem;
-        definicaoDot = dotAoAcertar;
         this.aoAcertar = aoAcertar;
         tempoCriacao = Time.time;
     }
@@ -74,24 +71,12 @@ public class LancaProjetil : MonoBehaviour
                     vidaAlvo,
                     posFeedback,
                     dano,
-                    PedidoDanoFlutuante.Criar(dano, definicaoDot != null ? ControladorEfeitosStatusUnidade.TipoDoDano(definicaoDot.tipoEfeito) : TipoDanoCombate.Fisico),
+                    PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
                     dispararProcsRunaBestiario: true);
                 if (registrarImpactoNoConsole)
                 {
                     string origem = string.IsNullOrEmpty(origemNome) ? "Projetil" : origemNome;
                     Debug.Log($"[LancaProjetil] {origem} causou {dano} de dano em {alvo.name}.");
-                }
-
-                if (definicaoDot != null)
-                {
-                    var unidade = alvo.GetComponentInParent<UnidadeController>();
-                    if (unidade != null && unidade.EstaVivo)
-                    {
-                        var ctrl = unidade.GetComponent<ControladorEfeitosStatusUnidade>();
-                        if (ctrl == null)
-                            ctrl = unidade.gameObject.AddComponent<ControladorEfeitosStatusUnidade>();
-                        ctrl.AplicarOuRenovar(definicaoDot);
-                    }
                 }
             }
 

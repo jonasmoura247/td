@@ -161,9 +161,15 @@ public class VisualIsometricoTests
         TodosDiferentes(so.FindProperty("castelos"), 12);
         TodosDiferentes(so.FindProperty("sombras"), 12);
         TodosDiferentes(so.FindProperty("fogo"), 8);
-        foreach (string t in new[] { "Lanceira", "Fogo", "Veneno" })
-            TodosDiferentes(new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Torres/TorreGoblin{t}.prefab")
-                .GetComponent<VisualTorre>()).FindProperty("porRaca"), 4);
+        foreach ((string t, TipoTorre tipo) in new[] { ("Lanceira", TipoTorre.Besta), ("Fogo", TipoTorre.Fogo), ("Veneno", TipoTorre.Veneno) })
+        {
+            var visual = new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Torres/TorreGoblin{t}.prefab").GetComponent<VisualTorre>());
+            Assert.AreEqual((int)tipo, visual.FindProperty("tipo").enumValueIndex);
+            Assert.IsNotNull(visual.FindProperty("arma").objectReferenceValue);
+            var dados = AssetDatabase.LoadAssetAtPath<TorreDadosSO>($"Assets/Prefabs/Torres/TorreGoblin{t}Dados.asset");
+            Assert.AreEqual(tipo, dados.tipo);
+            Assert.Greater(dados.custoConstrucao, 0);
+        }
     }
 
     private static void TodosDiferentes(SerializedProperty lista, int total)

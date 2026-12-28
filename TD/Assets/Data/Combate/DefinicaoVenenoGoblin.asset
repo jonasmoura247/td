@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: DefinicaoVenenoGoblin
   m_EditorClassIdentifier: 
   tipoEfeito: 1
-  danoPorTick: 4
+  danoPorTick: 6
   intervaloSegundos: 1
   quantidadeTicks: 6
-  corTint: {r: 0.38, g: 1, b: 0.42, a: 1}
-  prefabTextoFlutuante: {fileID: 884422001, guid: d1e2f3a4b5c607891011121314151617, type: 3}
-  corDoTexto: {r: 0.55, g: 1, b: 0.55, a: 1}
+  corTint: {r: 0.78, g: 1, b: 0.55, a: 1}

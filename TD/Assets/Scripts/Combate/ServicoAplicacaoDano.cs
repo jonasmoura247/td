@@ -3,6 +3,8 @@ using UnityEngine;
 /// <summary>Aplica dano em <see cref="IDanificavel"/> e exibe texto flutuante (unidades com opção de procs de runa).</summary>
 public static class ServicoAplicacaoDano
 {
+    private static readonly Color DanoNoJogador = new Color32(255, 92, 74, 255);
+
     public static void Aplicar(
         IDanificavel alvo,
         Vector3 posicaoFeedback,
@@ -16,19 +18,24 @@ public static class ServicoAplicacaoDano
         PedidoDanoFlutuante pedido = pedidoApresentacao;
         if (alvo is UnidadeController blindado)
         {
+            int cheio = quantidade;
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
             if (quantidade <= 0) return; // imune
+            pedido.Armadura = quantidade.CompareTo(cheio);
             pedido.ValorExibicao = quantidade;
         }
         if (pedido.ValorExibicao <= 0)
             pedido.ValorExibicao = quantidade;
 
+        if (alvo is UnidadeController { faccao: Faccao.Jogador } or EstruturasController { faccao: Faccao.Jogador })
+            (pedido.UsarCorOverride, pedido.CorOverride) = (true, DanoNoJogador);
         ServicoDanoFlutuante.Mostrar(posicaoFeedback, pedido);
 
         switch (alvo)
         {
             case UnidadeController unidade:
                 unidade.PerderVida(quantidade, dispararProcsRunaBestiario);
+                Combinacoes.AoLevarGolpe(unidade, pedido.Tipo);
                 break;
             case TorreController torre:
                 torre.AplicarDanoSomenteVida(quantidade);

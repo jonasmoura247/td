@@ -44,10 +44,6 @@ public class TorreAtributosCore
         return Mathf.Max(1, Mathf.RoundToInt(v));
     }
 
-    public float ObterVelocidadeProjetil() => _dados != null ? Mathf.Max(0.1f, _dados.velocidadeProjetil) : 8f;
-
-    public GameObject ObterPrefabProjetil() => _dados != null ? _dados.prefabProjetil : null;
-
     public DefinicaoDanoPorTempoSO ObterDefinicaoDot() =>
         _dados != null ? _dados.efeitoDotAoAcertar : null;
 }

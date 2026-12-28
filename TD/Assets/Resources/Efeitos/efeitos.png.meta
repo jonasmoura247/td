@@ -1,0 +1,7190 @@
+fileFormatVersion: 2
+guid: 99f22afccb91cbf479354b52a8e3fa9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3449210370704089862
+    second: efeitos_0
+  - first:
+      213: 4026387581832699059
+    second: efeitos_1
+  - first:
+      213: 4562328207126517617
+    second: efeitos_2
+  - first:
+      213: 1103555832893422720
+    second: efeitos_3
+  - first:
+      213: -4104268028447808854
+    second: efeitos_4
+  - first:
+      213: -3160041349321154551
+    second: efeitos_5
+  - first:
+      213: 7928506170752606963
+    second: efeitos_6
+  - first:
+      213: 2390029047465663520
+    second: efeitos_7
+  - first:
+      213: 4741139368204993341
+    second: efeitos_8
+  - first:
+      213: -4646092053697166103
+    second: efeitos_9
+  - first:
+      213: 8981678001720030135
+    second: efeitos_10
+  - first:
+      213: 1290958958850175817
+    second: efeitos_11
+  - first:
+      213: -7631471284854647238
+    second: efeitos_12
+  - first:
+      213: 7286279013037027645
+    second: efeitos_13
+  - first:
+      213: -5417692853224300259
+    second: efeitos_14
+  - first:
+      213: -2258918506114286941
+    second: efeitos_15
+  - first:
+      213: -2272296202002821392
+    second: efeitos_16
+  - first:
+      213: -3825349829042759548
+    second: efeitos_17
+  - first:
+      213: 765237318867692007
+    second: efeitos_18
+  - first:
+      213: -3130202113372815862
+    second: efeitos_19
+  - first:
+      213: 5425338135250236860
+    second: efeitos_20
+  - first:
+      213: -7377272413415681593
+    second: efeitos_21
+  - first:
+      213: -5378481877162634295
+    second: efeitos_22
+  - first:
+      213: -3036291864881982394
+    second: efeitos_23
+  - first:
+      213: 6368422145030573538
+    second: efeitos_24
+  - first:
+      213: 3862174616953100807
+    second: efeitos_25
+  - first:
+      213: -8298566199036463408
+    second: efeitos_26
+  - first:
+      213: 3357331464947681805
+    second: efeitos_27
+  - first:
+      213: 4701856273729114202
+    second: efeitos_28
+  - first:
+      213: 762402045346909763
+    second: efeitos_29
+  - first:
+      213: 290387235935352304
+    second: efeitos_30
+  - first:
+      213: 1173876255407608043
+    second: efeitos_31
+  - first:
+      213: 5588275368662330329
+    second: efeitos_32
+  - first:
+      213: -6929771058378461072
+    second: efeitos_33
+  - first:
+      213: 6608054967873261773
+    second: efeitos_34
+  - first:
+      213: 4395500294977587794
+    second: efeitos_35
+  - first:
+      213: 875774213416042948
+    second: efeitos_36
+  - first:
+      213: 3191729331984129180
+    second: efeitos_37
+  - first:
+      213: 3318017404180333666
+    second: efeitos_38
+  - first:
+      213: -6172678388861688006
+    second: efeitos_39
+  - first:
+      213: -1615190392778617604
+    second: efeitos_40
+  - first:
+      213: 6089729110702035283
+    second: efeitos_41
+  - first:
+      213: 5870226027399219976
+    second: efeitos_42
+  - first:
+      213: 4382226930879809519
+    second: efeitos_43
+  - first:
+      213: 2571982390495114758
+    second: efeitos_44
+  - first:
+      213: 3059529072000750243
+    second: efeitos_45
+  - first:
+      213: 5265111752710439140
+    second: efeitos_46
+  - first:
+      213: -2870038222548345448
+    second: efeitos_47
+  - first:
+      213: 28348415921339312
+    second: efeitos_48
+  - first:
+      213: 2336341809680325670
+    second: efeitos_49
+  - first:
+      213: 346965528655750060
+    second: efeitos_50
+  - first:
+      213: -3477155420253730965
+    second: efeitos_51
+  - first:
+      213: -5757328394750442392
+    second: efeitos_52
+  - first:
+      213: 4823984511403692329
+    second: efeitos_53
+  - first:
+      213: -3880306898695659052
+    second: efeitos_54
+  - first:
+      213: -7050230870730756780
+    second: efeitos_55
+  - first:
+      213: -8772859757306720272
+    second: efeitos_56
+  - first:
+      213: 5892123476534025877
+    second: efeitos_57
+  - first:
+      213: 2290385488950613451
+    second: efeitos_58
+  - first:
+      213: -3188570670872083206
+    second: efeitos_59
+  - first:
+      213: 8852649902019917795
+    second: efeitos_60
+  - first:
+      213: -5178645372281500316
+    second: efeitos_61
+  - first:
+      213: -5030206784254964346
+    second: efeitos_62
+  - first:
+      213: 1214559951521605073
+    second: efeitos_63
+  - first:
+      213: 980202198838377082
+    second: efeitos_64
+  - first:
+      213: -87906532174641253
+    second: efeitos_65
+  - first:
+      213: -7178978376565407595
+    second: efeitos_66
+  - first:
+      213: 6100161223167383109
+    second: efeitos_67
+  - first:
+      213: 2831113063148411306
+    second: efeitos_68
+  - first:
+      213: -3992756569793627112
+    second: efeitos_69
+  - first:
+      213: 7977534303908463956
+    second: efeitos_70
+  - first:
+      213: -7240274576425022288
+    second: efeitos_71
+  - first:
+      213: -7461586008952878373
+    second: efeitos_72
+  - first:
+      213: 7631604861920509092
+    second: efeitos_73
+  - first:
+      213: 5961414174960290302
+    second: efeitos_74
+  - first:
+      213: -7656257289673995437
+    second: efeitos_75
+  - first:
+      213: 2416539781177796721
+    second: efeitos_76
+  - first:
+      213: 4435398607060590918
+    second: efeitos_77
+  - first:
+      213: -8244905685044028587
+    second: efeitos_78
+  - first:
+      213: 5004141960237535423
+    second: efeitos_79
+  - first:
+      213: 3866325921508943698
+    second: efeitos_80
+  - first:
+      213: -2850425324871673958
+    second: efeitos_81
+  - first:
+      213: 37914641676726351
+    second: efeitos_82
+  - first:
+      213: 1089822717811217756
+    second: efeitos_83
+  - first:
+      213: -1177330355216143954
+    second: efeitos_84
+  - first:
+      213: -4668729938050891278
+    second: efeitos_85
+  - first:
+      213: 2266577164877062105
+    second: efeitos_86
+  - first:
+      213: -3763501485937148105
+    second: efeitos_87
+  - first:
+      213: -3305270023050630891
+    second: efeitos_88
+  - first:
+      213: -2199788411283582931
+    second: efeitos_89
+  - first:
+      213: 4122216572833541773
+    second: efeitos_90
+  - first:
+      213: 3549334048592468800
+    second: efeitos_91
+  - first:
+      213: 3088056003678981195
+    second: efeitos_92
+  - first:
+      213: -7992720184097611095
+    second: efeitos_93
+  - first:
+      213: 1202454610554713841
+    second: efeitos_94
+  - first:
+      213: -355943250897155505
+    second: efeitos_95
+  - first:
+      213: 1984303861610598933
+    second: efeitos_96
+  - first:
+      213: 1776819461051429651
+    second: efeitos_97
+  - first:
+      213: 614095887776957895
+    second: efeitos_98
+  - first:
+      213: 3267629515956588940
+    second: efeitos_99
+  - first:
+      213: 898509555203053660
+    second: efeitos_100
+  - first:
+      213: 8555493196948637569
+    second: efeitos_101
+  - first:
+      213: 4276287534746960776
+    second: efeitos_102
+  - first:
+      213: -7507612622937195289
+    second: efeitos_103
+  - first:
+      213: 1901019114127512447
+    second: efeitos_104
+  - first:
+      213: 789484905133861284
+    second: efeitos_105
+  - first:
+      213: 1254410593257201644
+    second: efeitos_106
+  - first:
+      213: 3589963520742145028
+    second: efeitos_107
+  - first:
+      213: 1131111771716741513
+    second: efeitos_108
+  - first:
+      213: -6488346351756829280
+    second: efeitos_109
+  - first:
+      213: -6728927606472762348
+    second: efeitos_110
+  - first:
+      213: 5344542413486731157
+    second: efeitos_111
+  - first:
+      213: -1650706561453385133
+    second: efeitos_112
+  - first:
+      213: 2173216440589675391
+    second: efeitos_113
+  - first:
+      213: -3735347921831906969
+    second: efeitos_114
+  - first:
+      213: 4853622265256300273
+    second: efeitos_115
+  - first:
+      213: 7025373342230266511
+    second: efeitos_116
+  - first:
+      213: -6142472577504111856
+    second: efeitos_117
+  - first:
+      213: 3106863437233937533
+    second: efeitos_118
+  - first:
+      213: 8563547232157227179
+    second: efeitos_119
+  - first:
+      213: -6040998555397724188
+    second: efeitos_120
+  - first:
+      213: -1373667728504972323
+    second: efeitos_121
+  - first:
+      213: 6925516679697677326
+    second: efeitos_122
+  - first:
+      213: 7625208926452844125
+    second: efeitos_123
+  - first:
+      213: -4386184932753570318
+    second: efeitos_124
+  - first:
+      213: -1949491831444560579
+    second: efeitos_125
+  - first:
+      213: 5447292847850842592
+    second: efeitos_126
+  - first:
+      213: -7884292217979998178
+    second: efeitos_127
+  - first:
+      213: -9011643250539540755
+    second: efeitos_128
+  - first:
+      213: -9009974449009602237
+    second: efeitos_129
+  - first:
+      213: 7660453199107630234
+    second: efeitos_130
+  - first:
+      213: 2278323666609760860
+    second: efeitos_131
+  - first:
+      213: -4127007891742890181
+    second: efeitos_132
+  - first:
+      213: -3547727499848900949
+    second: efeitos_133
+  - first:
+      213: 7692954731373640890
+    second: efeitos_134
+  - first:
+      213: 3338344382861453540
+    second: efeitos_135
+  - first:
+      213: 3266722061393078886
+    second: efeitos_136
+  - first:
+      213: 3333383176503194924
+    second: efeitos_137
+  - first:
+      213: -6271353856586504762
+    second: efeitos_138
+  - first:
+      213: 6256222249981676465
+    second: efeitos_139
+  - first:
+      213: -8426100867148765911
+    second: efeitos_140
+  - first:
+      213: -7422228211995540021
+    second: efeitos_141
+  - first:
+      213: 8725014621619851448
+    second: efeitos_142
+  - first:
+      213: -8497319876824899394
+    second: efeitos_143
+  - first:
+      213: -3679705972271349481
+    second: efeitos_144
+  - first:
+      213: -2862035311563726593
+    second: efeitos_145
+  - first:
+      213: -4953800824684026487
+    second: efeitos_146
+  - first:
+      213: -9079795752926080142
+    second: efeitos_147
+  - first:
+      213: -7682960120217430963
+    second: efeitos_148
+  - first:
+      213: -6724163896717363725
+    second: efeitos_149
+  - first:
+      213: 7667272743214649739
+    second: efeitos_150
+  - first:
+      213: 4258515992955018537
+    second: efeitos_151
+  - first:
+      213: 6957330371469766695
+    second: efeitos_152
+  - first:
+      213: -1805097605844133746
+    second: efeitos_153
+  - first:
+      213: -6113434001614228892
+    second: efeitos_154
+  - first:
+      213: -1117662114540119640
+    second: efeitos_155
+  - first:
+      213: -6093878022605057650
+    second: efeitos_156
+  - first:
+      213: -5876287462730314026
+    second: efeitos_157
+  - first:
+      213: -6597706679296262119
+    second: efeitos_158
+  - first:
+      213: 5030530111291737539
+    second: efeitos_159
+  - first:
+      213: -8598365841138961898
+    second: efeitos_160
+  - first:
+      213: -7752756679178122226
+    second: efeitos_161
+  - first:
+      213: -1995252414947968375
+    second: efeitos_162
+  - first:
+      213: -1283682224247088680
+    second: efeitos_163
+  - first:
+      213: -3608750115977942530
+    second: efeitos_164
+  - first:
+      213: -2336944025387660764
+    second: efeitos_165
+  - first:
+      213: 8573391709637355516
+    second: efeitos_166
+  - first:
+      213: -1785021921059190562
+    second: efeitos_167
+  - first:
+      213: -2618407591717690120
+    second: efeitos_168
+  - first:
+      213: -2005914646973927777
+    second: efeitos_169
+  - first:
+      213: -9134702590165310064
+    second: efeitos_170
+  - first:
+      213: -129367203138443962
+    second: efeitos_171
+  - first:
+      213: -8015687499762907944
+    second: efeitos_172
+  - first:
+      213: 8012004855021465622
+    second: efeitos_173
+  - first:
+      213: 6434305302693742019
+    second: efeitos_174
+  - first:
+      213: -5789949139402851041
+    second: efeitos_175
+  - first:
+      213: 67438406521004782
+    second: efeitos_176
+  - first:
+      213: -910337870855515382
+    second: efeitos_177
+  - first:
+      213: 7500999361475610671
+    second: efeitos_178
+  - first:
+      213: 1069966133407216085
+    second: efeitos_179
+  - first:
+      213: -4964021254095491260
+    second: efeitos_180
+  - first:
+      213: 2279981789498631640
+    second: efeitos_181
+  - first:
+      213: -1595736685765089487
+    second: efeitos_182
+  - first:
+      213: 453956091058695248
+    second: efeitos_183
+  - first:
+      213: 1901821684534833086
+    second: efeitos_184
+  - first:
+      213: -4607457048044805968
+    second: efeitos_185
+  - first:
+      213: -6541818037929368819
+    second: efeitos_186
+  - first:
+      213: -7401558760698400986
+    second: efeitos_187
+  - first:
+      213: -6622710191385159011
+    second: efeitos_188
+  - first:
+      213: -5474536553989134399
+    second: efeitos_189
+  - first:
+      213: 2758753663057951515
+    second: efeitos_190
+  - first:
+      213: 2195284194344356745
+    second: efeitos_191
+  - first:
+      213: -9120137413490573726
+    second: efeitos_192
+  - first:
+      213: 5171420142143489055
+    second: efeitos_193
+  - first:
+      213: -2703557926113909788
+    second: efeitos_194
+  - first:
+      213: -5332795928604155398
+    second: efeitos_195
+  - first:
+      213: -6704769363034688225
+    second: efeitos_196
+  - first:
+      213: -8207254182795985134
+    second: efeitos_197
+  - first:
+      213: -3674882407010509525
+    second: efeitos_198
+  - first:
+      213: 592276476401173538
+    second: efeitos_199
+  - first:
+      213: -7726313794869060998
+    second: efeitos_200
+  - first:
+      213: 3944471075636041692
+    second: efeitos_201
+  - first:
+      213: 1382755806364878037
+    second: efeitos_202
+  - first:
+      213: 8450534752378609410
+    second: efeitos_203
+  - first:
+      213: -228455469586031378
+    second: efeitos_204
+  - first:
+      213: -5450739842579806211
+    second: efeitos_205
+  - first:
+      213: -2157397680257012895
+    second: efeitos_206
+  - first:
+      213: 1484939761789877474
+    second: efeitos_207
+  - first:
+      213: 581829712897709128
+    second: efeitos_208
+  - first:
+      213: -6609748988405048746
+    second: efeitos_209
+  - first:
+      213: 7728969632615171793
+    second: efeitos_210
+  - first:
+      213: -504972741149295551
+    second: efeitos_211
+  - first:
+      213: -6762628273484439021
+    second: efeitos_212
+  - first:
+      213: -1466461523506459249
+    second: efeitos_213
+  - first:
+      213: 4714075238885837441
+    second: efeitos_214
+  - first:
+      213: 112422306554088541
+    second: efeitos_215
+  - first:
+      213: -9124486113155565618
+    second: efeitos_216
+  - first:
+      213: 8530163094123828626
+    second: efeitos_217
+  - first:
+      213: 8044707444390394202
+    second: efeitos_218
+  - first:
+      213: -6675273506496815829
+    second: efeitos_219
+  - first:
+      213: -145145508889615690
+    second: efeitos_220
+  - first:
+      213: -7127638676246108069
+    second: efeitos_221
+  - first:
+      213: -6267363679658236232
+    second: efeitos_222
+  - first:
+      213: 6281147810081240963
+    second: efeitos_223
+  - first:
+      213: -9093956956579279019
+    second: efeitos_224
+  - first:
+      213: -7206154073055963142
+    second: efeitos_225
+  - first:
+      213: 3668752012575326909
+    second: efeitos_226
+  - first:
+      213: -4903933317175233218
+    second: efeitos_227
+  - first:
+      213: -2935800718490203665
+    second: efeitos_228
+  - first:
+      213: -711572146085094555
+    second: efeitos_229
+  - first:
+      213: -4202749436131718492
+    second: efeitos_230
+  - first:
+      213: 2031968813282001704
+    second: efeitos_231
+  - first:
+      213: -1953423429731471788
+    second: efeitos_232
+  - first:
+      213: -5365374847752138291
+    second: efeitos_233
+  - first:
+      213: 174851136089546378
+    second: efeitos_234
+  - first:
+      213: 6281279790185231407
+    second: efeitos_235
+  - first:
+      213: 877138045126329014
+    second: efeitos_236
+  - first:
+      213: -3526671737180953747
+    second: efeitos_237
+  - first:
+      213: 8125227640514787621
+    second: efeitos_238
+  - first:
+      213: -8177738376013670603
+    second: efeitos_239
+  - first:
+      213: -7543794208077458070
+    second: efeitos_240
+  - first:
+      213: 6088399305361136675
+    second: efeitos_241
+  - first:
+      213: -3713506307729419947
+    second: efeitos_242
+  - first:
+      213: 5117312396416660869
+    second: efeitos_243
+  - first:
+      213: 1834065976947730287
+    second: efeitos_244
+  - first:
+      213: 6143174510912928204
+    second: efeitos_245
+  - first:
+      213: 2145819910818925754
+    second: efeitos_246
+  - first:
+      213: -984890508306175866
+    second: efeitos_247
+  - first:
+      213: 4609708977067141770
+    second: efeitos_248
+  - first:
+      213: 6238517564325036405
+    second: efeitos_249
+  - first:
+      213: 4277480586341769217
+    second: efeitos_250
+  - first:
+      213: -3816176633321717473
+    second: efeitos_251
+  - first:
+      213: 4588163998268005970
+    second: efeitos_252
+  - first:
+      213: -6337555825918755865
+    second: efeitos_253
+  - first:
+      213: -6157880420289518938
+    second: efeitos_254
+  - first:
+      213: -7953997927115497786
+    second: efeitos_255
+  - first:
+      213: -6308918181658365248
+    second: efeitos_256
+  - first:
+      213: 1295526546132016699
+    second: efeitos_257
+  - first:
+      213: -2431898653402195855
+    second: efeitos_258
+  - first:
+      213: 6157776833546630648
+    second: efeitos_259
+  - first:
+      213: 7466833559613291436
+    second: efeitos_260
+  - first:
+      213: -6299457235119097358
+    second: efeitos_261
+  - first:
+      213: 5481797078953565326
+    second: efeitos_262
+  - first:
+      213: 403341237108050993
+    second: efeitos_263
+  - first:
+      213: 514731457867354362
+    second: efeitos_264
+  - first:
+      213: 238051061951072984
+    second: efeitos_265
+  - first:
+      213: 2684510101161984208
+    second: efeitos_266
+  - first:
+      213: 4390036925623150524
+    second: efeitos_267
+  - first:
+      213: 1263942836288701513
+    second: efeitos_268
+  - first:
+      213: 4211618850617660616
+    second: efeitos_269
+  - first:
+      213: 3119986591562722135
+    second: efeitos_270
+  - first:
+      213: 803269685970912874
+    second: efeitos_271
+  - first:
+      213: 4647091418440496351
+    second: efeitos_272
+  - first:
+      213: 3405513446835934878
+    second: efeitos_273
+  - first:
+      213: 8304630414218768857
+    second: efeitos_274
+  - first:
+      213: 7136331865818978310
+    second: efeitos_275
+  - first:
+      213: -7301925688144851057
+    second: efeitos_276
+  - first:
+      213: 7340711604860420445
+    second: efeitos_277
+  - first:
+      213: 7851381059795998198
+    second: efeitos_278
+  - first:
+      213: -8814413641486147301
+    second: efeitos_279
+  - first:
+      213: 4894013366770971988
+    second: efeitos_280
+  - first:
+      213: 2696837131278279901
+    second: efeitos_281
+  - first:
+      213: 650258279338026880
+    second: efeitos_282
+  - first:
+      213: 7591189120803848681
+    second: efeitos_283
+  - first:
+      213: -7622360613214873593
+    second: efeitos_284
+  - first:
+      213: 6417738017680448060
+    second: efeitos_285
+  - first:
+      213: -3212951267324456946
+    second: efeitos_286
+  - first:
+      213: -3922220575977645208
+    second: efeitos_287
+  - first:
+      213: 8466092369848251191
+    second: efeitos_288
+  - first:
+      213: -971860086697101107
+    second: efeitos_289
+  - first:
+      213: 5937086273793542495
+    second: efeitos_290
+  - first:
+      213: -4058156109468763705
+    second: efeitos_291
+  - first:
+      213: -5685276732264903224
+    second: efeitos_292
+  - first:
+      213: 1690715571374770778
+    second: efeitos_293
+  - first:
+      213: 3501748683774628006
+    second: efeitos_294
+  - first:
+      213: -6860481349786716164
+    second: efeitos_295
+  - first:
+      213: -306558308480097207
+    second: efeitos_296
+  - first:
+      213: 8212662374609769649
+    second: efeitos_297
+  - first:
+      213: 1376834370849557935
+    second: efeitos_298
+  - first:
+      213: -5611302150016648294
+    second: efeitos_299
+  - first:
+      213: 7157210384634871851
+    second: efeitos_300
+  - first:
+      213: -3346226538038299101
+    second: efeitos_301
+  - first:
+      213: -5919415031245500032
+    second: efeitos_302
+  - first:
+      213: 6001738806261697444
+    second: efeitos_303
+  - first:
+      213: 626515878010574221
+    second: efeitos_304
+  - first:
+      213: -5565918024590270127
+    second: efeitos_305
+  - first:
+      213: 7307195781532116001
+    second: efeitos_306
+  - first:
+      213: -6521410878376416374
+    second: efeitos_307
+  - first:
+      213: 97920527077944964
+    second: efeitos_308
+  - first:
+      213: 3365790340892859949
+    second: efeitos_309
+  - first:
+      213: -1631167123069566256
+    second: efeitos_310
+  - first:
+      213: 3290121516040881765
+    second: efeitos_311
+  - first:
+      213: -1422224831298363545
+    second: efeitos_312
+  - first:
+      213: -2850627404657316218
+    second: efeitos_313
+  - first:
+      213: 4930369989039297663
+    second: efeitos_314
+  - first:
+      213: -7196273991483858923
+    second: efeitos_315
+  - first:
+      213: 5185983765079076480
+    second: efeitos_316
+  - first:
+      213: 3349432597257799437
+    second: efeitos_317
+  - first:
+      213: -7153051658506369469
+    second: efeitos_318
+  - first:
+      213: 2264312946748423600
+    second: efeitos_319
+  - first:
+      213: -2738243156074147488
+    second: efeitos_320
+  - first:
+      213: 8540521325772119674
+    second: efeitos_321
+  - first:
+      213: -4426101493085923182
+    second: efeitos_322
+  - first:
+      213: -6050774572279843373
+    second: efeitos_323
+  - first:
+      213: -7438892194423360149
+    second: efeitos_324
+  - first:
+      213: 8303072399953000204
+    second: efeitos_325
+  - first:
+      213: -1999362864874329800
+    second: efeitos_326
+  - first:
+      213: 5405925687237791626
+    second: efeitos_327
+  - first:
+      213: 7361843996922452870
+    second: efeitos_328
+  - first:
+      213: 1239649057183808843
+    second: efeitos_329
+  - first:
+      213: -8546803731085406215
+    second: efeitos_330
+  - first:
+      213: 2727496888904421813
+    second: efeitos_331
+  - first:
+      213: -739310107456236897
+    second: efeitos_332
+  - first:
+      213: 5299382610703096661
+    second: efeitos_333
+  - first:
+      213: -7972471670952499632
+    second: efeitos_334
+  - first:
+      213: 8955607715283136316
+    second: efeitos_335
+  - first:
+      213: 6279502742567116192
+    second: efeitos_336
+  - first:
+      213: 5053225806070110665
+    second: efeitos_337
+  - first:
+      213: -5985112524614197393
+    second: efeitos_338
+  - first:
+      213: 1749274300154301334
+    second: efeitos_339
+  - first:
+      213: -2471891393508251556
+    second: efeitos_340
+  - first:
+      213: 6843218410757212674
+    second: efeitos_341
+  - first:
+      213: -2218789244527370045
+    second: efeitos_342
+  - first:
+      213: -7488581503397991414
+    second: efeitos_343
+  - first:
+      213: 6684711792773411968
+    second: efeitos_344
+  - first:
+      213: -6470988320579811088
+    second: efeitos_345
+  - first:
+      213: -2432020841129613071
+    second: efeitos_346
+  - first:
+      213: 4453776360908069894
+    second: efeitos_347
+  - first:
+      213: 5928135385936385229
+    second: efeitos_348
+  - first:
+      213: 9198992173521050657
+    second: efeitos_349
+  - first:
+      213: -4319758718914220576
+    second: efeitos_350
+  - first:
+      213: 171723874651735479
+    second: efeitos_351
+  - first:
+      213: 1460365245678471496
+    second: efeitos_352
+  - first:
+      213: -3190361775989622102
+    second: efeitos_353
+  - first:
+      213: 4620161349214704655
+    second: efeitos_354
+  - first:
+      213: 7043043560154147396
+    second: efeitos_355
+  - first:
+      213: -1321867203025162832
+    second: efeitos_356
+  - first:
+      213: -6384629400028291051
+    second: efeitos_357
+  - first:
+      213: 6574635571272700572
+    second: efeitos_358
+  - first:
+      213: -1602625732843410990
+    second: efeitos_359
+  - first:
+      213: -6474066373339634259
+    second: efeitos_360
+  - first:
+      213: -7835954632342108930
+    second: efeitos_361
+  - first:
+      213: -4766414092225799241
+    second: efeitos_362
+  - first:
+      213: -8465616960877513494
+    second: efeitos_363
+  - first:
+      213: -3102756558401279293
+    second: efeitos_364
+  - first:
+      213: 6322895755607492585
+    second: efeitos_365
+  - first:
+      213: 5839805378518908585
+    second: efeitos_366
+  - first:
+      213: -5411336722485715238
+    second: efeitos_367
+  - first:
+      213: -6999830058996668477
+    second: efeitos_368
+  - first:
+      213: -6072752476456237203
+    second: efeitos_369
+  - first:
+      213: 6587048714746981427
+    second: efeitos_370
+  - first:
+      213: 622164011434246045
+    second: efeitos_371
+  - first:
+      213: -7558677761549953480
+    second: efeitos_372
+  - first:
+      213: 9104140815395955103
+    second: efeitos_373
+  - first:
+      213: 848142094789510621
+    second: efeitos_374
+  - first:
+      213: 8613200262064227915
+    second: efeitos_375
+  - first:
+      213: -4898291443319454566
+    second: efeitos_376
+  - first:
+      213: 6707001588045358293
+    second: efeitos_377
+  - first:
+      213: -2730619826274388668
+    second: efeitos_378
+  - first:
+      213: 870517732541598153
+    second: efeitos_379
+  - first:
+      213: -2331715453169693263
+    second: efeitos_380
+  - first:
+      213: -6877264054817658475
+    second: efeitos_381
+  - first:
+      213: -6712024532998888006
+    second: efeitos_382
+  - first:
+      213: 8630093939323764957
+    second: efeitos_383
+  - first:
+      213: 1984300779857702189
+    second: efeitos_384
+  - first:
+      213: -4678908354596476071
+    second: efeitos_385
+  - first:
+      213: -4952005510860703122
+    second: efeitos_386
+  - first:
+      213: 5547392810950259109
+    second: efeitos_387
+  - first:
+      213: -4985930831200622305
+    second: efeitos_388
+  - first:
+      213: -3757408170418099207
+    second: efeitos_389
+  - first:
+      213: -991015488515258855
+    second: efeitos_390
+  - first:
+      213: -49755360201455331
+    second: efeitos_391
+  - first:
+      213: -5983753573394086851
+    second: efeitos_392
+  - first:
+      213: -8354884855117281528
+    second: efeitos_393
+  - first:
+      213: -8110689747780688881
+    second: efeitos_394
+  - first:
+      213: -7536087595113452728
+    second: efeitos_395
+  - first:
+      213: 1260286880199030199
+    second: efeitos_396
+  - first:
+      213: 1371096739338672173
+    second: efeitos_397
+  - first:
+      213: 6330164021393143080
+    second: efeitos_398
+  - first:
+      213: 3766652102727320675
+    second: efeitos_399
+  - first:
+      213: -4105431672224481182
+    second: efeitos_400
+  - first:
+      213: 4394129330852546443
+    second: efeitos_401
+  - first:
+      213: 84755966915410782
+    second: efeitos_402
+  - first:
+      213: 1118941250612903051
+    second: efeitos_403
+  - first:
+      213: 6004288664770631049
+    second: efeitos_404
+  - first:
+      213: 7269655146010705416
+    second: efeitos_405
+  - first:
+      213: -6557232604953085966
+    second: efeitos_406
+  - first:
+      213: -5795490867554341286
+    second: efeitos_407
+  - first:
+      213: 2223517602692522445
+    second: efeitos_408
+  - first:
+      213: -8770602682991087843
+    second: efeitos_409
+  - first:
+      213: 5549063242661938047
+    second: efeitos_410
+  - first:
+      213: -1466398951614431811
+    second: efeitos_411
+  - first:
+      213: -3053551831988873301
+    second: efeitos_412
+  - first:
+      213: 5450097319307353448
+    second: efeitos_413
+  - first:
+      213: -1422706591152051360
+    second: efeitos_414
+  - first:
+      213: -1389671925691502612
+    second: efeitos_415
+  - first:
+      213: -2495638099162566316
+    second: efeitos_416
+  - first:
+      213: -5252072622868710791
+    second: efeitos_417
+  - first:
+      213: 6475563523690647552
+    second: efeitos_418
+  - first:
+      213: -5748052411608779354
+    second: efeitos_419
+  - first:
+      213: 1550973476721710667
+    second: efeitos_420
+  - first:
+      213: -4536560538598770613
+    second: efeitos_421
+  - first:
+      213: -5014757977409815259
+    second: efeitos_422
+  - first:
+      213: 3886765480265239597
+    second: efeitos_423
+  - first:
+      213: 5864385155158810638
+    second: efeitos_424
+  - first:
+      213: 1214326142795526062
+    second: efeitos_425
+  - first:
+      213: -347744193367993429
+    second: efeitos_426
+  - first:
+      213: -6258592243537292241
+    second: efeitos_427
+  - first:
+      213: 9079228714437553882
+    second: efeitos_428
+  - first:
+      213: 1108274147624671845
+    second: efeitos_429
+  - first:
+      213: -8715944238896025403
+    second: efeitos_430
+  - first:
+      213: -8446148163386516545
+    second: efeitos_431
+  - first:
+      213: 8266150309795800398
+    second: efeitos_432
+  - first:
+      213: 2008179139908368428
+    second: efeitos_433
+  - first:
+      213: 8170597953804832006
+    second: efeitos_434
+  - first:
+      213: -6843489803294533277
+    second: efeitos_435
+  - first:
+      213: -8254497115572651232
+    second: efeitos_436
+  - first:
+      213: -8505212336251490343
+    second: efeitos_437
+  - first:
+      213: 9072728768160890185
+    second: efeitos_438
+  - first:
+      213: -556861988912162502
+    second: efeitos_439
+  - first:
+      213: 7513311119304572229
+    second: efeitos_440
+  - first:
+      213: -120289360858266231
+    second: efeitos_441
+  - first:
+      213: 48990747341354590
+    second: efeitos_442
+  - first:
+      213: -2708531253881342056
+    second: efeitos_443
+  - first:
+      213: 6357305457592011054
+    second: efeitos_444
+  - first:
+      213: -8224882079898507140
+    second: efeitos_445
+  - first:
+      213: -3347254728846112743
+    second: efeitos_446
+  - first:
+      213: -1435371265172424146
+    second: efeitos_447
+  - first:
+      213: 4801929289208388195
+    second: efeitos_448
+  - first:
+      213: -8288684833529422642
+    second: efeitos_449
+  - first:
+      213: -4279369169923441130
+    second: efeitos_450
+  - first:
+      213: 3503449026421484443
+    second: efeitos_451
+  - first:
+      213: -6383342392852433499
+    second: efeitos_452
+  - first:
+      213: 24212026530894531
+    second: efeitos_453
+  - first:
+      213: 6373760646958582182
+    second: efeitos_454
+  - first:
+      213: 5809163910031724805
+    second: efeitos_455
+  - first:
+      213: -53273399883995644
+    second: efeitos_456
+  - first:
+      213: 2858719764879558505
+    second: efeitos_457
+  - first:
+      213: 6015370339825427190
+    second: efeitos_458
+  - first:
+      213: 1462363904670362973
+    second: efeitos_459
+  - first:
+      213: 7012872723661237987
+    second: efeitos_460
+  - first:
+      213: 4888512696751997125
+    second: efeitos_461
+  - first:
+      213: -3111933133962650876
+    second: efeitos_462
+  - first:
+      213: 5678212280061781527
+    second: efeitos_463
+  - first:
+      213: -6813256686828834881
+    second: efeitos_464
+  - first:
+      213: 7770314849194501737
+    second: efeitos_465
+  - first:
+      213: -6671086440396587674
+    second: efeitos_466
+  - first:
+      213: 9094863676433991876
+    second: efeitos_467
+  - first:
+      213: 7288544325076622225
+    second: efeitos_468
+  - first:
+      213: -8899335429228466599
+    second: efeitos_469
+  - first:
+      213: -1622469425525459668
+    second: efeitos_470
+  - first:
+      213: -3960197044254743582
+    second: efeitos_471
+  - first:
+      213: -8247016767425194053
+    second: efeitos_472
+  - first:
+      213: 6493208197436058792
+    second: efeitos_473
+  - first:
+      213: -7691936063233343337
+    second: efeitos_474
+  - first:
+      213: 8792363730441238418
+    second: efeitos_475
+  - first:
+      213: 1242398100897895559
+    second: efeitos_476
+  - first:
+      213: -890192340754695410
+    second: efeitos_477
+  - first:
+      213: 8796489776812839937
+    second: efeitos_478
+  - first:
+      213: 5473733706029187413
+    second: efeitos_479
+  - first:
+      213: 4029479681257193679
+    second: efeitos_480
+  - first:
+      213: 1820565353946101696
+    second: efeitos_481
+  - first:
+      213: -7454776083162463389
+    second: efeitos_482
+  - first:
+      213: 5338845785960943939
+    second: efeitos_483
+  - first:
+      213: 375497594329627646
+    second: efeitos_484
+  - first:
+      213: 380904943543454833
+    second: efeitos_485
+  - first:
+      213: 6862287696498349764
+    second: efeitos_486
+  - first:
+      213: 3548159750571444600
+    second: efeitos_487
+  - first:
+      213: -6801799973220202121
+    second: efeitos_488
+  - first:
+      213: 5591204106052860826
+    second: efeitos_489
+  - first:
+      213: -3337876927951061283
+    second: efeitos_490
+  - first:
+      213: 3212093240596913502
+    second: efeitos_491
+  - first:
+      213: 1406535844087884384
+    second: efeitos_492
+  - first:
+      213: -8043474102815662540
+    second: efeitos_493
+  - first:
+      213: 3226129164840400089
+    second: efeitos_494
+  - first:
+      213: -4254779732891690382
+    second: efeitos_495
+  - first:
+      213: 7493727822056103970
+    second: efeitos_496
+  - first:
+      213: -3584023432705927590
+    second: efeitos_497
+  - first:
+      213: -8650557042024332427
+    second: efeitos_498
+  - first:
+      213: 3086506856821253589
+    second: efeitos_499
+  - first:
+      213: -2243936164427454606
+    second: efeitos_500
+  - first:
+      213: -3083334519250724820
+    second: efeitos_501
+  - first:
+      213: 2420169420144354209
+    second: efeitos_502
+  - first:
+      213: 8626022957312649511
+    second: efeitos_503
+  - first:
+      213: -5435567884760614423
+    second: efeitos_504
+  - first:
+      213: -7742449981468752852
+    second: efeitos_505
+  - first:
+      213: 8924070510362513994
+    second: efeitos_506
+  - first:
+      213: 6106875842886938822
+    second: efeitos_507
+  - first:
+      213: 4304803440598991271
+    second: efeitos_508
+  - first:
+      213: 646296638483656617
+    second: efeitos_509
+  - first:
+      213: 133894346742303258
+    second: efeitos_510
+  - first:
+      213: -6173823388503844811
+    second: efeitos_511
+  - first:
+      213: -3127892422807390766
+    second: efeitos_512
+  - first:
+      213: -6882614379022069914
+    second: efeitos_513
+  - first:
+      213: -8703314338496993265
+    second: efeitos_514
+  - first:
+      213: 3655853169230983823
+    second: efeitos_515
+  - first:
+      213: 3605831871486605551
+    second: efeitos_516
+  - first:
+      213: -3555002990688533733
+    second: efeitos_517
+  - first:
+      213: -2579194591640543319
+    second: efeitos_518
+  - first:
+      213: -670012649490972053
+    second: efeitos_519
+  - first:
+      213: -1072206423629015270
+    second: efeitos_520
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bala_d00_q0
+      rect:
+        serializedVersion: 2
+        x: 1781
+        y: 10
+        width: 18
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1c1c4f4c66c1a6449cbc91052dfa5ca
+      internalID: 1172696993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chama_q00
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 422
+        width: 85
+        height: 99
+      alignment: 9
+      pivot: {x: 0.45882353, y: 0.18181819}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4522831311557d44982f109f5413148b
+      internalID: 258808637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chama_q01
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 416
+        width: 83
+        height: 105
+      alignment: 9
+      pivot: {x: 0.45783132, y: 0.16190477}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09a91b6d3fe48f540b3fa9ca93fa4e85
+      internalID: -1995437134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chama_q02
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 419
+        width: 85
+        height: 102
+      alignment: 9
+      pivot: {x: 0.43529412, y: 0.14705883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca7bfe0249233e24a860dac92e625bc7
+      internalID: -649225608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chama_q03
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 545
+        width: 93
+        height: 174
+      alignment: 9
+      pivot: {x: 0.43010753, y: 0.08045977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 060cde408a8c7eb4e92b3e3924379b3c
+      internalID: 1057217532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chama_q04
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 306
+        width: 97
+        height: 86
+      alignment: 9
+      pivot: {x: 0.44329897, y: 0.1744186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5665122a30d9eb448975a5c91c6ffde3
+      internalID: 2102664955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chama_q05
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 302
+        width: 93
+        height: 90
+      alignment: 9
+      pivot: {x: 0.4516129, y: 0.18888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f39d5f0410360a47b6a5ae86e1d9734
+      internalID: -1520508215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q00
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 411
+        width: 110
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c61484c3e71d8546b86c50d510d995b
+      internalID: -555162915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q01
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 419
+        width: 150
+        height: 102
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f91479bfa6b64594cb60340e1f783a6c
+      internalID: -2007298380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q02
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 576
+        width: 200
+        height: 143
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34265736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d3b4f9649e25cd41ad8c488e59038b4
+      internalID: -1815896857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q03
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 551
+        width: 238
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3452381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d0c884dce8744e49af42470f695582f
+      internalID: -1581618785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q04
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 533
+        width: 266
+        height: 186
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34946236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6a4b7fcde1c35f49a2125a29f60253c
+      internalID: 1755795242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 523
+        width: 286
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.33163264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e689cf23f1afa1f45958d82312ef70cd
+      internalID: -449204671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q06
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 744
+        width: 296
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31862745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26fccffb3cc21ff40a373e88f47908bc
+      internalID: 1537590734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q07
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 739
+        width: 300
+        height: 209
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3110048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e99babd2c2dd7e48858069c2fd6d314
+      internalID: 238544177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q08
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 736
+        width: 300
+        height: 212
+      alignment: 9
+      pivot: {x: 0.50666666, y: 0.30660376}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 920937a68668dce47b2b87e77d5f69a0
+      internalID: 1838580161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q09
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 959
+        width: 336
+        height: 306
+      alignment: 9
+      pivot: {x: 0.50595236, y: 0.18300654}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba88b608234dd7545921c40db003c18d
+      internalID: -41219465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q10
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 953
+        width: 372
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5080645, y: 0.19871795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10363f5f97d85ab4ba60bd64e851a8f3
+      internalID: -85536883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 950
+        width: 360
+        height: 315
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.20634921}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1266d5d295dd4ce44a28aa7b1913de41
+      internalID: -1479586351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q12
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 950
+        width: 376
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5159575, y: 0.20634921}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e8622c7f6555554bace4f545f2f9d65
+      internalID: 766953991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q13
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 953
+        width: 418
+        height: 312
+      alignment: 9
+      pivot: {x: 0.50717705, y: 0.19871795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73cc90f6511f72b49b01c547ce85d9a9
+      internalID: 1954040095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q14
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 750
+        width: 318
+        height: 198
+      alignment: 9
+      pivot: {x: 0.4119497, y: 0.21212122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a4c18df364f89548b17379a450324a7
+      internalID: 967005658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q15
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 741
+        width: 181
+        height: 207
+      alignment: 9
+      pivot: {x: 0.4640884, y: 0.25603864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0134e65ecbdd8344b9aa8cb937fb6e58
+      internalID: 1648659016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 721
+        width: 178
+        height: 227
+      alignment: 9
+      pivot: {x: 0.49438202, y: -0.101321585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4919c92df908342ba874b21194cb8e
+      internalID: -1889311172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q17
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 738
+        width: 162
+        height: 210
+      alignment: 9
+      pivot: {x: 0.48765433, y: -0.1904762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35aab92a4e545464792275365e6398b1
+      internalID: 1455865925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q18
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 739
+        width: 208
+        height: 209
+      alignment: 9
+      pivot: {x: 0.36057693, y: -0.15311004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15ef06754517bd746a8343f5c9c9e42a
+      internalID: -1565360405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: combo_q19
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 531
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5989583, y: -0.24468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2f8ec370db26ee47bb319e3c46e6b83
+      internalID: 118876294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d00_q0
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 111
+        width: 72
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f9ece8c85e3d9942bf7e51d06befead
+      internalID: -1172360936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d01_q0
+      rect:
+        serializedVersion: 2
+        x: 1805
+        y: 72
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4848485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9de7f6fa927df443a78980dace193df
+      internalID: 2083574128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d02_q0
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 6
+        width: 72
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8256ca3599d0484b847e2884efde56b
+      internalID: 465638591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d03_q0
+      rect:
+        serializedVersion: 2
+        x: 1402
+        y: 35
+        width: 72
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 235f2d82a4a3fcc45b849343aab72cfe
+      internalID: -1627374117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d04_q0
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 67
+        width: 67
+        height: 38
+      alignment: 9
+      pivot: {x: 0.53731346, y: 0.47368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fa26149aac0f74409f4c94d06f8e7b0
+      internalID: 180141348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d05_q0
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 111
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5555556, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6475145be2870a40aced8fca0a6748b
+      internalID: -1927555493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d06_q0
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 109
+        width: 22
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5217391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f3e25fa59804da4d8327eb9403b2777
+      internalID: -1609921397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d07_q0
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 111
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3ebcaed50cd7414c9ed7951fbeb8aef
+      internalID: -1900467351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d08_q0
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 67
+        width: 67
+        height: 38
+      alignment: 9
+      pivot: {x: 0.46268657, y: 0.47368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 549346c6c952abe469be936b4c4a10d0
+      internalID: 547230055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d09_q0
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 35
+        width: 72
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4da7bdf48403aa458f548539ef13781
+      internalID: 872635439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d10_q0
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 6
+        width: 72
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf074319fa71c3e46bc982755d145fe8
+      internalID: -335242200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d11_q0
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 72
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4848485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a109b415d68b744fba9a926e9dddf2f
+      internalID: 1657634661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d12_q0
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 111
+        width: 72
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d1201413dd6d654fab1c56507533a08
+      internalID: 1569358715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d13_q0
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 169
+        width: 61
+        height: 51
+      alignment: 9
+      pivot: {x: 0.59016395, y: 0.43137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89acb59d6161e944fb1a4719d85cf904
+      internalID: 1106423384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d14_q0
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 168
+        width: 22
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42307693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b57a4a45b82c7404696ad98249dc7c69
+      internalID: -1233099394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_elfo_d15_q0
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 169
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5555556, y: 0.43137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6098f1ef67bfa724a91d6fc0b60d723a
+      internalID: 365831217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d00_q0
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 111
+        width: 72
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8418aeb1b8a9041459988a517a44b789
+      internalID: -1615132147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d01_q0
+      rect:
+        serializedVersion: 2
+        x: 1509
+        y: 72
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4848485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beab9b24805e7964ba4e93b64ac55dad
+      internalID: 357996148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d02_q0
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 6
+        width: 72
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 994e3bb9da85a1e49be72218bb386709
+      internalID: -1151100282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d03_q0
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 35
+        width: 72
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f790358e4cca3c141a192a73984931a1
+      internalID: -402235029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d04_q0
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 67
+        width: 67
+        height: 38
+      alignment: 9
+      pivot: {x: 0.53731346, y: 0.47368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc8fe14538940e4428d774aedb390cfa
+      internalID: -1861060643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d05_q0
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 111
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5555556, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea4a6607e7d2d7041ad4df6784a24dbf
+      internalID: -1893752099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d06_q0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 109
+        width: 22
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5217391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e14daa5a8a02cb1449bd1c9c4b295a4e
+      internalID: -677782418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d07_q0
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 111
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2852b76637868742bccc1774b07bf93
+      internalID: 1394016138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d08_q0
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 67
+        width: 67
+        height: 38
+      alignment: 9
+      pivot: {x: 0.46268657, y: 0.47368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c8b15672056c24599ed224d2521f0c
+      internalID: 719547843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d09_q0
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 35
+        width: 72
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fe60d8dd08ef648ae8d22f6be99020
+      internalID: -1370184266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d10_q0
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 6
+        width: 72
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6e88bb2b4a3a59458e275392737355a
+      internalID: -19548561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d11_q0
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 72
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4848485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c5018250d3a2814a94bb4f7ec165c64
+      internalID: 395248979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d12_q0
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 111
+        width: 72
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e233a317d46879847845163adc42879a
+      internalID: 887741877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d13_q0
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 169
+        width: 61
+        height: 51
+      alignment: 9
+      pivot: {x: 0.59016395, y: 0.43137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f7317aec58b33842a5c799ded0eea38
+      internalID: -2066032719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d14_q0
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 168
+        width: 22
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42307693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abf5aff1a6b189a4387faf5a4f98efa7
+      internalID: 722893323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_goblin_d15_q0
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 169
+        width: 61
+        height: 51
+      alignment: 9
+      pivot: {x: 0.40983605, y: 0.43137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ac3f4bd2becf494f81f430e03b74190
+      internalID: -841311422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d00_q0
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 111
+        width: 72
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3be9ead7b0fbdcc4bac3ff8e7b62b72b
+      internalID: -1972882004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d01_q0
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 72
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4848485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef4b03044d792a745ba2b48e1041be6f
+      internalID: 813754034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d02_q0
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 6
+        width: 72
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9959d54f2a2dbb6498f4b1c484467d30
+      internalID: -76220094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d03_q0
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 35
+        width: 72
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 924ce915b826cd54f8357503686a16f7
+      internalID: -852335757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d04_q0
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 67
+        width: 67
+        height: 38
+      alignment: 9
+      pivot: {x: 0.53731346, y: 0.47368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea0d8ca2dba51045b78f1366fef0d61
+      internalID: -1693124037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d05_q0
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 111
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5555556, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a0738099d84b5a459c59dcc9651384d
+      internalID: 1667773982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d06_q0
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 109
+        width: 22
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5217391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d3e0a5d4ad4ff74da20ac40a3544315
+      internalID: 113698217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d07_q0
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 111
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a610204c10d0f40bd2d0c5b1b92226
+      internalID: -1487234084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d08_q0
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 67
+        width: 67
+        height: 38
+      alignment: 9
+      pivot: {x: 0.46268657, y: 0.47368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f02edf529af4b5428f8ea2eb99f768d
+      internalID: -1924872195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d09_q0
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 35
+        width: 72
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68c4705b54ce87a4ab0e0fe4979474ac
+      internalID: 1655993672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d10_q0
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 6
+        width: 72
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5405218321df7140805bb1a62097e20
+      internalID: 211159692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d11_q0
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 72
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4848485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19c0835701265cc448ef4330fa58e2c9
+      internalID: -866394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d12_q0
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 111
+        width: 72
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec35666b5b34074a90a658b30f00f5a
+      internalID: 563003019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d13_q0
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 169
+        width: 61
+        height: 51
+      alignment: 9
+      pivot: {x: 0.59016395, y: 0.43137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d58638f290ca4e45aa7817836d5bc8f
+      internalID: 256880461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d14_q0
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 168
+        width: 22
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42307693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47df81775bb543c4fa38abd16eb19ec2
+      internalID: 2058332012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dardo_humano_d15_q0
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 169
+        width: 61
+        height: 51
+      alignment: 9
+      pivot: {x: 0.40983605, y: 0.43137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd8bf61c4e2349c47b7c294598cd49ed
+      internalID: 418241761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d00_q0
+      rect:
+        serializedVersion: 2
+        x: 1953
+        y: 72
+        width: 55
+        height: 33
+      alignment: 9
+      pivot: {x: 0.6181818, y: 0.5151515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07e50b5aacfb4f94784825bda3480c7b
+      internalID: -1475799669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d00_q1
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 67
+        width: 52
+        height: 38
+      alignment: 9
+      pivot: {x: 0.59615386, y: 0.4473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91192f063ac9e7c42a2767d6cc53a2d5
+      internalID: 354743760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d00_q2
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 113
+        width: 63
+        height: 42
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.4047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75b715947e07e3e41ae7dc45318c4932
+      internalID: -1962983542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d00_q3
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 112
+        width: 69
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.41860464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db417a03b186de48a24b1d20497f2d2
+      internalID: 2094725214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d01_q0
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1
+        width: 69
+        height: 27
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f4263ecdb52b3d4da9462fb070e717b
+      internalID: -1963832034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d01_q1
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 31
+        width: 68
+        height: 32
+      alignment: 9
+      pivot: {x: 0.47058824, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bc9424cad568b84084fc814a421d9ba
+      internalID: 1299421028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d01_q2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 31
+        width: 64
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.46875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40d3290c81ce90145bafd31d89d75b5c
+      internalID: -238797587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d01_q3
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 31
+        width: 68
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5294118, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 143ac17f6f063a346bb215438e2139c3
+      internalID: -1063823779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d02_q0
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 1
+        width: 68
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b249e5aa12761a34c9f80d160bc8534c
+      internalID: 2029246738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d02_q1
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 35
+        width: 69
+        height: 28
+      alignment: 9
+      pivot: {x: 0.49275362, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c392eab93aac4fb4795ded5cb01063e4
+      internalID: 1796670831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d02_q2
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5074627, y: 0.4814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d601baf8995256345a7cb98f27578b1b
+      internalID: 1516642947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d02_q3
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 35
+        width: 58
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5862069, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e55e8d6de3aa19c45a46bdc7cd06fe92
+      internalID: -1341920699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d03_q0
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 32
+        width: 67
+        height: 31
+      alignment: 9
+      pivot: {x: 0.46268657, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20827e9c04704da47ab20d9dae893535
+      internalID: -629311781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d03_q1
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 32
+        width: 72
+        height: 31
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb32bb443b633a74a8a8c22477a51aa1
+      internalID: 2102192402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d03_q2
+      rect:
+        serializedVersion: 2
+        x: 1681
+        y: 35
+        width: 64
+        height: 28
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86200fdbf31e25f45b7e011d0f426a53
+      internalID: 583503318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d03_q3
+      rect:
+        serializedVersion: 2
+        x: 1747
+        y: 35
+        width: 54
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5740741, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da6f34fca9050642ae6ee9fd0c14eed
+      internalID: 327153393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d04_q0
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 69
+        width: 50
+        height: 36
+      alignment: 9
+      pivot: {x: 0.58, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a683b99d28797140b35285031a1ff4d
+      internalID: 806561410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d04_q1
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 66
+        width: 65
+        height: 39
+      alignment: 9
+      pivot: {x: 0.44615385, y: 0.53846157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b38ad57933c2d24baab764be93d83ea
+      internalID: -680402508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d04_q2
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 70
+        width: 56
+        height: 35
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.4857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee5384f5fb694a943ae90ab4415a2ebe
+      internalID: 812063530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d04_q3
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 68
+        width: 57
+        height: 37
+      alignment: 9
+      pivot: {x: 0.6315789, y: 0.5135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5edb9d32c4560694d97da6202859b371
+      internalID: -751804666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d05_q0
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 114
+        width: 34
+        height: 41
+      alignment: 9
+      pivot: {x: 0.47058824, y: 0.5365854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0a38d7eca6b4e42b8b09e2babb82b0
+      internalID: 1267939813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d05_q1
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 111
+        width: 33
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4848485, y: 0.5681818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ecc7b0bf4e33e640bcc94b7c12cf6bd
+      internalID: 441208678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d05_q2
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 113
+        width: 42
+        height: 42
+      alignment: 9
+      pivot: {x: 0.5952381, y: 0.54761904}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5fffe7b65d41cc4196660e3b7c28f1c
+      internalID: -1756649937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d05_q3
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 113
+        width: 42
+        height: 42
+      alignment: 9
+      pivot: {x: 0.5714286, y: 0.54761904}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac54332a9547844408bc9e359582366c
+      internalID: 1133870858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d06_q0
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 112
+        width: 26
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53488374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65c51a84ecaf61d4c916698085c65891
+      internalID: -594259196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d06_q1
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 110
+        width: 26
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fb04cf605103c9468d3bf7e8dc015bb
+      internalID: 1051523741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d06_q2
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 110
+        width: 27
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5185185, y: 0.5777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 103e1f1a682fea54a8397c25b3192935
+      internalID: 1722240890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d06_q3
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 112
+        width: 28
+        height: 43
+      alignment: 9
+      pivot: {x: 0.53571427, y: 0.53488374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55e5c03f3987fe04696c91c06da1c587
+      internalID: 1826424714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d07_q0
+      rect:
+        serializedVersion: 2
+        x: 1933
+        y: 115
+        width: 38
+        height: 40
+      alignment: 9
+      pivot: {x: 0.4473684, y: 0.525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62ece5329c6925e40a498f3a3aa5be3f
+      internalID: 310813500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d07_q1
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 112
+        width: 36
+        height: 43
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.55813956}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94bc2328130f7f84fa8785ae9e204d35
+      internalID: -1302125386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d07_q2
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 110
+        width: 33
+        height: 45
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.5777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cce78544a5107d642950b3be483c8fa1
+      internalID: -1029479000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d07_q3
+      rect:
+        serializedVersion: 2
+        x: 1973
+        y: 115
+        width: 44
+        height: 40
+      alignment: 9
+      pivot: {x: 0.4318182, y: 0.525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca1e3f440263e124eafc3e5ddbb67fb8
+      internalID: 927484135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d08_q0
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 70
+        width: 55
+        height: 35
+      alignment: 9
+      pivot: {x: 0.38181818, y: 0.4857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60eedf67c659ed041ba62901f903bf8a
+      internalID: -1160934000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d08_q1
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 67
+        width: 52
+        height: 38
+      alignment: 9
+      pivot: {x: 0.40384614, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c48d02806b66a459a5c1d229f0d849
+      internalID: 1964762474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d08_q2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 48
+        height: 40
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.55}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 668a66c59e5704a4986250b421f1285c
+      internalID: -25879560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d08_q3
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 71
+        width: 58
+        height: 34
+      alignment: 9
+      pivot: {x: 0.37931034, y: 0.47058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a89d97c5ba9414b8fcece1f8550119
+      internalID: 116403316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d09_q0
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 32
+        width: 69
+        height: 31
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6978285ffaa497847b4cf9de12de6842
+      internalID: 1984678883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d09_q1
+      rect:
+        serializedVersion: 2
+        x: 1803
+        y: 35
+        width: 66
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c81e07a023f8544aef7f0646af34c5
+      internalID: -1424429904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d09_q2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 30
+        width: 72
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5151515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d467b355e6563e44b38a2103d3d13de
+      internalID: 962896412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d09_q3
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 31
+        width: 72
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d970ae785a09e42a96e02a09ab2aa8
+      internalID: -1659472101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d10_q0
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 1
+        width: 62
+        height: 27
+      alignment: 9
+      pivot: {x: 0.4516129, y: 0.4814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb027d58e8e8a0f4aa78908a1b5b6ced
+      internalID: -1454842485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d10_q1
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 35
+        width: 66
+        height: 28
+      alignment: 9
+      pivot: {x: 0.4848485, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 447f294e06c2f184bb2583a312f10c41
+      internalID: 1687729682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d10_q2
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 1
+        width: 59
+        height: 27
+      alignment: 9
+      pivot: {x: 0.42372882, y: 0.4814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f25e051c288b9944a9ca75c50125e24
+      internalID: -208820390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d10_q3
+      rect:
+        serializedVersion: 2
+        x: 1939
+        y: 35
+        width: 69
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5072464, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46ea3ad2871c79542b577b9d63796435
+      internalID: 315436608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d11_q0
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1
+        width: 69
+        height: 27
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24a314ebd9f73234aa5434d04d2fa2fb
+      internalID: -1428168919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d11_q1
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 33
+        width: 72
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2763ea144d01a9246a602d3ef0008840
+      internalID: 1288149935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d11_q2
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1
+        width: 67
+        height: 27
+      alignment: 9
+      pivot: {x: 0.53731346, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eebf9ce601aeef84e9bda7afb0b01990
+      internalID: 1274251675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d11_q3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 67
+        height: 28
+      alignment: 9
+      pivot: {x: 0.53731346, y: 0.5714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e7976b640d0a7b47bd161fe923125c6
+      internalID: -1496203336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d12_q0
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 69
+        width: 61
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5409836, y: 0.4722222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9d8e164b63a57b40be83d18c6fa5ab5
+      internalID: 629724553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d12_q1
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 69
+        width: 49
+        height: 36
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.4722222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e95e691256da618429fdbb70c74db6ca
+      internalID: 2072834029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d12_q2
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 31
+        width: 57
+        height: 32
+      alignment: 9
+      pivot: {x: 0.36842105, y: 0.53125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b24f1e5d640c9d94d9ad08e3849cac9c
+      internalID: 1764972128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d12_q3
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 110
+        width: 72
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d95f434096716e24ea4739230383d8b0
+      internalID: 2014255702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d13_q0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 65
+        width: 33
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0.45}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e628fa9350dfa8498a1f1d3dfa62739
+      internalID: -1144453094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d13_q1
+      rect:
+        serializedVersion: 2
+        x: 1739
+        y: 113
+        width: 33
+        height: 42
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0.45238096}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d0d5d31040f50d41aa2bb8cfb01cdee
+      internalID: 1687417095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d13_q2
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 69
+        width: 43
+        height: 36
+      alignment: 9
+      pivot: {x: 0.41860464, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eb80717e30157546aea91fe7294fad2
+      internalID: -585227108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d13_q3
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 169
+        width: 43
+        height: 51
+      alignment: 9
+      pivot: {x: 0.44186047, y: 0.37254903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d738db0e6d4494a44b98b99a6e560dae
+      internalID: -245009171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d14_q0
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 65
+        width: 26
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb07fbd7206750e4b85e6fdb59190314
+      internalID: 2037713222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d14_q1
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 111
+        width: 26
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4318182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e177e63ebec149645906541d210beb96
+      internalID: -538418178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d14_q2
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 67
+        width: 27
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5185185, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fac1e93d82b0fed499d4521c93958a60
+      internalID: 559315431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d14_q3
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 168
+        width: 28
+        height: 52
+      alignment: 9
+      pivot: {x: 0.53571427, y: 0.3653846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0768277cfe44a9d4cbec3abbff37b388
+      internalID: 1645881692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d15_q0
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 67
+        width: 39
+        height: 38
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.47368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 626e6672fe0d9234e9165956cfb6d892
+      internalID: -1387258229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d15_q1
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 112
+        width: 36
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5277778, y: 0.44186047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 771968eed803dab4f9f7e83fc5be4b9c
+      internalID: 1487388225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d15_q2
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 68
+        width: 32
+        height: 37
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.4864865}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff74d4b8e53c3fd4081ef4fd96145e45
+      internalID: 1004146012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_d15_q3
+      rect:
+        serializedVersion: 2
+        x: 1853
+        y: 170
+        width: 43
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5813953, y: 0.38}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98ccf1749656f6c45bdcf1ec57996a3b
+      internalID: 1212470512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q00
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 230
+        width: 66
+        height: 67
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25373134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf9597402fafe54db74c5dba2d66e10
+      internalID: -1948983258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q01
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 160
+        width: 100
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a94b983359888c4db6da7cb1e606a9a
+      internalID: 79206608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q02
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 307
+        width: 134
+        height: 85
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c84f267dcc088564193d077be0280757
+      internalID: -686462077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q03
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 420
+        width: 156
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37623763}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75ea984f47338e54fab30e69f9031ea9
+      internalID: 1314924435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q04
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 408
+        width: 170
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37168142}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37f6e1900be58c44791641704a568da0
+      internalID: 1983179544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q05
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 400
+        width: 178
+        height: 121
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3553719}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2675b8dcd9b1b1a478e22c7133659a06
+      internalID: -2141927105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q06
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 395
+        width: 182
+        height: 126
+      alignment: 9
+      pivot: {x: 0.489011, y: 0.34126985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b64c16380d76d5243b790753545dc06b
+      internalID: -2093464251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q07
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 409
+        width: 176
+        height: 112
+      alignment: 9
+      pivot: {x: 0.38636363, y: 0.23214285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 000b442bee3258541a6e85b95a74554d
+      internalID: 997611118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q08
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 587
+        width: 200
+        height: 132
+      alignment: 9
+      pivot: {x: 0.385, y: 0.32575756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4775616c6bde5d04f9d713fa4a4ae3b6
+      internalID: 1442833173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q09
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 398
+        width: 184
+        height: 123
+      alignment: 9
+      pivot: {x: 0.4076087, y: 0.2682927}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32d1e126c4d5a644ba8889db91941f9f
+      internalID: 1161559117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 394
+        width: 199
+        height: 127
+      alignment: 9
+      pivot: {x: 0.48241207, y: 0.28346458}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd080ddf7b9f0b54cab796128ba0a72b
+      internalID: -792602644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q11
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 400
+        width: 134
+        height: 121
+      alignment: 9
+      pivot: {x: 0.47761193, y: 0.29752067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c345f2a6cbddfea47be6c315fd798b88
+      internalID: 2105044932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q12
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 591
+        width: 130
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5769231, y: 0.265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ff9cb9768034545bc7acd5366cc66c
+      internalID: 665801730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q13
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 226
+        width: 88
+        height: 71
+      alignment: 9
+      pivot: {x: 0.4659091, y: -0.15492958}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5426bee0fa61d643a3460da3f9006fd
+      internalID: 1640350128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q14
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 159
+        width: 57
+        height: 61
+      alignment: 9
+      pivot: {x: 0.42105263, y: -0.26229507}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf41ebf84b1c0394591fd234f9310d47
+      internalID: 26430925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fogo_q15
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 34
+        width: 56
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5535714, y: -1.7241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3724968ab736a24c9c34c0e83c7cc62
+      internalID: 954572525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q00
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 109
+        width: 76
+        height: 46
+      alignment: 9
+      pivot: {x: 0.7763158, y: 0.02173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92be929dfcbed344ba92553455c814b4
+      internalID: 318485808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q01
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 165
+        width: 98
+        height: 55
+      alignment: 9
+      pivot: {x: 0.7346939, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02a08cd7bd88c6a4ca764c6ceef3b675
+      internalID: -2016046951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q02
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 159
+        width: 115
+        height: 61
+      alignment: 9
+      pivot: {x: 0.71304345, y: 0.016393442}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a45af522fe9b0c84b9dad8dac54a8303
+      internalID: 1229006198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q03
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 114
+        width: 121
+        height: 41
+      alignment: 9
+      pivot: {x: 0.74380165, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e29a864563dc54249a31e4e7c23b0208
+      internalID: -2044798951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q04
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 109
+        width: 105
+        height: 46
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7ddd923fc065c345b37b806f1abb7b8
+      internalID: 1404780351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q05
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 170
+        width: 112
+        height: 50
+      alignment: 9
+      pivot: {x: 0.65178573, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f5b2be5ffafd734287def93127e4cdc
+      internalID: -2018275432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q06
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 166
+        width: 118
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6440678, y: 0.018518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 339a3f05e05076b4e934ad80e075d215
+      internalID: 1287670289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q07
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 163
+        width: 123
+        height: 57
+      alignment: 9
+      pivot: {x: 0.6422764, y: 0.01754386}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56c6521c436b3a64789b9837313fdc02
+      internalID: 1721888653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q08
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 160
+        width: 127
+        height: 60
+      alignment: 9
+      pivot: {x: 0.63779527, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34c8ac1ff4b26624b8175588401c6b91
+      internalID: 27368611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q09
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 158
+        width: 131
+        height: 62
+      alignment: 9
+      pivot: {x: 0.6335878, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d41f0e14b8a4d8243b0c649a82a98100
+      internalID: 1357967773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q10
+      rect:
+        serializedVersion: 2
+        x: 1807
+        y: 233
+        width: 133
+        height: 64
+      alignment: 9
+      pivot: {x: 0.6315789, y: 0.015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 296351e5912c2134481198aca1834e85
+      internalID: -1129555923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q11
+      rect:
+        serializedVersion: 2
+        x: 1555
+        y: 231
+        width: 137
+        height: 66
+      alignment: 9
+      pivot: {x: 0.6277372, y: 0.015151516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8cfa80f806cb1744a28c030ea31fc4a
+      internalID: 330620814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q12
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 229
+        width: 139
+        height: 68
+      alignment: 9
+      pivot: {x: 0.62589926, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a155aa394d8f2458687495d5859ddc
+      internalID: 476461716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q13
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 228
+        width: 141
+        height: 69
+      alignment: 9
+      pivot: {x: 0.6241135, y: 0.014492754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eca0217215a486409ddc965a426fd78
+      internalID: -419486504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q14
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 226
+        width: 143
+        height: 71
+      alignment: 9
+      pivot: {x: 0.62237763, y: 0.028169014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14b4a45e569c9554f882998e8989d25b
+      internalID: 1382746179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q15
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 225
+        width: 144
+        height: 72
+      alignment: 9
+      pivot: {x: 0.625, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5009d24157a81444c94b42054a89ea7f
+      internalID: 1948953084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q16
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 224
+        width: 146
+        height: 73
+      alignment: 9
+      pivot: {x: 0.6232877, y: 0.01369863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d04467c3296051468b07f8505a3e3c1
+      internalID: 1253596565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q17
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 224
+        width: 148
+        height: 73
+      alignment: 9
+      pivot: {x: 0.6216216, y: 0.01369863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeefa5e0da65a52479d898ce9d90ea10
+      internalID: -1239799331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q18
+      rect:
+        serializedVersion: 2
+        x: 1849
+        y: 316
+        width: 149
+        height: 76
+      alignment: 9
+      pivot: {x: 0.61744964, y: 0.02631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 542968d95c3b125418a2a83cc2e92292
+      internalID: 219536989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q19
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 315
+        width: 151
+        height: 77
+      alignment: 9
+      pivot: {x: 0.615894, y: 0.025974026}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8053dda068aa0544fa97c7e5bd3325fd
+      internalID: 1647316030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q20
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 313
+        width: 152
+        height: 79
+      alignment: 9
+      pivot: {x: 0.625, y: 0.025316456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b60650a9cfd284c97bbf623ca82aaa
+      internalID: 597699265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q21
+      rect:
+        serializedVersion: 2
+        x: 1387
+        y: 312
+        width: 153
+        height: 80
+      alignment: 9
+      pivot: {x: 0.6143791, y: 0.025}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 423b4cc98efa25d45ac92d6647b7768d
+      internalID: 119938913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q22
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 310
+        width: 154
+        height: 82
+      alignment: 9
+      pivot: {x: 0.6103896, y: 0.0121951215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4080a9eafde60684e93f73df8551c431
+      internalID: 269797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q23
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 308
+        width: 155
+        height: 84
+      alignment: 9
+      pivot: {x: 0.61290324, y: 0.023809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8d768d6621bc2246bbc27ea12f204f1
+      internalID: -1222708214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q24
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 307
+        width: 157
+        height: 85
+      alignment: 9
+      pivot: {x: 0.60509557, y: 0.023529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76b28bc06f17bc8418ec29d2132a3a9d
+      internalID: -1184802311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q25
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 305
+        width: 157
+        height: 87
+      alignment: 9
+      pivot: {x: 0.60509557, y: 0.022988506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33c762c2f6bdc6c47872ad827865b949
+      internalID: -1895171820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gas_q26
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 305
+        width: 157
+        height: 87
+      alignment: 9
+      pivot: {x: 0.60509557, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e871bbc9e026e3d49afb7fdf0743ab2d
+      internalID: 14672717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golpe_q00
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 225
+        width: 58
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dfcf841b6dafc74cb50ee3892b4e68a
+      internalID: 1050951673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golpe_q01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 299
+        width: 98
+        height: 93
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23655914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 617890b3764e1a3479d4c87ab5fda538
+      internalID: 897739217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golpe_q02
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 414
+        width: 110
+        height: 107
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24299066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4bd11dd7ed1f4e4888e6d2775d87a6b
+      internalID: 2103157510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golpe_q03
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 225
+        width: 114
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30555555}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95ec22cd96fc3794f9b50c7849a6c325
+      internalID: 407467923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golpe_q04
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 232
+        width: 111
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5045045, y: 0.2923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b1b8c8598879cd4f8a63c0dd502bc68
+      internalID: -251654829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golpe_q05
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 161
+        width: 105
+        height: 59
+      alignment: 9
+      pivot: {x: 0.50476193, y: 0.2542373}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16a93b2afa5df4941aad3241f0cb0580
+      internalID: -555749968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golpe_q06
+      rect:
+        serializedVersion: 2
+        x: 1765
+        y: 169
+        width: 86
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5697674, y: 0.19607843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 805056fd91dc0b9478606b9affd48202
+      internalID: 1863678093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: luzdentro_q0
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 309
+        width: 165
+        height: 83
+      alignment: 9
+      pivot: {x: 0.4969697, y: 0.5060241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b7c0629b9d533e42a5c485d7166757f
+      internalID: 2012932080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: luzfora_q0
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 582
+        width: 275
+        height: 137
+      alignment: 9
+      pivot: {x: 0.49818182, y: 0.50364965}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 010c892d2f4698648a45c12165e5c397
+      internalID: 541901244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcafica_q00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 157
+        width: 123
+        height: 63
+      alignment: 9
+      pivot: {x: 0.44715446, y: 0.53968257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e299e9650fe6b584c9c5a46942829e3e
+      internalID: 896522862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcasome_q01
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 110
+        width: 89
+        height: 45
+      alignment: 9
+      pivot: {x: 0.4494382, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e54e4b551d28b1b4d935aafa3b051004
+      internalID: 424995853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcasome_q02
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 0
+        width: 54
+        height: 28
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.53571427}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53eaa202d5c343c42bbd99b4f545afcc
+      internalID: -1475691735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcasome_q03
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 18
+        width: 20
+        height: 10
+      alignment: 9
+      pivot: {x: 0.45, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c89e7e219a43bbd4e945361138091d31
+      internalID: -663880096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: queima_q00
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 164
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.36585367, y: -0.08928572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 901e5525f287fc940b6957d02ecd9aff
+      internalID: -1290604072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: queima_q01
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 160
+        width: 38
+        height: 60
+      alignment: 9
+      pivot: {x: 0.36842105, y: -0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73db7b81c568472479d8c3f730e1f99e
+      internalID: -578382577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: queima_q02
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 227
+        width: 35
+        height: 70
+      alignment: 9
+      pivot: {x: 0.42857143, y: -0.114285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30af5125f51a16341b3bede2a78c4101
+      internalID: 1585922031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: queima_q03
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 225
+        width: 34
+        height: 72
+      alignment: 9
+      pivot: {x: 0.44117647, y: -0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccf857f5e4a54a0408bd7b25b97ae62d
+      internalID: 1387051257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: queima_q04
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 111
+        width: 35
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4, y: -0.1590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c34c2d03a535a740b1b3965a1b40ee8
+      internalID: 2115222697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: queima_q05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 107
+        width: 39
+        height: 48
+      alignment: 9
+      pivot: {x: 0.35897437, y: -0.104166664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e35ba348d3256e2479b9a6ab09a75df5
+      internalID: -1260157896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tox_q00
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 225
+        width: 60
+        height: 72
+      alignment: 9
+      pivot: {x: 0.51666665, y: -0.06944445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27529ea3c474944449aa10348ce56182
+      internalID: -2131445670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tox_q01
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 164
+        width: 54
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5740741, y: -0.19642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46350b9fa3b8b09448630ffc90e28ccb
+      internalID: -1534666333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tox_q02
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 230
+        width: 52
+        height: 67
+      alignment: 9
+      pivot: {x: 0.5192308, y: -0.07462686}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f959db817c320d4fb9d520d4f7d6330
+      internalID: -2043616931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tox_q03
+      rect:
+        serializedVersion: 2
+        x: 1243
+        y: 229
+        width: 47
+        height: 68
+      alignment: 9
+      pivot: {x: 0.4680851, y: -0.1764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd59e9ee3c609874b914b64398924e01
+      internalID: 317449297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tox_q04
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 225
+        width: 49
+        height: 72
+      alignment: 9
+      pivot: {x: 0.40816328, y: -0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 280631889afab7f41bb1704c3616e542
+      internalID: 1570352653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tox_q05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 222
+        width: 57
+        height: 75
+      alignment: 9
+      pivot: {x: 0.4385965, y: -0.13333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3ae5a831f1431847a00d83b6f8ee05d
+      internalID: 1666064469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d00_q0
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 1
+        width: 41
+        height: 27
+      alignment: 9
+      pivot: {x: 0.6097561, y: 0.5185185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59fdef93e26df2a4f8afc11f5dcdda55
+      internalID: -1162410791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d00_q1
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 0
+        width: 44
+        height: 28
+      alignment: 9
+      pivot: {x: 0.6363636, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c8a974b56a05774c9cceba09e04c5de
+      internalID: 578653403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d01_q0
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 4
+        width: 51
+        height: 24
+      alignment: 9
+      pivot: {x: 0.64705884, y: 0.5416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b08b1adfb0dfe3499dea23de10e7ac1
+      internalID: -1091605821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d01_q1
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 5
+        width: 52
+        height: 23
+      alignment: 9
+      pivot: {x: 0.65384614, y: 0.5652174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff5fcdc19cf5ae842a45feb48d9e526d
+      internalID: 1965600840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d02_q0
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 4
+        width: 54
+        height: 24
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f002ca26c7990f45a61bc44a9d70315
+      internalID: -553419649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d02_q1
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 4
+        width: 54
+        height: 24
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1288f54b44af7e4c9011e338816fabc
+      internalID: 1369877497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d03_q0
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 2
+        width: 51
+        height: 26
+      alignment: 9
+      pivot: {x: 0.64705884, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce2c7f7e73b3a5f4d961c5ae3ee4c12a
+      internalID: -2113961527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d03_q1
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1
+        width: 50
+        height: 27
+      alignment: 9
+      pivot: {x: 0.64, y: 0.5185185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85c12e48df0949d4e82dc678fadd8fc0
+      internalID: -1101566804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d04_q0
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 31
+        width: 42
+        height: 32
+      alignment: 9
+      pivot: {x: 0.61904764, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f601be751ed60d438f84798c5c1be7a
+      internalID: -1097103412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d04_q1
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 31
+        width: 40
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a05363462451a1b479546ea2b04eede9
+      internalID: -1420403232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d05_q0
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 68
+        width: 30
+        height: 37
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.5945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 395e967d33db50d4f88218a76bdda392
+      internalID: -811854071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d05_q1
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 70
+        width: 27
+        height: 35
+      alignment: 9
+      pivot: {x: 0.4814815, y: 0.5714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1e85b1668f11f54885c19bc911ff0cd
+      internalID: -2144211792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d06_q0
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 67
+        width: 22
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5, y: 0.6052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c9989362af574f48aa0eaf08188074b
+      internalID: -1387262670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d06_q1
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 70
+        width: 22
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb6b8f0275f2d0d40aee36409a0ff08e
+      internalID: -1193729887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d07_q0
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 68
+        width: 28
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eed9eac4fff38ad42bea6c2abc462d89
+      internalID: 294981360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d07_q1
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 71
+        width: 31
+        height: 34
+      alignment: 9
+      pivot: {x: 0.4516129, y: 0.5588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12ca0ea0aa254fe48a691b8ba533f9fe
+      internalID: 973928333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d08_q0
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 30
+        width: 41
+        height: 33
+      alignment: 9
+      pivot: {x: 0.3902439, y: 0.57575756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a7e1f9b0755a014b9bc149951684fa3
+      internalID: -323039513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d08_q1
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 34
+        width: 44
+        height: 29
+      alignment: 9
+      pivot: {x: 0.36363637, y: 0.51724136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f0306e8e073db742953526ff3b16ec5
+      internalID: 1566198299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d09_q0
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 2
+        width: 51
+        height: 26
+      alignment: 9
+      pivot: {x: 0.3529412, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07e43a2f38b30de489a9a982e0586d3d
+      internalID: -2001415219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d09_q1
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 2
+        width: 52
+        height: 26
+      alignment: 9
+      pivot: {x: 0.34615386, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef027d6363feee4ebf608be79f14748
+      internalID: -2076173056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d10_q0
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 4
+        width: 54
+        height: 24
+      alignment: 9
+      pivot: {x: 0.33333334, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf4c1841de75fe0459eb401067b97120
+      internalID: -1867425339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d10_q1
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 4
+        width: 54
+        height: 24
+      alignment: 9
+      pivot: {x: 0.33333334, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1daeed12f5bc044bb355382c175f610
+      internalID: -1464491198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d11_q0
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 2
+        width: 51
+        height: 26
+      alignment: 9
+      pivot: {x: 0.3529412, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5fe26ceccb76954b9b2a793c2a74701
+      internalID: 1793624644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d11_q1
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 4
+        width: 50
+        height: 24
+      alignment: 9
+      pivot: {x: 0.36, y: 0.5416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05eb3ee59e05e14409d9c887cf274f48
+      internalID: 904873805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d12_q0
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 34
+        width: 42
+        height: 29
+      alignment: 9
+      pivot: {x: 0.3809524, y: 0.4827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7510e3d3074148d429e078f39d694738
+      internalID: 1107699760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d12_q1
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 33
+        width: 40
+        height: 30
+      alignment: 9
+      pivot: {x: 0.4, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16c68d43da934a24f9e734ab78a390ba
+      internalID: 498023380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d13_q0
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 32
+        width: 30
+        height: 31
+      alignment: 9
+      pivot: {x: 0.46666667, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f795639a4ecf8e499ec3b0e68f0f0d2
+      internalID: 1253805804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d13_q1
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 70
+        width: 27
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5185185, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 123a5b467b4786c4090adc4ab05e740a
+      internalID: -1014759599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d14_q0
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 33
+        width: 22
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71cbe1527d9aeaf4b91b5b5876dbdb78
+      internalID: 1921269004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d14_q1
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 70
+        width: 22
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c1dee6da5228f4589c13017b0b166f
+      internalID: -89296219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d15_q0
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 33
+        width: 28
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2134fcf14e128984c8e5856ef5c064a2
+      internalID: 9600941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: veneno_d15_q1
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 71
+        width: 31
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5483871, y: 0.44117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a094361a42cf7344b9044030cf795439
+      internalID: 533518093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 076bd88dfc70783418bb70687b6a1fe2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bala_d00_q0: 1172696993
+      chama_q00: 258808637
+      chama_q01: -1995437134
+      chama_q02: -649225608
+      chama_q03: 1057217532
+      chama_q04: 2102664955
+      chama_q05: -1520508215
+      combo_q00: -555162915
+      combo_q01: -2007298380
+      combo_q02: -1815896857
+      combo_q03: -1581618785
+      combo_q04: 1755795242
+      combo_q05: -449204671
+      combo_q06: 1537590734
+      combo_q07: 238544177
+      combo_q08: 1838580161
+      combo_q09: -41219465
+      combo_q10: -85536883
+      combo_q11: -1479586351
+      combo_q12: 766953991
+      combo_q13: 1954040095
+      combo_q14: 967005658
+      combo_q15: 1648659016
+      combo_q16: -1889311172
+      combo_q17: 1455865925
+      combo_q18: -1565360405
+      combo_q19: 118876294
+      dardo_elfo_d00_q0: -1172360936
+      dardo_elfo_d01_q0: 2083574128
+      dardo_elfo_d02_q0: 465638591
+      dardo_elfo_d03_q0: -1627374117
+      dardo_elfo_d04_q0: 180141348
+      dardo_elfo_d05_q0: -1927555493
+      dardo_elfo_d06_q0: -1609921397
+      dardo_elfo_d07_q0: -1900467351
+      dardo_elfo_d08_q0: 547230055
+      dardo_elfo_d09_q0: 872635439
+      dardo_elfo_d10_q0: -335242200
+      dardo_elfo_d11_q0: 1657634661
+      dardo_elfo_d12_q0: 1569358715
+      dardo_elfo_d13_q0: 1106423384
+      dardo_elfo_d14_q0: -1233099394
+      dardo_elfo_d15_q0: 365831217
+      dardo_goblin_d00_q0: -1615132147
+      dardo_goblin_d01_q0: 357996148
+      dardo_goblin_d02_q0: -1151100282
+      dardo_goblin_d03_q0: -402235029
+      dardo_goblin_d04_q0: -1861060643
+      dardo_goblin_d05_q0: -1893752099
+      dardo_goblin_d06_q0: -677782418
+      dardo_goblin_d07_q0: 1394016138
+      dardo_goblin_d08_q0: 719547843
+      dardo_goblin_d09_q0: -1370184266
+      dardo_goblin_d10_q0: -19548561
+      dardo_goblin_d11_q0: 395248979
+      dardo_goblin_d12_q0: 887741877
+      dardo_goblin_d13_q0: -2066032719
+      dardo_goblin_d14_q0: 722893323
+      dardo_goblin_d15_q0: -841311422
+      dardo_humano_d00_q0: -1972882004
+      dardo_humano_d01_q0: 813754034
+      dardo_humano_d02_q0: -76220094
+      dardo_humano_d03_q0: -852335757
+      dardo_humano_d04_q0: -1693124037
+      dardo_humano_d05_q0: 1667773982
+      dardo_humano_d06_q0: 113698217
+      dardo_humano_d07_q0: -1487234084
+      dardo_humano_d08_q0: -1924872195
+      dardo_humano_d09_q0: 1655993672
+      dardo_humano_d10_q0: 211159692
+      dardo_humano_d11_q0: -866394
+      dardo_humano_d12_q0: 563003019
+      dardo_humano_d13_q0: 256880461
+      dardo_humano_d14_q0: 2058332012
+      dardo_humano_d15_q0: 418241761
+      fogo_d00_q0: -1475799669
+      fogo_d00_q1: 354743760
+      fogo_d00_q2: -1962983542
+      fogo_d00_q3: 2094725214
+      fogo_d01_q0: -1963832034
+      fogo_d01_q1: 1299421028
+      fogo_d01_q2: -238797587
+      fogo_d01_q3: -1063823779
+      fogo_d02_q0: 2029246738
+      fogo_d02_q1: 1796670831
+      fogo_d02_q2: 1516642947
+      fogo_d02_q3: -1341920699
+      fogo_d03_q0: -629311781
+      fogo_d03_q1: 2102192402
+      fogo_d03_q2: 583503318
+      fogo_d03_q3: 327153393
+      fogo_d04_q0: 806561410
+      fogo_d04_q1: -680402508
+      fogo_d04_q2: 812063530
+      fogo_d04_q3: -751804666
+      fogo_d05_q0: 1267939813
+      fogo_d05_q1: 441208678
+      fogo_d05_q2: -1756649937
+      fogo_d05_q3: 1133870858
+      fogo_d06_q0: -594259196
+      fogo_d06_q1: 1051523741
+      fogo_d06_q2: 1722240890
+      fogo_d06_q3: 1826424714
+      fogo_d07_q0: 310813500
+      fogo_d07_q1: -1302125386
+      fogo_d07_q2: -1029479000
+      fogo_d07_q3: 927484135
+      fogo_d08_q0: -1160934000
+      fogo_d08_q1: 1964762474
+      fogo_d08_q2: -25879560
+      fogo_d08_q3: 116403316
+      fogo_d09_q0: 1984678883
+      fogo_d09_q1: -1424429904
+      fogo_d09_q2: 962896412
+      fogo_d09_q3: -1659472101
+      fogo_d10_q0: -1454842485
+      fogo_d10_q1: 1687729682
+      fogo_d10_q2: -208820390
+      fogo_d10_q3: 315436608
+      fogo_d11_q0: -1428168919
+      fogo_d11_q1: 1288149935
+      fogo_d11_q2: 1274251675
+      fogo_d11_q3: -1496203336
+      fogo_d12_q0: 629724553
+      fogo_d12_q1: 2072834029
+      fogo_d12_q2: 1764972128
+      fogo_d12_q3: 2014255702
+      fogo_d13_q0: -1144453094
+      fogo_d13_q1: 1687417095
+      fogo_d13_q2: -585227108
+      fogo_d13_q3: -245009171
+      fogo_d14_q0: 2037713222
+      fogo_d14_q1: -538418178
+      fogo_d14_q2: 559315431
+      fogo_d14_q3: 1645881692
+      fogo_d15_q0: -1387258229
+      fogo_d15_q1: 1487388225
+      fogo_d15_q2: 1004146012
+      fogo_d15_q3: 1212470512
+      fogo_q00: -1948983258
+      fogo_q01: 79206608
+      fogo_q02: -686462077
+      fogo_q03: 1314924435
+      fogo_q04: 1983179544
+      fogo_q05: -2141927105
+      fogo_q06: -2093464251
+      fogo_q07: 997611118
+      fogo_q08: 1442833173
+      fogo_q09: 1161559117
+      fogo_q10: -792602644
+      fogo_q11: 2105044932
+      fogo_q12: 665801730
+      fogo_q13: 1640350128
+      fogo_q14: 26430925
+      fogo_q15: 954572525
+      gas_q00: 318485808
+      gas_q01: -2016046951
+      gas_q02: 1229006198
+      gas_q03: -2044798951
+      gas_q04: 1404780351
+      gas_q05: -2018275432
+      gas_q06: 1287670289
+      gas_q07: 1721888653
+      gas_q08: 27368611
+      gas_q09: 1357967773
+      gas_q10: -1129555923
+      gas_q11: 330620814
+      gas_q12: 476461716
+      gas_q13: -419486504
+      gas_q14: 1382746179
+      gas_q15: 1948953084
+      gas_q16: 1253596565
+      gas_q17: -1239799331
+      gas_q18: 219536989
+      gas_q19: 1647316030
+      gas_q20: 597699265
+      gas_q21: 119938913
+      gas_q22: 269797
+      gas_q23: -1222708214
+      gas_q24: -1184802311
+      gas_q25: -1895171820
+      gas_q26: 14672717
+      golpe_q00: 1050951673
+      golpe_q01: 897739217
+      golpe_q02: 2103157510
+      golpe_q03: 407467923
+      golpe_q04: -251654829
+      golpe_q05: -555749968
+      golpe_q06: 1863678093
+      luzdentro_q0: 2012932080
+      luzfora_q0: 541901244
+      marcafica_q00: 896522862
+      marcasome_q01: 424995853
+      marcasome_q02: -1475691735
+      marcasome_q03: -663880096
+      queima_q00: -1290604072
+      queima_q01: -578382577
+      queima_q02: 1585922031
+      queima_q03: 1387051257
+      queima_q04: 2115222697
+      queima_q05: -1260157896
+      tox_q00: -2131445670
+      tox_q01: -1534666333
+      tox_q02: -2043616931
+      tox_q03: 317449297
+      tox_q04: 1570352653
+      tox_q05: 1666064469
+      veneno_d00_q0: -1162410791
+      veneno_d00_q1: 578653403
+      veneno_d01_q0: -1091605821
+      veneno_d01_q1: 1965600840
+      veneno_d02_q0: -553419649
+      veneno_d02_q1: 1369877497
+      veneno_d03_q0: -2113961527
+      veneno_d03_q1: -1101566804
+      veneno_d04_q0: -1097103412
+      veneno_d04_q1: -1420403232
+      veneno_d05_q0: -811854071
+      veneno_d05_q1: -2144211792
+      veneno_d06_q0: -1387262670
+      veneno_d06_q1: -1193729887
+      veneno_d07_q0: 294981360
+      veneno_d07_q1: 973928333
+      veneno_d08_q0: -323039513
+      veneno_d08_q1: 1566198299
+      veneno_d09_q0: -2001415219
+      veneno_d09_q1: -2076173056
+      veneno_d10_q0: -1867425339
+      veneno_d10_q1: -1464491198
+      veneno_d11_q0: 1793624644
+      veneno_d11_q1: 904873805
+      veneno_d12_q0: 1107699760
+      veneno_d12_q1: 498023380
+      veneno_d13_q0: 1253805804
+      veneno_d13_q1: -1014759599
+      veneno_d14_q0: 1921269004
+      veneno_d14_q1: -89296219
+      veneno_d15_q0: 9600941
+      veneno_d15_q1: 533518093
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -40,12 +40,6 @@ public class MinerioDeOuro : RecursoController
         textoQuantidade.alignment = TextAlignmentOptions.Center;
         textoQuantidade.color = Color.white;
 
-        TMP_FontAsset font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
-        if (font != null)
-            textoQuantidade.font = font;
-        else
-            textoQuantidade.font = TMP_Settings.defaultFontAsset;
-
         RectTransform rect = textGO.GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(larguraTexto, 1f);
     }

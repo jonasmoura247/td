@@ -7,7 +7,7 @@ using UnityEngine.UI;
 /// HUD da batalha em pixel art, com a moldura da raça do jogador.
 /// As molduras vêm prontas de Resources/Hud (1920x1080); aqui entram só símbolos, números, barras e cliques.
 /// </summary>
-public class HudPartida : MonoBehaviour
+public partial class HudPartida : MonoBehaviour
 {
     public const int OrdemNaTela = -1; // abaixo do inventário e do fim de jogo
     private const int MaxInimigosNaTela = 4;
@@ -88,6 +88,7 @@ public class HudPartida : MonoBehaviour
         MontarObra(raca);
         MontarHerois();
         MontarReliquias();
+        MontarMenuTorre();
         MontarPausa();
 
         RunExpPartida.OnExpTemporariaAlterada += MostrarNivel;
@@ -121,8 +122,10 @@ public class HudPartida : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Alpha1 + i)) Usar(i);
         }
 
-        // Esc primeiro cancela a colocação; só pausa se não havia nenhuma.
-        if (Input.GetKeyDown(KeyCode.Escape) && !_colocava && PauseManager.Instance != null) PauseManager.Instance.AlternarPause();
+        // Esc primeiro cancela a colocação ou fecha o menu da torre; só pausa se não havia nenhum.
+        bool ocupado = _colocava || TorreEscolhida != null;
+        AtualizarMenuTorre(_colocava || escolhido >= 0);
+        if (Input.GetKeyDown(KeyCode.Escape) && !ocupado && PauseManager.Instance != null) PauseManager.Instance.AlternarPause();
         _colocava = escolhido >= 0;
     }
 
@@ -167,14 +170,14 @@ public class HudPartida : MonoBehaviour
         RectTransform p = Canto("Obra", 0.5f, 0f);
         Moldura(p, "obra", 440, 876);
 
-        // ponytail: só há torres de goblin, as mesmas nas 4 raças; troca quando cada raça tiver as suas.
+        // Os 3 prefabs valem para as 4 raças: o desenho muda com a raça do jogador.
         var torres = FindFirstObjectByType<ControladorHUDConstrucaoTorres>(FindObjectsInactive.Include);
         DadosSlotConstrucaoTorre[] tipos = torres == null ? new DadosSlotConstrucaoTorre[0] : torres.Definicoes.Where(d => d.prefabTorre != null && d.dados != null).GroupBy(d => d.prefabTorre).Select(g => g.First()).Take(3).ToArray();
         for (int i = 0; i < tipos.Length; i++)
         {
             DadosSlotConstrucaoTorre d = tipos[i];
             int slot = i;
-            Tropa(p, slot, d.prefabTorre.name, 0, () => // hoje o jogo não cobra pela torre
+            Tropa(p, slot, d.prefabTorre.name, d.dados.custoConstrucao, () =>
             {
                 if (ServicoColocacaoUnidade.Instancia != null) ServicoColocacaoUnidade.Instancia.CancelarColocacao();
                 if (ServicoColocacaoTorre.Instancia != null) ServicoColocacaoTorre.Instancia.IniciarColocacao(d, slot);

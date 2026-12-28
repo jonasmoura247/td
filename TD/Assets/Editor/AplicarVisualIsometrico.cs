@@ -76,11 +76,11 @@ public static class AplicarVisualIsometrico
         ("GoblinFeiticeiroFeminina", FeiticeiraGoblin, 0.55f),
     };
 
-    private static readonly (string prefab, string tipo)[] Torres =
+    private static readonly (string prefab, TipoTorre tipo)[] Torres =
     {
-        ("Assets/Prefabs/Torres/TorreGoblinLanceira.prefab", "besta"),
-        ("Assets/Prefabs/Torres/TorreGoblinFogo.prefab", "fogo"),
-        ("Assets/Prefabs/Torres/TorreGoblinVeneno.prefab", "veneno"),
+        ("Assets/Prefabs/Torres/TorreGoblinLanceira.prefab", TipoTorre.Besta),
+        ("Assets/Prefabs/Torres/TorreGoblinFogo.prefab", TipoTorre.Fogo),
+        ("Assets/Prefabs/Torres/TorreGoblinVeneno.prefab", TipoTorre.Veneno),
     };
 
     [MenuItem("TD/Aplicar Visual Isometrico")]
@@ -98,7 +98,7 @@ public static class AplicarVisualIsometrico
         ArmarComTiro();
         Editar(Harpia, ArmarHarpia);
         Editar(PrefabCastelo, VestirCastelo);
-        foreach (var t in Torres) Editar(t.prefab, raiz => VestirTorre(raiz, t.tipo));
+        AplicarTorres();
         OrdenarProjeteisERecursos();
         AplicarNoMapa();
         AbrirSlotsDosGuerreiros();
@@ -117,6 +117,18 @@ public static class AplicarVisualIsometrico
         AplicarNoMapa();
         AssetDatabase.SaveAssets();
         Debug.Log("[AplicarVisualIsometrico] mapa pronto");
+    }
+
+    /// <summary>Importa as torres e os efeitos e arma os 3 prefabs de torre.</summary>
+    [MenuItem("TD/Aplicar Torres")]
+    public static void AplicarTorres()
+    {
+        AssetDatabase.Refresh();
+        foreach (string pasta in new[] { "Torres", "Efeitos" })
+            foreach (string json in Directory.GetFiles("Assets/Resources/" + pasta, "*.json")) ImportadorFolhaBlender.Importar(json.Replace('\\', '/'));
+        foreach (var t in Torres) Editar(t.prefab, raiz => VestirTorre(raiz, t.tipo));
+        AssetDatabase.SaveAssets();
+        Debug.Log("[AplicarVisualIsometrico] torres prontas");
     }
 
     public static void ImportarSprites()
@@ -319,14 +331,18 @@ public static class AplicarVisualIsometrico
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    private static void VestirTorre(GameObject raiz, string tipo)
+    private static void VestirTorre(GameObject raiz, TipoTorre tipo)
     {
-        Dictionary<string, Sprite> s = Sprites("Torres");
         raiz.transform.localScale = Vector3.one;
-        raiz.GetComponent<SpriteRenderer>().sprite = s["torre_goblin_" + tipo];
-        Garantir<VisualTorre>(raiz).Configurar(Racas.Select(r => s[$"torre_{r}_{tipo}"]).ToArray());
+        var corpo = raiz.GetComponent<SpriteRenderer>();
+        corpo.sprite = FolhaDeSprites.Um("Torres/goblin", $"corpo_{tipo.ToString().ToLowerInvariant()}_0");
+        Transform velho = raiz.transform.Find("PontoDisparo"), arma = raiz.transform.Find("Arma");
+        if (velho != null) Object.DestroyImmediate(velho.gameObject);
+        if (arma == null) (arma = new GameObject("Arma").transform).SetParent(raiz.transform, false);
+        var sr = Garantir<SpriteRenderer>(arma.gameObject);
+        (sr.sharedMaterial, sr.sortingOrder) = (corpo.sharedMaterial, corpo.sortingOrder + 1);
+        Garantir<VisualTorre>(raiz).Configurar(tipo, sr);
         Garantir<OrdemPorProfundidade>(raiz);
-        raiz.transform.Find("PontoDisparo").localPosition = new Vector3(0f, 4f, 0f);
     }
 
     private static void OrdenarProjeteisERecursos()

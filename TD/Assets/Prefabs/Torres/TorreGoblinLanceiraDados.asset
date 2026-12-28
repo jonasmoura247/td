@@ -14,15 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   raca: 0
   nomeExibicao: Torre Goblin Lanceira
-  custoConstrucao: 0
+  tipo: 0
+  custoConstrucao: 60
   vidaMaxima: 80
-  danoBase: 12
+  danoBase: 20
   alcanceAtaque: 12
   intervaloEntreAtaques: 1
-  prefabProjetil: {fileID: 934582073488721258, guid: 365bd8b7d613f21428c1c38256ae5467, type: 3}
-  velocidadeProjetil: 60
   layerMaskAlvos:
     serializedVersion: 2
     m_Bits: 8
-  nomeTriggerAtaque: 
   mostrarGizmos: 1

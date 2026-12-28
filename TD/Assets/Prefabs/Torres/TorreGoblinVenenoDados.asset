@@ -14,16 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   raca: 0
   nomeExibicao: Torre Goblin Veneno
-  custoConstrucao: 0
+  tipo: 2
+  custoConstrucao: 80
   vidaMaxima: 80
-  danoBase: 2
+  danoBase: 10
   alcanceAtaque: 12
-  intervaloEntreAtaques: 1
-  prefabProjetil: {fileID: 934582073488721258, guid: 365bd8b7d613f21428c1c38256ae5467, type: 3}
-  velocidadeProjetil: 60
+  intervaloEntreAtaques: 2.4
   efeitoDotAoAcertar: {fileID: 11400000, guid: e2f3a4b5c6d70819202122232425262b, type: 2}
   layerMaskAlvos:
     serializedVersion: 2
     m_Bits: 8
-  nomeTriggerAtaque: 
   mostrarGizmos: 1

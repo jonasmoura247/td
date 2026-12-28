@@ -529,7 +529,7 @@ public static class BestiarioLobbyUISetup
 
     private static void AplicarFonteTmp(TextMeshProUGUI tmp)
     {
-        TMP_FontAsset fonte = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+        TMP_FontAsset fonte = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Resources/Hud/Fonte/Jersey10 SDF.asset");
         if (fonte != null)
             tmp.font = fonte;
         tmp.color = Color.white;

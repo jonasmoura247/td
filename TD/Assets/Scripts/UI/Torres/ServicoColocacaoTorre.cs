@@ -21,7 +21,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
     [SerializeField] private float raioVerificacaoBloqueio = 0.35f;
 
     private Transform _raizPreview;
-    private SpriteRenderer _spriteFantasma;
+    private SpriteRenderer _spriteFantasma, _armaFantasma;
     private IndicadorAlcanceTorre2D _indicadorAlcance;
 
     private GameObject _prefabAtual;
@@ -63,6 +63,10 @@ public class ServicoColocacaoTorre : MonoBehaviour
         goFantasma.transform.SetParent(_raizPreview, false);
         _spriteFantasma = goFantasma.AddComponent<SpriteRenderer>();
         _spriteFantasma.sortingOrder = OrdemPorProfundidade.AcimaDeTudo;
+
+        _armaFantasma = new GameObject("Arma").AddComponent<SpriteRenderer>();
+        _armaFantasma.transform.SetParent(_raizPreview, false);
+        _armaFantasma.sortingOrder = OrdemPorProfundidade.AcimaDeTudo + 1;
 
         var goAlcance = new GameObject("Alcance");
         goAlcance.transform.SetParent(_raizPreview, false);
@@ -118,6 +122,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
             }
         }
 
+        _armaFantasma.sprite = slot.prefabTorre.TryGetComponent(out VisualTorre visual) ? visual.ArmaParada : null;
         _indicadorAlcance.DefinirRaio(_dadosAtual.alcanceAtaque);
 
         ModoColocacaoAtivo = true;
@@ -140,10 +145,11 @@ public class ServicoColocacaoTorre : MonoBehaviour
         if (_raizPreview == null)
             return;
         _raizPreview.position = posicaoMundo;
-        _spriteFantasma.color = PosicaoValida(posicaoMundo) ? corFantasma : corProibida;
+        _spriteFantasma.color = _armaFantasma.color = PosicaoValida(posicaoMundo) ? corFantasma : corProibida;
     }
 
-    private void TentarConfirmarColocacao(Vector3 posicaoMundo)
+    /// <summary>Paga e constrói. Sem ouro ou em lugar proibido, continua com a torre na mão.</summary>
+    public void TentarConfirmarColocacao(Vector3 posicaoMundo)
     {
         if (_prefabAtual == null)
             return;
@@ -155,15 +161,24 @@ public class ServicoColocacaoTorre : MonoBehaviour
         if (mgr == null)
             mgr = FindFirstObjectByType<TorresManager>(FindObjectsInactive.Exclude);
 
-        if (mgr != null)
-            mgr.InstanciarTorre(_prefabAtual, posicaoMundo, Quaternion.identity);
+        if (mgr == null || (_dadosAtual.custoConstrucao > 0 && !OuroManager.Instance.GastarOuro(_dadosAtual.custoConstrucao)))
+            return;
+
+        mgr.InstanciarTorre(_prefabAtual, posicaoMundo, Quaternion.identity);
 
         CancelarColocacao();
     }
 
-    /// <summary>Falso na estrada, no rio e no castelo.</summary>
+    // Distância mínima entre torres, em losango como o chão.
+    private static readonly Vector2 Vaga = new Vector2(2.6f, 1.5f);
+
+    /// <summary>Falso na estrada, no rio, no castelo e em cima de outra torre.</summary>
     public bool PosicaoValida(Vector3 posicaoMundo)
     {
+        if (TorresManager.Instancia != null)
+            foreach (TorreController t in TorresManager.Instancia.TorresRegistadas)
+                if (t != null && Mathf.Abs(t.transform.position.x - posicaoMundo.x) / Vaga.x + Mathf.Abs(t.transform.position.y - posicaoMundo.y) / Vaga.y < 1f) return false;
+
         if (camadaBloqueiaColocacao.value == 0)
             return true;
 

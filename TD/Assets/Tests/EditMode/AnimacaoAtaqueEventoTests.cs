@@ -38,8 +38,6 @@ public class AnimacaoAtaqueEventoTests
         bool eventDisparado = false;
         atacante.OnAtaqueExecutado += () => eventDisparado = true;
 
-        // TextoDanoFlutuante.Inicializar chama Destroy em EditMode quando texto é null
-        LogAssert.Expect(LogType.Error, new Regex("Destroy may not be called from edit mode"));
         atacante.ExecutarAtaqueIA(alvo);
 
         Assert.IsTrue(eventDisparado,
@@ -88,7 +86,6 @@ public class AnimacaoAtaqueEventoTests
         atacante.OnAtaqueExecutado += () => contagemDisparo++;
         atacante.OnAtaqueExecutado += () => contagemDisparo++;
 
-        LogAssert.Expect(LogType.Error, new Regex("Destroy may not be called from edit mode"));
         atacante.ExecutarAtaqueIA(alvo);
 
         Assert.AreEqual(2, contagemDisparo,

@@ -27,6 +27,13 @@ public class OuroManager : MonoBehaviour
     /// <summary>Proxy estatico: disparado ao gastar ouro (delta).</summary>
     public static event Action<int> OnOuroGastoStatic;
 
+    /// <summary>Quanto vale derrubar este inimigo: os mais fortes pagam mais.</summary>
+    public static int Recompensa(UnidadeController u) => u.faccao == Faccao.Inimigo ? Mathf.Max(8, u.vidaMaxima / 8) : 0;
+
+    private void PagarPelaMorte(UnidadeController u) => AdicionarOuro(Recompensa(u));
+
+    private void OnDestroy() => UnidadeController.OnUnidadeMorreu -= PagarPelaMorte;
+
     private void Awake()
     {
         if (Instance == null)
@@ -34,6 +41,7 @@ public class OuroManager : MonoBehaviour
             Instance = this;
             Logica = new OuroLogica(ouroInicial);
             Logica.OnOuroAdicionado += (delta, total) => OnOuroAdicionadoStatic?.Invoke(delta, total);
+            UnidadeController.OnUnidadeMorreu += PagarPelaMorte;
             Logica.OnOuroGasto      += delta           => OnOuroGastoStatic?.Invoke(delta);
         }
         else
