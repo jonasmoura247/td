@@ -37,4 +37,7 @@ if __name__=='__main__':
     for o,n,l in(('Scenes/Lobby/IconsLobbys/mapa.png','pergaminho',420),*((f'Sprites/Bandeiras/{o}.png','band_'+n,190) for o,n in(('BadeiraGoblin','goblin'),('BandeiraHumano','humano'),('BandeiraElfo','elfo'),('BandeiraAnao','anao'))),*((f'Sprites/Habilidades/{o}.png','tal_'+n,160) for o,n in(('ForcaBruta','bruto'),('PosturaLanceiro','lanceiro'),('Instinto de matilha','matilha'),('Perfidalembranca','lembranca'),('Ritualdaadaga','adaga'))),*((f'Sprites/Runas/{o}.png','runa_'+n,150) for o,n in(('EcoDeDor','eco'),('CriticoBrutal','critico'),('ToqueVenenoso','toque')))): peq(o,n,l)
     for n in os.listdir(R+'Resources/Hud'):
         if n.endswith('.png'): shutil.copy(R+'Resources/Hud/'+n,S+n)
+    H=os.path.dirname(os.path.abspath(__file__))+'/../hud/'; shutil.copy(H+'anim.json',S)
+    for r in 'goblin humano elfo anao'.split():
+        for k in('salao','anim'): shutil.copy(H+f'pecas/{r}_{k}.png',S)
     shutil.copy(R+'Resources/Hud/Fonte/Jersey10.ttf',S+'Jersey10.ttf')
