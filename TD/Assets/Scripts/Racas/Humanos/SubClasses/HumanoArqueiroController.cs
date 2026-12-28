@@ -17,8 +17,6 @@ public class HumanoArqueiroController : HumanoController
 
     protected override void Start()
     {
-        vidaMaxima = 100;
-        danoBase = 1;
         faccao = Faccao.Jogador;
         alcanceAtaque = 25f;
         danoFlecha = 2;

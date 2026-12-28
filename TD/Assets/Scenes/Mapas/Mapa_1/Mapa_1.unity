@@ -1252,11 +1252,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &57146899 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5570234566293510447, guid: a3e6bfe511babf448a36f8addce61f2c, type: 3}
-  m_PrefabInstance: {fileID: 8563564059617428741}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &58923183
 GameObject:
   m_ObjectHideFlags: 0
@@ -7262,11 +7257,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 290942175}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &251614931 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5058856791993073037, guid: 92eb2a08ea2db3b48a5415d0aaceb639, type: 3}
-  m_PrefabInstance: {fileID: 3560546196230154198}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &252952175
 GameObject:
   m_ObjectHideFlags: 0
@@ -7419,11 +7409,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 30fb3dac1a7bd874ebd62badc0e0c61e, type: 3}
---- !u!1 &279077990 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2617070310612995912, guid: 30fb3dac1a7bd874ebd62badc0e0c61e, type: 3}
-  m_PrefabInstance: {fileID: 279077989}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &281988936
 GameObject:
   m_ObjectHideFlags: 0
@@ -10686,11 +10671,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 377345062}
   m_CullTransparentMesh: 1
---- !u!1 &378059814 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2131545485419102705, guid: edfabc5358feedf41b43a0ae9bc1c4a7, type: 3}
-  m_PrefabInstance: {fileID: 78771958147102277}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &380775157
 GameObject:
   m_ObjectHideFlags: 0
@@ -20499,11 +20479,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &665387849 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6856202740231045865, guid: 3e648905aa09e2549aba903ce6e841b3, type: 3}
-  m_PrefabInstance: {fileID: 8861350683060375162}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &666194890
 GameObject:
   m_ObjectHideFlags: 0
@@ -36010,11 +35985,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1104822004 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2900470957137759496, guid: 70f1412b26728f144b71c1121975d4f3, type: 3}
-  m_PrefabInstance: {fileID: 975882997305727792}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1112255488
 GameObject:
   m_ObjectHideFlags: 0
@@ -41106,11 +41076,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1275366190 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6784590360578038517, guid: 538b4d7ead259d64fb4e087f276bc0b9, type: 3}
-  m_PrefabInstance: {fileID: 4635812461474602129}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1279525230
 GameObject:
   m_ObjectHideFlags: 0
@@ -47903,120 +47868,77 @@ MonoBehaviour:
   textoIndicadorOnda: {fileID: 1467532198}
   botaoPlay: {fileID: 1462461014}
   botaoReiniciar: {fileID: 745206188}
-  intervaloEntreSpawns: 2
+  intervaloEntreSpawns: 0.8
   offsetSpawn: 0.2
   rotasPai: {fileID: 1534522645}
-  configuracoesWaves:
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 0
-    bossPrefab: {fileID: 0}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 10
-    prefabsComuns: []
-    prefabsComunsFemininos: []
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 0
-    bossPrefab: {fileID: 0}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 1
-    prefabsComuns: []
-    prefabsComunsFemininos: []
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 1
-    bossPrefab: {fileID: 5453794141590569967}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 1
-    prefabsComuns: []
-    prefabsComunsFemininos: []
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 0
-    bossPrefab: {fileID: 0}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 1
-    prefabsComuns: []
-    prefabsComunsFemininos: []
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 0
-    bossPrefab: {fileID: 0}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 1
-    prefabsComuns: []
-    prefabsComunsFemininos: []
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 1
-    bossPrefab: {fileID: 5453794141590569967}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 1
-    prefabsComuns: []
-    prefabsComunsFemininos: []
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 0
-    bossPrefab: {fileID: 0}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 1
-    prefabsComuns: []
-    prefabsComunsFemininos: []
-  - modoWave: 0
-    ladoSpawn: 0
-    quantidadeBoss: 1
-    bossPrefab: {fileID: 5453794141590569967}
-    bossPrefabFeminino: {fileID: 0}
-    quantidadeComuns: 1
-    prefabsComuns: []
-    prefabsComunsFemininos: []
+  configuracoesWaves: []
   configuracoesRacas:
   - raca: 0
     prefabs:
-    - {fileID: 1104822004}
-    - {fileID: 1600364731}
-    - {fileID: 1490505629}
-    - {fileID: 57146899}
-    - {fileID: 665387849}
-    - {fileID: 251614931}
-    - {fileID: 1881433244}
-    - {fileID: 1781001144}
-    - {fileID: 1275366190}
-    - {fileID: 1881433244}
-    - {fileID: 378059814}
-    prefabsFemininos: []
+    - {fileID: 180006139801302925, guid: 4dce034506e8af14d90806486d083fd8, type: 3}
+    - {fileID: 2617070310612995912, guid: 690773445d65fe440b6246a20ea19f3b, type: 3}
+    - {fileID: 180006139801302925, guid: ea161941a9743ba4185b77144c374819, type: 3}
+    prefabsFemininos:
+    - {fileID: 180006139801302925, guid: ef33b35619e0c4b42acdec4708e1c04a, type: 3}
+    - {fileID: 2617070310612995912, guid: 9e768b5f188d4966a11963fc87165c70, type: 3}
+    - {fileID: 180006139801302925, guid: cc41ca36a1434810a138358a09e54aa2, type: 3}
     baseQtd: 5
     incrementoPorWave: 5
     temBoss: 0
-    bossPrefab: {fileID: 5453794141590569967}
+    bossPrefab: {fileID: 7786830080767764776, guid: 3c1d5464eac7bfb4ca8a1408fa68b18f, type: 3}
     bossPrefabFeminino: {fileID: 0}
   - raca: 1
     prefabs:
-    - {fileID: 279077990}
-    prefabsFemininos: []
+    - {fileID: 2617070310612995912, guid: 30fb3dac1a7bd874ebd62badc0e0c61e, type: 3}
+    - {fileID: 2579156320764190982, guid: 9ba24915695ea3c469282cf76d1a0544, type: 3}
+    - {fileID: 8000000010000000001, guid: f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2, type: 3}
+    prefabsFemininos:
+    - {fileID: 2617070310612995912, guid: de21dd937cd1521459c3dc33cd904155, type: 3}
+    - {fileID: 2579156320764190982, guid: 43d79f92e1502024686431c366d7f89c, type: 3}
+    - {fileID: 8000000010000000001, guid: 17d91147077d56744879b1c09d1cf8c4, type: 3}
     baseQtd: 0
     incrementoPorWave: 1
     temBoss: 0
-    bossPrefab: {fileID: 5453794141590569967}
+    bossPrefab: {fileID: 0}
     bossPrefabFeminino: {fileID: 0}
   - raca: 2
-    prefabs: []
-    prefabsFemininos: []
+    prefabs:
+    - {fileID: 6527514975530341288, guid: 189dccab99fd98d45a0be33ac8193279, type: 3}
+    - {fileID: 6575009738045110690, guid: e1f3d52393253fb49b5dc3fe08643c27, type: 3}
+    prefabsFemininos:
+    - {fileID: 6527514975530341288, guid: 041c70bfa33ea0844afde81b711383fd, type: 3}
+    - {fileID: 920676454821785081, guid: f5ebe8d989755c14baac7ad11bc590e9, type: 3}
     baseQtd: 0
     incrementoPorWave: 1
     temBoss: 0
-    bossPrefab: {fileID: 5453794141590569967}
+    bossPrefab: {fileID: 0}
     bossPrefabFeminino: {fileID: 0}
   - raca: 3
     prefabs:
-    - {fileID: 1984033146}
-    prefabsFemininos: []
+    - {fileID: 2617070310612995912, guid: 7316eb756c2ae2f4fa7b71f11528b6cf, type: 3}
+    prefabsFemininos:
+    - {fileID: 2617070310612995912, guid: da19595d459c10343872886570548ac7, type: 3}
     baseQtd: 0
     incrementoPorWave: 1
     temBoss: 0
-    bossPrefab: {fileID: 5453794141590569967}
+    bossPrefab: {fileID: 0}
     bossPrefabFeminino: {fileID: 0}
+  monstros:
+  - {fileID: 6784590360578038517, guid: 538b4d7ead259d64fb4e087f276bc0b9, type: 3}
+  - {fileID: 2131545485419102705, guid: edfabc5358feedf41b43a0ae9bc1c4a7, type: 3}
+  - {fileID: 6856202740231045865, guid: 3e648905aa09e2549aba903ce6e841b3, type: 3}
+  - {fileID: 966960872908503692, guid: e5b70a2dd7be9c7469eb4fc55da7a10e, type: 3}
+  - {fileID: 7980735525326541145, guid: ccbaf60ef0b61c44fa36d2acc5cfa19b, type: 3}
+  - {fileID: 5058856791993073037, guid: 92eb2a08ea2db3b48a5415d0aaceb639, type: 3}
+  - {fileID: 7541314349912960833, guid: 238d25cdc1a71354f9eef2e37ec111d1, type: 3}
+  - {fileID: 2472978256399467667, guid: 243df7b39a067d54da23ce373aeb7420, type: 3}
+  - {fileID: 2900470957137759496, guid: 70f1412b26728f144b71c1121975d4f3, type: 3}
+  - {fileID: 1229137349889178939, guid: 0a4c68715a2d1ef428d13cf4ea2b4593, type: 3}
+  - {fileID: 5570234566293510447, guid: a3e6bfe511babf448a36f8addce61f2c, type: 3}
+  chefesMonstros:
+  - {fileID: 9181620896176561909, guid: ef64c837d0d56f04a8caadacb8fa74ae, type: 3}
+  - {fileID: 2311688914885544383, guid: 94ba6e7cc36336e4b8c4e87bf1453893, type: 3}
+  - {fileID: 1760692170972740742, guid: 1769a27ced4cf8f41be8e80b60c4b5a9, type: 3}
   talentTreeDatabase: {fileID: 0}
   bestiarioDatabase: {fileID: 0}
 --- !u!4 &1480736176
@@ -48307,11 +48229,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1490505629 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1229137349889178939, guid: 0a4c68715a2d1ef428d13cf4ea2b4593, type: 3}
-  m_PrefabInstance: {fileID: 3793793742697005303}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1493573891
 GameObject:
   m_ObjectHideFlags: 0
@@ -51987,11 +51904,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1600364731 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7541314349912960833, guid: 238d25cdc1a71354f9eef2e37ec111d1, type: 3}
-  m_PrefabInstance: {fileID: 116017058949064829}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1602877725
 GameObject:
   m_ObjectHideFlags: 0
@@ -56233,11 +56145,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1781001144 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2311688914885544383, guid: 94ba6e7cc36336e4b8c4e87bf1453893, type: 3}
-  m_PrefabInstance: {fileID: 4627783389249503560}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1781087144
 GameObject:
   m_ObjectHideFlags: 0
@@ -59415,11 +59322,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1881433244 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1760692170972740742, guid: 1769a27ced4cf8f41be8e80b60c4b5a9, type: 3}
-  m_PrefabInstance: {fileID: 22811130851373474}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1881443707
 GameObject:
   m_ObjectHideFlags: 0
@@ -62657,11 +62559,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7316eb756c2ae2f4fa7b71f11528b6cf, type: 3}
---- !u!1 &1984033146 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2617070310612995912, guid: 7316eb756c2ae2f4fa7b71f11528b6cf, type: 3}
-  m_PrefabInstance: {fileID: 1984033145}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1987968546
 GameObject:
   m_ObjectHideFlags: 0
@@ -67823,11 +67720,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 538b4d7ead259d64fb4e087f276bc0b9, type: 3}
---- !u!1 &5453794141590569967 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7786830080767764776, guid: 3c1d5464eac7bfb4ca8a1408fa68b18f, type: 3}
-  m_PrefabInstance: {fileID: 7544437181867523349}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5650161375836116861
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -8,10 +8,6 @@ public class MobEsqueleto : MobController
         danoBase   = 10;
         movimento.velocidade = 6f;
 
-        // Imune a veneno
-        var res = gameObject.AddComponent<ResistenciaDano>();
-        res.resistenciaVeneno = 1f;
-
         base.Start();
     }
 }

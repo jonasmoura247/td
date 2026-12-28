@@ -74,7 +74,7 @@ public class LancaProjetil : MonoBehaviour
                     vidaAlvo,
                     posFeedback,
                     dano,
-                    PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
+                    PedidoDanoFlutuante.Criar(dano, definicaoDot != null ? ControladorEfeitosStatusUnidade.TipoDoDano(definicaoDot.tipoEfeito) : TipoDanoCombate.Fisico),
                     dispararProcsRunaBestiario: true);
                 if (registrarImpactoNoConsole)
                 {

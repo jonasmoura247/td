@@ -87,6 +87,12 @@ public class WaveManager : MonoBehaviour
     [Tooltip("Uma entrada por TipoRaca (Goblin, Humano, Elfo, Anao). Usada no modo Aleatoria e para comuns/boss quando a wave nao define prefabs proprios. Com perfil ativo, a raca do jogador e excluida do sorteio.")]
     [SerializeField] private WaveRacaConfig[] configuracoesRacas;
 
+    [Header("===== MONSTROS (neutros, vem com qualquer raca) =====")]
+    [Tooltip("Do mais fraco ao mais forte.")]
+    [SerializeField] private GameObject[] monstros;
+    [Tooltip("Chefes das ondas 3, 6 e 8 quando a raca sorteada nao tem chefe proprio.")]
+    [SerializeField] private GameObject[] chefesMonstros;
+
     [Header("===== TALENTOS =====")]
     [SerializeField] private TalentTreeDatabase talentTreeDatabase;
 
@@ -222,13 +228,16 @@ public class WaveManager : MonoBehaviour
             comuns = Mathf.Max(0, raca.baseQtd + (waveNumero * raca.incrementoPorWave));
 
         bool ondaBoss = waveNumero == 3 || waveNumero == 6 || waveNumero == TotalOndas;
-        int bosses = ondaBoss && raca.bossPrefab != null ? 1 : 0;
+        GameObject boss = raca.bossPrefab;
+        if (boss == null && chefesMonstros != null && chefesMonstros.Length > 0)
+            boss = chefesMonstros[Mathf.Min(ComposicaoDaOnda.IndiceDoChefe(waveNumero), chefesMonstros.Length - 1)];
+        int bosses = ondaBoss && boss != null ? 1 : 0;
 
         return new WaveConfig
         {
             modoWave = ModoWave.Aleatoria,
             quantidadeBoss = bosses,
-            bossPrefab = raca.bossPrefab,
+            bossPrefab = boss,
             quantidadeComuns = comuns,
             prefabsComuns = null
         };
@@ -407,6 +416,15 @@ public class WaveManager : MonoBehaviour
         for (int i = 0; boss != null && i < configWaveAtual.quantidadeBoss; i++)
             _fila.Add((boss, ObterPrefabBossFemininoParaSpawn()));
 
+        if (configWaveAtual.modoWave == ModoWave.Aleatoria && monstros != null && monstros.Length > 0)
+        {
+            GameObject[] tropas = configRacaAtual?.prefabs ?? new GameObject[0];
+            GameObject[] mulheres = configRacaAtual?.prefabsFemininos ?? new GameObject[0];
+            foreach (int i in ComposicaoDaOnda.Sortear(numero, configWaveAtual.quantidadeComuns, tropas.Length, monstros.Length, _fila.Count > 0))
+                _fila.Add(i < 0 ? (monstros[-1 - i], null) : (tropas[i], i < mulheres.Length ? mulheres[i] : null));
+            return;
+        }
+
         GameObject[] comuns = ObterPrefabsComuns();
         GameObject[] femininos = ObterPrefabsComunsFemininos();
         if (comuns == null || comuns.Length == 0)
@@ -517,7 +535,7 @@ public class WaveManager : MonoBehaviour
             Quaternion.identity
         );
 
-MovimentoUnidade mov = inimigo.GetComponent<MovimentoUnidade>();
+        MovimentoUnidade mov = inimigo.GetComponent<MovimentoUnidade>();
         if (mov != null)
             mov.DefinirRota(rota);
 
@@ -527,6 +545,15 @@ MovimentoUnidade mov = inimigo.GetComponent<MovimentoUnidade>();
         // independente do que o prefab define como padrão.
         if (uc != null)
             uc.DefinirFaccaoParaSpawn(Faccao.Inimigo);
+
+        if (uc != null)
+        {
+            if (TabelaDeArmaduras.RacaDe(uc) is TipoRaca raca)
+            {
+                (uc.vidaMaxima, uc.danoBase, mov.velocidade) = ComposicaoDaOnda.Numeros(raca, uc is BossGoblinNivel3);
+            }
+            uc.ForcaDaOnda = ComposicaoDaOnda.Forca(numeroWave);
+        }
 
         // Registra origem para logs de diagnóstico
         if (uc != null)
@@ -585,29 +612,4 @@ MovimentoUnidade mov = inimigo.GetComponent<MovimentoUnidade>();
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
-#if UNITY_EDITOR
-    [ContextMenu("Preencher ondas 1-8 (design doc)")]
-    private void PreencherOndasDesignDoc()
-    {
-        configuracoesWaves = new WaveConfig[TotalOndas];
-        for (int i = 0; i < TotalOndas; i++)
-        {
-            int n = i + 1;
-            configuracoesWaves[i] = new WaveConfig
-            {
-                modoWave = ModoWave.Aleatoria,
-                ladoSpawn = LadoSpawn.Esquerda,
-                quantidadeComuns = InimigosComunsPorOndaDesign[i],
-                quantidadeBoss = (n == 3 || n == 6 || n == TotalOndas) ? 1 : 0,
-                bossPrefab = null,
-                prefabsComuns = null
-            };
-        }
-
-        UnityEditor.EditorUtility.SetDirty(this);
-        if (gameObject != null)
-            UnityEditor.EditorUtility.SetDirty(gameObject);
-    }
-#endif
 }

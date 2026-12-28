@@ -12,6 +12,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
     private bool _cacheInicializado;
 
     private readonly Dictionary<TipoEfeitoStatusDot, Coroutine> _rotinasPorTipo = new();
+    private readonly Dictionary<TipoEfeitoStatusDot, (DefinicaoDanoPorTempoSO def, int ticks)> _restante = new();
     private readonly Dictionary<TipoEfeitoStatusDot, Color> _tintsAtivasPorTipo = new();
 
     private bool _resolvendoExplosaoCarvao;
@@ -53,13 +54,13 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
             return;
 
         var tipo = definicao.tipoEfeito;
-        if (_rotinasPorTipo.TryGetValue(tipo, out Coroutine antiga) && antiga != null)
-            StopCoroutine(antiga);
-
+        _restante[tipo] = (definicao, definicao.quantidadeTicks);
         _tintsAtivasPorTipo[tipo] = definicao.corTint;
         AplicarTintComposta();
 
-        _rotinasPorTipo[tipo] = StartCoroutine(ExecutarDotCoroutine(definicao));
+        // Renovar só repõe a duração: recomeçar a contagem faria uma torre rápida nunca queimar.
+        if (!_rotinasPorTipo.ContainsKey(tipo))
+            _rotinasPorTipo[tipo] = StartCoroutine(ExecutarDotCoroutine(tipo));
     }
 
     private bool TentarExplosaoCarvaoAntesDeAplicarDot(DefinicaoDanoPorTempoSO definicao)
@@ -143,18 +144,19 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
         AplicarTintComposta();
     }
 
-    private IEnumerator ExecutarDotCoroutine(DefinicaoDanoPorTempoSO def)
+    private IEnumerator ExecutarDotCoroutine(TipoEfeitoStatusDot tipo)
     {
-        var tipo = def.tipoEfeito;
-
-        for (int i = 0; i < def.quantidadeTicks; i++)
+        while (_restante[tipo].ticks > 0)
         {
-            yield return new WaitForSeconds(def.intervaloSegundos);
+            yield return new WaitForSeconds(_restante[tipo].def.intervaloSegundos);
+
+            DefinicaoDanoPorTempoSO def = _restante[tipo].def;
+            _restante[tipo] = (def, _restante[tipo].ticks - 1);
 
             if (_unidade == null || !_unidade.EstaVivo)
                 yield break;
 
-            TipoDanoCombate tipoDano = MapearDotParaTipoDano(def.tipoEfeito);
+            TipoDanoCombate tipoDano = TipoDoDano(def.tipoEfeito);
             var pedido = PedidoDanoFlutuante.Criar(def.danoPorTick, tipoDano);
             ServicoAplicacaoDano.Aplicar(
                 _unidade,
@@ -169,7 +171,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
         AplicarTintComposta();
     }
 
-    private static TipoDanoCombate MapearDotParaTipoDano(TipoEfeitoStatusDot dot) =>
+    public static TipoDanoCombate TipoDoDano(TipoEfeitoStatusDot dot) =>
         dot == TipoEfeitoStatusDot.Queimadura ? TipoDanoCombate.Fogo : TipoDanoCombate.Veneno;
 
     private void GarantirCacheRenderers()

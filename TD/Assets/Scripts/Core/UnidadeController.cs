@@ -33,6 +33,9 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         _faccaoForcadaValor = faccaoForcada;
     }
 
+    /// <summary>Multiplica vida e dano no Start, quando a criatura já definiu os próprios números.</summary>
+    public float ForcaDaOnda { get; set; } = 1f;
+
     [Header("Combate")]
     [Tooltip("Intervalo em segundos entre ataques (vale para unidades e para o castelo). Menor = mais rápido.")]
     [SerializeField] private float intervaloAtaque = 1f;
@@ -137,7 +140,13 @@ public class UnidadeController : MonoBehaviour, IDanificavel
                 gameObject.layer = layer;
         }
 
+        if (ForcaDaOnda != 1f)
+        {
+            vidaMaxima = Mathf.RoundToInt(vidaMaxima * ForcaDaOnda);
+            danoBase = Mathf.RoundToInt(danoBase * ForcaDaOnda);
+        }
         vidaAtual = vidaMaxima;
+        TabelaDeArmaduras.Vestir(this);
 
         if (faccao == Faccao.Jogador)
         {
@@ -170,33 +179,25 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         vidaAtual = Mathf.Min(vidaAtual + quantidade, vidaMaxima);
     }
 
-    public virtual void ReceberDano(int quantidade)
+    /// <summary>Dano que sobra depois da armadura desta unidade.</summary>
+    public int DepoisDaArmadura(int quantidade, TipoDanoCombate tipo) =>
+        TryGetComponent(out ResistenciaDano armadura) ? armadura.CalcularDanoFinal(quantidade, tipo) : quantidade;
+
+    public virtual void ReceberDano(int quantidade) => PerderVida(DepoisDaArmadura(quantidade, TipoDanoCombate.Fisico), true);
+
+    /// <summary>Tira vida direto, sem armadura e sem disparar runas.</summary>
+    public void ReceberDanoSemProcs(int quantidade) => PerderVida(quantidade, false);
+
+    /// <summary>Tira vida já descontada a armadura (ver <see cref="ServicoAplicacaoDano"/>).</summary>
+    public void PerderVida(int quantidade, bool dispararRunas)
     {
         if (!estaVivo || quantidade <= 0)
             return;
 
-        var resistencia = GetComponent<ResistenciaDano>();
-        if (resistencia != null)
-            quantidade = resistencia.CalcularDanoFinal(quantidade, TipoDanoCombate.Fisico);
-
-        if (quantidade <= 0) return;
-
         vidaAtual -= quantidade;
 
-        if (faccao == Faccao.Inimigo)
+        if (dispararRunas && faccao == Faccao.Inimigo)
             BestiarioDanoEcoRuna.TentarAposDanoDoJogador(this, quantidade);
-
-        if (vidaAtual <= 0)
-            Morrer();
-    }
-
-    /// <summary>Dano extra de runas (sem disparar procs encadeados).</summary>
-    public void ReceberDanoSemProcs(int quantidade)
-    {
-        if (!estaVivo || quantidade <= 0)
-            return;
-
-        vidaAtual -= quantidade;
 
         if (vidaAtual <= 0)
             Morrer();

@@ -17,8 +17,6 @@ public class HumanoFeiticeiraController : HumanoController
 
     protected override void Start()
     {
-        vidaMaxima = 100;
-        danoBase = 1;
         faccao = Faccao.Jogador;
         base.Start();
         _ia = GetComponent<SistemaIAUnidade>();
@@ -33,7 +31,8 @@ public class HumanoFeiticeiraController : HumanoController
         UnidadeController inimigo = EncontrarInimigoMaisProximo(rangeDeAtaque);
         if (inimigo == null)
         {
-            movimento?.PararMovimento();
+            if (faccao == Faccao.Inimigo) movimento?.ContinuarMovimento();
+            else movimento?.PararMovimento();
             return;
         }
 

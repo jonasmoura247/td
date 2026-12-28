@@ -16,9 +16,9 @@ MonoBehaviour:
   nomeExibicao: Torre Goblin Veneno
   custoConstrucao: 0
   vidaMaxima: 80
-  danoBase: 1
+  danoBase: 2
   alcanceAtaque: 12
-  intervaloEntreAtaques: 0.2
+  intervaloEntreAtaques: 1
   prefabProjetil: {fileID: 934582073488721258, guid: 365bd8b7d613f21428c1c38256ae5467, type: 3}
   velocidadeProjetil: 60
   efeitoDotAoAcertar: {fileID: 11400000, guid: e2f3a4b5c6d70819202122232425262b, type: 2}

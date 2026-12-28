@@ -8,10 +8,6 @@ public class MobEspantalho : MobController
         danoBase   = 9;
         movimento.velocidade = 5f;
 
-        // Resistência parcial a veneno (80%)
-        var res = gameObject.AddComponent<ResistenciaDano>();
-        res.resistenciaVeneno = 0.80f;
-
         base.Start();
     }
 }

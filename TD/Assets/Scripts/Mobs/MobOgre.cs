@@ -8,9 +8,6 @@ public class MobOgre : MobController
         danoBase   = 22;
         movimento.velocidade = 4f;
 
-        var res = gameObject.AddComponent<ResistenciaDano>();
-        res.resistenciaFisica = 0.20f;
-
         base.Start();
     }
 }

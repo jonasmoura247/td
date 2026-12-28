@@ -70,9 +70,9 @@ public class ResistenciaDanoLogicaTests
     }
 
     [Test]
-    public void ResistenciaAbaixoDeZero_TratadoComoSemResistencia()
+    public void ResistenciaNegativa_EhFraqueza_ELevaMaisDano()
     {
-        Assert.AreEqual(100, ResistenciaDanoLogica.AplicarResistencia(100, -0.5f));
+        Assert.AreEqual(150, ResistenciaDanoLogica.AplicarResistencia(100, -0.5f));
     }
 
     [Test]

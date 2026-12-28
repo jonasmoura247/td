@@ -8,9 +8,6 @@ public class MobGolemPedra : MobController
         danoBase   = 30;
         movimento.velocidade = 3f;
 
-        var res = gameObject.AddComponent<ResistenciaDano>();
-        res.resistenciaFisica = 0.40f;
-
         base.Start();
     }
 }

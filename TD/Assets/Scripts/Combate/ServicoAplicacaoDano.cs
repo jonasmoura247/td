@@ -14,6 +14,12 @@ public static class ServicoAplicacaoDano
             return;
 
         PedidoDanoFlutuante pedido = pedidoApresentacao;
+        if (alvo is UnidadeController blindado)
+        {
+            quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
+            if (quantidade <= 0) return; // imune
+            pedido.ValorExibicao = quantidade;
+        }
         if (pedido.ValorExibicao <= 0)
             pedido.ValorExibicao = quantidade;
 
@@ -22,10 +28,7 @@ public static class ServicoAplicacaoDano
         switch (alvo)
         {
             case UnidadeController unidade:
-                if (dispararProcsRunaBestiario)
-                    unidade.ReceberDano(quantidade);
-                else
-                    unidade.ReceberDanoSemProcs(quantidade);
+                unidade.PerderVida(quantidade, dispararProcsRunaBestiario);
                 break;
             case TorreController torre:
                 torre.AplicarDanoSomenteVida(quantidade);

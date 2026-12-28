@@ -103,7 +103,6 @@ public class HudPartidaTests
     public IEnumerator Should_SpawnExactlyTheAnnouncedWave()
     {
         yield return Abrir(TipoRaca.Humano);
-        for (int i = 0; i < 40 && _ondas.ResumoDaOnda().Count == 0; i++) Chamar("DefinirProximaWave"); // há raça ainda sem tropa inimiga
         var anunciada = _ondas.ResumoDaOnda();
         int total = anunciada.Sum(t => t.quantidade);
         Assert.Greater(total, 0);
@@ -114,12 +113,37 @@ public class HudPartidaTests
         Assert.AreEqual(total, _ondas.InimigosRestantes);
         for (int i = 0; i < total + 2; i++) yield return null;
         var vivos = (System.Collections.Generic.List<GameObject>)typeof(WaveManager).GetField("inimigosVivos", Privado).GetValue(_ondas);
-        CollectionAssert.AreEquivalent(anunciada.SelectMany(t => Enumerable.Repeat(t.nome + "(Clone)", t.quantidade)), vivos.Select(v => v.name));
+        CollectionAssert.AreEquivalent(anunciada.SelectMany(t => Enumerable.Repeat(t.nome + "(Clone)", t.quantidade)), vivos.Select(v => v.name.Replace("Feminina", "")));
         Assert.IsFalse(Botao("BotaoOnda").interactable, "nao chama outra no meio");
     }
 
     private const System.Reflection.BindingFlags Privado = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
-    private void Chamar(string metodo) => typeof(WaveManager).GetMethod(metodo, Privado).Invoke(_ondas, null);
+
+    [UnityTest]
+    public IEnumerator Should_FollowWaveTable_AndNeverBringPlayersRace([Values] TipoRaca raca)
+    {
+        yield return Abrir(raca);
+        int[] esperado = { 5, 7, 11, 15, 15, 21, 25, 31 }; // chefe nas ondas 3, 6 e 8
+        var unidades = AssetDatabaseUnidades();
+        for (int vez = 0; vez < 10; vez++)
+            for (int onda = 0; onda < 8; onda++)
+            {
+                typeof(WaveManager).GetField("numeroWave", Privado).SetValue(_ondas, onda);
+                typeof(WaveManager).GetMethod("DefinirProximaWave", Privado).Invoke(_ondas, null);
+                var resumo = _ondas.ResumoDaOnda();
+                Assert.AreEqual(esperado[onda], resumo.Sum(t => t.quantidade), "onda " + (onda + 1));
+                foreach ((string nome, int _) in resumo)
+                {
+                    Assert.IsNotNull(HudPartida.SimboloDe(nome), nome);
+                    Assert.AreNotEqual(raca, TabelaDeArmaduras.RacaDe(unidades[nome]), nome);
+                }
+            }
+    }
+
+    private static System.Collections.Generic.Dictionary<string, UnidadeController> AssetDatabaseUnidades() =>
+        UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Characters", "Assets/Sprites/Racas", "Assets/Sprites/Npc" })
+            .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(UnityEditor.AssetDatabase.GUIDToAssetPath(g)).GetComponent<UnidadeController>())
+            .Where(u => u != null).GroupBy(u => u.name).ToDictionary(g => g.Key, g => g.First());
 
     [UnityTest]
     public IEnumerator Should_PauseBlockBuying_AndResume()
