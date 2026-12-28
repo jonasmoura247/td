@@ -17,6 +17,11 @@ public class EstatisticasManager : MonoBehaviour
     private float _inicioPartida = -1f;
     private bool  _partidaAtiva;
 
+    public static void GarantirExistencia()
+    {
+        if (Instance == null) new GameObject("EstatisticasManager").AddComponent<EstatisticasManager>();
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)

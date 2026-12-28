@@ -73,7 +73,7 @@ MonoBehaviour:
   - id: ana_guerreiro
     racaId: Anao
     nivelDificuldade: 2
-    nomeExibicao: Anao Guerreiro
+    nomeExibicao: "An\xE3o Guerreiro"
     descricaoTooltip: "Prefab AnaoGuerreiro \u2014 Mapa_1."
     icone: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     iconeSilhueta: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
@@ -91,7 +91,7 @@ MonoBehaviour:
   - id: mob_zumbie
     racaId: mobs
     nivelDificuldade: 2
-    nomeExibicao: Zumbie
+    nomeExibicao: Zumbi
     descricaoTooltip: Zumbie
     icone: {fileID: 4159893528504270919, guid: 9efb15523182a574b878214ee553eafe, type: 3}
     iconeSilhueta: {fileID: 4159893528504270919, guid: 9efb15523182a574b878214ee553eafe, type: 3}
@@ -210,8 +210,8 @@ MonoBehaviour:
     nomeExibicao: Eco de dor
     descricaoTooltip: Chance de sofrer dano extra ao receber dano (fracao da vida
       maxima).
-    descricaoCatalogo: Inimigos com esta runa podem sofrer um segundo valor de dano
-      quando o jogador os atinge.
+    descricaoCatalogo: "A criatura pode sofrer um segundo golpe quando voc\xEA a
+      atinge."
     icone: {fileID: -4243275058067700186, guid: 7afa256aff015fe4a9b55af9a6e3a237, type: 3}
     iconeSilhueta: {fileID: -4243275058067700186, guid: 7afa256aff015fe4a9b55af9a6e3a237, type: 3}
     criaturaAlvoId: 
@@ -222,10 +222,9 @@ MonoBehaviour:
     parametroChance: 0.15
     parametroValor: 0.05
   - id: runa_crit_guerreiro
-    nomeExibicao: Runa do critico brutal
+    nomeExibicao: "Cr\xEDtico brutal"
     descricaoTooltip: Criticos ao castelo usam 150% em vez de 120%.
-    descricaoCatalogo: Aumenta o multiplicador de dano critico quando o inimigo atinge
-      o castelo.
+    descricaoCatalogo: "Aumenta o dano cr\xEDtico quando a criatura atinge o castelo."
     icone: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
     iconeSilhueta: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
     criaturaAlvoId: 
@@ -236,11 +235,10 @@ MonoBehaviour:
     parametroChance: 0
     parametroValor: 1.5
   - id: toque_venenoso
-    nomeExibicao: Toque Venenoso
+    nomeExibicao: Toque venenoso
     descricaoTooltip: Quando um aliado ataca uma criatura inimiga 10% de chance de
       causar dano de veneno
-    descricaoCatalogo: Quando um aliado ataca uma criatura inimiga 10% de chance
-      de causar dano de veneno
+    descricaoCatalogo: Cada ataque aliado tem 10% de chance de causar dano de veneno.
     icone: {fileID: 7724256273548432313, guid: fa4a3bc2cbb1aa545884b79f09d45197, type: 3}
     iconeSilhueta: {fileID: 7724256273548432313, guid: fa4a3bc2cbb1aa545884b79f09d45197, type: 3}
     criaturaAlvoId: 

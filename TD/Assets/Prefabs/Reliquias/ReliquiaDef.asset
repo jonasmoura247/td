@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ReliquiaDef
   m_EditorClassIdentifier: Assembly-CSharp::ReliquiaDef
   idReliquia: reliquia_olho_que_nada_ve
-  nomeExibicao: 
-  descricao: 
+  nomeExibicao: "Olho que nada v\xEA"
+  descricao: "Cobre o mapa de n\xE9voa: s\xF3 d\xE1 para ver perto do castelo."
   icone: {fileID: -1861371017149633186, guid: be4823580999d124c9b1cc0a4e675911, type: 3}
   prefabEfeitoPartida: {fileID: 7829567450040073138, guid: cdbda5e8eabb5ec4e8139e5d54b0dabf, type: 3}
   raridade: 1

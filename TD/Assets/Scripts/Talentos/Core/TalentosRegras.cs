@@ -3,6 +3,19 @@ using UnityEngine;
 
 public static class TalentosRegras
 {
+    /// <summary>Por que o talento não pode ser aprendido agora, ou null se pode.</summary>
+    public static string MotivoBloqueio(TalentNodeEntry no, TalentTreeDatabase database, DadosSlotSave dados)
+    {
+        dados.NormalizarTalentos();
+        if (dados.talentos.nosDesbloqueados.Contains(no.id)) return "Já aprendido.";
+        if (dados.ObterNivelRaca(dados.raca) < no.nivelMinimoRaca) return $"Precisa do nível {no.nivelMinimoRaca}.";
+        database.RecalcularPontosDisponiveis(dados);
+        if (dados.talentos.pontosDisponiveis < no.custoPontos) return "Faltam pontos de talento.";
+        foreach (string item in no.requisitosItemIds ?? new string[0])
+            if (!string.IsNullOrEmpty(item) && (LootManager.Instance == null || !LootManager.Instance.PossuiItem(item))) return $"Precisa do item {item}.";
+        return null;
+    }
+
     public static bool TentarDesbloquear(string noId, TalentTreeDatabase database, DadosSlotSave dados)
     {
         database = ModificadoresPartidaTalentos.CarregarDatabaseOuNull(database);
@@ -11,31 +24,8 @@ public static class TalentosRegras
         dados.NormalizarTalentos();
 
         var no = database.ObterNo(dados.raca, noId);
-        if (no == null)
+        if (no == null || MotivoBloqueio(no, database, dados) != null)
             return false;
-        if (dados.talentos.nosDesbloqueados.Contains(noId))
-            return false;
-
-        int exp = dados.ObterExpPermanenteRaca(dados.raca);
-        int nivel = NivelRacaCalculadora.CalcularNivelPorExpTotal(exp);
-        if (nivel < no.nivelMinimoRaca)
-            return false;
-
-        database.RecalcularPontosDisponiveis(dados);
-        if (dados.talentos.pontosDisponiveis < no.custoPontos)
-            return false;
-
-        if (no.requisitosItemIds != null)
-        {
-            for (int i = 0; i < no.requisitosItemIds.Length; i++)
-            {
-                string req = no.requisitosItemIds[i];
-                if (string.IsNullOrEmpty(req))
-                    continue;
-                if (LootManager.Instance == null || !LootManager.Instance.PossuiItem(req, 1))
-                    return false;
-            }
-        }
 
         if (!string.IsNullOrEmpty(no.grupoEscolhaId))
             RemoverOutrosDoMesmoGrupo(database, dados, no.grupoEscolhaId, noId);

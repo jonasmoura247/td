@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ReliquiaDef_CarvaoEnxofreSalitre
   m_EditorClassIdentifier: Assembly-CSharp::ReliquiaDef
   idReliquia: reliquia_carvao_enxofre_salitre
-  nomeExibicao: Carvao, enxofre e salitre
-  descricao: A explosao de veneno com fogo causa 30 de dano a mais.
+  nomeExibicao: "Carv\xE3o, enxofre e salitre"
+  descricao: "A explos\xE3o de veneno com fogo causa 30 de dano a mais."
   icone: {fileID: 6712461688154388212, guid: 5a206656265a0904d9c1c928601e1f53, type: 3}
   prefabEfeitoPartida: {fileID: 8829567450040073199, guid: f91a0b1c2d3e4f5061728394a5b6c7db, type: 3}
+  raridade: 0

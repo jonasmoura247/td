@@ -7,33 +7,11 @@ using UnityEngine.UI;
 /// HUD da batalha em pixel art, com a moldura da raça do jogador.
 /// As molduras vêm prontas de Resources/Hud (1920x1080); aqui entram só símbolos, números, barras e cliques.
 /// </summary>
-public partial class HudPartida : MonoBehaviour
+public partial class HudPartida : TelaPixel
 {
     public const int OrdemNaTela = -1; // abaixo do inventário e do fim de jogo
     private const int MaxInimigosNaTela = 4;
-    private static readonly Vector2 Tela = new Vector2(1920f, 1080f);
-    private static readonly Color Dourado = Cor("#ffd968"), SemOuro = Cor("#ff7a6a"), Verde = Cor("#5cc23c"), Roxo = Cor("#9a6ae0");
     private static readonly int[] XObra = { 614, 702, 790, 907, 995, 1083, 1171, 1288 };
-
-    // Texto, texto suave, contorno, fundo das barras e plaquinha dos números. Ordem de TipoRaca.
-    private static readonly string[][] Temas =
-    {
-        new[] { "#f6ead0", "#d8b48c", "#1c0f0c", "#33221e", "#4a3028" },
-        new[] { "#f4f0e4", "#a8bce8", "#080c18", "#222a40", "#24304e" },
-        new[] { "#f4f6e8", "#9cd0b8", "#04100e", "#1c3a34", "#1e463c" },
-        new[] { "#f6ece0", "#d8a488", "#0c0a0a", "#383030", "#4a3830" }
-    };
-
-    // Trecho do nome do prefab -> símbolo. O primeiro que casar vale.
-    private static readonly (string trecho, string simbolo)[] Simbolos =
-    {
-        ("BossGoblin", "ChefeGoblin"), ("ChefeGoblin", "ChefeGoblin"), ("Lanceiro", "GoblinLanceiro"), ("GoblinFeiticeir", "GoblinFeiticeiro"), ("GoblinGuerreir", "GoblinGuerreiro"), ("GoblinMineir", "GoblinMineiro"),
-        ("HumanoArqueir", "HumanoArqueiro"), ("HumanoFeiticeir", "HumanoFeiticeiro"), ("HumanoGuerreir", "HumanoGuerreiro"), ("HumanoMineir", "HumanoMineiro"),
-        ("ElfoAssassin", "ElfoAssassino"), ("ElfoMag", "ElfoMago"), ("ElfoMineir", "ElfoMineiro"), ("AnaoMineir", "AnaoMineiro"), ("AnaoMag", "AnaoMago"), ("AnaoBucaneir", "AnaoBucaneiro"), ("Anao", "AnaoGuerreiro"),
-        ("Lanceira", "torre_besta"), ("TorreGoblinFogo", "torre_fogo"), ("TorreGoblinVeneno", "torre_veneno"),
-        ("Pirata", "Pirata"), ("Orc", "Orc"), ("Lobo", "Lobo"), ("Rato", "Rato"), ("Tigre", "Tigre"), ("Minotauro", "Minotauro"), ("Esqueleto", "Esqueleto"), ("Aranha", "Aranha"), ("Formiga", "Formiga"),
-        ("Zumbi", "Zumbi"), ("Golem", "Golem"), ("Harpia", "Harpia"), ("Ogr", "Ogro"), ("Amazon", "Amazona"), ("Espantalho", "Espantalho"), ("Fada", "Fada"), ("Goblin", "Goblin")
-    };
 
     private class Slot
     {
@@ -47,9 +25,6 @@ public partial class HudPartida : MonoBehaviour
 
     private readonly Slot[] _slots = new Slot[8];
     private readonly List<GameObject> _inimigos = new List<GameObject>();
-    private int _raca;
-    private Color _texto, _suave, _contorno, _fundoBarra, _placa;
-    private Font _fonte;
     private RectTransform _barraVida, _barraNivel, _grupoOnda;
     private Text _vida, _nivel, _ouro, _onda, _aviso;
     private Button _botaoOnda;
@@ -59,28 +34,10 @@ public partial class HudPartida : MonoBehaviour
     private int _ouroMostrado = -1, _vidaMostrada = -1;
     private bool _colocava;
 
-    public static string SimboloDe(string prefab) => Simbolos.FirstOrDefault(s => prefab.Contains(s.trecho)).simbolo;
-
-    private static Color Cor(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
-
-    private static Color CorDoFundo(string simbolo)
-    {
-        if (simbolo == "Goblin" || simbolo == "ChefeGoblin") return Cor("#7a5038"); // verde sumiria no verde
-        if (simbolo.StartsWith("torre_")) return Cor("#56607c");
-        if (simbolo.StartsWith("Goblin")) return Cor("#4c6a3c");
-        if (simbolo.StartsWith("Humano")) return Cor("#4a689c");
-        if (simbolo.StartsWith("Elfo")) return Cor("#2f7468");
-        if (simbolo.StartsWith("Anao")) return Cor("#4a5266");
-        return Cor("#8a78a4");
-    }
-
     private void Start()
     {
         TipoRaca raca = PerfilJogadorAtivo.TemPerfilAtivo ? PerfilJogadorAtivo.Raca : TipoRaca.Goblin;
-        _raca = (int)raca;
-        string[] t = Temas[_raca];
-        (_texto, _suave, _contorno, _fundoBarra, _placa) = (Cor(t[0]), Cor(t[1]), Cor(t[2]), Cor(t[3]), Cor(t[4]));
-        _fonte = Resources.Load<Font>("Hud/Fonte/Jersey10");
+        VestirRaca(raca);
         _ondas = FindFirstObjectByType<WaveManager>();
         _castelo = FindFirstObjectByType<CasteloController>();
 
@@ -258,8 +215,8 @@ public partial class HudPartida : MonoBehaviour
             string id = ReliquiasManager.Instance.GetReliquiaNoSlot(i);
             if (string.IsNullOrEmpty(id)) continue;
             Figura(p, "miolo76", 1533 + 76 * i, 999, true).color = Cor("#66587c");
-            string simbolo = id == ReliquiaIds.OlhoQueNadaVe ? "reliq_olho_41" : id == ReliquiaIds.CarvaoEnxofreSalitre ? "reliq_carvao_41" : id == ReliquiaIds.BussolaVerme ? "reliq_bussola_41" : null;
-            if (simbolo != null) { Figura(p, simbolo, 1533 + 76 * i, 999); continue; }
+            string simbolo = SimboloDaReliquia(id);
+            if (simbolo != null) { Figura(p, simbolo + "_41", 1533 + 76 * i, 999); continue; }
             ReliquiaDef def = reliquias != null ? reliquias.ObterPorId(id) : null;
             if (def == null || def.icone == null) continue;
             Image icone = Retangulo(p, 1513 + 76 * i, 979, 40, 40, Color.white);
@@ -349,101 +306,5 @@ public partial class HudPartida : MonoBehaviour
             Escrever(grupo, texto, x + 36, 110, 28, _texto, TextAnchor.MiddleRight);
             _inimigos.Add(grupo.gameObject);
         }
-    }
-
-    // ─── Peças. Coordenadas em pixels de 1920x1080, com o zero no canto de cima à esquerda. ───
-
-    private RectTransform Canto(string nome, float x, float y)
-    {
-        var r = new GameObject(nome, typeof(RectTransform)).GetComponent<RectTransform>();
-        r.SetParent(transform, false);
-        r.anchorMin = r.anchorMax = r.pivot = new Vector2(x, y);
-        r.sizeDelta = Tela;
-        return r;
-    }
-
-    private static void Esticar(RectTransform r, Transform pai)
-    {
-        r.SetParent(pai, false);
-        (r.anchorMin, r.anchorMax, r.offsetMin, r.offsetMax) = (Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-    }
-
-    private static T Peca<T>(Transform pai, string nome, float x, float y, float w, float h) where T : Component
-    {
-        var go = new GameObject(nome, typeof(RectTransform));
-        var r = (RectTransform)go.transform;
-        r.SetParent(pai, false);
-        r.anchorMin = r.anchorMax = r.pivot = new Vector2(0f, 1f);
-        r.anchoredPosition = new Vector2(x, -y);
-        r.sizeDelta = new Vector2(w, h);
-        return go.AddComponent<T>();
-    }
-
-    private void Moldura(Transform pai, string nome, int x, int y)
-    {
-        Image i = Figura(pai, nome, 0, 0, true);
-        i.rectTransform.anchoredPosition = new Vector2(x, -y);
-        i.raycastTarget = true; // não deixa colocar tropa embaixo da HUD
-    }
-
-    private Image Figura(Transform pai, string nome, int cx, int cy, bool daRaca = false)
-    {
-        string arquivo = daRaca ? nome + "_" + ((TipoRaca)_raca).ToString().ToLowerInvariant() : nome;
-        Sprite s = Resources.Load<Sprite>("Hud/" + arquivo);
-        if (s == null) { Debug.LogError("[HudPartida] Falta a imagem Hud/" + arquivo); s = Resources.Load<Sprite>("Hud/cadeado"); }
-        Vector2 t = s.rect.size;
-        Image i = Peca<Image>(pai, nome, Mathf.Floor(cx - t.x / 2f), Mathf.Floor(cy - t.y / 2f), t.x, t.y);
-        i.sprite = s;
-        i.raycastTarget = false;
-        return i;
-    }
-
-    private static Image Retangulo(Transform pai, float x, float y, float w, float h, Color cor)
-    {
-        Image i = Peca<Image>(pai, "Retangulo", x, y, w, h);
-        i.color = cor;
-        i.raycastTarget = false;
-        return i;
-    }
-
-    private RectTransform Barra(Transform pai, int x, int y, int w, int h, Color cor)
-    {
-        Retangulo(pai, x - 2, y - 2, w + 4, h + 4, _contorno);
-        Retangulo(pai, x, y, w, h, _fundoBarra);
-        Image cheia = Retangulo(pai, x, y, w, h, cor);
-        RectTransform luz = Retangulo(cheia.transform, 0, 0, 0, Mathf.Max(2, h / 3), Color.Lerp(cor, Color.white, 0.35f)).rectTransform;
-        (luz.anchorMax, luz.sizeDelta) = (Vector2.one, new Vector2(0f, luz.sizeDelta.y));
-        return cheia.rectTransform;
-    }
-
-    private static void Encher(RectTransform barra, float largura, float parte) => barra.sizeDelta = new Vector2(Mathf.Round(largura * Mathf.Clamp01(parte)), barra.sizeDelta.y);
-
-    private Text Escrever(Transform pai, string texto, int x, int y, int tamanho, Color cor, TextAnchor lado = TextAnchor.MiddleLeft, bool contorno = true)
-    {
-        float recuo = lado == TextAnchor.MiddleLeft ? 0f : lado == TextAnchor.MiddleCenter ? 200f : 400f;
-        Text t = Peca<Text>(pai, "Texto", x - recuo, y - 30, 400, 60);
-        (t.font, t.fontSize, t.color, t.alignment, t.text, t.raycastTarget) = (_fonte, tamanho, cor, lado, texto, false);
-        t.horizontalOverflow = HorizontalWrapMode.Overflow;
-        t.verticalOverflow = VerticalWrapMode.Overflow;
-        if (contorno)
-        {
-            var o = t.gameObject.AddComponent<Outline>();
-            (o.effectColor, o.effectDistance) = (_contorno, new Vector2(2f, 2f));
-        }
-        return t;
-    }
-
-    private static Button Clicavel(Transform pai, string nome, int cx, int cy, int lado, Image alvo, UnityEngine.Events.UnityAction acao)
-    {
-        Image area = Peca<Image>(pai, nome, cx - lado / 2, cy - lado / 2, lado, lado);
-        area.color = Color.clear;
-        Button b = area.gameObject.AddComponent<Button>();
-        b.targetGraphic = alvo;
-        ColorBlock c = b.colors;
-        (c.highlightedColor, c.pressedColor, c.selectedColor, c.disabledColor) = (new Color(1f, 0.93f, 0.75f), new Color(0.65f, 0.65f, 0.65f), Color.white, new Color(1f, 1f, 1f, 0.35f));
-        b.colors = c;
-        b.navigation = new Navigation { mode = Navigation.Mode.None };
-        b.onClick.AddListener(acao);
-        return b;
     }
 }

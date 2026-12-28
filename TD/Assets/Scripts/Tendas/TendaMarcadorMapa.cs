@@ -9,6 +9,7 @@ public class TendaMarcadorMapa : MonoBehaviour
 {
     [SerializeField] private PainelTendaController painelTenda;
 
+    public EventoGerado Evento => _evento;
     private EventoGerado _evento;
     private bool _foiConfigurado;
 

@@ -33,6 +33,9 @@ public static class TabelaDeArmaduras
         [typeof(MobGolemPedra)] = (0.4f, Resiste, 0f, Fraco)
     };
 
+    public static (float fisico, float fogo, float veneno, float magia) Da(TipoRaca raca) => Racas[raca];
+    public static (float fisico, float fogo, float veneno, float magia) Do(Type monstro) => Monstros[monstro];
+
     public static TipoRaca? RacaDe(UnidadeController u) => u switch
     {
         GoblinController => TipoRaca.Goblin,

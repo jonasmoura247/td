@@ -75,15 +75,7 @@ public class SaveSlotManager : MonoBehaviour
         if (PerfilJogadorAtivo.TemPerfilAtivo)
             return;
 
-        int preferido = PlayerPrefs.GetInt(ChavePrefsUltimoSlot, -1);
-        if (preferido >= 0 && preferido < QUANTIDADE_SLOTS && slots[preferido] != null && slots[preferido].ocupado)
-        {
-            slotAtivo = preferido;
-            PerfilJogadorAtivo.DefinirPerfil(slots[preferido]);
-            return;
-        }
-
-        int melhor = EncontrarIndiceSlotOcupadoMaisRecente();
+        int melhor = UltimoSlotJogado();
         if (melhor < 0)
             return;
 
@@ -91,6 +83,13 @@ public class SaveSlotManager : MonoBehaviour
         PerfilJogadorAtivo.DefinirPerfil(slots[melhor]);
         PlayerPrefs.SetInt(ChavePrefsUltimoSlot, melhor);
         PlayerPrefs.Save();
+    }
+
+    /// <summary>Jornada que o "Continuar" abre: a última jogada ou, se ela sumiu, a mais recente. -1 sem nenhuma.</summary>
+    public int UltimoSlotJogado()
+    {
+        int preferido = PlayerPrefs.GetInt(ChavePrefsUltimoSlot, -1);
+        return SlotVazio(preferido) ? EncontrarIndiceSlotOcupadoMaisRecente() : preferido;
     }
 
     private int EncontrarIndiceSlotOcupadoMaisRecente()
