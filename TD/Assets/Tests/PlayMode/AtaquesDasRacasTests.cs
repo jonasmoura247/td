@@ -62,7 +62,7 @@ public class AtaquesDasRacasTests
     }
 
     [UnityTest]
-    public IEnumerator Should_HitWithAnimation_WhenWarrior([Values("Anoes/AnaoGuerreiro", "Anoes/AnaoGuerreiroFeminina", "Goblins/GoblinGuerreiro_Prefab", "Goblins/GoblinGuerreiroFeminina")] string prefab)
+    public IEnumerator Should_HitWithAnimation_WhenWarrior([Values("Anoes/AnaoGuerreiro", "Anoes/AnaoGuerreiroFeminina", "Goblins/GoblinGuerreiro_Prefab", "Goblins/GoblinGuerreiroFeminina", "Humanos/HumanoGuerreiro", "Humanos/HumanoGuerreiroFeminina")] string prefab)
     {
         UnidadeController alvo = Alvo(new Vector3(-1.5f, 0f)), u = Criar(P + prefab, Vector3.zero, Faccao.Jogador);
         var anim = u.GetComponent<AnimadorCriatura>();

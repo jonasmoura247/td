@@ -136,7 +136,7 @@ public class VisualIsometricoTests
         {
             var so = new SerializedObject(hud);
             SerializedProperty slots = so.FindProperty("definicoesSlots"), botoes = so.FindProperty("botoesSlots");
-            Assert.AreEqual(hud.name == "GrupoUnidadesGoblin" ? 3 : 2, slots.arraySize, hud.name);
+            Assert.AreEqual(hud.name is "GrupoUnidadesGoblin" or "GrupoUnidadesHumano" ? 3 : 2, slots.arraySize, hud.name);
             Assert.AreEqual(slots.arraySize, Enumerable.Range(0, botoes.arraySize).Select(i => botoes.GetArrayElementAtIndex(i).objectReferenceValue).Where(b => b != null).Distinct().Count());
             for (int i = 0; i < slots.arraySize; i++)
             {

@@ -101,7 +101,7 @@ public static class AplicarVisualIsometrico
         foreach (var t in Torres) Editar(t.prefab, raiz => VestirTorre(raiz, t.tipo));
         OrdenarProjeteisERecursos();
         AplicarNoMapa();
-        AbrirSlotDoGuerreiroGoblin();
+        AbrirSlotsDosGuerreiros();
         AssetDatabase.SaveAssets();
         Debug.Log("[AplicarVisualIsometrico] pronto");
     }
@@ -224,33 +224,43 @@ public static class AplicarVisualIsometrico
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    /// <summary>O botão do feiticeiro sorteava o guerreiro como "homem". Agora cada classe tem o seu botão, com homem e mulher.</summary>
-    public static void AbrirSlotDoGuerreiroGoblin()
+    /// <summary>Goblins e humanos compram o guerreiro no terceiro botão, com homem e mulher.</summary>
+    public static void AbrirSlotsDosGuerreiros()
     {
+        const string humano = "Assets/Prefabs/Characters/Humanos/HumanoGuerreiro.prefab", humana = "Assets/Prefabs/Characters/Humanos/HumanoGuerreiroFeminina.prefab";
+        Editar(humano, LigarCombate);
+        Editar(humana, LigarCombate);
+
         var cena = EditorSceneManager.OpenScene(Mapa, OpenSceneMode.Single);
-        var hud = Object.FindObjectsByType<ControladorHUDColocacaoUnidades>(FindObjectsInactive.Include, FindObjectsSortMode.None)
-            .Single(h => h.name == "GrupoUnidadesGoblin");
-        var so = new SerializedObject(hud);
+        SerializedObject goblins = AbrirSlotDoGuerreiro("Goblin", GuerreiroGoblin, GuerreiraGoblin);
+        // O botão do feiticeiro sorteava o guerreiro como "homem".
+        PreencherSlot(goblins.FindProperty("definicoesSlots").GetArrayElementAtIndex(1), "GoblinFeiticeiro", FeiticeiroGoblin, FeiticeiraGoblin);
+        goblins.ApplyModifiedPropertiesWithoutUndo();
+        AbrirSlotDoGuerreiro("Humano", humano, humana).ApplyModifiedPropertiesWithoutUndo();
+        EditorSceneManager.MarkSceneDirty(cena);
+        EditorSceneManager.SaveScene(cena);
+    }
+
+    private static SerializedObject AbrirSlotDoGuerreiro(string raca, string homem, string mulher)
+    {
+        var so = new SerializedObject(Object.FindObjectsByType<ControladorHUDColocacaoUnidades>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            .Single(h => h.name == "GrupoUnidades" + raca));
         SerializedProperty botoes = so.FindProperty("botoesSlots"), textos = so.FindProperty("textosCustoSlots"), slots = so.FindProperty("definicoesSlots");
         if (botoes.arraySize == 2)
         {
             var modelo = (UnityEngine.UI.Button)botoes.GetArrayElementAtIndex(1).objectReferenceValue;
             var anterior = (RectTransform)((Component)botoes.GetArrayElementAtIndex(0).objectReferenceValue).transform;
             var novo = Object.Instantiate(modelo, modelo.transform.parent);
-            novo.name = "BotaoUnidadesGuerreiroGoblin";
-            novo.image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/HUD/BotaoUnidadesGuerreiroGoblin.png");
-            var rt = (RectTransform)novo.transform;
-            rt.anchoredPosition = 2f * ((RectTransform)modelo.transform).anchoredPosition - anterior.anchoredPosition;
+            novo.name = "BotaoUnidadesGuerreiro" + raca;
+            novo.image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/HUD/{novo.name}.png");
+            ((RectTransform)novo.transform).anchoredPosition = 2f * ((RectTransform)modelo.transform).anchoredPosition - anterior.anchoredPosition;
             botoes.arraySize = textos.arraySize = slots.arraySize = 3;
             so.FindProperty("iconesSlots").arraySize = 3;
             botoes.GetArrayElementAtIndex(2).objectReferenceValue = novo;
             textos.GetArrayElementAtIndex(2).objectReferenceValue = novo.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
         }
-        PreencherSlot(slots.GetArrayElementAtIndex(1), "GoblinFeiticeiro", FeiticeiroGoblin, FeiticeiraGoblin);
-        PreencherSlot(slots.GetArrayElementAtIndex(2), "GoblinGuerreiro", GuerreiroGoblin, GuerreiraGoblin);
-        so.ApplyModifiedPropertiesWithoutUndo();
-        EditorSceneManager.MarkSceneDirty(cena);
-        EditorSceneManager.SaveScene(cena);
+        PreencherSlot(slots.GetArrayElementAtIndex(2), raca + "Guerreiro", homem, mulher);
+        return so;
     }
 
     private static void PreencherSlot(SerializedProperty slot, string nome, string homem, string mulher)
