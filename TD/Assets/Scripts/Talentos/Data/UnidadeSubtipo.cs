@@ -8,5 +8,6 @@ public enum UnidadeSubtipo
     Arqueiro = 5,
     Feiticeira = 6,
     Mineiro = 7,
-    Boss = 8
+    Boss = 8,
+    Bucaneiro = 9
 }

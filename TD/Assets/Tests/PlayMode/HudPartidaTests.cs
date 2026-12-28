@@ -42,13 +42,16 @@ public class HudPartidaTests
     public IEnumerator Should_OfferOnlyTroopsThatExist([Values] TipoRaca raca)
     {
         yield return Abrir(raca);
-        int tropas = raca == TipoRaca.Anao ? 1 : raca == TipoRaca.Elfo ? 2 : 3;
+        int tropas = raca == TipoRaca.Elfo ? 2 : 3;
         for (int i = 0; i < 8; i++)
         {
             bool existe = i < 3 + tropas || i == 6; // 3 torres, as tropas e o mineiro
             Assert.AreEqual(!existe, _hud.Bloqueado(i), "quadrinho " + (i + 1));
         }
         Assert.IsTrue(_hud.GetComponentsInChildren<Image>(true).All(i => i.sprite == null || i.sprite.name.EndsWith("_" + raca.ToString().ToLowerInvariant()) || !i.sprite.name.StartsWith("obra_")), "moldura da raca");
+        bool Icone(string nome) => _hud.GetComponentsInChildren<Image>(true).Any(i => i.sprite != null && i.sprite.name == nome + "_46");
+        Assert.AreEqual(raca == TipoRaca.Anao, Icone("torre_canhao"), "so o anao tem canhao duplo");
+        Assert.AreEqual(raca != TipoRaca.Anao, Icone("torre_besta"));
         Assert.IsTrue(Mostra("Onda 1/8"));
         Assert.IsTrue(Mostra("100"), "ouro");
     }
@@ -70,6 +73,13 @@ public class HudPartidaTests
         Assert.AreEqual(30, Ouro, "sem ouro nao compra nem fica negativo");
         yield return null;
         Assert.IsTrue(Mostra("30"));
+    }
+
+    [UnityTest]
+    public IEnumerator Should_HaveGoldOre_ForTheMiner()
+    {
+        yield return Abrir(TipoRaca.Goblin);
+        Assert.IsNotNull(Object.FindFirstObjectByType<MinerioDeOuro>());
     }
 
     [UnityTest]

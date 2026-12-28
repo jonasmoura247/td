@@ -82,6 +82,14 @@ public static class UnidadeIdentidadeResolver
                 raca = TipoRaca.Anao;
                 sub = UnidadeSubtipo.Guerreiro;
                 return;
+            case AnaoMago:
+                raca = TipoRaca.Anao;
+                sub = UnidadeSubtipo.Mago;
+                return;
+            case AnaoBucaneiro:
+                raca = TipoRaca.Anao;
+                sub = UnidadeSubtipo.Bucaneiro;
+                return;
             case AnoesController:
                 raca = TipoRaca.Anao;
                 return;

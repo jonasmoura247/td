@@ -13,7 +13,7 @@ public static class AplicarOndas
         new[] { P + "Goblins/GoblinGuerreiro_Prefab", P + "Goblins/GoblinLanceiro", P + "Goblins/GoblinFeiticeiro" },
         new[] { P + "Humanos/HumanoGuerreiro", S + "Humanos/HumanoArqueiro", S + "Humanos/HumanoFeiticeira" },
         new[] { P + "Elfos/ElfoMago", S + "Elfos/ElfoAssassinoAliado" },
-        new[] { P + "Anoes/AnaoGuerreiro" }
+        new[] { P + "Anoes/AnaoGuerreiro", P + "Anoes/AnaoBucaneiro", P + "Anoes/AnaoMago" }
     };
 
     private static readonly string[][] Femininas =
@@ -21,7 +21,7 @@ public static class AplicarOndas
         new[] { P + "Goblins/GoblinGuerreiroFeminina", P + "Goblins/GoblinLanceiroFeminina", P + "Goblins/GoblinFeiticeiroFeminina" },
         new[] { P + "Humanos/HumanoGuerreiroFeminina", S + "Humanos/HumanoArqueiroFeminina", S + "Humanos/HumanoFeiticeiraFeminina" },
         new[] { P + "Elfos/ElfoMagoFeminina", S + "Elfos/ElfoAssassinoFemininaAliado" },
-        new[] { P + "Anoes/AnaoGuerreiroFeminina" }
+        new[] { P + "Anoes/AnaoGuerreiroFeminina", P + "Anoes/AnaoBucaneiroFeminina", P + "Anoes/AnaoMagoFeminina" }
     };
 
     private static readonly string[] Monstros =

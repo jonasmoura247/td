@@ -46,6 +46,7 @@ public class AtaquesDasRacasTests
     public IEnumerator Should_ShootOnHitFrame_AndHurtEnemy([Values(
         S + "Humanos/HumanoArqueiro", S + "Humanos/HumanoArqueiroFeminina", S + "Humanos/HumanoFeiticeira", S + "Humanos/HumanoFeiticeiraFeminina",
         P + "Goblins/GoblinLanceiro", P + "Goblins/GoblinLanceiroFeminina", P + "Goblins/GoblinFeiticeiro", P + "Goblins/GoblinFeiticeiroFeminina",
+        P + "Anoes/AnaoMago", P + "Anoes/AnaoMagoFeminina", P + "Anoes/AnaoBucaneiro", P + "Anoes/AnaoBucaneiroFeminina",
         P + "Elfos/ElfoMago", P + "Elfos/ElfoMagoFeminina", S + "Elfos/ElfoAssassinoAliado", S + "Elfos/ElfoAssassinoFemininaAliado")] string prefab)
     {
         UnidadeController alvo = Alvo(new Vector3(-8f, 0f)), u = Criar(prefab, Vector3.zero, Faccao.Jogador);
@@ -59,6 +60,19 @@ public class AtaquesDasRacasTests
         Assert.AreEqual(100, alvo.GetVidaAtual());
         for (float t = 0f; t < 2f && alvo.GetVidaAtual() == 100; t += Time.deltaTime) yield return null;
         Assert.Less(alvo.GetVidaAtual(), 100, "o tiro acertou");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_SpreadFire_OnlyWhenDwarfMageHits([Values("AnaoMago", "AnaoBucaneiro")] string anao)
+    {
+        UnidadeController alvo = Alvo(new Vector3(-8f, 0f)), vizinho = Alvo(new Vector3(-8.5f, 0.5f));
+        Criar(P + "Anoes/" + anao, Vector3.zero, Faccao.Jogador);
+        yield return null;
+        var fogo = AssetDatabase.LoadAssetAtPath<DefinicaoDanoPorTempoSO>("Assets/Data/Combate/DefinicaoQueimaduraGoblin.asset");
+        ControladorEfeitosStatusUnidade.De(alvo).AplicarOuRenovar(fogo, 1f, 20);
+        ControladorEfeitosStatusUnidade dele = ControladorEfeitosStatusUnidade.De(vizinho);
+        for (float t = 0f; t < 3f && !dele.Tem(TipoEfeitoStatusDot.Queimadura); t += Time.deltaTime) yield return null;
+        Assert.AreEqual(anao == "AnaoMago", dele.Tem(TipoEfeitoStatusDot.Queimadura));
     }
 
     [UnityTest]

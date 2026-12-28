@@ -28,6 +28,8 @@ public class HudPartidaArteTests
     [TestCase("GoblinFeiticeiroFeminina", "GoblinFeiticeiro")]
     [TestCase("BossGoblinNivel3", "ChefeGoblin")]
     [TestCase("AnaoGuerreiro", "AnaoGuerreiro")]
+    [TestCase("AnaoMagoFeminina", "AnaoMago")]
+    [TestCase("AnaoBucaneiro", "AnaoBucaneiro")]
     public void Should_MapPrefab_ToItsOwnSymbol(string prefab, string simbolo) => Assert.AreEqual(simbolo, HudPartida.SimboloDe(prefab));
 
     [Test]

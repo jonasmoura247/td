@@ -67,6 +67,7 @@ public class VisualIsometricoTests
         "Pirata", "ChefeGoblin", "Lobo", "Esqueleto", "Zumbi", "Rato", "Aranha",
         "Goblin", "GoblinFeminina", "GoblinFeiticeiro", "GoblinFeiticeiroFeminina", "GoblinLanceiro", "GoblinLanceiroFeminina", "GoblinMineiro", "GoblinMineiroFeminina",
         "AnaoGuerreiro", "AnaoGuerreiroFeminina", "AnaoMineiro", "AnaoMineiroFeminina",
+        "AnaoMago", "AnaoMagoFeminina", "AnaoBucaneiro", "AnaoBucaneiroFeminina",
         "ElfoMago", "ElfoMagoFeminina", "ElfoAssassino", "ElfoAssassinoFeminina", "ElfoMineiro", "ElfoMineiroFeminina",
         "HumanoGuerreiro", "HumanoGuerreiroFeminina", "HumanoMineiro", "HumanoMineiroFeminina",
         "HumanoArqueiro", "HumanoArqueiroFeminina", "HumanoFeiticeiro", "HumanoFeiticeiroFeminina"
@@ -136,7 +137,7 @@ public class VisualIsometricoTests
         {
             var so = new SerializedObject(hud);
             SerializedProperty slots = so.FindProperty("definicoesSlots"), botoes = so.FindProperty("botoesSlots");
-            Assert.AreEqual(hud.name is "GrupoUnidadesGoblin" or "GrupoUnidadesHumano" ? 3 : 2, slots.arraySize, hud.name);
+            Assert.AreEqual(hud.name == "GrupoUnidadesElfo" ? 2 : 3, slots.arraySize, hud.name);
             Assert.AreEqual(slots.arraySize, Enumerable.Range(0, botoes.arraySize).Select(i => botoes.GetArrayElementAtIndex(i).objectReferenceValue).Where(b => b != null).Distinct().Count());
             for (int i = 0; i < slots.arraySize; i++)
             {

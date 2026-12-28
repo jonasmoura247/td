@@ -15,7 +15,7 @@ def queda(a,b,c,ya=0):
             if a_==C_: k.setdefault("vento",-38)
         r=hum(*L); [k.setdefault("t",.1*i) for i,k in enumerate(r)]; assert len(r)==12; return r
     return f
-for n_,t_ in dict(anao_g="peito recuo costas",anao_gf="barriga joelhos esquerda",anao_m="tonto recuo deita",anao_mf="cabeca joelhos brucos",elfo_c="peito reza direita",elfo_cf="tonto reza costas",elfo_a="voa pirueta encolhe",elfo_af="giro rodopio brucos",elfo_m="cabeca recuo costas",elfo_mf="barriga joelhos direita",gob_g="voa cai costas",gob_gf="cabeca joelhos costas",gob_bm="giro recuo deita",gob_b="giro rodopio encolhe",gob_l="peito pirueta encolhe",gob_lf="voa cai deita",gob_m="tonto joelhos esquerda",gob_mf="cabeca pirueta deita",hum_g="barriga reza brucos",hum_gf="peito joelhos direita",hum_m="giro rodopio esquerda",hum_mf="tonto joelhos brucos",hum_a="peito joelhos encolhe",hum_af="giro rodopio direita",hum_f="cabeca reza esquerda",hum_ff="barriga reza costas").items(): MORTES[n_]=queda(*t_.split())
+for n_,t_ in dict(anao_g="peito recuo costas",anao_gf="barriga joelhos esquerda",anao_m="tonto recuo deita",anao_mf="cabeca joelhos brucos",elfo_c="peito reza direita",elfo_cf="tonto reza costas",elfo_a="voa pirueta encolhe",elfo_af="giro rodopio brucos",elfo_m="cabeca recuo costas",elfo_mf="barriga joelhos direita",gob_g="voa cai costas",gob_gf="cabeca joelhos costas",gob_bm="giro recuo deita",gob_b="giro rodopio encolhe",gob_l="peito pirueta encolhe",gob_lf="voa cai deita",gob_m="tonto joelhos esquerda",gob_mf="cabeca pirueta deita",hum_g="barriga reza brucos",hum_gf="peito joelhos direita",hum_m="giro rodopio esquerda",hum_mf="tonto joelhos brucos",hum_a="peito joelhos encolhe",hum_af="giro rodopio direita",hum_f="cabeca reza esquerda",hum_ff="barriga reza costas",anao_f="tonto reza direita",anao_ff="giro joelhos deita",anao_b="giro recuo costas",anao_bf="peito joelhos esquerda").items(): MORTES[n_]=queda(*t_.split())
 # ================================================================ golpes (o quadro 6 e o do acerto)
 def G_corte(f): return [q("Sword_Regular_A",1.5),q("Sword_Regular_A",3.6,av=-.05),q("Sword_Regular_A",4.6,av=-.02),q("Sword_Regular_A",5.6,av=.06),q("Sword_Regular_A",6.2,av=.12),q("Sword_Regular_A",6.6,av=.2),q("Sword_Regular_A",7.4,av=.26),q("Sword_Regular_A",9,av=.28),q("Sword_Regular_A_Rec",6,av=.18),q("Sword_Regular_A_Rec",16,av=.05)] if f==0 else [q("Sword_Regular_B",.5,av=.02),q("Sword_Regular_B",1.5,av=.0),q("Sword_Regular_B",2.5,av=.05),q("Sword_Regular_B",3.6,av=.12),q("Sword_Regular_B",4.4,av=.2),q("Sword_Regular_B",5.2,av=.27),q("Sword_Regular_B",6.,av=.32),q("Sword_Regular_B",7.5,av=.34),q("Sword_Regular_B_Rec",9,av=.2),q("Sword_Regular_B_Rec",21,av=.04)] if f==1 else [q("Sword_Heavy_Combo",x,av=a) for x,a in((4,0),(9,.05),(14,.12),(18,.18),(24,.2),(39,.28),(43,.35),(48,.35),(92,.2),(100,0))]
 def G_esmaga(): return [q(O_,2,av=-.05,roda=30),q(O_,4.5,av=-.06,wa=20),q(O_,6,av=-.06,wa=35,pi=-6),q(O_,6.6,av=-.06,wa=40,pi=-9),q(O_,8,av=.05,wa=20),q(O_,9,av=.14,pi=2),q(O_,10.4,av=.2,pi=5),q(O_,14,av=.22,pi=5),q(O_,22,av=.14),q(O_,29,roda=60)]
@@ -31,6 +31,12 @@ def G_lanca(f=False): r=[q(O_,2,mira=-20),q(O_,4.5,av=-.08,mira=-8),q(O_,6,av=-.
 def G_magia(): X="Spell_Simple_Shoot"; return [q("Spell_Simple_Enter",4,mira=-86),q("Spell_Simple_Enter",9,mira=-84,orb=.0),q("Spell_Simple_Idle_Loop",0,mira=-82,pi=-3,mag=.35),q("Spell_Simple_Idle_Loop",8,mira=-80,pi=-5,mag=.65),q("Spell_Simple_Idle_Loop",16,mira=-78,pi=-6,mag=1.),q(X,2,mira=-74,pi=-3,mag=1.15),q(X,5,mira=-62,av=.10,pi=5,vento=18),q(X,8,mira=-60,av=.12,pi=6,vento=14),q(X,14,mira=-72,av=.06),q(X,20,mira=-84)]
 def G_ergue(z):
     P_=lambda f,x,y,dz_,m,**k:q("Idle_Torch_Loop",f,md=(-x,-y,z+dz_),mira=m,**k); return [P_(0,.30,.26,-.25,-84),P_(4,.28,.24,-.05,-88,pi=-2,orb=.25),P_(8,.24,.20,.16,-94,pi=-4,orb=.5),P_(12,.22,.16,.26,-98,pi=-6,orb=.8),P_(16,.22,.16,.30,-100,pi=-7,orb=1.05),P_(18,.22,.26,.26,-84,av=.03,orb=1.2),P_(20,.20,.46,.10,-52,av=.12,pi=5,vento=18),P_(24,.20,.48,.04,-46,av=.14,pi=6,vento=14),P_(28,.26,.38,-.12,-66,av=.06),P_(32,.30,.28,-.24,-82)]
+def G_bate(z):
+    """ergue o cajado em pe e bate a base no chao: a runa acende no golpe"""
+    P_=lambda f,y,dz_,m,**k:q("Idle_Torch_Loop",f,md=(-.50,-y+.04,z+dz_),mira=m,cr=(.9,.5,-.5),**k); return [P_(0,.24,-.66,-88),P_(4,.24,-.45,-90,pi=-2,orb=.2),P_(8,.24,-.18,-90,pi=-4,orb=.4),P_(12,.24,.0,-92,pi=-7,orb=.6),P_(14,.26,.04,-92,pi=-8,orb=.8),P_(18,.32,-.40,-90,av=.05,pi=4,orb=1.),P_(20,.34,-.74,-90,av=.08,pi=9,vento=18,orb=1.5),P_(24,.34,-.74,-90,av=.08,pi=9,vento=12,orb=1.2),P_(28,.30,-.70,-90,av=.04,pi=5,orb=.6),P_(32,.26,-.68,-88)]
+def G_tiro(dz,ombro=False):
+    """bacamarte: ergue, mira, dispara (o clarao sai da boca) e o coice joga o cano para cima"""
+    h=(1.13 if ombro else .90)+dz; x=-.15 if ombro else -.20; P_=lambda f,y,z,m,**k:q("Idle_Torch_Loop",f,**(dict(pg=1,md=(x,-y,h+z),mira=m,duas=-.32,cr=(1.,.5,-.35))|k)); return [P_(0,.20,-.10,-38,miz=14),P_(4,.21,-.05,-20,miz=8),P_(8,.22,.0,-5,av=.02),P_(12,.22,.0,0,av=.03,pi=2),P_(12,.22,.0,0,av=.03,pi=2),P_(12,.23,.0,0,av=.04,pi=3),P_(14,.20,.01,-3,av=.02,pi=-2,orb=1.15,vento=10),P_(16,.11,-.06,-20,av=-.07,pi=-10,vento=-14),P_(20,.15,-.05,-20,av=-.05,pi=-6),P_(26,.19,-.06,-34,miz=8)]
 def mira_arco(f,ya,dist,dz_,pu,z,arco=0,fre=.20,**k):
     """corpo gira ya para ficar de lado; arco, flecha e rosto continuam no alvo"""
     A=math.radians(-ya); s_,c_=math.sin(A),math.cos(A); ox,oy=.17,-.01; return q("Punch_Jab",f,ya=ya,me=(ox+dist*s_-fre*c_*(ya<-40),oy-dist*c_-fre*s_*(ya<-40),z+dz_),cl=(.35,.5,-.8),puxa=pu,arco=arco,arz=-ya,cara=-ya*.94,**k)
@@ -63,7 +69,7 @@ def anao_g(fem=False,nome="anao_g"):
     else: C=rosto(s,1.34,1.515,pele,"anao",sob="cab_a"); cabeleira(s,C,"cab_a",franja=0); cachos(s,C,"cab_a",20,.8,.10); barba(s,C,"cab_a")
     tiara(s,C,e=.030); s.bola(C.p(0,-.185,.098),(.026,.014,.026),"aco","Head",lambda P,N:.15,h=.004)
     ombro_aco(s,(.178,.186,.160) if not fem else (.150,.160,.134)); s.bracad(.650,.835,"placa","aco",e=.020); luvas(s,"couro",.840,.010); s.saiote("couro",.800,lambda f:.17+.03*max(0,f),9,.10,.045,.040,barra=("aco",.10)); s.cinto(.830,"couro",.046,None,"aco",.040); c=s.frente(0,.830+dz,.055); s.bola(c,(.050,.026,.052),"osso","pelvis",h=.005,sombra=True); [s.bola(c+A_(a,-.022,.008),(.014,.010,.015),"vazio","pelvis",h=.004) for a in(-.020,.020)]; bolsa(s,-52)
-    s.botas(.26,"bota",None,True,.026); s.pele_m("placa",np.maximum(np.abs(s.b.xyz()[2]-s.Zp(.27))-.026,.02-s.b.xyz()[0]),.044,lado_osso("calf")); joelho(s); clava(s); escudo(s,1 if fem else 0,.25)
+    s.botas(.26,"bota",None,True,.026); s.pele_m("placa",np.maximum(np.abs(s.b.xyz()[2]-s.Zp(.27))-.026,.02-s.b.xyz()[0]),.044,lado_osso("calf")); joelho(s); clava(s)
     return fim(g,s,PAR(),AND(),G_esmaga() if not fem else G_corte(2))
 def anao_gf(): return anao_g(True,"anao_gf")
 def anao_m(fem=False,nome="anao_m"):
@@ -75,6 +81,29 @@ def anao_m(fem=False,nome="anao_m"):
     if not fem: frasco(s,30,"aco",.74)
     return fim(g,s,PAR(wa=10),AND(),G_mina(0,fem))
 def anao_mf(): return anao_m(True,"anao_mf")
+def cajado_na_mao(L,dz,sobe=0,m=-88,bob=0): return [k|dict(md=(-.50,-.17,.78+dz+sobe+bob*math.cos(i*1.57)),mira=m,miz=0,cr=(.9,.5,-.5),pg=1) for i,k in enumerate(L)]
+def anao_f(fem=False,nome="anao_f"):
+    g,s,pele=base(nome,"anao",fem,capa=1,mag=1); dz=g.dz; calca(s,"marrom",.22); tunica(s,"grafite",manga=.80)
+    if fem:
+        C=mulher(s,1.28,1.545,pele,"iris_m","cab_r"); cabeleira(s,C,"cab_r",franja=0); nuca(s,C,"cab_r",.08); [tranca(s,[C.p(sg*.140,-.040,-.02),C.p(sg*.162,-.085,-.13),C.p(sg*.150,-.125,-.26),C.p(sg*.130,-.140,-.38)],"cab_r",.034,fim="ouro") for sg in(-1,1)]
+        tiara(s,C,"ouro",.100,.015,.030); c=C.p(0,-.150,.100); s.bola(c,(.030,.024,.030),"ouro","Head",h=.005); s.bola(c+A_(0,-.020,0),(.019,.014,.021),"gema_l","Head",h=.004)
+    else: C=rosto(s,1.34,1.515,pele,"anao",sob="cab_b"); cabeleira(s,C,"cab_b",franja=0); barba(s,C,"cab_b",1.25,metal="ouro"); capuz(s,C,"grafite","ouro")
+    s.capa("pano","ouro",1.29+dz,.76,.19,.38,.215,.10); gola(s,"pelo",.40,1.225,.050,None); s.bracad(.660,.835,"marrom","ouro",e=.022); luvas(s,"couro",.840,.010)
+    s.saiote("grafite",.808,lambda f:.40+.03*f,13,.06,.075,.026,barra=("ouro",.08),seg=.85); s.saiote("pano",.815,lambda f:.38*(1-abs(f)*.25),2,.0,.04,.048,arco=(17,17),NA=34,barra=("ouro",.10)); s.cinto(.834,"couro",.042,"ouro",None,.044)
+    bolsa(s,-42); frasco(s,48,"gema_l",.75); s.botas(.25,"bota",None,True,.026); cajado_runa(s); brilho(s,"mag" if fem else "orbe","luz_l",.10 if fem else .13); r=fim(g,s,cajado_na_mao(PAR(),dz),cajado_na_mao(AND(),dz,.10,-76,.03),[k|dict(pg=1) for k in (cajado_na_mao(G_magia(),dz) if fem else G_bate(1.52+dz))]); capa_fora(s); return r
+def anao_ff(): return anao_f(True,"anao_ff")
+def anao_b(fem=False,nome="anao_b"):
+    g,s,pele=base(nome,"anao",fem); dz=g.dz; cab="cab_l" if fem else "cab_n"; calca(s,"marrom",.22); tunica(s,"creme",manga=.72); colete(s,"pano",.84,1.33,e=.030,reb="ouro")
+    if fem: C=mulher(s,1.28,1.545,pele,"iris_v",cab); cabeleira(s,C,cab,franja=0); nuca(s,C,cab,.10); [tranca(s,[C.p(sg*.140,-.040,-.03),C.p(sg*.160,-.085,-.14),C.p(sg*.145,-.120,-.26)],cab,.034,fim="ouro") for sg in(-1,1)]
+    else:
+        C=rosto(s,1.34,1.515,pele,"anao",sob=cab); cabeleira(s,C,cab,franja=0); nuca(s,C,cab,.10); barba(s,C,cab,1.05,metal="ouro"); s.bola(C.p(.057,-.158,.012),(.044,.018,.040),"escuro","Head",h=.005); [s.tubo([C.p(*p) for p in L_],[.008]*3,"escuro","Head",h=.004) for L_ in(((.075,-.158,.03),(.112,-.110,.055),(.140,-.03,.075)),((.03,-.172,.03),(-.03,-.166,.060),(-.10,-.120,.085)))]
+    tricornio(s,C,"bota","ouro","pano" if not fem else "azul"); s.correia(False,"couro",.040,"ouro",e=.044)
+    for i in range(5): z_=1.00+.055*i; c=s.frente((z_-1.105)*1.02,z_+dz,.066); s.tubo([c+A_(0,0,-.030),c+A_(0,0,.026)],[.017,.017],"madeira","spine_02",h=.005); s.bola(c+A_(0,0,.032),(.018,.018,.010),"ouro","spine_02",h=.005)
+    s.bracad(.690,.835,"pano","ouro",e=.030); luvas(s,"couro",.840,.010); s.saiote("pano",.820,lambda f:.42,13,.05,.080,.030,arco=(322,-38),barra=("ouro",.07),NR=30,seg=.6); s.cinto(.836,"couro",.044,"ouro",None,.046,1.2)
+    c=s.frente(-.120,.850+dz,.075); s.tubo([c+A_(.045,0,-.10),c+A_(0,-.01,.01)],[.017,.019],"aco","pelvis"); s.tubo([c+A_(0,-.01,.01),c+A_(-.02,-.02,.06),c+A_(-.065,-.02,.085)],[.022,.020,.026],"madeira","pelvis"); s.bola(c+A_(-.075,-.02,.088),(.024,.022,.024),"ouro","pelvis",h=.005)
+    bolsa(s,60); bolsa(s,-85); s.botas(.27,"bota",None,True,.028); s.pele_m("bota",np.maximum(np.abs(s.b.xyz()[2]-s.Zp(.27))-.030,.02-s.b.xyz()[0]),.050,lado_osso("calf")); bacamarte(s); clarao(s)
+    pega=lambda L,bob:[k|dict(md=(-.20,-.20,.80+dz+bob*math.cos(i*1.57)),pg=1,mira=-42,miz=26,duas=-.32,cr=(1.,.5,-.35)) for i,k in enumerate(L)]; return fim(g,s,pega(PAR(),.006),pega(AND(),.025),G_tiro(dz,fem))
+def anao_bf(): return anao_b(True,"anao_bf")
 # ================================================================ ELFOS
 def elfo_cab(s,fem,K,z,cab,iris,curto=True):
     pele="p_elfo"

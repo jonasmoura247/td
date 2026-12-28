@@ -6,7 +6,7 @@ PAL.update({
  "cab_r":("240c08 4c1c10 7e3216 b0501e d87a34 f4a858",A_PELO),"cab_l":("2e1a0c 5c3618 8c5a24 bc8438 e0ae58 f8d88c",A_PELO),"cab_a":("1e0f0a 40211 3 683a1e 90582c b88044 d8aa68".replace("40211 3","402113"),A_PELO),"cab_v":("0a1c16 12362a 1c5a3e 2e7e50 4ea468 84c888",A_PELO),"cab_n":("120a0a 2a1812 48291c 6a4028 8e5c3a b28256",A_PELO),
  "malha":("16181f 2c303a 474d58 687078 8e959a b8bcba",(.42,.95,.30,24,.2)),"tunica":("241c14 44382a 6a5a42 8e7e5c b2a27c d2c6a0",A_PANO),"marrom":("1a100c 34201 6 54341f 77502e 9a7044 bc9464".replace("34201 6","342016"),(.46,.95,.18,16,.2)),"azul":("0e1a30 1a3254 2c5480 467cac 70a8d0 a8d4ec",A_PANO),"azul_e":("0c1020 161f3a 233358 34507c 5078a4",A_PANO),"creme":("44321e 7c6240 ae9464 d4bf8c eedfb4 fcf6da",A_PANO),
  "verde_e":("0a120e 13231a 1e3827 2d5036 45704a 689464",A_PANO),"verde_c":("0c1c12 163620 22562f 388044 5ca45e 90c684",A_PANO),"preto":("08090c 12151a 1e242a 2e373c 465054",A_PANO),"calca_h":("16120e 2a241a 443a28 62543a 82724e",A_PANO),
- "gema":("0c5a34 18a058 48e088 b0ffd0",(.30,.95,.5,20,.3)),"gema_a":("103c9c 2078e0 58b8ff d0f0ff",(.30,.95,.5,20,.3)),"lamp":("e08818 ffd050 fff8c0",A_LUZ),"runa":("2890e0 88e0ff",A_LUZ),"pena_b":("5c5044 94887a c8c0b0 f0ece0",A_PELO),"luz_v":("28b060 80f0a0 e8ffe8",A_LUZ),"luz_a":("2070e0 60c0ff e8faff",A_LUZ),"iris_m":("5a3418 9a6434",A_LUZ),"arco_m":("1e0e08 42200f 6e3a1a 9c5c2a c88a48 ecbc78",(.42,.95,.25,18,.2)),"papel":("7a5c38 b89864 e4d0a0 fcf4d8",A_PANO)})
+ "gema":("0c5a34 18a058 48e088 b0ffd0",(.30,.95,.5,20,.3)),"gema_a":("103c9c 2078e0 58b8ff d0f0ff",(.30,.95,.5,20,.3)),"lamp":("e08818 ffd050 fff8c0",A_LUZ),"runa":("2890e0 88e0ff",A_LUZ),"pena_b":("5c5044 94887a c8c0b0 f0ece0",A_PELO),"luz_v":("28b060 80f0a0 e8ffe8",A_LUZ),"luz_a":("2070e0 60c0ff e8faff",A_LUZ),"iris_m":("5a3418 9a6434",A_LUZ),"arco_m":("1e0e08 42200f 6e3a1a 9c5c2a c88a48 ecbc78",(.42,.95,.25,18,.2)),"papel":("7a5c38 b89864 e4d0a0 fcf4d8",A_PANO),"grafite":("141216 2a272c 46424a 68646a 949092",A_PANO),"bloco":("1a1822 34323e 545362 7a7a88 a4a5ac cccbc6",(.52,.95,.06,8,.22)),"runa_l":("ff7a1c ffd070",A_LUZ),"luz_l":("e8641c ffb048 fff2c8",A_LUZ),"gema_l":("8c2c10 e0641c ffa840 fff0b8",(.30,.95,.5,20,.3)),"cab_b":("3a3440 6c6672 a09a9e cac5c2 e8e4dc fbf9f2",A_PELO)})
 TOPO=lambda x,Z,z1:Z-z1-1.2*np.clip(x-.125,0,.2)
 WR=lambda P:.09*np.sin(P[:,2]*44+np.abs(P[:,0])*52+3*ruido(P,(5,5,5),2))
 Z_=lambda s:s.b.xyz()[2]-s.g.dz
@@ -126,6 +126,32 @@ def cajado(s,tipo):
         s.cabo([(.006,-.52,0),(-.010,-.25,.006),(.008,.1,0),(-.004,.66,0)],[.024,.021,.020,.019]); c=H+A_(.010,-.72,0); s.tubo([H+A_(*p) for p in((0,-.48,0),(-.070,-.58,0),(-.110,-.71,0),(-.070,-.84,0),(.0,-.875,0))],[.026,.026,.022,.016,.005],"madeira",o); s.tubo([H+A_(*p) for p in((0,-.50,0),(.075,-.58,0),(.100,-.66,0))],[.022,.018,.005],"madeira",o); s.bola(c,(.078,.078,.078),"gema_a",o,lambda P,N:.25*np.clip(N[:,2]*.6-N[:,0]*.5,-1,1),h=.006); [s.bola(H+A_(0,b,.016),(.010,.018,.010),"runa",o,h=.004) for b in(-.40,-.33,-.26,.12,.19,.26)]
     elif tipo=="bruxa":
         s.cabo([(.010,-.50,0),(-.018,-.25,.010),(.012,0,0),(-.010,.30,.008),(.006,.62,0)],[.025,.021,.021,.020,.016]); s.tubo([H+A_(*p) for p in((0,-.46,0),(-.085,-.56,0),(-.105,-.70,.01),(-.030,-.82,.01),(.070,-.80,0),(.080,-.70,0))],[.026,.023,.021,.019,.015,.005],"madeira",o,lambda P,N:.14*ruido(P,(60,14,60),2)); G(.062,"cristal",H+A_(-.010,-.675,0)); s.tubo([H+A_(0,-.47,-.02),H+A_(-.04,-.45,-.10),H+A_(-.05,-.42,-.19)],[.008,.024,.004],"pena_b",o); s.tubo([H+A_(0,-.45,-.02),H+A_(.03,-.43,-.09),H+A_(.045,-.40,-.16)],[.008,.022,.004],"pena_b",o)
+def cajado_runa(s):
+    """bloco de pedra preso por aros de ouro, com uma runa acesa em cada face e o cristal na ponta"""
+    H,o=s.H(); s.cabo([(0,-.52,0),(.004,-.2,0),(0,.60,0)],[.034,.030,.029]); c=H+A_(0,-.62,0)
+    v=Vol(c-.17,c+.17,.006,False); v.caixa(c,(.080,.100,.080),.018); s.vol("bloco",v,o,lambda P,N:.14*ruido(P,(22,22,22),4)-.12*(ruido(P,(40,40,40),7)>.5),.6)
+    for y in(-.098,.098): v=Vol(c-.17,c+.17,.006,False); v.caixa(c+A_(0,y,0),(.090,.017,.090),.004); s.vol("ouro",v,o)
+    for f_ in(A_(0,0,1),A_(1,0,0)):
+        for sg in(-1,1):
+            q_=c+f_*sg*.083; e_=np.cross((0,-1,0),f_*sg); [s.tubo([q_+e_*x0+A_(0,y0,0),q_+e_*x1+A_(0,y1,0)],[.011,.011],"runa_l",o,h=.0045,sombra=False) for x0,y0,x1,y1 in((-.022,.060,-.022,-.060),(-.022,-.050,.036,-.022),(-.022,-.006,.030,.020))]
+    [s.espinho(c+A_(math.cos(a)*.030,-.105,math.sin(a)*.030),(math.cos(a)*.30,-1,math.sin(a)*.30),L_,.030,"gema_l",o) for a,L_ in((0,.10),(2.1,.13),(4.2,.09))]; s.espinho(c+A_(0,-.100,0),(0,-1,0),.17,.040,"gema_l",o); s.bola(H+A_(0,.61,0),.042,"ouro",o)
+def tricornio(s,C,mat="bota",barra="ouro",pena="pano"):
+    """chapeu de tres pontas: aba larga dobrada para cima nos lados, uma ponta na frente"""
+    c=A_(*C.p(0,0,0)); k=C.K; v=Vol(c-A_(.46,.46,.12),c+A_(.46,.52,.42),.008,False); X=(v.ax[0][:,None,None]-c[0])/k; Y=(v.ax[1][None,:,None]-c[1])/k-.018; Z=(v.ax[2][None,None,:]-c[2])/k
+    r=np.sqrt(X*X+Y*Y)+1e-6; t=np.arctan2(X,-Y); u=(1-np.cos(3*t))/2; R_=.285-.045*u; h=.086+u*1.15*np.maximum(0,r-.150)-.10*(1-u)*np.maximum(0,r-.17); aba=np.maximum(r-R_,np.abs(Z-h)-.012); copa=np.maximum(np.sqrt((X/.150)**2+((Y)/.168)**2+((Z-.075)/.135)**2)-1,-(Z-.07)/.1)*.14
+    P_=lambda P,N:.10*ruido(P,(16,16,16),5)-.05; s.vol(mat,v.copia((np.minimum(aba,copa)*k).astype(np.float32)),"Head",P_); s.vol(barra,v.copia((np.maximum(np.maximum(r-R_-.006,R_-.020-r),np.abs(Z-h)-.018)*k).astype(np.float32)),"Head",lambda P,N:.05); s.vol(barra,v.copia((np.maximum(copa-.006,np.abs(Z-.112)-.014)*k).astype(np.float32)),"Head",lambda P,N:.05)
+    if pena: [s.tubo([C.p(-.15,.02,.11),C.p(-.20,.10,.24+d_),C.p(-.18,.24,.31+d_),C.p(-.13,.36,.25+d_)],[.010,.034,.036,.005],m_,"Head",lambda P,N:.16*np.sin(P[:,1]*120+P[:,2]*60)) for m_,d_ in((pena,0),("pena_b",-.05))]
+def bacamarte(s):
+    """coronha de madeira, cano de ferro com aros de ouro e boca larga"""
+    H,o=s.H(); T=lambda P_,R_,m,**k:s.tubo([H+A_(*p) for p in P_],R_,m,o,**k); veio=lambda P,N:.14*ruido(P,(60,8,60),1)
+    T(((0,-.46,-.010),(0,-.10,-.014),(0,.03,-.008),(0,.13,-.045),(0,.24,-.085)),[.034,.042,.038,.046,.068],"madeira",pinta=veio); T(((0,.235,-.083),(0,.275,-.093)),[.074,.070],"ouro")
+    v=Vol(H+A_(-.16,-.82,-.13),H+A_(.16,.02,.19),.006,False); X=v.ax[0][:,None,None]-H[0]; t=-(v.ax[1][None,:,None]-H[1]); Z=v.ax[2][None,None,:]-H[2]-.036; r=np.sqrt(X*X+Z*Z); b=np.clip((t-.50)/.27,0,1); R_=.040+.070*b**1.6
+    s.vol("aco",v.copia(np.maximum(np.maximum(r-R_,t-.54),-.02-t).astype(np.float32)),o); oco=np.maximum(r-R_+.020,.60-t); s.vol("ouro",v.copia(np.maximum(np.maximum(np.maximum(r-R_-.004,t-.77),.53-t),-oco).astype(np.float32)),o); s.vol("escuro",v.copia((np.maximum(np.maximum(r-R_+.014,t-.70),.60-t)*np.ones_like(v.f)).astype(np.float32)),o)
+    aro=lambda y,l,e:s.vol("ouro",v.copia((np.maximum(np.maximum(r-R_-e,np.abs(t-y)-l),-oco)*np.ones_like(v.f)).astype(np.float32)),o); aro(.40,.014,.012); aro(.20,.014,.012); aro(.762,.012,.012)
+    v=Vol(H+A_(-.10,-.12,-.06),H+A_(.10,.10,.14),.006,False); v.caixa(H+A_(0,-.01,.034),(.052,.060,.034),.004); s.vol("ouro",v,o); s.espinho(H+A_(0,.040,.062),(0,.45,1),.095,.024,"aco",o); T(((0,-.03,-.045),(0,.0,-.090),(0,.045,-.055)),[.010]*3,"ouro")
+def clarao(s,mat="luz_l"):
+    """jato de fogo que sai da boca da arma para a frente"""
+    c=A_(*s.g.J["orbe"])+A_(0,.02,.036); s.bola(c,(.085,.15,.085),mat,"orbe",lambda P,N:.5-3.2*np.hypot(P[:,0]-c[0],P[:,2]-c[2]),h=.007); s.espinho(c+A_(0,-.08,0),(0,-1,0),.34,.070,mat,"orbe"); [s.espinho(c+A_(math.cos(a)*.03,-.04,math.sin(a)*.03),(math.cos(a)*q_,-1,math.sin(a)*q_),L_,.046,mat,"orbe") for k,a in enumerate(np.linspace(0,6.283,9)[:-1]) for q_,L_ in[((1.5,.24),(.75,.27))[k%2]]]
 OSSOS_ARCO=lambda s_J:[]
 def arco(s):
     """arco recurvo grosso na mao esquerda (osso arco); corda dobra no osso corda, flecha no osso flecha"""
@@ -167,16 +193,48 @@ def alcanca(arm,L,alvo,cot=(.6,.5,-.8)):
     B=arm.pose.bones; bpy.context.view_layer.update(); u,e,h=B["upperarm"+L],B["lowerarm"+L],B["hand"+L]; S_=u.matrix.translation.copy(); a=(e.matrix.translation-S_).length; b=(h.matrix.translation-e.matrix.translation).length; T=V(alvo); d=T-S_; l=min(d.length,(a+b)*.995); d.normalize(); k=(a*a-b*b+l*l)/(2*l); r=math.sqrt(max(0,a*a-k*k)); p=V((cot[0]*(1 if L=="_l" else -1),cot[1],cot[2])); p=(p-d*p.dot(d)).normalized(); E_=S_+d*k+p*r
     _quat(u,(e.matrix.translation-S_).rotation_difference(E_-S_)); bpy.context.view_layer.update(); e0=e.matrix.translation.copy(); _quat(e,(h.matrix.translation-e0).rotation_difference(S_+d*l-e0)); bpy.context.view_layer.update()
 def absoluto(arm,n,rx,rz=0): bpy.context.view_layer.update(); pb=arm.pose.bones[n]; pb.matrix=Matrix.Translation(pb.matrix.translation)@((Quaternion((0,0,1),math.radians(rz))@Quaternion((1,0,0),math.radians(rx)))@arm.data.bones[n].matrix_local.to_quaternion()).to_matrix().to_4x4()
+def punho(arm,L,rx,rz=0):
+    """vira a mao para o furo do punho ficar no eixo da arma: o cabo passa por dentro dos dedos em vez de furar a mao"""
+    bpy.context.view_layer.update(); B=arm.pose.bones; h=B["hand"+L]; g=Quaternion((0,0,1),math.radians(rz))@Quaternion((1,0,0),math.radians(rx))@V((0,-1,0)); f=(h.matrix.translation-B["lowerarm"+L].matrix.translation).normalized(); f=f-g*f.dot(g)
+    if f.length<.2: return
+    f.normalize(); x0=V((1 if L=="_l" else -1,0,0)); y0=V((0,-1,0)); M=Matrix((f,g,f.cross(g))).transposed()@Matrix((x0,y0,x0.cross(y0))); h.matrix=Matrix.Translation(h.matrix.translation)@(M.to_quaternion()@arm.data.bones["hand"+L].matrix_local.to_quaternion()).to_matrix().to_4x4(); bpy.context.view_layer.update()
+def segunda(arm,k):
+    """mao esquerda no cano: acha o punho que poe o furo da mao exatamente na arma"""
+    B=arm.pose.bones; M=B["arma"].matrix; q_=M.to_quaternion()@arm.data.bones["arma"].matrix_local.to_quaternion().inverted(); alvo=M.translation+q_@V((0,k["duas"],.02)); furo=V((.10,-.03,-.06)); T=alvo+V((.05,.06,.04))
+    for _ in range(4): alcanca(arm,"_l",T,k.get("cl",(.9,.2,-.7))); punho(arm,"_l",k["mira"],k.get("miz",0)); h=B["hand_l"]; r=h.matrix.to_quaternion()@arm.data.bones["hand_l"].matrix_local.to_quaternion().inverted(); T=alvo-r@furo
+def capa_fora(s):
+    """a capa nunca entra no corpo: um molde invisivel de tronco e saia empurra o pano para fora em todo quadro"""
+    g=s.g; dz=g.dz; b=s.b; x,y,z=b.xyz(); Z=z-dz; cinto=int(np.argmin(np.abs(b.ax[2]-.80-dz))); fat=b.f[:,:,cinto]<0; xs=np.abs(b.ax[0][fat.any(1)]).max(); ys=b.ax[1][fat.any(0)]; cy,ry=(ys.max()+ys.min())/2,(ys.max()-ys.min())/2
+    f=np.maximum(b.f-np.clip((1.24-Z)/.10,0,1)*.125+.02*(Z>1.24),np.maximum(x-s.X(.27),.78-Z)); q=np.clip((.86-Z)/.44,0,1); saia=np.maximum((np.sqrt((x/(xs+.09+.11*q))**2+((y-cy)/(ry+.12+.12*q))**2)-1)*ry,np.maximum(Z-.86,.36-Z)); v=b.copia(np.minimum(f,saia)*np.ones_like(b.f)); P,F=v.malha(); me=bpy.data.meshes.new("molde"); me.from_pydata([tuple(map(float,p)) for p in P],[],F); me.update()
+    o=bpy.data.objects.new("molde",me); bpy.context.scene.collection.objects.link(o); W=dict(s.PB(P)); baixo=P[:,2]-dz<.84
+    if "pelvis" not in W: W["pelvis"]=np.zeros(len(P))
+    for n,w in W.items():
+        w=np.where(baixo,1. if n=="pelvis" else 0.,w); vg=o.vertex_groups.new(name=n); [vg.add([int(i)],float(w[i]),"REPLACE") for i in np.nonzero(w>.01)[0]]
+    capas=[c for c in g.arm.children_recursive if c.type=="MESH" and "capa1" in c.vertex_groups]; assert capas; o.parent=g.arm; o.matrix_world=g.mw; o.modifiers.new("a","ARMATURE").object=g.arm; o.hide_render=True
+    for c in capas: m=c.modifiers.new("fora","SHRINKWRAP"); m.target=o; m.wrap_method="NEAREST_SURFACEPOINT"; m.wrap_mode="OUTSIDE"; m.offset=.012
+def capa_costas(arm,morto):
+    """cada parte da capa acompanha a coluna ali embaixo e nunca gira para dentro do corpo"""
+    B=arm.pose.bones; dq=lambda b:b.matrix.to_quaternion()@arm.data.bones[b.name].matrix_local.to_quaternion().inverted()
+    for n,ref in(("capa1","spine_02"),("capa2","spine_01"),("capa3","pelvis")):
+        bpy.context.view_layer.update(); b=B[n]; R=dq(B[ref]); e=(R.inverted()@dq(b)).to_euler("XYZ")
+        if morto: L=arm.data.bones; b.matrix=B[ref].matrix@L[ref].matrix_local.inverted()@L[n].matrix_local; continue
+        if e.x<.05: e.x=.05
+        else: continue
+        b.matrix=Matrix.Translation(b.matrix.translation)@(R@e.to_quaternion()@arm.data.bones[n].matrix_local.to_quaternion()).to_matrix().to_4x4()
+    bpy.context.view_layer.update()
 def ajusta(arm,k):
     B=arm.pose.bones; tem="arco" in B
+    if "capa1" in B and any(c.name.startswith("molde") for c in arm.children): capa_costas(arm,bool(k.get("mor")))
     if k.get("mor"):
         if "mag" in B: B["mag"].matrix_basis=Matrix.Scale(.001,4)
         return
     if "mag" in B: B["mag"].matrix_basis=Matrix.Scale(max(.001,k.get("mag",0)),4)
     if "me" in k: alcanca(arm,"_l",k["me"],k.get("cl",(.6,.4,-.8)))
     if "md" in k: alcanca(arm,"_r",k["md"],k.get("cr",(.6,.4,-.8)))
+    if ("md" in k) and k.get("pg"): punho(arm,"_r",k["mira"],k.get("miz",0))
     if ("md" in k) and "mira" in k: absoluto(arm,"arma",k["mira"],k.get("miz",0))
-    if "duas" in k: bpy.context.view_layer.update(); M=B["arma"].matrix; q_=M.to_quaternion()@arm.data.bones["arma"].matrix_local.to_quaternion().inverted(); alcanca(arm,"_l",M.translation+q_@V((0,k["duas"],0))+V((.03,.05,.05)),(.9,.2,-.7))
+    if "duas" in k and k.get("pg"): segunda(arm,k)
+    elif "duas" in k: bpy.context.view_layer.update(); M=B["arma"].matrix; q_=M.to_quaternion()@arm.data.bones["arma"].matrix_local.to_quaternion().inverted(); alcanca(arm,"_l",M.translation+q_@V((0,k["duas"],0))+V((.03,.05,.05)),(.9,.2,-.7))
     if "cara" in k: absoluto(arm,"Head",k.get("nuca",-6),k["cara"])
     if tem:
         absoluto(arm,"arco",k.get("arco",-50),k.get("arz",0)); pu=k.get("puxa",0); B["corda"].matrix_basis=Matrix(); bpy.context.view_layer.update()

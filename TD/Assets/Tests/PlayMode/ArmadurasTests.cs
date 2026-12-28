@@ -34,7 +34,7 @@ public class ArmadurasTests
     [UnityTest]
     public IEnumerator Should_ReduceOrIncreaseDamage_ByArmor(
         [Values("Prefabs/Characters/Goblins/GoblinLanceiro:10,15,5,10", "Prefabs/Characters/Humanos/HumanoGuerreiro:5,10,10,15", "Prefabs/Characters/Elfos/ElfoMago:15,10,10,5",
-                "Prefabs/Characters/Anoes/AnaoGuerreiro:10,5,15,10", "Sprites/Npc/GolemDePedra/MobGolemPedra:6,5,10,15", "Sprites/Npc/Esqueleto/MobEsqueleto:15,10,0,10")] string caso)
+                "Prefabs/Characters/Anoes/AnaoGuerreiro:10,5,15,10", "Prefabs/Characters/Anoes/AnaoMago:10,5,15,10", "Sprites/Npc/GolemDePedra/MobGolemPedra:6,5,10,15", "Sprites/Npc/Esqueleto/MobEsqueleto:15,10,0,10")] string caso)
     {
         string[] c = caso.Split(':');
         int[] esperado = c[1].Split(',').Select(int.Parse).ToArray();

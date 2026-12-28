@@ -18,7 +18,7 @@ public static class AplicarVisualIsometrico
     private const string FeiticeiroGoblin = "Assets/Prefabs/Characters/Goblins/GoblinFeiticeiro.prefab";
     private const string FeiticeiraGoblin = "Assets/Prefabs/Characters/Goblins/GoblinFeiticeiroFeminina.prefab";
     private const string Tiros = "Assets/Prefabs/Projeteis";
-    private const string GuerreiroAnao = "Assets/Prefabs/Characters/Anoes/AnaoGuerreiro.prefab";
+    private const string Anoes = "Assets/Prefabs/Characters/Anoes/", GuerreiroAnao = Anoes + "AnaoGuerreiro.prefab";
     private const string Harpia = "Assets/Sprites/Npc/Harpia/MobHarpia.prefab";
     private const string Lanca = "Assets/Sprites/Racas/Goblins/LancaProjetil.prefab";
     public static Vector2 CentroCastelo => Lugar(ImportadorFolhaBlender.Ler(Pasta + "/Castelos.json").posicoes[0]);
@@ -51,6 +51,10 @@ public static class AplicarVisualIsometrico
         ("Goblin", "Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_AnimTest.prefab", 0.55f),
         ("AnaoGuerreiro", "Assets/Prefabs/Characters/Anoes/AnaoGuerreiro.prefab", 0.55f),
         ("AnaoGuerreiroFeminina", "Assets/Prefabs/Characters/Anoes/AnaoGuerreiroFeminina.prefab", 0.55f),
+        ("AnaoMago", Anoes + "AnaoMago.prefab", 0.55f),
+        ("AnaoMagoFeminina", Anoes + "AnaoMagoFeminina.prefab", 0.55f),
+        ("AnaoBucaneiro", Anoes + "AnaoBucaneiro.prefab", 0.55f),
+        ("AnaoBucaneiroFeminina", Anoes + "AnaoBucaneiroFeminina.prefab", 0.55f),
         ("AnaoMineiro", "Assets/Sprites/Racas/Anoes/AnaoMineiro.prefab", 0.55f),
         ("AnaoMineiroFeminina", "Assets/Sprites/Racas/Anoes/AnaoMineiroFeminina.prefab", 0.55f),
         ("ElfoMago", "Assets/Prefabs/Characters/Elfos/ElfoMago.prefab", 0.55f),
@@ -89,6 +93,13 @@ public static class AplicarVisualIsometrico
         ImportarSprites();
         Copiar(GuerreiroGoblin, GuerreiraGoblin);
         Copiar(FeiticeiraGoblin, FeiticeiroGoblin);
+        foreach (string s in new[] { "", "Feminina" })
+        {
+            Copiar($"{Anoes}AnaoGuerreiro{s}.prefab", $"{Anoes}AnaoMago{s}.prefab");
+            Copiar($"{Anoes}AnaoGuerreiro{s}.prefab", $"{Anoes}AnaoBucaneiro{s}.prefab");
+            Editar($"{Anoes}AnaoMago{s}.prefab", VirarAtirador<AnaoMago>);
+            Editar($"{Anoes}AnaoBucaneiro{s}.prefab", VirarAtirador<AnaoBucaneiro>);
+        }
         foreach (var c in Criaturas) Editar(c.prefab, raiz => VestirCriatura(raiz, c.folha, c.raio));
         Editar(GuerreiroAnao, raiz => EscolherAlvoPelaFaccao(raiz.GetComponent<SistemaIAUnidade>()));
         Editar(GuerreiroGoblin, LigarCombate);
@@ -135,7 +146,7 @@ public static class AplicarVisualIsometrico
     {
         ImportadorFolhaBlender.ImportarTudo();
         ImportadorFolhaBlender.ConfigurarTextura(Pasta + "/ChaoNatural.png", 32, SpriteImportMode.Single);
-        foreach (string tiro in new[] { "OrbeVerde", "OrbeRoxo", "OrbeAzul", "Adaga" })
+        foreach (string tiro in new[] { "OrbeVerde", "OrbeRoxo", "OrbeAzul", "OrbeLaranja", "Adaga", "BalaDeChumbo" })
             ImportadorFolhaBlender.ConfigurarTextura($"{Pasta}/{tiro}.png", 32, SpriteImportMode.Single);
     }
 
@@ -200,11 +211,21 @@ public static class AplicarVisualIsometrico
     }
 
     // Era só um GoblinController, que não ataca. Trocar o script mantém o que aponta para o componente.
-    private static void VirarFeiticeiro(GameObject raiz)
+    private static void VirarFeiticeiro(GameObject raiz) => TrocarScript<GoblinController, GoblinFeiticeiro>(raiz);
+
+    // Cópia do guerreiro sem a IA de corpo a corpo.
+    private static void VirarAtirador<T>(GameObject raiz) where T : AnaoAtirador
     {
-        if (raiz.TryGetComponent(out GoblinFeiticeiro _)) return;
-        var temporario = new GameObject().AddComponent<GoblinFeiticeiro>();
-        var so = new SerializedObject(raiz.GetComponent<GoblinController>());
+        TrocarScript<AnoesController, T>(raiz);
+        Object.DestroyImmediate(raiz.GetComponent<SistemaIAUnidade>());
+        raiz.GetComponent<MovimentoUnidade>().velocidade = 8f; // a do guerreiro (21) é a da arrancada
+    }
+
+    private static void TrocarScript<TDe, TPara>(GameObject raiz) where TDe : MonoBehaviour where TPara : TDe
+    {
+        if (raiz.TryGetComponent(out TPara _)) return;
+        var temporario = new GameObject().AddComponent<TPara>();
+        var so = new SerializedObject(raiz.GetComponent<TDe>());
         so.FindProperty("m_Script").objectReferenceValue = MonoScript.FromMonoBehaviour(temporario);
         so.ApplyModifiedPropertiesWithoutUndo();
         Object.DestroyImmediate(temporario.gameObject);
@@ -213,7 +234,8 @@ public static class AplicarVisualIsometrico
     private static void ArmarComTiro()
     {
         GameObject verde = CriarTiro<FireballProjetil>("OrbeVerde"), roxo = CriarTiro<FireballProjetil>("OrbeRoxo"),
-            azul = CriarTiro<FireballProjetil>("OrbeAzul"), adaga = CriarTiro<LancaProjetil>("Adaga");
+            azul = CriarTiro<FireballProjetil>("OrbeAzul"), adaga = CriarTiro<LancaProjetil>("Adaga"),
+            laranja = CriarTiro<FireballProjetil>("OrbeLaranja"), bala = CriarTiro<LancaProjetil>("BalaDeChumbo");
         foreach (string s in new[] { "", "Feminina" })
         {
             Editar($"Assets/Prefabs/Characters/Elfos/ElfoMago{s}.prefab", raiz =>
@@ -221,10 +243,22 @@ public static class AplicarVisualIsometrico
                 Definir<ElfoMago>(raiz, "magiaPrefab", verde);
                 raiz.GetComponent<ElfoMago>().danoBase = 2; // vinha -4: não feria ninguém
             });
+            Editar($"{Anoes}AnaoMago{s}.prefab", raiz => ArmarAtirador<AnaoMago>(raiz, laranja, 2, 2f, 14f));
+            Editar($"{Anoes}AnaoBucaneiro{s}.prefab", raiz => ArmarAtirador<AnaoBucaneiro>(raiz, bala, 3, 2f, 12f));
             Editar($"Assets/Prefabs/Characters/Goblins/GoblinFeiticeiro{s}.prefab", raiz => Definir<GoblinFeiticeiro>(raiz, "magiaPrefab", roxo));
             Editar($"Assets/Sprites/Racas/Humanos/HumanoFeiticeira{s}.prefab", raiz => Definir<HumanoFeiticeiraController>(raiz, "fireballPrefab", azul));
             Editar($"Assets/Sprites/Racas/Elfos/ElfoAssassino{s}Aliado.prefab", raiz => Definir<ElfoAssassino>(raiz, "prefabFlecha", adaga));
         }
+    }
+
+    private static void ArmarAtirador<T>(GameObject raiz, GameObject tiro, int dano, float intervalo, float alcance) where T : AnaoAtirador
+    {
+        var so = new SerializedObject(raiz.GetComponent<T>());
+        so.FindProperty("tiroPrefab").objectReferenceValue = tiro;
+        so.FindProperty("danoBase").intValue = dano;
+        so.FindProperty("intervaloAtaque").floatValue = intervalo;
+        so.FindProperty("distanciaAtaque").floatValue = alcance;
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     private static GameObject CriarTiro<T>(string nome) where T : MonoBehaviour
@@ -247,7 +281,7 @@ public static class AplicarVisualIsometrico
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    /// <summary>Goblins e humanos compram o guerreiro no terceiro botão, com homem e mulher.</summary>
+    /// <summary>Goblins, humanos e anões compram o guerreiro no terceiro botão, com homem e mulher.</summary>
     public static void AbrirSlotsDosGuerreiros()
     {
         const string humano = "Assets/Prefabs/Characters/Humanos/HumanoGuerreiro.prefab", humana = "Assets/Prefabs/Characters/Humanos/HumanoGuerreiroFeminina.prefab";
@@ -260,6 +294,12 @@ public static class AplicarVisualIsometrico
         PreencherSlot(goblins.FindProperty("definicoesSlots").GetArrayElementAtIndex(1), "GoblinFeiticeiro", FeiticeiroGoblin, FeiticeiraGoblin);
         goblins.ApplyModifiedPropertiesWithoutUndo();
         AbrirSlotDoGuerreiro("Humano", humano, humana).ApplyModifiedPropertiesWithoutUndo();
+        // Os dois primeiros eram o guerreiro repetido.
+        SerializedObject anoes = AbrirSlotDoGuerreiro("Anao", GuerreiroAnao, Anoes + "AnaoGuerreiroFeminina.prefab");
+        SerializedProperty doAnao = anoes.FindProperty("definicoesSlots");
+        PreencherSlot(doAnao.GetArrayElementAtIndex(0), "AnaoBucaneiro", Anoes + "AnaoBucaneiro.prefab", Anoes + "AnaoBucaneiroFeminina.prefab");
+        PreencherSlot(doAnao.GetArrayElementAtIndex(1), "AnaoMago", Anoes + "AnaoMago.prefab", Anoes + "AnaoMagoFeminina.prefab");
+        anoes.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.MarkSceneDirty(cena);
         EditorSceneManager.SaveScene(cena);
     }

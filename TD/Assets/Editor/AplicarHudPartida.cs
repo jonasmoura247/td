@@ -37,6 +37,14 @@ public static class AplicarHudPartida
         foreach (Transform filho in canvas) if (Antigas.Contains(filho.name)) filho.gameObject.SetActive(false);
         canvas.GetComponent<PainelUnidadesController>().enabled = false;
 
+        // O gerador de minério morava no texto do botão Play: desligado junto, o mineiro ficava sem ouro.
+        var minas = canvas.GetComponentInChildren<SpawnOuro>(true);
+        if (minas != null)
+        {
+            EditorUtility.CopySerialized(minas, new GameObject("SpawnOuro").AddComponent<SpawnOuro>());
+            Object.DestroyImmediate(minas);
+        }
+
         // O painel antigo de torres guarda o serviço de construção: fica ligado, mas sem aparecer.
         var torres = canvas.GetComponentInChildren<ControladorHUDConstrucaoTorres>(true);
         torres.enabled = false;

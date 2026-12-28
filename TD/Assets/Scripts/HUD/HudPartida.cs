@@ -29,7 +29,7 @@ public partial class HudPartida : MonoBehaviour
     {
         ("BossGoblin", "ChefeGoblin"), ("ChefeGoblin", "ChefeGoblin"), ("Lanceiro", "GoblinLanceiro"), ("GoblinFeiticeir", "GoblinFeiticeiro"), ("GoblinGuerreir", "GoblinGuerreiro"), ("GoblinMineir", "GoblinMineiro"),
         ("HumanoArqueir", "HumanoArqueiro"), ("HumanoFeiticeir", "HumanoFeiticeiro"), ("HumanoGuerreir", "HumanoGuerreiro"), ("HumanoMineir", "HumanoMineiro"),
-        ("ElfoAssassin", "ElfoAssassino"), ("ElfoMag", "ElfoMago"), ("ElfoMineir", "ElfoMineiro"), ("AnaoMineir", "AnaoMineiro"), ("Anao", "AnaoGuerreiro"),
+        ("ElfoAssassin", "ElfoAssassino"), ("ElfoMag", "ElfoMago"), ("ElfoMineir", "ElfoMineiro"), ("AnaoMineir", "AnaoMineiro"), ("AnaoMag", "AnaoMago"), ("AnaoBucaneir", "AnaoBucaneiro"), ("Anao", "AnaoGuerreiro"),
         ("Lanceira", "torre_besta"), ("TorreGoblinFogo", "torre_fogo"), ("TorreGoblinVeneno", "torre_veneno"),
         ("Pirata", "Pirata"), ("Orc", "Orc"), ("Lobo", "Lobo"), ("Rato", "Rato"), ("Tigre", "Tigre"), ("Minotauro", "Minotauro"), ("Esqueleto", "Esqueleto"), ("Aranha", "Aranha"), ("Formiga", "Formiga"),
         ("Zumbi", "Zumbi"), ("Golem", "Golem"), ("Harpia", "Harpia"), ("Ogr", "Ogro"), ("Amazon", "Amazona"), ("Espantalho", "Espantalho"), ("Fada", "Fada"), ("Goblin", "Goblin")
@@ -187,7 +187,7 @@ public partial class HudPartida : MonoBehaviour
         ControladorHUDColocacaoUnidades tropas = DaRaca<ControladorHUDColocacaoUnidades>(raca);
         if (tropas != null)
         {
-            // Definição repetida (o anão só tem o guerreiro) vira cadeado, não um segundo botão igual.
+            // Definição repetida vira cadeado, não um segundo botão igual.
             DadosSlotConstrucaoUnidade[] unicas = tropas.Definicoes.Where(d => d.prefabUnidade != null).GroupBy(d => d.prefabUnidade).Select(g => g.First()).Take(3).ToArray();
             for (int i = 0; i < unicas.Length; i++)
             {
@@ -215,6 +215,7 @@ public partial class HudPartida : MonoBehaviour
     private void Tropa(Transform p, int i, string prefab, int custo, System.Action acao)
     {
         string simbolo = SimboloDe(prefab);
+        if (simbolo == "torre_besta" && _raca == (int)TipoRaca.Anao) simbolo = "torre_canhao"; // o anão usa canhão duplo
         Figura(p, "miolo84", XObra[i], 970, true).color = CorDoFundo(simbolo);
         Image icone = Figura(p, simbolo + "_46", XObra[i], 970);
         Image destaque = Figura(p, "selecionado", XObra[i], 970, true);
