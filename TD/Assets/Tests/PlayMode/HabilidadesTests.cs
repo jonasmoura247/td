@@ -54,18 +54,23 @@ public class HabilidadesTests
     }
 
     [UnityTest]
-    public IEnumerator Should_BlockFirstHits([Values("Rato/MobRato:1", "Esqueleto/MobEsqueleto:3")] string caso)
+    public IEnumerator Should_DefendByChance_OnAnyHit([Values("Rato/MobRato", "Esqueleto/MobEsqueleto")] string caso)
     {
-        string[] c = caso.Split(':');
-        UnidadeController u = Mob(c[0], 0f);
+        var u = (MobController)Mob(caso, 0f);
         yield return null;
+        float normal = u.chance;
+        Random.InitState(7);
+        Assert.AreEqual(normal, Enumerable.Range(0, 300).Count(_ => u.Defender()) / 300f, 0.08f, "defende na chance combinada");
+
+        u.chance = 1f;
+        for (int i = 0; i < 5; i++) Assert.IsFalse(Bater(u), "pode acontecer varias vezes");
+        Assert.AreEqual(u.vidaMaxima, u.GetVidaAtual());
         Bater(u, golpe: false);
         int depoisDoVeneno = u.GetVidaAtual();
         Assert.Less(depoisDoVeneno, u.vidaMaxima, "do que ja queima no corpo ninguem desvia");
-        for (int i = 0; i < int.Parse(c[1]); i++) Assert.IsFalse(Bater(u));
-        Assert.AreEqual(depoisDoVeneno, u.GetVidaAtual());
+        u.chance = 0f;
         Assert.IsTrue(Bater(u));
-        Assert.Less(u.GetVidaAtual(), depoisDoVeneno, "acabou a defesa");
+        Assert.Less(u.GetVidaAtual(), depoisDoVeneno);
     }
 
     [UnityTest]
@@ -82,17 +87,30 @@ public class HabilidadesTests
     }
 
     [UnityTest]
-    public IEnumerator Should_TigerLeapOnce_AndHitDouble()
+    public IEnumerator Should_TigerLeapAgain_AndHitDouble()
     {
-        UnidadeController tigre = Mob("Tigre/MobTigre", 0f), alvo = Tropa(7f);
+        var tigre = (MobController)Mob("Tigre/MobTigre", 0f);
+        UnidadeController alvo = Tropa(7f);
+        Assert.That(tigre.chance, Is.GreaterThan(0f).And.LessThan(1f));
+        tigre.chance = 1f;
         yield return null; // a tropa só enche a vida no Start
         yield return Ate(() => alvo.GetVidaAtual() < 1000, 2f);
         Assert.AreEqual(1000 - 28, alvo.GetVidaAtual());
         Assert.Less(Vector2.Distance(tigre.transform.position, alvo.transform.position), 2f);
         Assert.IsTrue(tigre.GetComponent<Rigidbody2D>().simulated);
-        alvo.transform.position = new Vector3(-6f, 0f);
-        yield return new WaitForSeconds(1f);
-        Assert.AreEqual(1000 - 28, alvo.GetVidaAtual(), "salta so na primeira");
+        alvo.transform.position = tigre.transform.position + Vector3.left * 6f;
+        yield return Ate(() => alvo.GetVidaAtual() < 1000 - 28, 4f);
+        Assert.AreEqual(1000 - 56, alvo.GetVidaAtual(), "salta de novo");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_TigerNotLeap_WithoutLuck()
+    {
+        var tigre = (MobController)Mob("Tigre/MobTigre", 0f);
+        tigre.chance = 0f;
+        UnidadeController alvo = Tropa(7f);
+        yield return new WaitForSeconds(2.6f);
+        Assert.AreEqual(1000, alvo.GetVidaAtual());
     }
 
     [UnityTest]

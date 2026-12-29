@@ -1,9 +1,13 @@
 using UnityEngine;
 
-/// <summary>Desvia do primeiro golpe.</summary>
+/// <summary>A cada golpe, tem chance de desviar.</summary>
 public class MobRato : MobController
 {
-    private bool _desviou;
+    protected override void Awake()
+    {
+        chance = 0.35f;
+        base.Awake();
+    }
 
     protected override void Start()
     {
@@ -15,8 +19,7 @@ public class MobRato : MobController
 
     public override bool Defender()
     {
-        if (_desviou) return false;
-        _desviou = true;
+        if (!Sorte()) return false;
         EfeitoVisual.Tocar("poeira", transform.position, 14f, 2);
         Combinacoes.Avisar(this, "Desviou!", new Color32(226, 232, 240, 255));
         return true;

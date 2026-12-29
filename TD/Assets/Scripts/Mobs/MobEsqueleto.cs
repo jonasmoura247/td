@@ -1,9 +1,13 @@
 using UnityEngine;
 
-/// <summary>O escudo segura os 3 primeiros golpes.</summary>
+/// <summary>A cada golpe, tem chance de bloquear com o escudo.</summary>
 public class MobEsqueleto : MobController
 {
-    private int _escudo = 3;
+    protected override void Awake()
+    {
+        chance = 0.4f;
+        base.Awake();
+    }
 
     protected override void Start()
     {
@@ -16,10 +20,9 @@ public class MobEsqueleto : MobController
 
     public override bool Defender()
     {
-        if (_escudo <= 0) return false;
-        _escudo--;
+        if (!Sorte()) return false;
         EfeitoVisual.Tocar("escudo", transform.position, 10f, 3, 0f, 0f, transform);
-        Combinacoes.Avisar(this, _escudo > 0 ? "Bloqueou!" : "Escudo quebrado!", new Color32(176, 206, 236, 255));
+        Combinacoes.Avisar(this, "Bloqueou!", new Color32(176, 206, 236, 255));
         return true;
     }
 }

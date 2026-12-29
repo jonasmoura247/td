@@ -1,12 +1,16 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>Salta em cima da primeira tropa que vê e cai batendo dobrado.</summary>
+/// <summary>Ao ver uma tropa de longe, tem chance de saltar em cima dela e cair batendo dobrado.</summary>
 public class MobTigre : MobController
 {
     private const float Visao = 9f, Perto = 2.2f, TempoNoAr = 0.45f, Altura = 2.4f;
 
-    private bool _saltou;
+    protected override void Awake()
+    {
+        chance = 0.5f;
+        base.Awake();
+    }
 
     protected override void Start()
     {
@@ -16,18 +20,20 @@ public class MobTigre : MobController
         base.Start();
     }
 
-    protected override void Update()
+    protected override float Recarga => 2f;
+
+    protected override bool UsarHabilidade()
     {
-        if (_saltou || !estaVivo) return;
         UnidadeController alvo = EncontrarInimigoMaisProximo(Visao);
-        if (alvo == null) return;
-        _saltou = true;
-        if (Vector2.Distance(alvo.transform.position, transform.position) > Perto) StartCoroutine(Saltar(alvo));
+        if (alvo == null || Vector2.Distance(alvo.transform.position, transform.position) <= Perto) return false;
+        if (Sorte()) StartCoroutine(Saltar(alvo));
+        return true; // sem sorte, vai andando e tenta de novo depois da recarga
     }
 
     private IEnumerator Saltar(UnidadeController alvo)
     {
         var ia = GetComponent<SistemaIAUnidade>();
+        bool pensava = ia != null && ia.enabled;
         if (ia != null) ia.enabled = false;
         rb.simulated = false; // no ar não esbarra em nada
         NotificarAtaque();
@@ -42,7 +48,7 @@ public class MobTigre : MobController
         if (!estaVivo) yield break;
         transform.position = chegada;
         rb.simulated = true;
-        if (ia != null) ia.enabled = true;
+        if (ia != null) ia.enabled = pensava;
         EfeitoVisual.Tocar("poeira", chegada, 14f, 2);
         if (alvo == null || !alvo.EstaVivo) yield break;
         multiplicadorDano *= 2f;

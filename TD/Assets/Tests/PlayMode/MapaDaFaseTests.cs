@@ -142,6 +142,7 @@ public class MapaDaFaseTests
         Assert.IsFalse(servico.PosicaoValida(mapa.castelo), "castelo");
         for (int i = 0; i < 20; i++) Assert.IsTrue(servico.PosicaoValida(new Vector2(Random.Range(mapa.areaDoOuro.xMin, mapa.areaDoOuro.xMax), Random.Range(mapa.areaDoOuro.yMin, mapa.areaDoOuro.yMax))), "ouro em lugar livre");
 
+        Object.FindFirstObjectByType<WaveManager>().enabled = false; // aqui só a estrada: a onda de verdade derrubaria o castelo antes do último orc
         var orc = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Npc/Orc/MobOrc.prefab");
         var andando = new System.Collections.Generic.List<GameObject>();
         for (int r = 0; r < mapa.rotas.childCount; r++)

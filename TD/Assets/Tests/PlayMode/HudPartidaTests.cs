@@ -194,7 +194,8 @@ public class HudPartidaTests
         Assert.AreEqual(total, _ondas.InimigosRestantes);
         for (int i = 0; i < total + 2; i++) yield return null;
         var vivos = (System.Collections.Generic.List<GameObject>)typeof(WaveManager).GetField("inimigosVivos", Privado).GetValue(_ondas);
-        CollectionAssert.AreEquivalent(anunciada.SelectMany(t => Enumerable.Repeat(t.nome + "(Clone)", t.quantidade)), vivos.Select(v => v.name.Replace("Feminina", "")));
+        string Nome(string n) => n.Replace("Feminina", "").Replace("_Prefab", "").Replace("(Clone)", ""); // a mulher é outro prefab
+        CollectionAssert.AreEquivalent(anunciada.SelectMany(t => Enumerable.Repeat(Nome(t.nome), t.quantidade)), vivos.Select(v => Nome(v.name)));
         Assert.IsFalse(Botao("BotaoOnda").interactable, "nao chama outra no meio");
     }
 

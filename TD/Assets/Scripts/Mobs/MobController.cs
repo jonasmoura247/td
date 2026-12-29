@@ -17,6 +17,11 @@ public class MobController : UnidadeController
     protected int bonusDanoFixo = 0;
     private float _proximaHabilidade;
 
+    /// <summary>Chance (0 a 1) de a habilidade acontecer em cada oportunidade.</summary>
+    [System.NonSerialized] public float chance = 1f;
+
+    protected bool Sorte() => Random.value < chance;
+
     /// <summary>Segundos entre dois usos da habilidade.</summary>
     protected virtual float Recarga => 0f;
 
