@@ -58,8 +58,8 @@ estrada(ROTAS,lambda p,f:(p[1]>OY+f and abs(p[0]-CX)<1.5) or cliff(*p)>-.2 or be
 TR=np.array(tela(ROTA[:,0],ROTA[:,1])).T
 def tapa(x,y,z=0,l=62,a=205):
     """isto aqui esconderia estrada, castelo ou uma clareira de torre?"""
-    X_,Y_=tela(x,y,z); r=(np.abs(TR[:,0]-X_)<l+62)&(TR[:,1]<Y_+40)&(TR[:,1]>Y_-a-34); return r.any() or ((2740<X_<3640 and 560<Y_<1560) or (2740<X_<3200 and 1640<Y_<2130) if F1 else F["castelo"][0]-450<X_<F["castelo"][0]+450 and F["castelo"][1]-590<Y_<F["castelo"][1]+410)
-print("chao pronto",flush=True); RS=rng.bit_generator.state; MODO=ARG[1] if len(ARG)>1 else "base"; AC=[F["castelo"][0]-340,F["castelo"][1]-950,F["castelo"][0]+650,F["castelo"][1]+210]
+    X_,Y_=tela(x,y,z); r=(np.abs(TR[:,0]-X_)<l+62)&(TR[:,1]<Y_+40)&(TR[:,1]>Y_-a-34); return r.any() or ((2740<X_<3640 and 560<Y_<1560) or (2740<X_<3200 and 1640<Y_<2130) if F1 else F["castelo"][0]-450<X_<F["castelo"][0]+450 and F["castelo"][1]-590<Y_<F["castelo"][1]+410 or abs(X_-F["castelo"][0])<200 and F["castelo"][1]<Y_<F["castelo"][1]+540)
+print("chao pronto",flush=True); RS=rng.bit_generator.state; MODO=ARG[1] if len(ARG)>1 else "base"; AC=[min(F["castelo"][0]-340,W-990),max(F["castelo"][1]-950,0)]; AC+=[AC[0]+990,AC[1]+1160]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"enfeites.py"),encoding="utf8").read())
 [L.pop(c) for c in list(L) if c[0]=="fxfogo"]; BASEF=list(FOGOS); import json
 def zr(R): z=ALT(R[:,0],R[:,1]); return np.c_[R,np.maximum(z,NG)+.05]

@@ -66,8 +66,8 @@ for k,r in MARCOS.items():                                                      
 [ponte(c,e) for c,e in PONTES]; TR=np.array(tela(*np.concatenate([ROTA]+[LAGO+np.stack([np.cos(q),np.sin(q)],-1)*r for r in(RL,RL*.6,.1) for q in[np.linspace(0,6.28,40)] if RL]).T)).T; KX,KY=F["castelo"]
 def tapa(x,y,z=0,l=62,a=205):
     """isto aqui esconderia estrada, castelo ou o caminho do patio?"""
-    X_,Y_=tela(x,y,z); r=(np.abs(TR[:,0]-X_)<l+62)&(TR[:,1]<Y_+40)&(TR[:,1]>Y_-a-34); return r.any() or (KX-450<X_<KX+450 and KY-590<Y_<KY+410) or any(abs(X_-a)<l+110 and b-60<Y_<b+a_+60 for (a,b),a_ in((F[k],a) for k in MARCOS if k in F))
-print("chao pronto",flush=True); RS=rng.bit_generator.state; AC=[KX-340,KY-950,KX+650,KY+210]
+    X_,Y_=tela(x,y,z); r=(np.abs(TR[:,0]-X_)<l+62)&(TR[:,1]<Y_+40)&(TR[:,1]>Y_-a-34); return r.any() or (KX-450<X_<KX+450 and KY-590<Y_<KY+410) or (abs(X_-KX)<200 and KY<Y_<KY+540) or any(abs(X_-a)<l+110 and b-60<Y_<b+a_+60 for (a,b),a_ in((F[k],a) for k in MARCOS if k in F))
+print("chao pronto",flush=True); RS=rng.bit_generator.state; AC=[min(KX-340,W-990),max(KY-950,0)]; AC+=[AC[0]+990,AC[1]+1160]   # o quadro do castelo nunca sai do mapa
 exec(open(os.path.join(AQUI,"campo_enfeites.py"),encoding="utf8").read())
 [L.pop(c) for c in list(L) if c[0]=="fxfogo"]; BASEF=list(FOGOS); import json
 def zr(R):

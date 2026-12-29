@@ -8,7 +8,7 @@
    - Ondas 5, 7, 10, 15, 15, 20, 25, 30, com chefe na 3, 6 e 8 e inimigos mais fortes a cada onda.
 4. **Outros mundos**, um por vez: Gelo (duas entradas que se juntam; gelo acelera), Magma (a lava fecha uma ponte e abre outra), Deserto (castelo no meio, 4 lados, tempestade encurta o alcance), Floresta Sombria (trilha abre em três, névoa). **Mudança pedida em 28/12/2026: cada fase tem um mapa diferente, cada vez mais difícil** (50 mapas). Rotas propostas das 50 fases em `fases.py`, esperando aprovação.
 
-5. **Tamanho aprovado em 28/12/2026: 3840x2160** (120 x 67,5 unidades), com a câmera andando e se ajustando a cada tela (`CameraResponsiva`). As 10 fases do Natural e `gelo_1` já estão no jogo (`Resources/Mapas/<fase>.prefab`); as outras fases ainda abrem o mapa Natural pequeno. Traçados em `natural/campo_fases.py`. Falta: aprovar o visual de Magma, Deserto e Sombria (`natural/mundos.py`) e as fases 2 a 10 do Gelo, abrir os mundos 2 a 5 no menu, força por fase, gelo que acelera.
+5. **Tamanho aprovado em 28/12/2026: 3840x2160** (120 x 67,5 unidades), com a câmera andando e se ajustando a cada tela (`CameraResponsiva`). As 10 fases do Natural, `gelo_1`, `gelo_2`, `magma_1`, `deserto_1` e `sombria_1` já estão no jogo (`Resources/Mapas/<fase>.prefab`); as outras fases ainda abrem o mapa Natural pequeno. Traçados em `natural/campo_fases.py`. **Nenhuma fase pode repetir o caminho de outra** (pedido do usuário): `fases.py` compara as 50 e dá erro acima de 70%. Falta: desenhar as outras 35 fases com os caminhos de `fases.py`, abrir os mundos 2 a 5 no menu, força por fase, gelo que acelera.
 
 Cada etapa mostra o visual para aprovação antes de entrar no jogo.
 

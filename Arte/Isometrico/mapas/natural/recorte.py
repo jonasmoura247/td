@@ -1,7 +1,7 @@
 """pecas renderizadas -> folhas do Unity: ChaoNatural.png, MapaNatural.png/.json (faixas por profundidade + agua) e Castelos.png/.json. recorte.py f/n pasta [Gelo]: com outro nome (Gelo, Natural1), as folhas saem com ele e o traçado vem do _rota.npz"""
-import sys,os,json,numpy as np
+import sys,os,re,json,numpy as np
 from PIL import Image,ImageFilter; from campo_fases import FASES
-B,OUT=sys.argv[1:3]; N=sys.argv[3] if len(sys.argv)>3 else "Natural"; NAT=N=="Natural"; W,H=Image.open(f"{B}_base.png").size; E=48.083; im=lambda n:np.asarray(Image.open(f"{B}_{n}.png").convert("RGBA")).copy(); z_=lambda n:np.load(f"{B}_{n}_z.npy"); T=[t[0] for t in json.load(open(f"{B}_base.json" if NAT else f"{B}_p0.json"))]
+B,OUT=sys.argv[1:3]; N=sys.argv[3] if len(sys.argv)>3 else "Natural"; NAT=N=="Natural"; FASE=re.sub(r"(\d+)$",r"_\1",N).lower().replace("natural_",""); W,H=Image.open(f"{B}_base.png").size; E=48.083; im=lambda n:np.asarray(Image.open(f"{B}_{n}.png").convert("RGBA")).copy(); z_=lambda n:np.load(f"{B}_{n}_z.npy"); T=[t[0] for t in json.load(open(f"{B}_base.json" if NAT else f"{B}_p0.json"))]
 ux=lambda X:round((X-W/2)/32,4); uy=lambda Y:round((H/2-Y)/32,4)
 tela=lambda x,y,z:(W/2+(x+y)*E,H/2+(x-y)*E/2-z*58.89)
 def caixa(m): r,c=np.nonzero(m); return c.min(),r.min(),c.max()+1,r.max()+1
@@ -50,15 +50,15 @@ if NAT:
     for i in range(8): a=im(f"agua{i}")[y0:y1,x0:x1]; a[~ms[i][y0:y1,x0:x1]]=0; pecas.append((f"agua_{i}",a,0,0))
     pos.append(dict(nome="agua",x=ux(1000+x0),y=uy(y0)))
 else:
-    fim=lambda R:(np.abs(R[:,0]-FG["centro"][0])<.3)&(R[:,1]>FG["centro"][1]-3.8); RT=pontos(RZ["A"],fim); TRAC=dict(rota=lista(RT)); ps=8 if "ponte" in RZ else 1
+    fim=lambda R:(np.abs(R[:,0]-FG["centro"][0])<.3)&(R[:,1]>FG["centro"][1]-3.8)&(R[:,1]<FG["centro"][1]); RT=pontos(RZ["A"],fim); TRAC=dict(rota=lista(RT)); ps=8 if "ponte" in RZ else 1
     for n in "BC":
         if n in RZ: TRAC["rota"+n]=lista(pontos(RZ[n],fim))
     # de que lado cada estrada entra; na bifurcacao as duas saem do mesmo ponto e do mesmo lado
     ini=[tela(*RZ[n][0]) for n in "ABC" if n in RZ]; esq=sorted({round(Y) for X,Y in ini if X<0}); topo=any(X>0 and Y<0 for X,Y in ini); nomes=["Esquerda"] if len(esq)<2 else ["Esquerda","Baixo"] if topo else ["Cima","Baixo"]
-    TRAC["lados"]=["Direita" if X>W else "Cima" if X>0 else nomes[esq.index(round(Y))] for X,Y in ini]
+    TRAC["lados"]=["Direita" if X>W else "Baixo" if Y>H else "Cima" if X>0 else nomes[esq.index(round(Y))] for X,Y in ini]
     for n in("rio","lago","penhasco","ponte"):
         if n in RZ: TRAC[n]=lista(tela(*p) for p in RZ[n][::ps if n=="rio" else 1])
-    AR=FASES[N[7:]].get("agua",()) if N[7:] in FASES else ()
+    AR=FASES.get(FASE,{}).get("agua",())
     if AR:                                                   # agua animada em folha propria: um retangulo por trecho
         AG=[T.index(n) for n in("agua","queda") if n in T]; ap=[]; ag=[]
         for l,(X0,Y0,*_) in zip("AB",AR):
@@ -77,7 +77,7 @@ if not os.path.exists(f"{B}_humano0.png"):                   # o castelo e o mes
     a=im("goblin0"); sol=(z_("goblin0")>=zz-.04)&(np.abs(a.astype(int)-b).sum(-1)>0); cor=lambda v:(v[...,0].astype(int)<<16)+(v[...,1].astype(int)<<8)+v[...,2]; LUT={}
     d,s_=cor(b),cor(a)
     for c in np.unique(d[sol]): v,q=np.unique(s_[sol&(d==c)],return_counts=True); q.max()>40 and LUT.setdefault(c,v[q.argmax()])
-    MOD="Natural1"; F1=np.asarray(Image.open(f"{OUT}/Castelos{MOD}.png").convert("RGBA")); jf=json.load(open(f"{OUT}/Castelos{MOD}.json"))
+    MOD="Gelo" if N.startswith("Gelo") else "Natural1"; F1=np.asarray(Image.open(f"{OUT}/Castelos{MOD}.png").convert("RGBA")); jf=json.load(open(f"{OUT}/Castelos{MOD}.json"))
     for q in jf["sprites"]:
         if not q["nome"].startswith("sombra"): continue
         x0,y0=round(CX-ax-q["pivoX"]),round(CY-ay-q["pivoY"]); m=F1[q["y"]:q["y"]+q["h"],q["x"]:q["x"]+q["w"],3]>0; m=np.asarray(Image.fromarray((m*255).astype("uint8")).filter(ImageFilter.BoxBlur(4)))>127

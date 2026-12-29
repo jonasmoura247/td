@@ -101,18 +101,21 @@ public class MapaDaFaseTests
         Assert.Less(Vector2.Distance(orc.transform.position, mapa.castelo), 10.1f, "chegou");
     }
 
-    // Lados das entradas, pontes e lagos que cada fase do Natural tem.
-    private static readonly (string lados, int pontes, int lagos)[] Natural =
+    // Lados das entradas, pontes e lagos de cada fase que tem mapa próprio.
+    private static readonly System.Collections.Generic.Dictionary<string, (string lados, int pontes, int lagos)> Fases = new()
     {
-        ("Cima", 0, 0), ("Esquerda", 0, 1), ("Esquerda", 0, 1), ("Esquerda,Esquerda", 0, 0), ("Cima,Baixo", 0, 0),
-        ("Cima,Baixo", 2, 0), ("Esquerda,Direita", 0, 0), ("Cima,Esquerda,Baixo", 0, 0), ("Cima,Baixo,Direita", 0, 0)
+        ["natural_2"] = ("Cima", 0, 0), ["natural_3"] = ("Esquerda", 0, 1), ["natural_4"] = ("Esquerda", 0, 1), ["natural_5"] = ("Esquerda,Esquerda", 0, 0),
+        ["natural_6"] = ("Cima,Baixo", 0, 0), ["natural_7"] = ("Cima,Baixo", 2, 0), ["natural_8"] = ("Esquerda,Direita", 0, 0), ["natural_9"] = ("Cima,Esquerda,Baixo", 0, 0),
+        ["natural_10"] = ("Cima,Direita,Baixo", 0, 0), ["gelo_2"] = ("Direita,Direita", 0, 0), ["magma_1"] = ("Esquerda,Esquerda", 2, 0),
+        ["deserto_1"] = ("Esquerda,Direita", 0, 1), ["sombria_1"] = ("Direita,Direita,Direita", 0, 0)
     };
+    private static System.Collections.Generic.IEnumerable<string> NomesDasFases => Fases.Keys;
 
     [UnityTest, Timeout(120000)]
-    public IEnumerator Should_LetEnemiesReachCastle_ByEveryRoad([NUnit.Framework.Range(2, 10)] int fase)
+    public IEnumerator Should_LetEnemiesReachCastle_ByEveryRoad([ValueSource(nameof(NomesDasFases))] string fase)
     {
-        var (lados, pontes, lagos) = Natural[fase - 2];
-        yield return Abrir("natural_" + fase);
+        var (lados, pontes, lagos) = Fases[fase];
+        yield return Abrir(fase);
         var mapa = Object.FindFirstObjectByType<MapaDaFase>();
         Assert.IsNotNull(mapa, "mapa proprio");
         Assert.AreEqual(mapa.castelo, (Vector2)_castelo.transform.position);
@@ -132,7 +135,7 @@ public class MapaDaFaseTests
         for (int r = 0; r < mapa.rotas.childCount; r++)
         {
             Vector2[] p = Rota(r);
-            Assert.IsTrue(Mathf.Abs(p[0].x) > 60f || p[0].y > 33.75f, "nasce fora do mapa");
+            Assert.IsTrue(Mathf.Abs(p[0].x) > 60f || Mathf.Abs(p[0].y) > 33.75f, "nasce fora do mapa");
             Assert.That(Vector2.Distance(p[^1], mapa.castelo), Is.InRange(4f, 8f), "chega na escada");
             Assert.Less(p.Zip(p.Skip(1), Vector2.Distance).Max(), 3f);
             foreach (Vector2 q in p) Assert.IsFalse(servico.PosicaoValida(q), "torre na estrada " + q);
@@ -181,7 +184,7 @@ public class MapaDaFaseTests
     [UnityTest]
     public IEnumerator Should_KeepSceneMap_WhenPhaseHasNoOwnMap()
     {
-        yield return Abrir("magma_1");
+        yield return Abrir("magma_2");
         Assert.IsNull(Object.FindFirstObjectByType<MapaDaFase>());
         Assert.IsNotNull(GameObject.Find("SpriteChao"));
         Assert.AreEqual(new Vector2(60f, 33.75f), _olho.Mapa);

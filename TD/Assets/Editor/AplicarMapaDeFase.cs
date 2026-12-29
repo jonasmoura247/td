@@ -29,6 +29,18 @@ public static class AplicarMapaDeFase
     [MenuItem("TD/Jogar o Mapa Natural 1")]
     public static void JogarNatural1() => Jogar("natural_1");
 
+    [MenuItem("TD/Jogar o Mapa Gelo 2")]
+    public static void JogarGelo2() => Jogar("gelo_2");
+
+    [MenuItem("TD/Jogar o Mapa Magma 1")]
+    public static void JogarMagma1() => Jogar("magma_1");
+
+    [MenuItem("TD/Jogar o Mapa Deserto 1")]
+    public static void JogarDeserto1() => Jogar("deserto_1");
+
+    [MenuItem("TD/Jogar o Mapa Sombria 1")]
+    public static void JogarSombria1() => Jogar("sombria_1");
+
     private static void Jogar(string fase)
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -51,7 +63,7 @@ public static class AplicarMapaDeFase
         bool temAgua = File.Exists($"{Pasta}/Agua{mundo}.json");
         // O castelo é o mesmo nas fases de um mundo: a primeira traz a folha, as outras só a sombra no próprio chão.
         bool soSombra = File.Exists($"{Pasta}/Sombras{mundo}.json");
-        string folhaCastelo = soSombra ? "CastelosNatural1" : "Castelos" + mundo, folhaSombra = soSombra ? "Sombras" + mundo : folhaCastelo;
+        string folhaCastelo = soSombra ? mundo.StartsWith("Gelo") ? "CastelosGelo" : "CastelosNatural1" : "Castelos" + mundo, folhaSombra = soSombra ? "Sombras" + mundo : folhaCastelo;
         foreach (string folha in new[] { "Mapa" + mundo, folhaSombra, temAgua ? "Agua" + mundo : null })
             if (folha != null) ImportadorFolhaBlender.Importar($"{Pasta}/{folha}.json");
         string chaoPng = $"{Pasta}/Chao{mundo}.png";
