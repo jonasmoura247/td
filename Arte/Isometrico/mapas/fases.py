@@ -33,7 +33,7 @@ FASES=dict(natural=[
  ("Caldeira","Sobe e dá a volta na cratera, por um lado ou por outro.",NO,[rota(NO,(1340,1140),(1340,880),(1700,600),(1340,310),(960,600),(640,880),(230,830),k=.75),rota(NO,(1340,1140),(1340,880),(960,600),(640,880),(230,830),k=.75)],[(1340,600,190,120)],dict(g=.35,pontes=[(0,1520,450,"abre"),(1,1150,740,"fecha")])),
  ("Forja antiga","Duas estradas e uma travessa no meio.",NO,[rota(NO,(1980,300),(1000,330),(760,620),(240,700),k=.6),rota(NO,(1980,880),(500,900),(240,700),k=.6),rota(NO,(1980,300),(1420,310),(1420,880),(500,900),(240,700),k=.6)],[(1130,620,75,520)],dict(g=.45,pontes=[(0,1130,320,"abre"),(1,1130,890,"fecha")])),
  ("Vulcão no oeste","Vêm da direita, com duas pontes no meio.",O,[rota(O,(1980,300),(1500,520),(1080,430),(860,760),(420,900)),rota(O,(1980,300),(1500,520),(1200,850),(420,900))],[(1130,640,75,520)],dict(g=.55,pontes=[(0,1130,440,"fecha"),(1,1150,860,"abre")])),
- ("Rios gêmeos","Sobem de baixo, um de cada lado.",N,[rota(N,(300,1140),(260,560),(420,480),(560,640)),rota(N,(1700,1140),(1720,620),(1420,560),(1180,860),(620,880),(560,700)),rota(N,(300,1140),(280,880),(620,880),(560,700))],[(460,900,60,240),(1400,760,60,420)],dict(g=.65,pontes=[(1,1400,570,"fecha"),(2,460,880,"abre")])),
+ ("Duas subidas","Sobem de baixo, um de cada lado.",N,[rota(N,(300,1140),(260,560),(420,480),(560,640)),rota(N,(1700,1140),(1720,620),(1420,560),(1180,860),(620,880),(560,700)),rota(N,(300,1140),(280,880),(620,880),(560,700))],[(460,900,60,240),(1400,760,60,420)],dict(g=.65,pontes=[(1,1400,570,"fecha"),(2,460,880,"abre")])),
  ("Trono de cinzas","Um N gigante; a ponte decide o caminho.",SW,[rota(SW,(1980,280),(1500,860),(1080,300),(260,380),(170,800),k=.8),rota(SW,(1980,280),(1500,860),(900,960),(400,960),k=.8),rota(SW,(1980,900),(1500,860),(1080,300),(260,380),(170,800),k=.8)],[(1290,560,90,230)],dict(g=.7,pontes=[(0,1290,590,"abre"),(1,1200,910,"fecha")])),
  ("Garganta de fogo","Um grande Z, com um atalho perigoso.",SE,[rota(SE,(-60,270),(1480,290),(300,720),(420,930),(1100,930),k=.8),rota(SE,(-60,270),(1480,290),(1240,620),(1180,900),k=.8)],[(1000,640,80,420)],dict(g=.8,pontes=[(0,960,480,"abre"),(1,1300,530,"fecha")])),
  ("Três fornalhas","Três entradas que se encontram num laço.",NO,[rota(NO,(980,60),(980,320),(1450,440),(1450,760),(960,860),(240,760),k=.6),rota(NO,(1980,600),(1450,600),(1450,760),(960,860),(240,760),k=.6),rota(NO,(980,60),(980,320),(960,860),(240,760),k=.6),rota(NO,(1980,980),(960,860),(240,760),k=.6)],[(1210,620,120,110)],dict(g=.9,pontes=[(0,1220,380,"abre"),(2,975,600,"fecha")])),
@@ -95,7 +95,7 @@ import sys; sys.path.insert(0,__file__.replace("\\","/").rpartition("/")[0]+"/na
 from campo_fases import FASES as PRONTAS
 for k_,v_ in PRONTAS.items():                                                 # fase ja desenhada: vale o caminho do desenho
     m_,i_=k_.split("_") if "_" in k_ else ("natural",k_); f_=FASES[m_][int(i_)-1]
-    if not(m_=="gelo" and i_ not in("2","4")): FASES[m_][int(i_)-1]=(*f_[:2],tuple(c/2 for c in v_["castelo"]),[[(x/2,y/2) for x,y in r] for r in v_["rotas"]],*f_[4:])
+    FASES[m_][int(i_)-1]=(*f_[:2],tuple(c/2 for c in v_["castelo"]),[[(x/2,y/2) for x,y in r] for r in v_["rotas"]],*f_[4:])
 if __name__=="__main__":
     assert not repetidas(),repetidas()
     F=lambda s,b=True: ImageFont.truetype('C:/Windows/Fonts/'+('segoeuib.ttf' if b else 'segoeui.ttf'),s); ant=0; todas=[(m,i,f) for m in FASES for i,f in enumerate(FASES[m])]; FO=curva(todas); DF=[a*do_mapa(m,f) for a,(m,i,f) in zip(FO,todas)]; mx=max(DF)

@@ -20,16 +20,16 @@ if "lago" in F:                                                                 
     for a in np.arange(0,2*math.pi,.26/RL*1.6):
         q=LAGO+A(math.cos(a),math.sin(a))*(RL+.12+rng.uniform(-.12,.14)); g_=ruido(A([a*3,0,0]),1.,71)[0]
         if g_<.12: r=rng.uniform(.13,.34); rocha((*q,-.22+r*.35),(r*1.15,r,r*.95),"rocha",.45)
-        elif g_>.25: n=12; folhas("capim",np.c_[rng.normal(q[0],.16,n),rng.normal(q[1],.16,n),np.full(n,-.3)],np.c_[rng.normal(0,.13,(n,2)),np.ones(n)],rng.uniform(.6,1.0,n),.04,.5+rng.uniform(-.1,.1,n),novo(),np.tile([-.2,-.4,.9],(n,1)))
-    for _ in range(34):
+        elif g_>.25 and MUNDO!="magma": n=12; folhas("capim",np.c_[rng.normal(q[0],.16,n),rng.normal(q[1],.16,n),np.full(n,-.3)],np.c_[rng.normal(0,.13,(n,2)),np.ones(n)],rng.uniform(.6,1.0,n),.04,.5+rng.uniform(-.1,.1,n),novo(),np.tile([-.2,-.4,.9],(n,1)))
+    for _ in range(34 if MUNDO!="magma" else 0):
         a,d=rng.uniform(0,6.28),RL*rng.uniform(.55,.90); q=LAGO+A(math.cos(a),math.sin(a))*d
         if abs(a-4.0)<.75: continue
         r=rng.uniform(.13,.24); torno("capim",(*q,-.41),(*q,-.38),[(0,r),(1,r*.96)],.55+rng.uniform(-.1,.1),12,suave=False); rng.random()<.3 and torno("flor",(*q,-.38),(*q,-.26),[(0,.04),(.5,.09),(1,.02)],.7,7)
     u=A(math.cos(4.0),math.sin(4.0)); w=A(-u[1],u[0]); R=np.stack([[*u,0],[*w,0],[0,0,1]],-1); c0=LAGO+u*(RL+.5)
-    for k in range(15): q=c0-u*k*.2; blocos("madeira",[*q,.02],(.18,1.0,.07),.55+rng.uniform(-.1,.1),R=R,b=.015)
-    for k in(2,8,14):
+    for k in range(15 if MUNDO!="magma" else 0): q=c0-u*k*.2; blocos("madeira",[*q,.02],(.18,1.0,.07),.55+rng.uniform(-.1,.1),R=R,b=.015)
+    for k in(2,8,14) if MUNDO!="magma" else ():
         for sd in(-1,1): q=c0-u*k*.2+w*sd*.47; torno("madeira",(*q,-.9),(*q,.32),[(0,.07),(1,.06)],.45,7,suave=False)
-    b=c0-u*2.0+w*1.25; V,F_=bola(18,10); V=V[:]*[1.0,.42,.38]; f=F_[(V[F_][:,:,2].mean(1)<.05)]; add("madeira",V@R.T+[*b,-.18],[f],.5+.25*V[:,2],novo()); torno("escuro",(*b,-.20),(*b,-.19),[(0,.40),(1,.40)],.7,14); [blocos("madeira",[*(b+u*z),-.10],(.14,.72,.05),.66,R=R,b=.012) for z in(-.35,.3)]
+    if MUNDO!="magma": b=c0-u*2.0+w*1.25; V,F_=bola(18,10); V=V[:]*[1.0,.42,.38]; f=F_[(V[F_][:,:,2].mean(1)<.05)]; add("madeira",V@R.T+[*b,-.18],[f],.5+.25*V[:,2],novo()); torno("escuro",(*b,-.20),(*b,-.19),[(0,.40),(1,.40)],.7,14); [blocos("madeira",[*(b+u*z),-.10],(.14,.72,.05),.66,R=R,b=.012) for z in(-.35,.3)]
 # plato do castelo e escada
 for a_ in np.arange(-3.1,3.11,.5):
     for x,y in((CX+a_,CY-3.3),(CX+3.3,CY+a_)):

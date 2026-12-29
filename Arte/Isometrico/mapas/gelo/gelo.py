@@ -15,13 +15,13 @@ PAL.update(dict(
 exec(open(os.path.join(AQUI,"comum.py"),encoding="utf8").read())
 # ---------------- tracado: A por cima, B por baixo, J e a juncao
 from campo_fases import FASES,MARCOS
-FASE=int(ARG[3]) if len(ARG)>3 else 1; F1=FASE==1; F=FASES.get(f"gelo_{FASE}",dict(castelo=(3190,1150))); CX,CY=mundo(*F["castelo"]); OY=CY-6.25; PLAT=.75; J=mundo(2480,1215); PASSO=(F["passo"]-W/2)/ESC if "passo" in F else None; DS=(FASE-1)*2.3
+FASE=int(ARG[3]) if len(ARG)>3 else 1; F1=FASE==1; F=FASES.get(f"gelo_{FASE}",dict(castelo=(3190,1150))); CX,CY=mundo(*F["castelo"]); OY=CY-6.25; PLAT=.75; J=mundo(2480,1215); PASSO=(np.atleast_1d(F["passo"])-W/2)/ESC if "passo" in F else None; DS=(FASE-1)*2.3
 if not F1: rng=np.random.default_rng(1100+FASE); kit.rng=rng
 RA=curva([mundo(-160,770),mundo(420,480),mundo(900,720),mundo(1480,560),mundo(2060,450),mundo(2420,700),mundo(1960,950),J,(CX,CY-7.8),(CX,CY-2.65)],2.6); RB=curva([mundo(-160,1500),mundo(420,1790),mundo(850,1350),mundo(1440,1180),mundo(1800,1500),mundo(2270,1720),J,mundo(2640,1285)],2.6)
 ROTAS=[RA,RB] if F1 else [curva([mundo(*q) for q in r],2.6) for r in F["rotas"]]; ROTA=np.concatenate(ROTAS); RIO=curva([mundo(1560,-240),mundo(1640,100),mundo(1580,320),mundo(1430,620),mundo(1540,860),mundo(1410,1180),mundo(1370,1480),mundo(1240,1760),mundo(1340,2020),mundo(1280,2420)],2.4); LAGOS=[(A(*mundo(1420,1170)),6.1)] if F1 else [(A(*mundo(x,y)),r) for x,y,r in F["gelos"]]
 if not F1: RIO=A(*[[900.,900.+i] for i in range(9)])
 LR=1.12; LA=1.72; NG=-.13                                                     # meia largura da estrada e do rio, altura do gelo
-def linha(s): q=-36.4-1.1*np.sin(s*.42+.6+DS)-.5*np.sin(s*1.13+DS)-1.6*np.sin(s*.13+2.2+DS)-np.maximum(0,-26-s)*.4-np.maximum(0,s-24)*.22; return q if PASSO is None else q-24*sm(np.abs(s-PASSO-.35*np.sin(q*2)),5.4,3.7)   # pe do penhasco
+def linha(s): q=-36.4-1.1*np.sin(s*.42+.6+DS)-.5*np.sin(s*1.13+DS)-1.6*np.sin(s*.13+2.2+DS)-np.maximum(0,-26-s)*.4-np.maximum(0,s-24)*.22; return q if PASSO is None else q-24*np.max([sm(np.abs(s-p-.35*np.sin(q*2)),5.4,3.7) for p in PASSO],0)   # pe do penhasco
 def cliff(x,y): return linha(x+y)-(x-y)
 def agua(P): P=np.atleast_2d(P); return np.min([dist(P,RIO)[0]]+[np.maximum(0,np.linalg.norm(P-c,axis=1)-r+LA) for c,r in LAGOS],0)
 def plato(x,y): q=np.maximum(np.abs(x-CX)-3.1,np.abs(y-CY)-3.1); return q+.22*ruido(np.stack([x,y,0*x],-1),.8,4,2)

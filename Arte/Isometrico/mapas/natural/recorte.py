@@ -51,10 +51,10 @@ if NAT:
     pos.append(dict(nome="agua",x=ux(1000+x0),y=uy(y0)))
 else:
     fim=lambda R:(np.abs(R[:,0]-FG["centro"][0])<.3)&(R[:,1]>FG["centro"][1]-3.8)&(R[:,1]<FG["centro"][1]); RT=pontos(RZ["A"],fim); TRAC=dict(rota=lista(RT)); ps=8 if "ponte" in RZ else 1
-    for n in "BC":
+    for n in "BCDEF":
         if n in RZ: TRAC["rota"+n]=lista(pontos(RZ[n],fim))
     # de que lado cada estrada entra; na bifurcacao as duas saem do mesmo ponto e do mesmo lado
-    ini=[tela(*RZ[n][0]) for n in "ABC" if n in RZ]; esq=sorted({round(Y) for X,Y in ini if X<0}); topo=any(X>0 and Y<0 for X,Y in ini); nomes=["Esquerda"] if len(esq)<2 else ["Esquerda","Baixo"] if topo else ["Cima","Baixo"]
+    ini=[tela(*RZ[n][0]) for n in "ABCDEF" if n in RZ]; esq=sorted({round(Y) for X,Y in ini if X<0}); topo=any(X>0 and Y<0 for X,Y in ini); nomes=["Esquerda"] if len(esq)<2 else ["Esquerda","Baixo"] if topo else ["Cima","Baixo"]
     TRAC["lados"]=["Direita" if X>W else "Baixo" if Y>H else "Cima" if X>0 else nomes[esq.index(round(Y))] for X,Y in ini]
     for n in("rio","lago","penhasco","ponte"):
         if n in RZ: TRAC[n]=lista(tela(*p) for p in RZ[n][::ps if n=="rio" else 1])

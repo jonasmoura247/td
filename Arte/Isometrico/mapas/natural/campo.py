@@ -9,9 +9,9 @@ if MUNDO!="natural": exec(open(os.path.join(AQUI,"mundos.py"),encoding="utf8").r
 F=FASES[FASE]; CX,CY=mundo(*F["castelo"]); OY=CY-6.25; TEM="rio" in F
 if NF>1: rng=np.random.default_rng(100+NF); kit.rng=rng                              # cada fase com o seu sorteio; a 1 e a aprovada
 ROTAS=[curva(mm(*r),2.6) for r in F["rotas"]]; ROTA=np.concatenate(ROTAS); RIO=curva(mm(*F["rio"]),2.4) if TEM else A([900.,900.],[900.,901.],[900.,902.],[900.,903.],[900.,904.]); PONTES=[(A(*mundo(x,y)),e) for x,y,e in F.get("pontes",())]; LP=LA+.70
-LAGO,RL=(A(*mundo(*F["lago"][:2])),F["lago"][2]) if "lago" in F else (A(900.,900.),0.); PASSO=(F["passo"]-W/2)/ESC if "passo" in F else None; DS=(NF-1)*2.3
+LAGO,RL=(A(*mundo(*F["lago"][:2])),F["lago"][2]) if "lago" in F else (A(900.,900.),0.); PASSO=(np.atleast_1d(F["passo"])-W/2)/ESC if "passo" in F else None; DS=(NF-1)*2.3
 def linha(s):                                                                      # pe do penhasco; com "passo", ele abre e a estrada desce pelo vao
-    q=-36.6-1.1*np.sin(s*.42+1.9+DS)-.5*np.sin(s*1.13+.7+DS)-1.5*np.sin(s*.15+.4+DS)-np.maximum(0,-24-s)*.4-np.maximum(0,s-26)*.22; return q if PASSO is None else q-24*sm(np.abs(s-PASSO-.35*np.sin(q*2)),5.4,3.7)
+    q=-36.6-1.1*np.sin(s*.42+1.9+DS)-.5*np.sin(s*1.13+.7+DS)-1.5*np.sin(s*.15+.4+DS)-np.maximum(0,-24-s)*.4-np.maximum(0,s-26)*.22; return q if PASSO is None else q-24*np.max([sm(np.abs(s-p-.35*np.sin(q*2)),5.4,3.7) for p in PASSO],0)
 def cliff(x,y): return linha(x+y)-(x-y)
 def agua(P): P=np.atleast_2d(P); d,k=dist(P,RIO); return np.minimum(d,np.maximum(0,np.linalg.norm(P-LAGO,axis=1)-RL+LA)),k
 def plato(x,y): q=np.maximum(np.abs(x-CX)-3.1,np.abs(y-CY)-3.1); return q+.22*ruido(np.stack([x,y,0*x],-1),.8,4,2)
@@ -74,7 +74,7 @@ def zr(R):
     z=ALT(R[:,0],R[:,1])
     for c,e in PONTES: i=int(e=="y"); dp=np.abs(R[:,i]-c[i]); z=np.where((np.abs(R[:,1-i]-c[1-i])<.5)&(dp<LP),.34*(1-(dp/LP)**2)+.08,z)
     return np.c_[R,z+.05]
-vs=np.linspace(-42,42,43); vl=linha(vs); np.savez(ARG[0]+"_rota.npz",**(dict(rio=np.c_[RIO,0*RIO[:,0]-.42],ponte=[(*(c+q*(A(0,1) if e=="y" else A(1,0))),0) for c,e in PONTES for q in(-2.5,2.5)]) if TEM else {}),**(dict(lago=[(LAGO[0]+RL*math.cos(a),LAGO[1]+RL*math.sin(a),-.42) for a in np.linspace(0,2*math.pi,33)[:-1]]) if "lago" in F else {}),penhasco=np.c_[(vs+vl)/2,(vs-vl)/2,0*vs],fundo=-vl.max(),**{k:zr(r) for k,r in zip("ABC",ROTAS)})
+vs=np.linspace(-42,42,43); vl=linha(vs); np.savez(ARG[0]+"_rota.npz",**(dict(rio=np.c_[RIO,0*RIO[:,0]-.42],ponte=[(*(c+q*(A(0,1) if e=="y" else A(1,0))),0) for c,e in PONTES for q in(-2.5,2.5)]) if TEM else {}),**(dict(lago=[(LAGO[0]+RL*math.cos(a),LAGO[1]+RL*math.sin(a),-.42) for a in np.linspace(0,2*math.pi,33)[:-1]]) if "lago" in F else {}),penhasco=np.c_[(vs+vl)/2,(vs-vl)/2,0*vs],fundo=-vl.max(),**{k:zr(r) for k,r in zip("ABCDEF",ROTAS)})
 print("comprimento",[round(len(r)*.12,1) for r in ROTAS],flush=True)
 def some(): [bpy.data.meshes.remove(o.data) for o in [o for o in bpy.data.objects if o.type=="MESH"]]
 SO_AGUA=ARG[2]=="agua"
