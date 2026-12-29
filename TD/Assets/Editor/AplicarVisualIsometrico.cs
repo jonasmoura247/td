@@ -20,6 +20,7 @@ public static class AplicarVisualIsometrico
     private const string Tiros = "Assets/Prefabs/Projeteis";
     private const string Anoes = "Assets/Prefabs/Characters/Anoes/", GuerreiroAnao = Anoes + "AnaoGuerreiro.prefab";
     private const string Harpia = "Assets/Sprites/Npc/Harpia/MobHarpia.prefab";
+    private const string Fada = "Assets/Sprites/Npc/Fada/MobFada.prefab";
     private const string Lanca = "Assets/Sprites/Racas/Goblins/LancaProjetil.prefab";
     public static Vector2 CentroCastelo => Lugar(ImportadorFolhaBlender.Ler(Pasta + "/Castelos.json").posicoes[0]);
 
@@ -39,6 +40,7 @@ public static class AplicarVisualIsometrico
         ("Espantalho", "Assets/Sprites/Npc/Espantalho/MobEspantalho.prefab", 0.6f),
         ("Amazona", "Assets/Sprites/Npc/Amazona/MobAmazon.prefab", 0.6f),
         ("Harpia", "Assets/Sprites/Npc/Harpia/MobHarpia.prefab", 0.65f),
+        ("Fada", Fada, 0.55f),
         ("Lobo", "Assets/Sprites/Npc/Lobo/MobLobo.prefab", 0.7f),
         ("Esqueleto", "Assets/Sprites/Npc/Esqueleto/MobEsqueleto.prefab", 0.6f),
         ("Zumbi", "Assets/Sprites/Npc/Zumbie/MobZumbie.prefab", 0.6f),
@@ -100,6 +102,7 @@ public static class AplicarVisualIsometrico
             Editar($"{Anoes}AnaoMago{s}.prefab", VirarAtirador<AnaoMago>);
             Editar($"{Anoes}AnaoBucaneiro{s}.prefab", VirarAtirador<AnaoBucaneiro>);
         }
+        CriarFada();
         foreach (var c in Criaturas) Editar(c.prefab, raiz => VestirCriatura(raiz, c.folha, c.raio));
         Editar(GuerreiroAnao, raiz => EscolherAlvoPelaFaccao(raiz.GetComponent<SistemaIAUnidade>()));
         Editar(GuerreiroGoblin, LigarCombate);
@@ -182,6 +185,37 @@ public static class AplicarVisualIsometrico
         colisor.offset = new Vector2(0f, 0.25f);
         colisor.size = new Vector2(raio * 1.85f, raio * 1.08f);
         raiz.GetComponent<MovimentoUnidade>().raioUnidade = raio;
+    }
+
+    /// <summary>A Fada nasce de uma cópia do Rato, com magia de longe.</summary>
+    public static void CriarFada()
+    {
+        ImportadorFolhaBlender.Importar("Assets/Resources/Efeitos/estados.json");
+        Copiar("Assets/Sprites/Npc/Rato/MobRato.prefab", Fada);
+        Editar(Fada, raiz =>
+        {
+            raiz.name = "MobFada";
+            TrocarScript<MobController, MobFada>(raiz);
+            VestirCriatura(raiz, "Fada", 0.55f);
+            Definir<MobFada>(raiz, "magiaPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(Tiros + "/OrbeVerde.prefab"));
+            var so = new SerializedObject(raiz.GetComponent<IdentificadorBestiarioInimigo>());
+            so.FindProperty("criaturaId").stringValue = "mob_fada";
+            so.ApplyModifiedPropertiesWithoutUndo();
+            var ia = raiz.GetComponent<SistemaIAUnidade>();
+            (ia.alcanceAtaque, ia.ehRanged, ia.distanciaSegurancaKite) = (6f, true, 0f);
+        });
+
+        var livro = new SerializedObject(AssetDatabase.LoadAssetAtPath<BestiarioDatabase>("Assets/Resources/Bestiario/BestiarioDatabase.asset"));
+        SerializedProperty criaturas = livro.FindProperty("criaturas");
+        if (Enumerable.Range(0, criaturas.arraySize).Any(i => criaturas.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == "mob_fada")) return;
+        criaturas.InsertArrayElementAtIndex(criaturas.arraySize - 1); // repete a última e troca o que é dela
+        SerializedProperty nova = criaturas.GetArrayElementAtIndex(criaturas.arraySize - 1);
+        nova.FindPropertyRelative("id").stringValue = "mob_fada";
+        nova.FindPropertyRelative("nomeExibicao").stringValue = nova.FindPropertyRelative("descricaoTooltip").stringValue = "Fada";
+        nova.FindPropertyRelative("icone").objectReferenceValue = nova.FindPropertyRelative("iconeSilhueta").objectReferenceValue =
+            AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>(Pasta + "/FadaIsometrico.asset").quadros[0];
+        livro.ApplyModifiedPropertiesWithoutUndo();
+        AssetDatabase.SaveAssets();
     }
 
     // Arremessa de longe e não recua.

@@ -28,7 +28,7 @@ public class OuroManager : MonoBehaviour
     public static event Action<int> OnOuroGastoStatic;
 
     /// <summary>Quanto vale derrubar este inimigo: os mais fortes pagam mais.</summary>
-    public static int Recompensa(UnidadeController u) => u.faccao == Faccao.Inimigo ? Mathf.Max(8, u.vidaMaxima / 8) : 0;
+    public static int Recompensa(UnidadeController u) => u.faccao == Faccao.Inimigo && !u.Reforco ? Mathf.Max(8, u.vidaMaxima / 8) : 0;
 
     private void PagarPelaMorte(UnidadeController u) => AdicionarOuro(Recompensa(u));
 

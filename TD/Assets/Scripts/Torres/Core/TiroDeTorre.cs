@@ -73,12 +73,12 @@ public class TiroDeTorre : MonoBehaviour
         }
         foreach (UnidadeController u in alvos)
         {
-            Ferir(u, fogo ? TipoDanoCombate.Fogo : TipoDanoCombate.Veneno);
+            if (!Ferir(u, fogo ? TipoDanoCombate.Fogo : TipoDanoCombate.Veneno)) continue;
             if (_efeito != null && u.EstaVivo) ControladorEfeitosStatusUnidade.De(u).AplicarOuRenovar(_efeito, _forca);
         }
     }
 
-    private void Ferir(UnidadeController u, TipoDanoCombate tipo) =>
+    private bool Ferir(UnidadeController u, TipoDanoCombate tipo) =>
         ServicoAplicacaoDano.Aplicar(u, u.transform.position, _dano, PedidoDanoFlutuante.Criar(_dano, tipo), dispararProcsRunaBestiario: true);
 
     /// <summary>O clarão da explosão no chão e a marca de queimado que fica uns segundos.</summary>

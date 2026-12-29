@@ -14,7 +14,7 @@ public partial class MenuLobby
         ["mob_espantalho"] = ("Espantalho", () => TabelaDeArmaduras.Do(typeof(MobEspantalho))), ["mob_zumbie"] = ("Zumbi", () => TabelaDeArmaduras.Do(typeof(MobZumbie))), ["mob_esqueleto"] = ("Esqueleto", () => TabelaDeArmaduras.Do(typeof(MobEsqueleto))), ["mob_orc"] = ("Orc", () => TabelaDeArmaduras.Do(typeof(MobOrc))),
         ["mob_lobo"] = ("Lobo", () => TabelaDeArmaduras.Do(typeof(MobLobo))), ["mob_aranha"] = ("Aranha", () => TabelaDeArmaduras.Do(typeof(MobAranha))), ["mob_harpia"] = ("Harpia", () => TabelaDeArmaduras.Do(typeof(MobHarpia))), ["mob_formiga"] = ("Formiga", () => TabelaDeArmaduras.Do(typeof(MobFormiga))),
         ["mob_tigre"] = ("Tigre", () => TabelaDeArmaduras.Do(typeof(MobTigre))), ["mob_amazon"] = ("Amazona", () => TabelaDeArmaduras.Do(typeof(MobAmazona))), ["mob_golempedra"] = ("Golem", () => TabelaDeArmaduras.Do(typeof(MobGolemPedra))), ["mob_minotauro"] = ("Minotauro", () => TabelaDeArmaduras.Do(typeof(MobMinotauro))),
-        ["mob_ogre"] = ("Ogro", () => TabelaDeArmaduras.Do(typeof(MobOgre))), ["mob_rato"] = ("Rato", () => TabelaDeArmaduras.Do(typeof(MobRato)))
+        ["mob_ogre"] = ("Ogro", () => TabelaDeArmaduras.Do(typeof(MobOgre))), ["mob_rato"] = ("Rato", () => TabelaDeArmaduras.Do(typeof(MobRato))), ["mob_fada"] = ("Fada", () => TabelaDeArmaduras.Do(typeof(MobFada)))
     };
 
     private string _aberta, _no, _bicho, _item, _confirma;

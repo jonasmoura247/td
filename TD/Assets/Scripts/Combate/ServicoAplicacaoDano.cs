@@ -5,22 +5,26 @@ public static class ServicoAplicacaoDano
 {
     private static readonly Color DanoNoJogador = new Color32(255, 92, 74, 255);
 
-    public static void Aplicar(
+    /// <param name="golpe">Falso para o que já está no corpo (queimadura, veneno): disso ninguém desvia.</param>
+    /// <returns>Falso se o alvo se defendeu do golpe.</returns>
+    public static bool Aplicar(
         IDanificavel alvo,
         Vector3 posicaoFeedback,
         int quantidade,
         PedidoDanoFlutuante pedidoApresentacao,
-        bool dispararProcsRunaBestiario)
+        bool dispararProcsRunaBestiario,
+        bool golpe = true)
     {
         if (alvo == null || quantidade <= 0 || !alvo.EstaVivo)
-            return;
+            return true;
 
         PedidoDanoFlutuante pedido = pedidoApresentacao;
         if (alvo is UnidadeController blindado)
         {
             int cheio = quantidade;
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
-            if (quantidade <= 0) return; // imune
+            if (quantidade <= 0) return true; // imune
+            if (golpe && blindado.Defender()) return false;
             pedido.Armadura = quantidade.CompareTo(cheio);
             pedido.ValorExibicao = quantidade;
         }
@@ -47,5 +51,6 @@ public static class ServicoAplicacaoDano
                 alvo.ReceberDano(quantidade);
                 break;
         }
+        return true;
     }
 }

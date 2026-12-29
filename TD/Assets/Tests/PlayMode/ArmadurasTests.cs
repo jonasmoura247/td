@@ -27,7 +27,7 @@ public class ArmadurasTests
     private static int Perda(UnidadeController u, TipoDanoCombate tipo)
     {
         int antes = u.GetVidaAtual();
-        ServicoAplicacaoDano.Aplicar(u, Vector3.zero, 10, PedidoDanoFlutuante.Criar(10, tipo), false);
+        ServicoAplicacaoDano.Aplicar(u, Vector3.zero, 10, PedidoDanoFlutuante.Criar(10, tipo), false, golpe: false); // sem o escudo do esqueleto
         return antes - u.GetVidaAtual();
     }
 

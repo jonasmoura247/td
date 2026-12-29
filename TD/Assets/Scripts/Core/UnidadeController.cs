@@ -36,6 +36,12 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>Multiplica vida e dano no Start, quando a criatura já definiu os próprios números.</summary>
     public float ForcaDaOnda { get; set; } = 1f;
 
+    /// <summary>De onde esta unidade nasceu, para poder nascer outra igual.</summary>
+    public GameObject Prefab { get; set; }
+
+    /// <summary>Nasceu de outra criatura no meio da onda: não paga ouro nem experiência.</summary>
+    public bool Reforco { get; set; }
+
     [Header("Combate")]
     [Tooltip("Intervalo em segundos entre ataques (vale para unidades e para o castelo). Menor = mais rápido.")]
     [SerializeField] private float intervaloAtaque = 1f;
@@ -179,6 +185,9 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         vidaAtual = Mathf.Min(vidaAtual + quantidade, vidaMaxima);
     }
 
+    /// <summary>Verdadeiro se este golpe não pega (desviou, bloqueou). Gasta a defesa.</summary>
+    public virtual bool Defender() => false;
+
     /// <summary>Dano que sobra depois da armadura desta unidade.</summary>
     public int DepoisDaArmadura(int quantidade, TipoDanoCombate tipo) =>
         TryGetComponent(out ResistenciaDano armadura) ? armadura.CalcularDanoFinal(quantidade, tipo) : quantidade;
@@ -260,10 +269,14 @@ public class UnidadeController : MonoBehaviour, IDanificavel
 
     public virtual int GetDanoAtaque() => AplicarModificadoresTalentosDano(danoBase);
 
-    public float GetIntervaloAtaque() => Mathf.Max(0.1f, intervaloAtaque);
+    /// <summary>Dano de um golpe na muralha.</summary>
+    public virtual int DanoNoCastelo() => GetDanoAtaque();
+
+    public float GetIntervaloAtaque() => Mathf.Max(0.1f, intervaloAtaque) / (TryGetComponent(out EstadoDaUnidade e) ? e.Ritmo : 1f);
 
     protected int AplicarModificadoresTalentosDano(int valor)
     {
+        if (TryGetComponent(out EstadoDaUnidade e)) valor = Mathf.RoundToInt(valor * e.Dano);
         var m = GetComponent<UnidadeModificadores>();
         if (m == null)
             return valor;
@@ -328,17 +341,21 @@ public class UnidadeController : MonoBehaviour, IDanificavel
 
         OnAtaqueExecutado?.Invoke();
 
-        NoMomentoDoGolpe(() =>
-        {
-            if (alvo == null || !alvo.EstaVivo) return;
-
-            int dano = GetDanoAtaque();
-            ServicoAplicacaoDano.Aplicar(
-                alvo,
-                alvo.transform.position,
-                dano,
-                PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
-                dispararProcsRunaBestiario: faccao == Faccao.Inimigo);
-        });
+        NoMomentoDoGolpe(() => { if (alvo != null && alvo.EstaVivo) Ferir(alvo); });
     }
+
+    /// <summary>O golpe corpo a corpo acertando.</summary>
+    protected void Ferir(UnidadeController alvo)
+    {
+        int dano = GetDanoAtaque();
+        ServicoAplicacaoDano.Aplicar(
+            alvo,
+            alvo.transform.position,
+            dano,
+            PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
+            dispararProcsRunaBestiario: faccao == Faccao.Inimigo);
+        if (!alvo.EstaVivo) AoMatar(alvo);
+    }
+
+    protected virtual void AoMatar(UnidadeController alvo) { }
 }

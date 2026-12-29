@@ -1,12 +1,14 @@
 using UnityEngine;
 
-/// <summary>Voa até perto do castelo e arremessa a lança de longe, em unidades e na muralha.</summary>
+/// <summary>Voa até perto do castelo, arremessa a lança de longe, em unidades e na muralha, e grita com uma torre, que atira na metade do ritmo.</summary>
 public class MobHarpia : MobController
 {
     private const float AlcanceCastelo = 13f;  // a muralha fica a até 9,6 do centro
     private const float RaioMuralha = 5f;
     private const float VelocidadeLanca = 25f;
     private static readonly Vector3 AlturaDaMao = new Vector3(0f, 2f);
+
+    private const float AlcanceDoGrito = 9f, RitmoDaTorre = 0.5f, DuracaoDoGrito = 4f;
 
     [SerializeField] private GameObject lancaPrefab;
 
@@ -16,6 +18,7 @@ public class MobHarpia : MobController
     private float _proximoAtaque;
 
     public override bool AtacaCasteloDeLonge => true;
+    protected override float Recarga => 9f;
 
     protected override void Start()
     {
@@ -32,8 +35,18 @@ public class MobHarpia : MobController
         _castelo = FindFirstObjectByType<CasteloController>();
     }
 
-    private void Update()
+    protected override bool UsarHabilidade()
     {
+        TorreController torre = TorreParaEnfeiticar(AlcanceDoGrito);
+        if (torre == null || !torre.Enfeiticar(RitmoDaTorre, DuracaoDoGrito, "grito")) return false;
+        EfeitoVisual.Tocar("onda", transform.position + AlturaDaMao, 14f, 40)?.Pintar(new Color32(255, 214, 70, 255));
+        Combinacoes.Avisar(this, "Grito!", new Color32(255, 214, 70, 255));
+        return true;
+    }
+
+    protected override void Update()
+    {
+        base.Update();
         // Com uma unidade por perto quem manda é a IA; sem ninguém, o alvo é o castelo.
         if (!estaVivo || _castelo == null || !_castelo.EstaVivo) return;
         if (_ia != null && _ia.Estado != EstadoIA.Ocioso) return;

@@ -27,6 +27,7 @@ public static class TabelaDeArmaduras
         [typeof(MobAmazona)] = (0.25f, 0f, Fraco, 0f),
         [typeof(MobEspantalho)] = (0f, Fraco, 0.8f, 0f),
         [typeof(MobZumbie)] = (0f, Fraco, 1f, 0f),
+        [typeof(MobFada)] = (Fraco, 0f, 0f, Resiste),
         [typeof(MobOrc)] = (0.25f, 0f, Fraco, 0f),
         [typeof(MobOgre)] = (0.2f, 0f, 0f, Fraco),
         [typeof(MobMinotauro)] = (0.25f, 0f, Fraco, 0f),

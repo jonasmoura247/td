@@ -52,6 +52,9 @@ public class MovimentoUnidade : MonoBehaviour
         movimentando = true;
     }
 
+    /// <summary>Continua a estrada do ponto em que <paramref name="outro"/> está.</summary>
+    public void SeguirComo(MovimentoUnidade outro) => (pontos, pontoAtual, movimentando) = (outro.pontos, outro.pontoAtual, true);
+
     /// <summary>Vai reto a um único ponto, ignorando a estrada (voadores).</summary>
     public void DefinirDestino(Transform destino)
     {

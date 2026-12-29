@@ -6,7 +6,7 @@ public class ExpAoMorrerInimigo : MonoBehaviour, IMorteListener
 
     public void OnMorte(UnidadeController unidadeQueMorreu)
     {
-        if (unidadeQueMorreu == null || unidadeQueMorreu.faccao != Faccao.Inimigo)
+        if (unidadeQueMorreu == null || unidadeQueMorreu.faccao != Faccao.Inimigo || unidadeQueMorreu.Reforco)
             return;
         if (RunExpPartida.Instance == null || RunExpPartida.Instance.RunResolvida)
             return;

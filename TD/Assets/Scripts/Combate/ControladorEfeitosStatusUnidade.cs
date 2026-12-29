@@ -100,7 +100,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
             e.ticks--;
             if (!_unidade.EstaVivo) yield break;
             int dano = Mathf.Max(1, Mathf.RoundToInt(e.def.danoPorTick * e.forca));
-            ServicoAplicacaoDano.Aplicar(_unidade, transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDoDano(tipo)), dispararProcsRunaBestiario: false);
+            ServicoAplicacaoDano.Aplicar(_unidade, transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDoDano(tipo)), dispararProcsRunaBestiario: false, golpe: false);
         }
         e.rotina = null;
         if (_ativos.TryGetValue(tipo, out Efeito atual) && atual == e) Tirar(tipo);

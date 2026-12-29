@@ -74,7 +74,7 @@ public class CasteloController : EstruturasController
     {
         if (destruida) return;
 
-        int danoBase = unidade.GetDanoAtaque();
+        int danoBase = unidade.DanoNoCastelo();
         int dano = BestiarioAtaqueInimigo.CalcularDanoAoCastelo(unidade, danoBase, null, out bool critico);
         var pedido = PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico, critico);
         ServicoAplicacaoDano.Aplicar(this, transform.position, dano, pedido, dispararProcsRunaBestiario: false);

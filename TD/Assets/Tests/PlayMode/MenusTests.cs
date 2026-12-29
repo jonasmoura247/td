@@ -263,8 +263,8 @@ public class MenusTests
         Assert.AreEqual("natural_2", FaseIdentificacao.FaseAtualId);
         var ondas = Object.FindFirstObjectByType<WaveManager>();
         string[] Simbolos(string campo) => ((GameObject[])typeof(WaveManager).GetField(campo, Privado).GetValue(ondas)).Select(p => TelaPixel.SimboloDe(p.name)).ToArray();
-        CollectionAssert.AreEquivalent(Simbolos("monstros"), MenuMapa.Monstros, "a janela da fase mostra quem vem mesmo");
-        CollectionAssert.AreEqual(Simbolos("chefesMonstros"), MenuMapa.Chefes);
+        CollectionAssert.AreEqual(new[] { "Rato", "Formiga", "Tigre", "Amazona" }, Simbolos("monstros"), "so quem mora no mundo natural");
+        CollectionAssert.AreEqual(new[] { "Ogro" }, Simbolos("chefesMonstros"));
     }
 
     [UnityTest]

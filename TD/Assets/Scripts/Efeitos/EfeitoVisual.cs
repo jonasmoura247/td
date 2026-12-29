@@ -18,6 +18,7 @@ public class EfeitoVisual : MonoBehaviour
     public static EfeitoVisual Tocar(string nome, Vector3 onde, float fps, int frente = 1, float duracao = 0f, float espera = 0f, Transform seguir = null)
     {
         Sprite[] quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Efeitos, nome);
+        if (quadros.Length == 0) quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Estados, nome);
         if (quadros.Length == 0) return null;
         var e = new GameObject("Efeito_" + nome).AddComponent<EfeitoVisual>();
         (e._quadros, e._fps, e._frente, e._tempo, e._seguir, e._segue) = (quadros, fps, frente, -espera, seguir, seguir != null);

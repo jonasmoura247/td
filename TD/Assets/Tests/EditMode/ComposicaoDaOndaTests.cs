@@ -36,6 +36,17 @@ public class ComposicaoDaOndaTests
     }
 
     [Test]
+    public void Should_KnowWorld_FromPhase()
+    {
+        Assert.AreEqual("Lobo", ComposicaoDaOnda.DoMundo("gelo_10").monstros[0]);
+        Assert.AreEqual("Rato", ComposicaoDaOnda.DoMundo(null).monstros[0], "sem fase vale o primeiro mundo");
+        CollectionAssert.AreEqual(MenuMapa.Ids, ComposicaoDaOnda.Mundos.Keys);
+        Assert.AreEqual((0, 2), ComposicaoDaOnda.Janela(1, 4), "a mais forte do mundo nao vem na primeira onda");
+        Assert.AreEqual((1, 3), ComposicaoDaOnda.Janela(8, 4));
+        Assert.AreEqual((0, 0), ComposicaoDaOnda.Janela(5, 1));
+    }
+
+    [Test]
     public void Should_StillFillWave_WhenRaceOrMonstersAreMissing()
     {
         Assert.AreEqual(7, ComposicaoDaOnda.Sortear(2, 7, 0, 11, false).Count(i => i < 0));
@@ -49,8 +60,9 @@ public class ComposicaoDaOndaTests
         var ondas = EditorSceneManager.OpenScene("Assets/Scenes/Mapas/Mapa_1/Mapa_1.unity").GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WaveManager>(true)).First();
         var so = new SerializedObject(ondas);
         Assert.AreEqual(0, so.FindProperty("configuracoesWaves").arraySize, "vale a tabela 5, 7, 10, 15, 15, 20, 25, 30");
-        Assert.AreEqual(11, Prefabs(so.FindProperty("monstros")).Length);
-        Assert.AreEqual(3, Prefabs(so.FindProperty("chefesMonstros")).Length);
+        string[] cadastrados = Prefabs(so.FindProperty("monstros")).Concat(Prefabs(so.FindProperty("chefesMonstros"))).Select(p => TelaPixel.SimboloDe(p.name)).ToArray();
+        CollectionAssert.AllItemsAreUnique(cadastrados);
+        CollectionAssert.AreEquivalent(cadastrados, ComposicaoDaOnda.Mundos.Values.SelectMany(m => m.monstros.Union(m.chefes)), "toda criatura mora em um mundo, e em um so");
         SerializedProperty racas = so.FindProperty("configuracoesRacas");
         Assert.AreEqual(4, racas.arraySize);
         for (int i = 0; i < 4; i++)

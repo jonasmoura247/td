@@ -205,6 +205,15 @@ MonoBehaviour:
     iconeSilhueta: {fileID: -2567254594162143863, guid: 0afd9a3eb066241448e713586c83f92f, type: 3}
     marcosMortes: a00000009001000020030000
     pontosPorEstagio: 140000001400000014000000
+  - id: mob_fada
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Fada
+    descricaoTooltip: Fada
+    icone: {fileID: -1741515680, guid: 3363e536be6086741844cdfd14fc9c5e, type: 3}
+    iconeSilhueta: {fileID: -1741515680, guid: 3363e536be6086741844cdfd14fc9c5e, type: 3}
+    marcosMortes: a00000009001000020030000
+    pontosPorEstagio: 140000001400000014000000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor

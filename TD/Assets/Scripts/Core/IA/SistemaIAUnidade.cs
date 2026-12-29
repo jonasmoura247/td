@@ -246,7 +246,7 @@ public class SistemaIAUnidade : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D col)
     {
-        if (!_eu.EstaVivo || Estado == EstadoIA.Morto) return;
+        if (!enabled || !_eu.EstaVivo || Estado == EstadoIA.Morto) return;
 
         // GetComponentInParent garante detecção mesmo quando o controller está no pai
         UnidadeController alvo = col.gameObject.GetComponentInParent<UnidadeController>();
@@ -280,7 +280,7 @@ public class SistemaIAUnidade : MonoBehaviour
         {
             yield return new WaitForSeconds(intervaloScan);
 
-            if (!_eu.EstaVivo || Estado == EstadoIA.Morto)
+            if (!enabled || !_eu.EstaVivo || Estado == EstadoIA.Morto)
                 continue;
 
             Escanear();
@@ -963,7 +963,7 @@ public class SistemaIAUnidade : MonoBehaviour
         return Vector2.Distance(transform.position, AlvoAtual.transform.position);
     }
 
-    private void LimparAlvo()
+    public void LimparAlvo()
     {
         AlvoAtual = null;
         EstadoIA proximo = (_patrulha != null && _patrulha.EstaPatrulhando)

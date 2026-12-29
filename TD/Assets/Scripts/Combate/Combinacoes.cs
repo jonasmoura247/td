@@ -67,7 +67,8 @@ public static class Combinacoes
         return lista;
     }
 
-    private static void Avisar(UnidadeController u, string texto, Color cor)
+    /// <summary>Palavra que sobe em cima da unidade.</summary>
+    public static void Avisar(UnidadeController u, string texto, Color cor)
     {
         // Em grupo a mesma combinação sai várias vezes: um aviso por segundo basta.
         if (UltimoAviso.TryGetValue(texto, out float antes) && Time.time >= antes && Time.time < antes + PausaEntreAvisos) return;

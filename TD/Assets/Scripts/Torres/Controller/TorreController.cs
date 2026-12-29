@@ -16,7 +16,13 @@ public class TorreController : MonoBehaviour, IDanificavel
     private TorreAtributosCore _atributos;
     private TorreAlvejamentoCore _alvejamento;
     private VisualTorre _visual;
-    private float _proximoTiro;
+    private float _proximoTiro, _feiticoAte = -DescansoDoFeitico, _ritmo;
+
+    public const float DescansoDoFeitico = 4f; // depois de um feitiço, este tempo livre de outro
+    public bool Enfeiticada => Time.time < _feiticoAte;
+    public bool PodeEnfeiticar => EstaViva && Time.time >= _feiticoAte + DescansoDoFeitico;
+
+    private const float AlturaDaMarca = 4.2f;
 
     public TorreDadosSO Dados => dados;
     public TorreSistemaModificadoresCore Modificadores => _mods;
@@ -37,6 +43,15 @@ public class TorreController : MonoBehaviour, IDanificavel
         SomarNivel(TipoStatTorre.Dano, TorreEconomia.Forca(Nivel) / TorreEconomia.Forca(Nivel - 1));
         SomarNivel(TipoStatTorre.Alcance, TorreEconomia.Alcance(Nivel) / TorreEconomia.Alcance(Nivel - 1));
         _visual.Nivel = Nivel;
+        return true;
+    }
+
+    /// <summary>Atira neste ritmo por um tempo; 0 = não atira.</summary>
+    public bool Enfeiticar(float ritmo, float segundos, string marca)
+    {
+        if (!PodeEnfeiticar) return false;
+        (_ritmo, _feiticoAte) = (ritmo, Time.time + segundos);
+        EfeitoVisual.Tocar(marca, transform.position + Vector3.up * AlturaDaMarca, 8f, 140, segundos);
         return true;
     }
 
@@ -97,7 +112,7 @@ public class TorreController : MonoBehaviour, IDanificavel
 
     protected virtual void Update()
     {
-        if (!EstaViva)
+        if (!EstaViva || (Enfeiticada && _ritmo <= 0f))
             return;
 
         _alvejamento.AtualizarAlvo();
@@ -105,7 +120,7 @@ public class TorreController : MonoBehaviour, IDanificavel
         if (alvo == null || !_visual.Mirar(alvo.position + Vector3.up * TiroDeTorre.AlturaDoPeito) || Time.time < _proximoTiro)
             return;
 
-        _proximoTiro = Time.time + _atributos.ObterIntervaloEfetivo();
+        _proximoTiro = Time.time + _atributos.ObterIntervaloEfetivo() / (Enfeiticada ? _ritmo : 1f);
         TiroDeTorre.Criar(_visual.Disparar(), alvo, dados.tipo, _atributos.ObterDanoEfetivo(), _atributos.ObterDefinicaoDot(), TorreEconomia.Forca(Nivel));
     }
 

@@ -27,7 +27,7 @@ public static class AplicarOndas
     private static readonly string[] Monstros =
     {
         N + "Rato/MobRato", N + "Formiga/MobFormiga", N + "Aranha/MobAranha", N + "Lobo/MobLobo", N + "Tigre/MobTigre", N + "Harpia/MobHarpia",
-        N + "Esqueleto/MobEsqueleto", N + "Amazona/MobAmazon", N + "Espantalho/MobEspantalho", N + "Zumbie/MobZumbie", N + "Orc/MobOrc"
+        N + "Esqueleto/MobEsqueleto", N + "Amazona/MobAmazon", N + "Fada/MobFada", N + "Espantalho/MobEspantalho", N + "Zumbie/MobZumbie", N + "Orc/MobOrc"
     };
 
     private static readonly string[] Chefes = { N + "Ogro/MobOgre", N + "Minotauro/MobMinotauro", N + "GolemDePedra/MobGolemPedra" };
@@ -35,6 +35,7 @@ public static class AplicarOndas
     [MenuItem("TD/Aplicar Ondas")]
     public static void Aplicar()
     {
+        AplicarVisualIsometrico.CriarFada();
         var cena = EditorSceneManager.OpenScene(Mapa, OpenSceneMode.Single);
         var so = new SerializedObject(cena.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WaveManager>(true)).First());
         so.FindProperty("configuracoesWaves").arraySize = 0; // vale a tabela do projeto: 5, 7, 10, 15, 15, 20, 25, 30

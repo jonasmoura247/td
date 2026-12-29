@@ -90,7 +90,8 @@ public class VisualIsometricoTests
             .Append(AssetDatabase.AssetPathToGUID("Assets/Prefabs/Characters/Goblins/BossGoblinNivel3.prefab"))
             .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
             .Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
-        Assert.AreEqual(16, prefabs.Length, "todas as folhas menos a Fada, que ainda nao tem prefab");
+        Assert.AreEqual(17, prefabs.Length);
+        CollectionAssert.AllItemsAreUnique(prefabs.Where(p => p.GetComponent<MobController>() != null).Select(p => p.GetComponent<IdentificadorBestiarioInimigo>().CriaturaId), "cada criatura conta a propria morte");
         foreach (GameObject p in prefabs)
         {
             Assert.IsNotNull(p.GetComponent<AnimadorCriatura>(), p.name);
@@ -98,7 +99,7 @@ public class VisualIsometricoTests
             Assert.IsNull(p.GetComponent<AnimacaoAtaqueSprite>(), p.name);
         }
         string[] usadas = prefabs.Select(p => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite)).ToArray();
-        Assert.AreEqual(16, usadas.Distinct().Count(), "cada criatura com a sua folha");
+        Assert.AreEqual(17, usadas.Distinct().Count(), "cada criatura com a sua folha");
         Assert.IsTrue(usadas.All(u => u.EndsWith("Isometrico.png")));
     }
 

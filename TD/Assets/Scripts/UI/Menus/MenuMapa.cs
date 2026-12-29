@@ -24,8 +24,6 @@ public class MenuMapa : MenuBase
     private int _mundo;
     private Vector2[] Fases => Lugares[_mundo];
 
-    /// <summary>Monstros e chefes que o Mapa_1 sorteia, na ordem da cena. Um teste confere com o WaveManager.</summary>
-    public static readonly string[] Monstros = { "Rato", "Formiga", "Aranha", "Lobo", "Tigre", "Harpia", "Esqueleto", "Amazona", "Espantalho", "Zumbi", "Orc" }, Chefes = { "Ogro", "Minotauro", "Golem" };
 
     private BandeiraFaseController[] _bandeiras;
     private TendaMarcadorMapa _tenda;
@@ -144,12 +142,13 @@ public class MenuMapa : MenuBase
         RectTransform j = Janela($"Fase {i + 1}: {Mundos[_mundo]}", 1240, 800);
         float x = Ficha(j, WaveManager.TotalOndas + " ondas", 3, 84, 36);
         Ficha(j, "Chefes nas ondas 3, 6 e 8", x, 84, 36);
+        (string[] monstros, string[] chefes) = ComposicaoDaOnda.DoMundo(Ids[_mundo]);
         Escrever(j, "Quem pode atacar", 0, 186, 30, _suave);
         string[] tropas = new[] { "GoblinGuerreiro", "HumanoGuerreiro", "ElfoMago", "AnaoGuerreiro" }.Where((_, r) => r != _raca).ToArray();
         x = 0;
-        foreach (string s in tropas.Concat(Monstros)) { Casa(j, x, 214, 80, Desenho(s + "_46"), 46, CorDoFundo(s)); x += 80; }
+        foreach (string s in tropas.Concat(monstros)) { Casa(j, x, 214, 80, Desenho(s + "_46"), 46, CorDoFundo(s)); x += 80; }
         Escrever(j, "Chefes", 0, 348, 30, _suave);
-        for (int k = 0; k < Chefes.Length; k++) Casa(j, k * 136, 374, 128, Desenho(Chefes[k] + "_46"), 82, Cor("#7a4038"));
+        for (int k = 0; k < chefes.Length; k++) Casa(j, k * 136, 374, 128, Desenho(chefes[k] + "_46"), 82, Cor("#7a4038"));
         Paragrafo(j, "Outra raça ataca junto com os monstros. A sua nunca vem contra você.", 440, 392, 600, _texto);
         Botao(j, "Voltar", 0, 588, 280, Fechar, h: 100);
         Botao(j, "Começar a batalha", 528, 588, 600, () => Transicao.Para(_bandeiras[i].TentarEntrar), h: 100, tamanho: 46);

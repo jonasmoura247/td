@@ -1,0 +1,88 @@
+using UnityEngine;
+
+/// <summary>O que as habilidades fazem com uma unidade por um tempo: atordoar, assustar, prender na teia, enfurecer.</summary>
+[RequireComponent(typeof(UnidadeController))]
+[DefaultExecutionOrder(1000)] // corrige a velocidade depois que movimento, IA e patrulha já decidiram
+public class EstadoDaUnidade : MonoBehaviour
+{
+    public const float Descanso = 4f; // depois de um susto ou atordoamento, este tempo livre de outro
+    private const float VelocidadeDaFuga = 4.5f;
+    private const int NaFrente = 40; // a marca aparece mesmo no meio do bolo
+
+    private UnidadeController _unidade;
+    private SistemaIAUnidade _ia;
+    private Rigidbody2D _rb;
+    private bool _presa, _iaLigada;
+    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _voltaEm;
+    private Vector2 _fuga;
+
+    /// <summary>Passo de quem corre em bando. 1 = normal.</summary>
+    public float Passo { get; set; } = 1f;
+    public bool Presa => _presa;
+    public float Ritmo => Time.time < _lentaAte ? _ritmoDaTeia : 1f;
+    public float Dano => Time.time < _furiaAte ? _dano : 1f;
+
+    public static EstadoDaUnidade De(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) ? e : u.gameObject.AddComponent<EstadoDaUnidade>();
+
+    private void Awake()
+    {
+        _unidade = GetComponent<UnidadeController>();
+        _ia = GetComponent<SistemaIAUnidade>();
+        _rb = GetComponent<Rigidbody2D>();
+    }
+
+    /// <summary>Não anda nem ataca. Falso se ainda descansa do último.</summary>
+    public bool Atordoar(float segundos) => Prender(segundos, "tonto", 8f);
+
+    /// <summary>Corre para longe de <paramref name="de"/> e volta.</summary>
+    public bool Assustar(Vector2 de, float segundos)
+    {
+        if (!Prender(segundos, "medo", 10f)) return false;
+        Vector2 longe = (Vector2)transform.position - de;
+        _fuga = (longe.sqrMagnitude > 0.01f ? longe.normalized : Vector2.right) * VelocidadeDaFuga;
+        _voltaEm = Time.time + segundos / 2f;
+        return true;
+    }
+
+    private bool Prender(float segundos, string marca, float fps)
+    {
+        if (!_unidade.EstaVivo || _presa || Time.time < _presaAte + Descanso) return false;
+        (_presa, _presaAte, _fuga) = (true, Time.time + segundos, Vector2.zero);
+        _iaLigada = _ia != null && _ia.enabled;
+        if (_iaLigada)
+        {
+            _ia.LimparAlvo();
+            _ia.enabled = false;
+        }
+        _unidade.enabled = false; // quem atira sem IA decide no próprio Update
+        EfeitoVisual.Tocar(marca, transform.position, fps, NaFrente, segundos, 0f, transform);
+        return true;
+    }
+
+    /// <summary>Anda e ataca neste ritmo (0.5 = metade).</summary>
+    public void Desacelerar(float ritmo, float segundos)
+    {
+        if (Time.time >= _lentaAte) EfeitoVisual.Tocar("teia", transform.position, 1f, -1, segundos, 0f, transform);
+        (_ritmoDaTeia, _lentaAte) = (ritmo, Time.time + segundos);
+    }
+
+    public void Enfurecer(float dano, float segundos)
+    {
+        if (Time.time >= _furiaAte) EfeitoVisual.Tocar("furia", transform.position, 4f, NaFrente, segundos, 0f, transform);
+        (_dano, _furiaAte) = (dano, Time.time + segundos);
+    }
+
+    private void Update()
+    {
+        if (!_presa || Time.time < _presaAte) return;
+        _presa = false;
+        _unidade.enabled = true;
+        if (_iaLigada) _ia.enabled = true;
+    }
+
+    private void FixedUpdate()
+    {
+        if (_rb == null || !_unidade.EstaVivo) return;
+        _rb.linearVelocity = _presa ? (Time.time < _voltaEm ? _fuga : -_fuga) : _rb.linearVelocity * (Ritmo * Passo);
+    }
+}
