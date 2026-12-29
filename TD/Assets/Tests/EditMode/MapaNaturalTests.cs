@@ -78,11 +78,12 @@ public class MapaNaturalTests
     [Test]
     public void Should_DrawOnlyExistingSides()
     {
-        for (int i = 0; i < 100; i++)
-        {
-            Assert.AreEqual(LadoSpawn.Esquerda, WaveManager.SortearLado(1));
-            Assert.Less((int)WaveManager.SortearLado(4), 4);
-        }
+        var rotas = new GameObject("Rotas").transform;
+        foreach (string nome in new[] { "Rota_Direita", "Rota_Baixo" }) new GameObject(nome).transform.SetParent(rotas);
+        var sorteados = Enumerable.Range(0, 100).Select(_ => WaveManager.SortearLado(rotas)).Distinct().ToArray();
+        Object.DestroyImmediate(rotas.gameObject);
+        CollectionAssert.AreEquivalent(new[] { LadoSpawn.Direita, LadoSpawn.Baixo }, sorteados);
+        Assert.AreEqual(LadoSpawn.Esquerda, WaveManager.SortearLado(null));
     }
 
     [Test]

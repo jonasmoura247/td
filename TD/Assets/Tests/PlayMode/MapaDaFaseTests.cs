@@ -101,10 +101,87 @@ public class MapaDaFaseTests
         Assert.Less(Vector2.Distance(orc.transform.position, mapa.castelo), 10.1f, "chegou");
     }
 
+    // Lados das entradas, pontes e lagos que cada fase do Natural tem.
+    private static readonly (string lados, int pontes, int lagos)[] Natural =
+    {
+        ("Cima", 0, 0), ("Esquerda", 0, 1), ("Esquerda", 0, 1), ("Esquerda,Esquerda", 0, 0), ("Cima,Baixo", 0, 0),
+        ("Cima,Baixo", 2, 0), ("Esquerda,Direita", 0, 0), ("Cima,Esquerda,Baixo", 0, 0), ("Cima,Baixo,Direita", 0, 0)
+    };
+
+    [UnityTest, Timeout(120000)]
+    public IEnumerator Should_LetEnemiesReachCastle_ByEveryRoad([NUnit.Framework.Range(2, 10)] int fase)
+    {
+        var (lados, pontes, lagos) = Natural[fase - 2];
+        yield return Abrir("natural_" + fase);
+        var mapa = Object.FindFirstObjectByType<MapaDaFase>();
+        Assert.IsNotNull(mapa, "mapa proprio");
+        Assert.AreEqual(mapa.castelo, (Vector2)_castelo.transform.position);
+        Assert.IsTrue(mapa.castelos.Concat(mapa.sombras).All(s => s != null));
+        Assert.AreEqual(lados, string.Join(",", mapa.rotas.Cast<Transform>().Select(WaveManager.LadoDaRota)));
+        var rios = Object.FindObjectsByType<Rio>(FindObjectsSortMode.None);
+        Assert.AreEqual(pontes > 0 ? 1 : 0, rios.Length);
+        if (pontes > 0) Assert.AreEqual(pontes + 1, rios[0].GetComponents<EdgeCollider2D>().Length, "um vao por ponte");
+        Assert.AreEqual(lagos, Object.FindObjectsByType<Lago>(FindObjectsSortMode.None).Length);
+
+        var servico = Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include);
+        Assert.IsFalse(servico.PosicaoValida(mapa.castelo), "castelo");
+        for (int i = 0; i < 20; i++) Assert.IsTrue(servico.PosicaoValida(new Vector2(Random.Range(mapa.areaDoOuro.xMin, mapa.areaDoOuro.xMax), Random.Range(mapa.areaDoOuro.yMin, mapa.areaDoOuro.yMax))), "ouro em lugar livre");
+
+        var orc = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Npc/Orc/MobOrc.prefab");
+        var andando = new System.Collections.Generic.List<GameObject>();
+        for (int r = 0; r < mapa.rotas.childCount; r++)
+        {
+            Vector2[] p = Rota(r);
+            Assert.IsTrue(Mathf.Abs(p[0].x) > 60f || p[0].y > 33.75f, "nasce fora do mapa");
+            Assert.That(Vector2.Distance(p[^1], mapa.castelo), Is.InRange(4f, 8f), "chega na escada");
+            Assert.Less(p.Zip(p.Skip(1), Vector2.Distance).Max(), 3f);
+            foreach (Vector2 q in p) Assert.IsFalse(servico.PosicaoValida(q), "torre na estrada " + q);
+            foreach (var (a, b) in p.Zip(p.Skip(1), (a, b) => (a, b))) Assert.AreEqual(b, Rio.Caminho(a, b), "a estrada nao desvia");
+            var novo = Object.Instantiate(orc, p[0], Quaternion.identity);
+            novo.GetComponent<MovimentoUnidade>().DefinirRota(mapa.rotas.GetChild(r));
+            novo.GetComponent<UnidadeController>().DefinirFaccaoParaSpawn(Faccao.Inimigo);
+            andando.Add(novo);
+        }
+        Time.timeScale = 5f;
+        var chegou = new bool[andando.Count];
+        for (float t = 0f; t < 40f && chegou.Contains(false); t += Time.unscaledDeltaTime)
+        {
+            for (int i = 0; i < chegou.Length; i++) chegou[i] |= andando[i] != null && Vector2.Distance(andando[i].transform.position, mapa.castelo) < 10f;
+            yield return null;
+        }
+        Assert.IsFalse(chegou.Contains(false), "parados em " + string.Join(" ", andando.Select(a => a == null ? "morto" : a.transform.position.ToString())) + " tempo " + Time.timeScale);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_WalkAroundLake_NeverOverWater()
+    {
+        yield return Abrir("natural_3");
+        Vector2 NoMapa(float x, float y) => new Vector2((x - 1920f) / 32f, (1080f - y) / 32f);
+        Vector2 lago = NoMapa(1430, 1110), pos = NoMapa(980, 1130), alvo = NoMapa(1900, 1090);
+        var servico = Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include);
+        Assert.IsFalse(servico.PosicaoValida(lago), "torre na agua");
+        for (int i = 0; i < 1000 && Vector2.Distance(pos, alvo) > 0.2f; i++)
+        {
+            pos = Vector2.MoveTowards(pos, Rio.Caminho(pos, alvo), 0.1f);
+            Vector2 d = pos - lago;
+            Assert.Greater(new Vector2(d.x / 11f, d.y / 5.5f).magnitude, 1f, "pisou na agua em " + pos);
+        }
+        Assert.Less(Vector2.Distance(pos, alvo), 0.21f, "deu a volta e chegou");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_UseNearestBridge_WhenThereAreTwo()
+    {
+        yield return Abrir("natural_7");
+        Vector2 NoMapa(float x, float y) => new Vector2((x - 1920f) / 32f, (1080f - y) / 32f);
+        Assert.Less(Vector2.Distance(Rio.Caminho(NoMapa(700, 700), NoMapa(1500, 800)), NoMapa(1200, 730)), 6f, "perto da ponte de cima");
+        Assert.Less(Vector2.Distance(Rio.Caminho(NoMapa(700, 1500), NoMapa(1500, 1650)), NoMapa(1090, 1705)), 6f, "perto da ponte de baixo");
+    }
+
     [UnityTest]
     public IEnumerator Should_KeepSceneMap_WhenPhaseHasNoOwnMap()
     {
-        yield return Abrir("natural_2");
+        yield return Abrir("magma_1");
         Assert.IsNull(Object.FindFirstObjectByType<MapaDaFase>());
         Assert.IsNotNull(GameObject.Find("SpriteChao"));
         Assert.AreEqual(new Vector2(60f, 33.75f), _olho.Mapa);

@@ -16,6 +16,13 @@ public static class AplicarMapaDeFase
     [MenuItem("TD/Aplicar Mapa Natural 1")]
     public static void AplicarNatural1() => Montar("Natural1", "natural_1");
 
+    /// <summary>Unity -executeMethod AplicarMapaDeFase.PeloTerminal -fases natural_2,magma_1</summary>
+    public static void PeloTerminal()
+    {
+        string[] args = System.Environment.GetCommandLineArgs();
+        foreach (string fase in args[System.Array.IndexOf(args, "-fases") + 1].Split(',')) Montar(fase == "gelo_1" ? "Gelo" : char.ToUpper(fase[0]) + fase.Substring(1).Replace("_", ""), fase);
+    }
+
     [MenuItem("TD/Jogar o Mapa de Gelo")]
     public static void JogarGelo() => Jogar("gelo_1");
 
@@ -42,15 +49,17 @@ public static class AplicarMapaDeFase
     {
         AssetDatabase.Refresh();
         bool temAgua = File.Exists($"{Pasta}/Agua{mundo}.json");
-        foreach (string folha in new[] { "Mapa", "Castelos", "Agua" })
-            if (folha != "Agua" || temAgua) ImportadorFolhaBlender.Importar($"{Pasta}/{folha}{mundo}.json");
+        // O castelo é o mesmo nas fases de um mundo: a primeira traz a folha, as outras só a sombra no próprio chão.
+        bool soSombra = File.Exists($"{Pasta}/Sombras{mundo}.json");
+        string folhaCastelo = soSombra ? "CastelosNatural1" : "Castelos" + mundo, folhaSombra = soSombra ? "Sombras" + mundo : folhaCastelo;
+        foreach (string folha in new[] { "Mapa" + mundo, folhaSombra, temAgua ? "Agua" + mundo : null })
+            if (folha != null) ImportadorFolhaBlender.Importar($"{Pasta}/{folha}.json");
         string chaoPng = $"{Pasta}/Chao{mundo}.png";
         ImportadorFolhaBlender.ConfigurarTextura(chaoPng, 32, SpriteImportMode.Single);
 
         var cena = EditorSceneManager.OpenScene(Mapa1, OpenSceneMode.Single);
         Material material = cena.GetRootGameObjects().First(r => r.name == "SpriteChao").GetComponent<SpriteRenderer>().sharedMaterial;
         ImportadorFolhaBlender.Folha dados = ImportadorFolhaBlender.Ler($"{Pasta}/Mapa{mundo}.json");
-        var castelos = AplicarVisualIsometrico.Sprites("Castelos" + mundo);
 
         var raiz = new GameObject(fase);
         var mapa = raiz.AddComponent<MapaDaFase>();
@@ -68,18 +77,17 @@ public static class AplicarMapaDeFase
         }
 
         mapa.tamanho = chao.sprite.bounds.size;
-        mapa.castelo = AplicarVisualIsometrico.Lugar(ImportadorFolhaBlender.Ler($"{Pasta}/Castelos{mundo}.json").posicoes[0]);
+        mapa.castelo = AplicarVisualIsometrico.Lugar(ImportadorFolhaBlender.Ler($"{Pasta}/{folhaSombra}.json").posicoes[0]);
         mapa.areaDoOuro = new Rect(mapa.castelo + new Vector2(-1.6f, -8.8f), new Vector2(3.5f, 1.7f)); // na frente do castelo, fora da estrada
-        mapa.castelos = AplicarVisualIsometrico.PorRaca(castelos, "castelo");
-        mapa.sombras = AplicarVisualIsometrico.PorRaca(castelos, "sombra");
-        mapa.chamas = AplicarVisualIsometrico.Chamas("Castelos" + mundo);
+        mapa.castelos = AplicarVisualIsometrico.PorRaca(AplicarVisualIsometrico.Sprites(folhaCastelo), "castelo");
+        mapa.sombras = AplicarVisualIsometrico.PorRaca(AplicarVisualIsometrico.Sprites(folhaSombra), "sombra");
+        mapa.chamas = AplicarVisualIsometrico.Chamas(folhaCastelo);
 
         mapa.rotas = new GameObject("Rotas").transform;
         mapa.rotas.SetParent(raiz.transform);
-        // Ordem de LadoSpawn. Com duas estradas, a de baixo vem da esquerda e a outra, de cima.
-        if (Tem(dados.rotaB)) AplicarVisualIsometrico.CriarRota(mapa.rotas, "Rota_Esquerda", dados.rotaB.Select(AplicarVisualIsometrico.Lugar));
-        AplicarVisualIsometrico.CriarRota(mapa.rotas, Tem(dados.rotaB) ? "Rota_Cima" : "Rota_Esquerda", dados.rota.Select(AplicarVisualIsometrico.Lugar));
-        ProibirConstrucao(raiz.transform, dados, mapa);
+        for (int i = 0; i < Estradas(dados).Length; i++)
+            AplicarVisualIsometrico.CriarRota(mapa.rotas, "Rota_" + dados.lados[i], Estradas(dados)[i].Select(AplicarVisualIsometrico.Lugar));
+        ProibirConstrucao(raiz.transform, dados, mapa, mundo);
 
         Directory.CreateDirectory("Assets/Resources/Mapas");
         PrefabUtility.SaveAsPrefabAsset(raiz, $"Assets/Resources/Mapas/{fase}.prefab");
@@ -88,14 +96,16 @@ public static class AplicarMapaDeFase
         Debug.Log("[AplicarMapaDeFase] pronto " + fase);
     }
 
+    private static ImportadorFolhaBlender.Posicao[][] Estradas(ImportadorFolhaBlender.Folha dados) => new[] { dados.rota, dados.rotaB, dados.rotaC }.Where(Tem).ToArray();
+
     private static bool Tem(ImportadorFolhaBlender.Posicao[] linha) => linha != null && linha.Length > 0;
 
-    // Torre não fica na estrada, na água, no gelo, no penhasco nem no castelo. Andar por cima do gelo pode; rio com ponte só se atravessa por ela.
-    private static void ProibirConstrucao(Transform pai, ImportadorFolhaBlender.Folha dados, MapaDaFase mapa)
+    // Torre não fica na estrada, na água, no gelo, no penhasco nem no castelo. Andar por cima do gelo pode; rio com ponte só se atravessa por ela, e lago de água se contorna.
+    private static void ProibirConstrucao(Transform pai, ImportadorFolhaBlender.Folha dados, MapaDaFase mapa, string mundo)
     {
         var area = new GameObject("SemConstrucao") { layer = LayerMask.NameToLayer("Water") };
         area.transform.SetParent(pai);
-        foreach (var (linha, meiaLargura) in new[] { (dados.rota, 1.5f), (dados.rotaB, 1.5f), (dados.rio, 1.9f) }.Where(f => Tem(f.Item1)))
+        foreach (var (linha, meiaLargura) in Estradas(dados).Select(e => (e, 1.5f)).Append((dados.rio, 1.9f)).Where(f => Tem(f.Item1)))
         {
             var faixa = area.AddComponent<EdgeCollider2D>();
             (faixa.points, faixa.edgeRadius, faixa.isTrigger) = (linha.Select(AplicarVisualIsometrico.Lugar).ToArray(), meiaLargura, true);
@@ -104,7 +114,14 @@ public static class AplicarMapaDeFase
         {
             var rio = new GameObject("Rio") { layer = area.layer };
             rio.transform.SetParent(pai);
-            rio.AddComponent<Rio>().Configurar(dados.rio.Select(AplicarVisualIsometrico.Lugar).ToArray(), AplicarVisualIsometrico.Lugar(dados.ponte[0]), AplicarVisualIsometrico.Lugar(dados.ponte[1]));
+            rio.AddComponent<Rio>().Configurar(dados.rio.Select(AplicarVisualIsometrico.Lugar).ToArray(), dados.ponte.Select(AplicarVisualIsometrico.Lugar).ToArray());
+        }
+        if (Tem(dados.lago) && File.Exists($"{Pasta}/Agua{mundo}.json"))
+        {
+            Vector2[] beira = dados.lago.Select(AplicarVisualIsometrico.Lugar).ToArray();
+            Vector2 min = beira.Aggregate(Vector2.Min), max = beira.Aggregate(Vector2.Max);
+            max.y += 0.8f; // a água fica num buraco: a borda de cima aparece mais alta que ela
+            new GameObject("Lago") { transform = { parent = pai } }.AddComponent<Lago>().Configurar((min + max) / 2f, (max - min) / 2f);
         }
         float alto = mapa.tamanho.y / 2f + 5f;
         Vector2[] pe = dados.penhasco.Select(AplicarVisualIsometrico.Lugar).ToArray();

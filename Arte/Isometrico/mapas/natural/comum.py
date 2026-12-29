@@ -96,3 +96,22 @@ def lampiao(X_,Y_,lado=1):
     x,y=pos(X_,Y_); z=ALT(x,y)[0]; rocha((x,y,z),(.20,.20,.16),"rocha",.3); torno("madeira",(x,y,z),(x,y,z+1.45),[(0,.075),(1,.055)],.52,8,suave=False); w=A(lado*.5,lado*.5,0)*.62; torno("madeira",(x,y,z+1.36),(x+w[0],y+w[1],z+1.40),[(0,.045),(1,.035)],.55,6); q=A(x,y,z+1.12)+w; blocos("ferro",[q+A(0,0,.17)],(.22,.22,.06),.6,0,.02); blocos("fxjanela",[q],(.14,.14,.22),.7,0,.02); blocos("ferro",[q-A(0,0,.14)],(.20,.20,.05),.5,0,.02)
     for sx,sy in((-1,-1),(-1,1),(1,-1),(1,1)): blocos("ferro",[q+A(sx*.085,sy*.085,0)],(.025,.025,.26),.5)
     OCUP.append((x,y,.3))
+def vigia(X_,Y_,e=1.,neve=False):
+    """torre de vigia abandonada; neve: com pingentes e monte (pecas do mundo de gelo)"""
+    x,y=pos(X_,Y_); z=ALT(x,y)[0]; h=1.75*e; k=.62*e
+    for sx in(-1,1):
+        for sy in(-1,1): torno("madeira",(x+sx*k*1.25,y+sy*k*1.25,z-.1),(x+sx*k*.9,y+sy*k*.9,z+h+(.95 if (sx,sy)!=(1,-1) else .35)*e),[(0,.10*e),(1,.075*e)],.5,7,None,False)
+    for hz,g in((.25,1.18),(.62,1.05)):
+        for a,b in(((-1,-1),(1,-1)),((1,-1),(1,1)),((-1,1),(1,1)),((-1,-1),(-1,1))): torno("madeira",(x+a[0]*k*g,y+a[1]*k*g,z+h*(hz-.2)),(x+b[0]*k*(g-.08),y+b[1]*k*(g-.08),z+h*(hz+.16)),[(0,.05*e),(1,.05*e)],.46,6,None,False)
+    for i in range(-4,5): 
+        if i!=3: blocos("madeira",[x+i*.18*e,y,z+h],(.165*e,1.62*e,.08),.52+rng.uniform(-.12,.12),0,.015)
+    for a_ in(-1,1):
+        blocos("madeira",[x,y+a_*.80*e,z+h+.36*e],(1.62*e,.06,.10),.5+rng.uniform(-.1,.1),0,.015); blocos("madeira",[x+a_*.80*e,y,z+h+.36*e],(.06,1.62*e,.10),.5+rng.uniform(-.1,.1),0,.015)
+        for u in np.linspace(-.7,.7,6): 
+            if rng.random()<.8: blocos("madeira",[[x+u*e,y+a_*.80*e,z+h+.18*e],[x+a_*.80*e,y+u*e,z+h+.18*e]],(.10,.07,.40*e),.48+rng.uniform(-.1,.1),0,.012)
+    zt=z+h+.92*e
+    TROCA.update(telha="madeira",ouro="madeira"); telhado(x,y,zt,1.16*e,1.05*e,tl=.20,fl=.20); TROCA.clear()
+    if neve:
+        for a in np.arange(0,6.28,.33): pingente(x+1.12*e*math.cos(a),y+1.12*e*math.sin(a),zt,rng.uniform(.10,.30)*e,.035*e)
+    if neve: monte(x,y,1.05*e,.14)
+    OCUP.append((x,y,1.3*e))

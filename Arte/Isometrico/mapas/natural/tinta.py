@@ -10,7 +10,7 @@ def viz(A_,dy,dx,v): return np.pad(A_,1,constant_values=v)[1+dy:1+dy+h,1+dx:1+dx
 D4=((0,-1),(0,1),(-1,0),(1,0)); Lz=np.array([-.52,.60,.61]); Hv=(Lz+[0,0,1])/np.linalg.norm(Lz+[0,0,1]); nd=np.stack([nx,ny,nz],-1); esp=np.clip(nd@Hv,0,1); wrap=np.clip(nd@Lz*.5+.5,0,1); ceu=ny*.5+.5; borda=np.clip(1-nz,0,1)**2.2*np.clip(ny*.6-nx*.5+.4,0,1); reb=np.clip(-ny*.5+nx*.35,0,1)
 s1=np.zeros((h,w),bool); s2=s1.copy(); fr=s1.copy()
 for d in D4: v=viz(Z,*d,99); df=(viz(ID,*d,-1)!=ID)&(v<90); s1|=df&(Z-v>.10); s2|=df&(Z-v>.30); fr|=df&(v-Z>.10)&(d in((0,-1),(-1,0)))
-o=np.zeros((h,w,4),"uint8"); MOLE={"grama","folha","folha2","folha3","pinho","musgo","terra","trigo","areia","agua","queda","flor","florb","capim","neve","moitan","gelo"}
+o=np.zeros((h,w,4),"uint8"); MOLE={"grama","folha","folha2","folha3","pinho","musgo","terra","trigo","areia","agua","queda","flor","florb","capim","neve","moitan","gelo","brasa","cogub"}
 NO=[t[0] for t in T]; M0=M                                  # M0: o material de verdade, sem a neve por cima
 if "neve" in NO:                                             # mundo de gelo: o que olha para cima ganha neve, em manchas
     g=np.random.default_rng(3); rd=lambda n:np.asarray(Image.fromarray(g.random((ht//n+3,wt//n+3)).astype(np.float32)).resize((wt+3*n,ht+3*n),3))[y0:y0+h,x0:x0+w]; no=rd(14)*.6+rd(6)*.4-.5; cima=.866*ny+.5*nz

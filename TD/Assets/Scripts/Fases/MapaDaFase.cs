@@ -11,7 +11,7 @@ public class MapaDaFase : MonoBehaviour
 
     public Vector2 tamanho, castelo;
     public Rect areaDoOuro;
-    [Tooltip("Uma estrada por filho, na ordem de LadoSpawn.")]
+    [Tooltip("Uma estrada por filho; o nome diz o lado: Rota_Esquerda, Rota_Cima...")]
     public Transform rotas;
     public Sprite[] castelos, sombras;
     public VisualCastelo.Chama[] chamas;

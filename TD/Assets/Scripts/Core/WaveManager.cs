@@ -195,7 +195,7 @@ public class WaveManager : MonoBehaviour
         SortearFila();
 
         _proximoLadoSpawn = configWaveAtual.modoWave == ModoWave.Aleatoria
-            ? SortearLado(rotasPai != null ? rotasPai.childCount : 1)
+            ? SortearLado(rotasPai)
             : configWaveAtual.ladoSpawn;
 
         OnProximaWaveDefinida?.Invoke(_proximoLadoSpawn);
@@ -204,7 +204,12 @@ public class WaveManager : MonoBehaviour
     }
 
     /// <summary>Sorteia só entre as entradas que o mapa tem.</summary>
-    public static LadoSpawn SortearLado(int rotas) => (LadoSpawn)Random.Range(0, Mathf.Clamp(rotas, 1, 4));
+    public static LadoSpawn SortearLado(Transform rotas)
+        => rotas == null || rotas.childCount == 0 ? LadoSpawn.Esquerda : LadoDaRota(rotas.GetChild(Random.Range(0, rotas.childCount)));
+
+    /// <summary>O lado vem do nome da estrada: "Rota_Direita" entra pela direita.</summary>
+    public static LadoSpawn LadoDaRota(Transform rota)
+        => System.Enum.TryParse(rota.name.Replace("Rota_", ""), out LadoSpawn lado) ? lado : LadoSpawn.Esquerda;
 
     private WaveConfig ObterConfigWave(int waveNumero)
     {
@@ -484,11 +489,9 @@ public class WaveManager : MonoBehaviour
         if (rotasPai == null || rotasPai.childCount == 0)
             return null;
 
-        int index = (int)lado;
-        if (index < 0 || index >= rotasPai.childCount)
-            index = 0;
-
-        Transform rota = rotasPai.GetChild(index);
+        // Mais de uma estrada pode sair do mesmo lado (bifurcação): o inimigo escolhe na hora.
+        Transform[] doLado = rotasPai.Cast<Transform>().Where(r => LadoDaRota(r) == lado).ToArray();
+        Transform rota = doLado.Length > 0 ? doLado[Random.Range(0, doLado.Length)] : rotasPai.GetChild(0);
         if (rota.childCount == 0)
             return null;
 

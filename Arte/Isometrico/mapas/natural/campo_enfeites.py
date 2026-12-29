@@ -5,16 +5,31 @@ while s<43:
     if longe>LA+.33:
         for q in range(3): r=rng.uniform(.62,.95); hz=(2.15,1.2,.6)[q]*rng.uniform(.9,1.1); rocha((x+.42*q*.7+rng.uniform(-.25,.25),y-.42*q*.7+rng.uniform(-.25,.25),hz*.55),(r,r,hz*1.05),"penhasco",.62)
     elif longe>LA-.12: rocha((x+.2,y-.2,1.3),(.7,.7,1.9),"penhasco",.5)
-    s+=.72
-k=np.nonzero(cliff(RIO[:,0],RIO[:,1])<.15)[0][0]; p=RIO[k]; t=RIO[k+3]-RIO[k]; t/=np.linalg.norm(t); n_=A(-t[1],t[0]); m=54; j=40; UU,VV=np.meshgrid(np.linspace(-1.,1.,m),np.linspace(0,1,j),indexing="ij"); av=.10+.55*np.sqrt(VV); zz=2.45-2.95*VV**1.4; qq=np.stack([VV.ravel()*.55,UU.ravel()*6,0*UU.ravel()],-1)
-QD=lambda f:np.clip(.42+.5*LG(qq,1.3,41,.8,f)*(1+1.2*f*(1-f))+.35*VV.ravel()**5+.25*(VV.ravel()<.06),.05,1); i_,j_=[q.ravel() for q in np.meshgrid(np.arange(m-1),np.arange(j-1),indexing="ij")]
-add("queda",np.stack([p[0]+t[0]*av+n_[0]*UU*(LA-.04),p[1]+t[1]*av+n_[1]*UU*(LA-.04),zz],-1).reshape(-1,3),[np.stack([i_*j+j_,(i_+1)*j+j_,(i_+1)*j+j_+1,i_*j+j_+1],-1)],QD(0.),novo(),None,True)
-for i in range(0,len(RIO),3):
-    q=RIO[i]; T_=RIO[min(i+2,len(RIO)-1)]-RIO[max(i-2,0)]; T_/=np.linalg.norm(T_)
-    for sd in(-1,1):
-        x,y=q+A(-T_[1],T_[0])*sd*(LA+.10+rng.uniform(-.1,.14))
-        if rng.random()<.62 and cliff(x,y)<-.6 and drota(x,y)>1.55: r=rng.uniform(.13,.34); rocha((x,y,-.22+r*.35),(r*1.15,r,r*.95),"rocha",.45)
-for k in np.linspace(.18,.92,7): q=RIO[int(k*len(RIO))]+rng.uniform(-.6,.6,2); r=rng.uniform(.26,.42); drota(*q)>2.2 and rocha((*q,-.4),(r,r,r*.9),"rocha",.35)
+    s+=.72/max(1,min(5,abs(linha(s+.05)-linha(s-.05))*10/1.42)) if PASSO is not None else .72
+if TEM:
+    k=np.nonzero(cliff(RIO[:,0],RIO[:,1])<.15)[0][0]; p=RIO[k]; t=RIO[k+3]-RIO[k]; t/=np.linalg.norm(t); n_=A(-t[1],t[0]); m=54; j=40; UU,VV=np.meshgrid(np.linspace(-1.,1.,m),np.linspace(0,1,j),indexing="ij"); av=.10+.55*np.sqrt(VV); zz=2.45-2.95*VV**1.4; qq=np.stack([VV.ravel()*.55,UU.ravel()*6,0*UU.ravel()],-1)
+    QD=lambda f:np.clip(.42+.5*LG(qq,1.3,41,.8,f)*(1+1.2*f*(1-f))+.35*VV.ravel()**5+.25*(VV.ravel()<.06),.05,1); i_,j_=[q.ravel() for q in np.meshgrid(np.arange(m-1),np.arange(j-1),indexing="ij")]
+    add("queda",np.stack([p[0]+t[0]*av+n_[0]*UU*(LA-.04),p[1]+t[1]*av+n_[1]*UU*(LA-.04),zz],-1).reshape(-1,3),[np.stack([i_*j+j_,(i_+1)*j+j_,(i_+1)*j+j_+1,i_*j+j_+1],-1)],QD(0.),novo(),None,True)
+    for i in range(0,len(RIO),3):
+        q=RIO[i]; T_=RIO[min(i+2,len(RIO)-1)]-RIO[max(i-2,0)]; T_/=np.linalg.norm(T_)
+        for sd in(-1,1):
+            x,y=q+A(-T_[1],T_[0])*sd*(LA+.10+rng.uniform(-.1,.14))
+            if rng.random()<.62 and cliff(x,y)<-.6 and drota(x,y)>1.55: r=rng.uniform(.13,.34); rocha((x,y,-.22+r*.35),(r*1.15,r,r*.95),"rocha",.45)
+    for k in np.linspace(.18,.92,7): q=RIO[int(k*len(RIO))]+rng.uniform(-.6,.6,2); r=rng.uniform(.26,.42); drota(*q)>2.2 and rocha((*q,-.4),(r,r,r*.9),"rocha",.35)
+if "lago" in F:                                                                  # pedras na beira, taboas, nenufares e trapiche com barco
+    for a in np.arange(0,2*math.pi,.26/RL*1.6):
+        q=LAGO+A(math.cos(a),math.sin(a))*(RL+.12+rng.uniform(-.12,.14)); g_=ruido(A([a*3,0,0]),1.,71)[0]
+        if g_<.12: r=rng.uniform(.13,.34); rocha((*q,-.22+r*.35),(r*1.15,r,r*.95),"rocha",.45)
+        elif g_>.25: n=12; folhas("capim",np.c_[rng.normal(q[0],.16,n),rng.normal(q[1],.16,n),np.full(n,-.3)],np.c_[rng.normal(0,.13,(n,2)),np.ones(n)],rng.uniform(.6,1.0,n),.04,.5+rng.uniform(-.1,.1,n),novo(),np.tile([-.2,-.4,.9],(n,1)))
+    for _ in range(34):
+        a,d=rng.uniform(0,6.28),RL*rng.uniform(.55,.90); q=LAGO+A(math.cos(a),math.sin(a))*d
+        if abs(a-4.0)<.75: continue
+        r=rng.uniform(.13,.24); torno("capim",(*q,-.41),(*q,-.38),[(0,r),(1,r*.96)],.55+rng.uniform(-.1,.1),12,suave=False); rng.random()<.3 and torno("flor",(*q,-.38),(*q,-.26),[(0,.04),(.5,.09),(1,.02)],.7,7)
+    u=A(math.cos(4.0),math.sin(4.0)); w=A(-u[1],u[0]); R=np.stack([[*u,0],[*w,0],[0,0,1]],-1); c0=LAGO+u*(RL+.5)
+    for k in range(15): q=c0-u*k*.2; blocos("madeira",[*q,.02],(.18,1.0,.07),.55+rng.uniform(-.1,.1),R=R,b=.015)
+    for k in(2,8,14):
+        for sd in(-1,1): q=c0-u*k*.2+w*sd*.47; torno("madeira",(*q,-.9),(*q,.32),[(0,.07),(1,.06)],.45,7,suave=False)
+    b=c0-u*2.0+w*1.25; V,F_=bola(18,10); V=V[:]*[1.0,.42,.38]; f=F_[(V[F_][:,:,2].mean(1)<.05)]; add("madeira",V@R.T+[*b,-.18],[f],.5+.25*V[:,2],novo()); torno("escuro",(*b,-.20),(*b,-.19),[(0,.40),(1,.40)],.7,14); [blocos("madeira",[*(b+u*z),-.10],(.14,.72,.05),.66,R=R,b=.012) for z in(-.35,.3)]
 # plato do castelo e escada
 for a_ in np.arange(-3.1,3.11,.5):
     for x,y in((CX+a_,CY-3.3),(CX+3.3,CY+a_)):
@@ -73,25 +88,34 @@ def circulo(X_,Y_,e=1.):
     OCUP.append((x,y,2.9*e))
 if "lavoura" in F: X0,Y0=F["lavoura"]; lavoura(X0,Y0); [fardo(X0+a,Y0+b) for a,b in((-20,150),(25,172),(-62,176))]
 if "casa" in F: casa(*F["casa"])
+def toras(X_,Y_):
+    """lenha empilhada, toco e machado"""
+    x,y=pos(X_,Y_); z=ALT(x,y)[0]
+    for h,n in((0,5),(1,4),(2,3)):
+        for i in range(n): w=(i-(n-1)/2)*.27; torno("tronco",(x-.6,y+w,z+.14+h*.23),(x+.6,y+w,z+.14+h*.23),[(0,.135),(1,.135)],.5+rng.uniform(-.1,.1),9,None,False); torno("trigo",(x+.60,y+w,z+.14+h*.23),(x+.615,y+w,z+.14+h*.23),[(0,.11),(1,.11)],.55,9,None,False)
+    torno("tronco",(x-.2,y-1.1,z),(x-.2,y-1.1,z+.36),[(0,.28),(1,.24)],.5,10,None,False); torno("trigo",(x-.2,y-1.1,z+.36),(x-.2,y-1.1,z+.375),[(0,.21),(1,.21)],.6,10,None,False); torno("madeira",(x-.2,y-1.1,z+.42),(x+.25,y-1.25,z+.86),[(0,.035),(1,.035)],.6,6); blocos("ferro",[x-.19,y-1.1,z+.46],(.20,.05,.16),.65,.4,.02); OCUP.append((x,y,1.1))
+if "toras" in F: toras(*F["toras"])
+if "vigia" in F: vigia(*F["vigia"])
 if "moinho" in F: moinho(*F["moinho"],1.15)
 if "ruina" in F: ruina(*F["ruina"])
 if "circulo" in F: circulo(*F["circulo"],.8)
+if MUNDO!="natural": [f(*F[k]) for k,f in NOVOS.items() if k in F]
 # ---------------- mata: penhasco, bordas e bosques; o miolo fica aberto para as torres
-CORES=("folha",)*7+("folha2",)*4+("folha3",); na=0
+CORES=("folha",)*7+("folha2",)*4+("folha3",) if NF<4 else ("folha",)*5+("folha2",)*5+("folha3",)*2 if NF<7 else ("folha",)*3+("folha2",)*5+("folha3",)*4; na=0   # o outono chega com as fases
 for _ in range(9000):
-    X_,Y_=rng.uniform(-60,3900),rng.uniform(-120,2230); x,y=pos(X_,Y_); c=cliff(x,y); borda=min(X_/260,(3840-X_)/260,(2160-Y_)/110,*[((X_-a)/b)**2+((Y_-c_)/d)**2 for a,c_,b,d in F["bosques"]])
+    X_,Y_=rng.uniform(-60,3900),rng.uniform(-120,2230); x,y=pos(X_,Y_); c=cliff(x,y); borda=min(X_/260,(3840-X_)/260,(2160-Y_)/110,*[((X_-a)/b)**2+((Y_-c_)/d)**2 for a,c_,b,d in F.get("bosques",())],9 if "bosques" in F or ruido(A([x+NF*31.,y,0]),.10,62)[0]<.27 or drota(x,y)<5.2 else 0)
     if c>.7: x,y=mundo(X_,Y_,2.9); ok=cliff(x,y)>.7 and drio(x,y)>1.95
     else: ok=c<-1.4 and borda<rng.uniform(0,.8) and livre(x,y,2.1,2.1,1.2)
-    if ok and cabe(x,y,.62) and not tapa(x,y,2.9 if c>.7 else 0,75,235): na+=1; pinheiro(x,y,rng.uniform(1.,1.25)) if ruido(A([x,y,0]),.35,61)[0]+rng.uniform(-.35,.35)>.05 else arvore(x,y,rng.uniform(1.,1.25),CORES[int(rng.integers(12))])
+    if ok and (LOTACAO==1 or rng.random()<LOTACAO) and cabe(x,y,.62) and not tapa(x,y,2.9 if c>.7 else 0,75,235): na+=1; pinheiro(x,y,rng.uniform(1.,1.25)) if ruido(A([x,y,0]),.35,61)[0]+rng.uniform(-.35,.35)>.05 else arvore(x,y,rng.uniform(1.,1.25),CORES[int(rng.integers(12))])
 for _ in range(700):                                                             # algumas soltas no campo
     X_,Y_=rng.uniform(0,3840),rng.uniform(250,2160); x,y=pos(X_,Y_)
-    if cliff(x,y)<-1.6 and livre(x,y,2.4,2.2,1.2) and cabe(x,y,4.2) and not tapa(x,y,0,75,225): na+=1; arvore(x,y,rng.uniform(.95,1.15),CORES[int(rng.integers(12))])
+    if cliff(x,y)<-1.6 and livre(x,y,2.4 if NF==1 else 3.6,2.2,1.2) and cabe(x,y,4.2) and not tapa(x,y,0,75,225): na+=1; arvore(x,y,rng.uniform(.95,1.15),CORES[int(rng.integers(12))])
 print("arvores",na,flush=True)
 # postes com lanterna: dos dois lados alternados, a cada trecho da estrada
 for R_ in ROTAS:
     for k,i in enumerate(range(45,len(R_)-60,62)):
         T_=R_[i+3]-R_[i-3]; T_/=np.linalg.norm(T_); x,y=R_[i]+A(-T_[1],T_[0])*(1 if k%2 else -1)*1.48
-        if drota(x,y)>1.3 and drio(x,y)>1.6 and abs(y-PONTE[1])>2.6 and cabe(x,y,.2): lampiao(*tela(x,y),1 if k%2 else -1)
+        if drota(x,y)>1.3 and drio(x,y)>1.6 and all(np.hypot(*(c-[x,y]))>2.8 for c,e in PONTES) and cabe(x,y,.2 if NF==1 else 2.2): lampiao(*tela(x,y),1 if k%2 else -1)
 nr=0
 for _ in range(3000):
     x,y=pos(rng.uniform(0,3840),rng.uniform(220,2150)); r=rng.uniform(.34,.62)
@@ -101,7 +125,7 @@ for _ in range(16000):
     x,y=pos(rng.uniform(0,3840),rng.uniform(150,2160))
     if nm<150 and cliff(x,y)<-1. and ruido(A([x,y,0]),.5,51)[0]>.10 and livre(x,y,1.5,1.7,.6) and cabe(x,y,.35): nm+=1; moita(x,y,rng.uniform(.7,1.05),"folha" if rng.random()<.7 else "folha2")
 C=[];D=[];Tt=[];O=[];Lg=[]
-for _ in range(34000):
+for _ in range(int(34000*CAPIM)):
     x,y=pos(rng.uniform(-10,3850),rng.uniform(150,2170)); dr_=drota(x,y)
     if cliff(x,y)>-.3 or dr_<1.2 or drio(x,y)<LA+.10 or plato(A(x),A(y))[0]<.25: continue
     g_=ruido(A([x,y,0]),.7,52)[0]; bei=dr_<1.5
@@ -109,7 +133,7 @@ for _ in range(34000):
     n=int(rng.integers(3,7)); z=ALT(x,y)[0]; h=rng.uniform(.16,.34)*(1.15 if bei else 1); C.append(np.c_[x+rng.normal(0,.05,n),y+rng.normal(0,.05,n),np.full(n,z-.02)]); D.append(np.c_[rng.normal(0,.42,(n,2)),np.ones(n)]); Tt.append(.52+.10*g_+rng.uniform(-.08,.12,n)); O.append(np.full(n,novo())); Lg.append(np.full(n,h))
 C,D,Tt,O,Lg=map(np.concatenate,(C,D,Tt,O,Lg)); folhas("capim",C,D,Lg,.032,Tt,O,np.tile([-.2,-.4,.9],(len(C),1)))
 VB,FB=bola(6,4)
-for _ in range(10000):
+for _ in range(int(10000*FLORES)):
     x,y=pos(rng.uniform(0,3840),rng.uniform(150,2160))
     if ruido(A([x,y,0]),.6,53)[0]<.34 or cliff(x,y)>-.5 or not livre(x,y,1.35,1.55,.3): continue
     z=ALT(x,y)[0]; h=rng.uniform(.14,.26); add("florb" if ruido(A([x,y,0]),.3,54)[0]>0 else "flor",VB*[.055,.055,.04]+A(x,y,z+h),[FB],.55+.2*VB[:,2],novo()); add("capim",[[x-.012,y,z],[x+.012,y,z],[x,y,z+h]],[np.array([[0,1,2]])],.45)

@@ -1,5 +1,5 @@
 /// <summary>
-/// Ordem deve corresponder aos filhos de rotasPai: Esquerda(0), Cima(1), Baixo(2), Direita(3).
+/// Por onde a onda entra. A estrada do mapa diz o lado no nome: "Rota_Esquerda", "Rota_Cima"...
 /// </summary>
 public enum LadoSpawn
 {

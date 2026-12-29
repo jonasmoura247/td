@@ -31,19 +31,20 @@ while s<43:
                 for _ in range(1+q): a=rng.uniform(-1.4,.1); pingente(px+r*.70*math.cos(a),py+r*.70*math.sin(a),hz*rng.uniform(.95,1.2),rng.uniform(.35,.85),rng.uniform(.05,.10))
     elif longe>1.5: rocha((x+.2,y-.2,1.3),(.7,.7,1.9),"penhasco",.5)
     s+=.72
-# cascata congelada: colunas de gelo de cima ate o rio
-k=np.nonzero(cliff(RIO[:,0],RIO[:,1])<.15)[0][0]; p=RIO[k]; t=RIO[k+3]-RIO[k]; t/=np.linalg.norm(t); n_=A(-t[1],t[0])
-for q in range(3):
-    for w in np.arange(-1.65,1.66,.20-.02*q):
-        w+=rng.uniform(-.05,.05); r=rng.uniform(.13,.22); c=p+t*(.05+.20*q+rng.uniform(-.06,.06))+n_*w; zt=2.75-.62*q*rng.uniform(.6,1.3); baixo=NG-.05 if q==0 or rng.random()<.6 else rng.uniform(.5,1.2); b=rng.uniform(.38,.62)
-        torno("queda",(*c,zt),(c[0]+t[0]*.10,c[1]+t[1]*.10,baixo),[(0,r*.8),(.12,r*1.15),(.6,r*.85),(1,r*1.25 if baixo<0 else .01)],(b+.22,b-.08),9)
-for _ in range(16): c=p+t*rng.uniform(.75,1.35)+n_*rng.uniform(-1.6,1.6); r=rng.uniform(.14,.34); rocha((*c,NG),(r,r,r*.8),"queda",0,None,8)
-# margem: blocos de gelo empurrados e pedras
-for i in range(0,len(RIO),3):
-    q=RIO[i]; T_=RIO[min(i+2,len(RIO)-1)]-RIO[max(i-2,0)]; T_/=np.linalg.norm(T_)
-    for sd in(-1,1):
-        x,y=q+A(-T_[1],T_[0])*sd*(LA+rng.uniform(.05,.40))
-        if rng.random()<.50 and cliff(x,y)<-.8 and drio(x,y)>LA-.1 and drota(x,y)>1.45: r=rng.uniform(.13,.36); rocha((x,y,-.10+r*.35),(r*1.15,r,r*.95),"rocha" if rng.random()<.6 else "cristal",.62 if r>.2 else .4)
+if F1:
+    # cascata congelada: colunas de gelo de cima ate o rio
+    k=np.nonzero(cliff(RIO[:,0],RIO[:,1])<.15)[0][0]; p=RIO[k]; t=RIO[k+3]-RIO[k]; t/=np.linalg.norm(t); n_=A(-t[1],t[0])
+    for q in range(3):
+        for w in np.arange(-1.65,1.66,.20-.02*q):
+            w+=rng.uniform(-.05,.05); r=rng.uniform(.13,.22); c=p+t*(.05+.20*q+rng.uniform(-.06,.06))+n_*w; zt=2.75-.62*q*rng.uniform(.6,1.3); baixo=NG-.05 if q==0 or rng.random()<.6 else rng.uniform(.5,1.2); b=rng.uniform(.38,.62)
+            torno("queda",(*c,zt),(c[0]+t[0]*.10,c[1]+t[1]*.10,baixo),[(0,r*.8),(.12,r*1.15),(.6,r*.85),(1,r*1.25 if baixo<0 else .01)],(b+.22,b-.08),9)
+    for _ in range(16): c=p+t*rng.uniform(.75,1.35)+n_*rng.uniform(-1.6,1.6); r=rng.uniform(.14,.34); rocha((*c,NG),(r,r,r*.8),"queda",0,None,8)
+    # margem: blocos de gelo empurrados e pedras
+    for i in range(0,len(RIO),3):
+        q=RIO[i]; T_=RIO[min(i+2,len(RIO)-1)]-RIO[max(i-2,0)]; T_/=np.linalg.norm(T_)
+        for sd in(-1,1):
+            x,y=q+A(-T_[1],T_[0])*sd*(LA+rng.uniform(.05,.40))
+            if rng.random()<.50 and cliff(x,y)<-.8 and drio(x,y)>LA-.1 and drota(x,y)>1.45: r=rng.uniform(.13,.36); rocha((x,y,-.10+r*.35),(r*1.15,r,r*.95),"rocha" if rng.random()<.6 else "cristal",.62 if r>.2 else .4)
 # plato do castelo
 for a_ in np.arange(-3.1,3.11,.5):
     for x,y in((CX+a_,CY-3.3),(CX+3.3,CY+a_)):
@@ -54,38 +55,24 @@ for sx in(-1,1):
     pilar(CX+sx*1.22,OY+.95,0,.44,.85,True)
 for i,yq in enumerate(np.arange(1.45,3.25,.26)): blocos("laje",[CX,OY+yq,min(PLAT,(yq-1.55+.13)/(1.45)*PLAT+.02) if yq>1.5 else .02],(2.1,.255,.16),.60+rng.uniform(-.06,.06),0,.03)
 # entrada e saida do gelo: pilares com fogo dos dois lados de cada travessia
-for R_ in(RA,RB):
+for R_ in ROTAS:
     b=np.array([beira(A(x),A(y),drio(x,y)) for x,y in R_])<LA+.12; g=np.nonzero(b[1:]!=b[:-1])[0]; print("travessia",g,flush=True)
-    for k in (g[0],g[-1]):
-        T_=R_[k+3]-R_[k-3]; T_/=np.linalg.norm(T_); n_=A(-T_[1],T_[0]); v=T_*(-1 if k==g[0] else 1)
+    if len(g)%2: g=g[:-1]
+    if F1: g=g[[0,-1]]
+    for i_,k in enumerate(g):
+        T_=R_[k+3]-R_[k-3]; T_/=np.linalg.norm(T_); n_=A(-T_[1],T_[0]); v=T_*(1 if i_%2 else -1)
         for sd in(-1,1):
-            c=R_[k]+n_*sd*1.42-v*1.5
-            while beira(A(c[0]),A(c[1]),drio(*c))<LA+.55: c=c+v*.1
+            c=R_[k]+n_*sd*1.42-v*1.5; n0=0
+            while beira(A(c[0]),A(c[1]),drio(*c))<LA+.55 and n0<60: c=c+v*.1; n0+=1
             x,y=c
-            if drota(x,y)>1.3: pilar(x,y,ALT(x,y)[0]-.05,.36,.62,True); OCUP.append((x,y,.5))
-    for k in range(g[0]+4,g[-1]-2,9):                                              # estacas com bandeirinha mostram o caminho no gelo
+            if drota(x,y)>1.3 and cabe(x,y,.3) and plato(A(x),A(y))[0]>.8: pilar(x,y,ALT(x,y)[0]-.05,.36,.62,True); OCUP.append((x,y,.5))
+    for k in [k for a_,b_ in zip(g[::2],g[1::2]) for k in range(a_+4,b_-2,9)]:                                              # estacas com bandeirinha mostram o caminho no gelo
         T_=R_[k+3]-R_[k-3]; T_/=np.linalg.norm(T_); n_=A(-T_[1],T_[0])
         for sd in(-1,1):
             x,y=R_[k]+n_*sd*1.18
-            if beira(A(x),A(y),drio(x,y))>LA-.15: continue
+            if beira(A(x),A(y),drio(x,y))>LA-.15 or drota(x,y)<1.1: continue
             torno("madeira",(x,y,NG-.02),(x+rng.uniform(-.05,.05),y+rng.uniform(-.05,.05),NG+.82),[(0,.05),(1,.038)],.5,7,None,False); u=np.linspace(0,1,7); w=.05*np.sin(u*6+k); xx=x+.42*u*.7071; yy=y+.42*u*.7071-w; hh=.13*(1-u); V=np.concatenate([np.c_[xx,yy,NG+.68-.05*u+hh],np.c_[xx,yy,NG+.68-.05*u-hh]]); q=np.arange(6); add("pano",V,[np.stack([q,q+1,q+8,q+7],-1)],np.r_[.62+w*4,.52+w*4],None,None,True)
 # torre de vigia abandonada, casebre e muro em ruina
-def vigia(X_,Y_,e=1.):
-    x,y=pos(X_,Y_); z=ALT(x,y)[0]; h=1.75*e; k=.62*e
-    for sx in(-1,1):
-        for sy in(-1,1): torno("madeira",(x+sx*k*1.25,y+sy*k*1.25,z-.1),(x+sx*k*.9,y+sy*k*.9,z+h+(.95 if (sx,sy)!=(1,-1) else .35)*e),[(0,.10*e),(1,.075*e)],.5,7,None,False)
-    for hz,g in((.25,1.18),(.62,1.05)):
-        for a,b in(((-1,-1),(1,-1)),((1,-1),(1,1)),((-1,1),(1,1)),((-1,-1),(-1,1))): torno("madeira",(x+a[0]*k*g,y+a[1]*k*g,z+h*(hz-.2)),(x+b[0]*k*(g-.08),y+b[1]*k*(g-.08),z+h*(hz+.16)),[(0,.05*e),(1,.05*e)],.46,6,None,False)
-    for i in range(-4,5): 
-        if i!=3: blocos("madeira",[x+i*.18*e,y,z+h],(.165*e,1.62*e,.08),.52+rng.uniform(-.12,.12),0,.015)
-    for a_ in(-1,1):
-        blocos("madeira",[x,y+a_*.80*e,z+h+.36*e],(1.62*e,.06,.10),.5+rng.uniform(-.1,.1),0,.015); blocos("madeira",[x+a_*.80*e,y,z+h+.36*e],(.06,1.62*e,.10),.5+rng.uniform(-.1,.1),0,.015)
-        for u in np.linspace(-.7,.7,6): 
-            if rng.random()<.8: blocos("madeira",[[x+u*e,y+a_*.80*e,z+h+.18*e],[x+a_*.80*e,y+u*e,z+h+.18*e]],(.10,.07,.40*e),.48+rng.uniform(-.1,.1),0,.012)
-    zt=z+h+.92*e
-    TROCA.update(telha="madeira",ouro="madeira"); telhado(x,y,zt,1.16*e,1.05*e,tl=.20,fl=.20); TROCA.clear()
-    for a in np.arange(0,6.28,.33): pingente(x+1.12*e*math.cos(a),y+1.12*e*math.sin(a),zt,rng.uniform(.10,.30)*e,.035*e)
-    monte(x,y,1.05*e,.14); OCUP.append((x,y,1.3*e))
 def ruina(X_,Y_,e=1.):
     x,y=pos(X_,Y_); z=ALT(x,y)[0]; l=1.05*e
     for p0,p1,hs in(((-l,-l),(l,-l),(1.5,1.1,.5,.25,.6,.9)),((l,-l),(l,l),(.9,.5,.3,.7,1.1,1.5)),((-l,l),(l,l),(1.7,1.9,1.4,1.2,1.5,1.6)),((-l,-l),(-l,l),(1.5,1.2,1.5,1.8,1.6,1.7))):
@@ -98,37 +85,45 @@ def circulo(X_,Y_,e=1.):
     for k in range(9):
         a=k*.698+.2; px,py=x+2.7*e*math.cos(a),y+2.7*e*math.sin(a); z=ALT(px,py)[0]; h=rng.uniform(1.0,1.7)*e; rocha((px,py,z+h*.42),(.30*e,.26*e,h*.75),"rocha",.5,None,9); monte(px,py,.48*e,.09)
     OCUP.append((x,y,3.3*e))
-vigia(610,1130,1.); vigia(2070,1290,1.); vigia(3640,520,1.); ruina(2560,960,.95); ruina(1010,980,.85); ruina(640,400,.8); circulo(2960,1830,1.)
+def lugar(r,alto=230,n=4000):
+    """sorteia um canto livre para uma construcao: longe da estrada, da agua e do castelo, sem tapar o caminho"""
+    for _ in range(n):
+        X_,Y_=rng.uniform(260,3580),rng.uniform(420,1960); x,y=pos(X_,Y_)
+        if cliff(x,y)<-3 and drota(x,y)>LR+r+.4 and drio(x,y)>LA+r+.4 and cabe(x,y,r+3.) and not tapa(x,y,0,int(r*62),alto) and max(abs(x-CX),abs(y-CY))>3.6+r+1: return X_,Y_
+    raise SystemExit("sem lugar")
+if not F1:
+    circulo(*lugar(3.2),.95)
+    for _ in range(2): vigia(*lugar(1.4),1.,True)
+    for e in(.95,.85): ruina(*lugar(1.9),e)
+else: vigia(610,1130,1.,True); vigia(2070,1290,1.,True); vigia(3640,520,1.,True); ruina(2560,960,.95); ruina(1010,980,.85); ruina(640,400,.8); circulo(2960,1830,1.)
 # cristais grandes e pequenos
-for X_,Y_,e in((1800,380,1.),(1730,640,.7),(1180,520,.9),(80,1000,1.4),(780,1190,.7),(1010,1130,.8),(1880,1180,1.1),(1750,1000,.6),(2230,830,.7),(2700,760,1.),(2250,1440,.8),(1560,1650,1.2),(980,1830,1.3),(1580,1950,.9),(640,1960,1.4),(2560,1900,1.1),(2720,1590,.7),(3420,1880,1.3),(3700,1480,1.5),(3740,860,1.2),(2600,430,.8),(560,760,.8),(240,1330,.6),(2060,1980,1.3),(3130,1500,.6)):
+for X_,Y_,e in((1800,380,1.),(1730,640,.7),(1180,520,.9),(80,1000,1.4),(780,1190,.7),(1010,1130,.8),(1880,1180,1.1),(1750,1000,.6),(2230,830,.7),(2700,760,1.),(2250,1440,.8),(1560,1650,1.2),(980,1830,1.3),(1580,1950,.9),(640,1960,1.4),(2560,1900,1.1),(2720,1590,.7),(3420,1880,1.3),(3700,1480,1.5),(3740,860,1.2),(2600,430,.8),(560,760,.8),(240,1330,.6),(2060,1980,1.3),(3130,1500,.6)) if F1 else [(*q[:2],q[2]*.9+.5) for q in rng.uniform((60,300,0),(3780,2120,1),(60,3))]:
     x,y=pos(X_,Y_)
     if livre(x,y,1.35+.3*e,2.1,.6) and cabe(x,y,.4*e): cristais(x,y,e,5+int(3*e))
-    else: print("cristal fora",X_,Y_)
-for X_,Y_,e in((700,560,1.),(330,960,.95),(1120,860,.8),(2180,620,.9),(1950,760,.8),(2700,1050,.9),(560,1480,1.),(1060,1620,.9),(1700,1760,1.),(2480,1560,.8),(3260,1620,1.),(3660,1180,1.),(2900,500,.9),(1900,1700,.9)):
+    elif F1: print("cristal fora",X_,Y_)
+for X_,Y_,e in((700,560,1.),(330,960,.95),(1120,860,.8),(2180,620,.9),(1950,760,.8),(2700,1050,.9),(560,1480,1.),(1060,1620,.9),(1700,1760,1.),(2480,1560,.8),(3260,1620,1.),(3660,1180,1.),(2900,500,.9),(1900,1700,.9)) if F1 else [(*q[:2],.8+q[2]*.25) for q in rng.uniform((200,350,0),(3640,2000,1),(40,3))]:
     x,y=pos(X_,Y_)
-    if livre(x,y,1.6,2.3,.6) and cabe(x,y,.4): seca(x,y,e)
-    else: print("seca fora",X_,Y_)
+    if livre(x,y,1.6 if F1 else 2.4,2.3,.6) and cabe(x,y,.4 if F1 else 1.6) and (F1 or cliff(x,y)<-1.6 and not tapa(x,y,0,60,190)): seca(x,y,e)
 BOSQUE=((330,1160,300,130),(1080,300,240,70),(1960,2010,420,110),(620,2010,420,110),(2220,280,330,60),(2060,1140,110,60),(1130,1010,90,50),(3300,420,300,70),(600,900,160,60))
 # mata
 for _ in range(9000):
-    X_,Y_=rng.uniform(-60,3900),rng.uniform(-120,2230); x,y=pos(X_,Y_); c=cliff(x,y); borda=min(X_/300,(3840-X_)/300,(2160-Y_)/120,*[((X_-a)/b)**2+((Y_-c_)/d)**2 for a,c_,b,d in BOSQUE])
+    X_,Y_=rng.uniform(-60,3900),rng.uniform(-120,2230); x,y=pos(X_,Y_); c=cliff(x,y); borda=min(X_/300,(3840-X_)/300,(2160-Y_)/120,*[((X_-a)/b)**2+((Y_-c_)/d)**2 for a,c_,b,d in (BOSQUE if F1 else ())],9 if F1 or ruido(A([x+FASE*31.,y,0]),.10,62)[0]<.27 or drota(x,y)<5.2 else 0)
     if c>.7: x,y=mundo(X_,Y_,2.9); ok=cliff(x,y)>.7 and drio(x,y)>2.4
     else: ok=c<-1.4 and borda<rng.uniform(0,.75) and livre(x,y,2.1,2.5,1.2)
     if ok and cabe(x,y,.85) and not tapa(x,y,2.9 if c>.7 else 0,72,215): pinho(x,y,rng.uniform(.95,1.3))
-for a_ in((300,640,1),(700,480,1),(1160,740,1),(1930,560,-1),(2320,480,1),(2330,850,1),(2060,1090,1),(2640,1190,1),(180,1560,1),(600,1560,1),(1010,1420,1),(1840,1400,1),(2120,1560,1),(2520,1500,1)):
-    if livre(*pos(*a_[:2]),1.25,1.9,.2) and cabe(*pos(*a_[:2]),.2): lampiao(*a_)
-    else: print("poste fora",a_)
+for a_ in((300,640,1),(700,480,1),(1160,740,1),(1930,560,-1),(2320,480,1),(2330,850,1),(2060,1090,1),(2640,1190,1),(180,1560,1),(600,1560,1),(1010,1420,1),(1840,1400,1),(2120,1560,1),(2520,1500,1)) if F1 else [(*tela(*(R_[i]+A(-(R_[i+3]-R_[i-3])[1],(R_[i+3]-R_[i-3])[0])/np.linalg.norm(R_[i+3]-R_[i-3])*(1 if k%2 else -1)*1.48)),1 if k%2 else -1) for R_ in ROTAS for k,i in enumerate(range(45,len(R_)-60,62))]:
+    if livre(*pos(*a_[:2]),1.25,1.9,.2) and cabe(*pos(*a_[:2]),.2 if F1 else 2.): lampiao(*a_)
 # boneco de neve, lenha e trenó no pátio de baixo
-x,y=pos(3380,1560); z=ALT(x,y)[0]
+x,y=pos(*((3380,1560) if F1 else lugar(.7,90))); z=ALT(x,y)[0]
 for h,r in((.26,.34),(.72,.25),(1.06,.18)): V,F_=bola(18,12); add("neve",V*r+A(x,y,z+h),[F_],.62+.1*V[:,2],novo(),None,True)
 torno("pano",(x,y,z+.87),(x,y,z+.97),[(0,.21),(1,.19)],.6,12); torno("cogu",(x,y-.15,z+1.07),(x+.05,y-.42,z+1.05),[(0,.045),(1,.005)],.7,6); [torno("tronco",(x+sx*.2,y,z+.78),(x+sx*.62,y-.05,z+1.0),[(0,.03),(1,.02)],.4,5) for sx in(-1,1)]; [blocos("escuro",[x+.17+dx,y-.17+dx,z+1.12],(.05,.05,.05),.1) for dx in(-.05,.05)]; blocos("escuro",[x,y,z+1.24],(.42,.42,.05),.3,.4); torno("escuro",(x,y,z+1.24),(x,y,z+1.5),[(0,.15),(1,.15)],.6,12,suave=False); OCUP.append((x,y,.6))
-x,y=pos(3520,1640); z=ALT(x,y)[0]
+x,y=pos(*((3520,1640) if F1 else lugar(.9,60))); z=ALT(x,y)[0]
 for h,n in((0,4),(1,3),(2,2)):
     for i in range(n): w=(i-(n-1)/2)*.27; torno("madeira",(x-.55,y+w,z+.14+h*.23),(x+.55,y+w,z+.14+h*.23),[(0,.135),(1,.135)],.5+rng.uniform(-.1,.1),9,None,False)
 OCUP.append((x,y,.8))
-for X_,Y_,r in((480,680,.5),(160,900,.6),(900,560,.4),(1260,440,.5),(1870,900,.5),(2280,1000,.36),(2760,900,.45),(700,1300,.6),(330,1580,.4),(760,1720,.5),(1520,1800,.5),(1980,1540,.42),(2450,1850,.5),(2700,1750,.6),(3080,1610,.42),(3620,1700,.6),(3700,1050,.5),(2640,600,.5)):
+for X_,Y_,r in((480,680,.5),(160,900,.6),(900,560,.4),(1260,440,.5),(1870,900,.5),(2280,1000,.36),(2760,900,.45),(700,1300,.6),(330,1580,.4),(760,1720,.5),(1520,1800,.5),(1980,1540,.42),(2450,1850,.5),(2700,1750,.6),(3080,1610,.42),(3620,1700,.6),(3700,1050,.5),(2640,600,.5)) if F1 else [(*q[:2],.36+.26*q[2]) for q in rng.uniform((60,300,0),(3780,2120,1),(60,3))]:
     x,y=pos(X_,Y_)
-    if livre(x,y,1.5,2.1) and cabe(x,y,r*.6): rocha((x,y,r*.35),(r,r*.9,r),"rocha",.7); rocha((x+r*.9,y-r*.3,r*.15),(r*.5,r*.5,r*.5),"rocha",.7); OCUP.append((x,y,r))
+    if livre(x,y,1.5,2.1) and cabe(x,y,r*.6 if F1 else r+.6) and cliff(x,y)<-1.4: rocha((x,y,r*.35),(r,r*.9,r),"rocha",.7); rocha((x+r*.9,y-r*.3,r*.15),(r*.5,r*.5,r*.5),"rocha",.7); OCUP.append((x,y,r))
 nm=0
 for _ in range(16000):
     X_,Y_=rng.uniform(0,3840),rng.uniform(150,2160); x,y=pos(X_,Y_)

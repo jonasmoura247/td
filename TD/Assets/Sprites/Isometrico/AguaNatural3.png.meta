@@ -1,0 +1,570 @@
+fileFormatVersion: 2
+guid: b417256783c8dfa4a992c793e0aafc8e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7415136713309426327
+    second: AguaNatural3_0
+  - first:
+      213: -2784110531060722397
+    second: AguaNatural3_1
+  - first:
+      213: -1219537364472623281
+    second: AguaNatural3_2
+  - first:
+      213: 7275707585503760272
+    second: AguaNatural3_3
+  - first:
+      213: -619947983555808053
+    second: AguaNatural3_4
+  - first:
+      213: 4498328742497038466
+    second: AguaNatural3_5
+  - first:
+      213: 4516560975613911494
+    second: AguaNatural3_6
+  - first:
+      213: -7840487771404783660
+    second: AguaNatural3_7
+  - first:
+      213: 2838272491632950349
+    second: AguaNatural3_8
+  - first:
+      213: 7948708212263274061
+    second: AguaNatural3_9
+  - first:
+      213: 7034793045799047613
+    second: AguaNatural3_10
+  - first:
+      213: 2722988851193433615
+    second: AguaNatural3_11
+  - first:
+      213: 7517769782257590878
+    second: AguaNatural3_12
+  - first:
+      213: -5355932994952469668
+    second: AguaNatural3_13
+  - first:
+      213: -4880971237896929779
+    second: AguaNatural3_14
+  - first:
+      213: 8243832726275364602
+    second: AguaNatural3_15
+  - first:
+      213: 9002902977741536762
+    second: AguaNatural3_16
+  - first:
+      213: 4358009706641711029
+    second: AguaNatural3_17
+  - first:
+      213: 4890789673667056776
+    second: AguaNatural3_18
+  - first:
+      213: -4179297953044062350
+    second: AguaNatural3_19
+  - first:
+      213: -643667893557844811
+    second: AguaNatural3_20
+  - first:
+      213: -2952352609162747266
+    second: AguaNatural3_21
+  - first:
+      213: -7737711267791195367
+    second: AguaNatural3_22
+  - first:
+      213: 7754248403449524165
+    second: AguaNatural3_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: -0.25
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: aguaA0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 346
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fedbf27b5743e9f4f8c4679686c552b9
+      internalID: -1574085643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA0_1
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 346
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 592f7d5830eece34e98881ed474b686b
+      internalID: -640395888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA0_2
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 346
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3a4902850faa2442868ee35867afd39
+      internalID: -235302371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA0_3
+      rect:
+        serializedVersion: 2
+        x: 2196
+        y: 346
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6b985c29a5251246b73589dbf488227
+      internalID: -2035322145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA0_4
+      rect:
+        serializedVersion: 2
+        x: 2928
+        y: 346
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12532bfe7d41365409af032f2fd89df6
+      internalID: 699950152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA0_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a447b6288e4a724a9dd081a40029374
+      internalID: -339651114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA0_6
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 90
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e8b7cdfbd119e4ea33747d22a5029c
+      internalID: -1066461854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA0_7
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 90
+        width: 730
+        height: 254
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6f7c1e436971234989a2d9b897874aa
+      internalID: 656279597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_0
+      rect:
+        serializedVersion: 2
+        x: 2196
+        y: 256
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff9a38da6dc73b344a6960ccd5138318
+      internalID: -1075661476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_1
+      rect:
+        serializedVersion: 2
+        x: 2792
+        y: 256
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de735a474f63c6d42a7b4a6b05011b2b
+      internalID: 568340719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_2
+      rect:
+        serializedVersion: 2
+        x: 3388
+        y: 256
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c5f0a3fdc6f5e4fa7da5140792cfd6
+      internalID: -379480876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ead95fb41191274498a5896a3f6b9094
+      internalID: -1066655207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_4
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 0
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4adca5baf6255c34db4442bbdbcc6931
+      internalID: -449832857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_5
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 0
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fba21dd565c0f7c41bbe42ed1a3cd68d
+      internalID: 632137329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_6
+      rect:
+        serializedVersion: 2
+        x: 1788
+        y: 0
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a831c1489d6cce41a2fe93494f757ed
+      internalID: -1726896515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aguaA1_7
+      rect:
+        serializedVersion: 2
+        x: 2384
+        y: 0
+        width: 594
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f012ac4516cdda488e0e7ae10a68a79
+      internalID: 574884609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ba83a985185e8f24c88ef863828d8abc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      aguaA0_0: -1574085643
+      aguaA0_1: -640395888
+      aguaA0_2: -235302371
+      aguaA0_3: -2035322145
+      aguaA0_4: 699950152
+      aguaA0_5: -339651114
+      aguaA0_6: -1066461854
+      aguaA0_7: 656279597
+      aguaA1_0: -1075661476
+      aguaA1_1: 568340719
+      aguaA1_2: -379480876
+      aguaA1_3: -1066655207
+      aguaA1_4: -449832857
+      aguaA1_5: 632137329
+      aguaA1_6: -1726896515
+      aguaA1_7: 574884609
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
