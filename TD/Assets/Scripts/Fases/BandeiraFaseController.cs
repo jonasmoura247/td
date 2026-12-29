@@ -43,6 +43,23 @@ public class BandeiraFaseController : MonoBehaviour
     public System.Action<string> CarregarCena;
 
     public string FaseId => faseId;
+
+    /// <summary>Só no editor do Unity (menu TD/Liberar todas as fases): joga qualquer fase sem vencer as anteriores. O save não muda.</summary>
+    public static bool TudoLiberado
+#if UNITY_EDITOR
+        => UnityEditor.SessionState.GetBool("TD_TudoLiberado", false);
+#else
+        => false;
+#endif
+
+    /// <summary>A mesma bandeira serve aos cinco mundos. A fase 1 de um mundo pede a 10 do anterior.</summary>
+    public void MudarDeMundo(string[] mundos, int mundo)
+    {
+        int n = int.Parse(faseId.Split('_')[1]);
+        faseId = $"{mundos[mundo]}_{n}";
+        fasePreRequisito = n > 1 ? $"{mundos[mundo]}_{n - 1}" : mundo > 0 ? $"{mundos[mundo - 1]}_10" : "";
+        mundoId = mundo + 1;
+    }
     public string NomeCena => nomeCena;
     public int MundoId => mundoId;
     public int IndiceFase => indiceFase;
@@ -137,6 +154,7 @@ public class BandeiraFaseController : MonoBehaviour
 
     private bool EstaDesbloqueada()
     {
+        if (TudoLiberado) return true;
         var p = ObterProgressao();
         return p?.FaseDesbloqueada(fasePreRequisito) ?? string.IsNullOrEmpty(fasePreRequisito);
     }

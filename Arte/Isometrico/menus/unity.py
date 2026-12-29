@@ -50,7 +50,7 @@ def titulo():
 if __name__=='__main__':
     titulo(); atlas([(f'{n}_{q}',*f[f'd0_q{q:02}']) for n in p.MONSTROS+p.TROPAS for f in[p.folha(n+'Isometrico')] for q in(*range(6),*range(14,24))],'cria',2048)
     def limpa(o): a=np.array(Image.open(p.R+o).convert('RGB')); h,w=a.shape[:2]; z=round(w*.052); x,y=round(w*.952)-z//2,round(h*.922)-z//2; a[y:y+z,x:x+z]=a[y:y+z,x-z-8:x-8]; return Image.fromarray(a)
-    limpa('Scenes/Mapas/Mapamundo_1/MapaNatural.png').save(S+'mundo.png',optimize=True)
+    for i,(o,n) in enumerate((('Natural',''),('Gelo','_gelo'),('Magma','_magma'),('Deserto','_deserto'),('DarkFlorest','_sombria'))): limpa(f'Scenes/Mapas/Mapamundo_{i+1}/Mapa{o}.png').save(S+f'mundo{n}.png',optimize=True)
     im=limpa('Scenes/SaloesDeReliquia/SalaoReliquiaGoblin/SalaoReliquiaGoblin.jpg'); im=im.resize((990,540),0).crop((45,0,945,540)); im.save(S+'reliquias.png',optimize=True)
     for o,n,l in(('Scenes/Lobby/IconsLobbys/mapa.png','pergaminho',420),*((f'Sprites/Bandeiras/{o}.png','band_'+n,190) for o,n in(('BadeiraGoblin','goblin'),('BandeiraHumano','humano'),('BandeiraElfo','elfo'),('BandeiraAnao','anao')))): im=Image.open(p.R+o).convert('RGBA'); im=im.crop(im.getbbox()); im.thumbnail((l,l),0); im.save(S+n+'.png',optimize=True)
     A=json.load(open(H+'anim.json')); T=[]

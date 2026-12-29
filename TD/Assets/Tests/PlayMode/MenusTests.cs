@@ -268,6 +268,31 @@ public class MenusTests
     }
 
     [UnityTest]
+    public IEnumerator Should_OpenNextWorld_OnlyAfterBeatingPhase10([Values(1, 2, 3, 4)] int mundo)
+    {
+        string[] abas = { "Natural", "Gelo", "Magma", "Deserto", "Floresta Sombria" };
+        DadosSlotSave d = Jornada(TipoRaca.Elfo);
+        for (int m = 0; m < mundo; m++)
+            for (int i = 1; i <= (m == mundo - 1 ? 9 : 10); i++) d.progressaoFases.RegistrarVitoria($"{MenuMapa.Ids[m]}_{i}");
+        yield return Abrir("Mapa_Natural");
+        Assert.IsNull(Botao(abas[mundo]), "trancado enquanto falta a fase 10 do mundo anterior");
+        d.progressaoFases.RegistrarVitoria($"{MenuMapa.Ids[mundo - 1]}_10");
+        yield return Abrir("Mapa_Natural");
+        Assert.IsFalse(Botao(abas[mundo]).enabled, "abre direto no mundo novo");
+        Assert.AreEqual(mundo + 1, Object.FindFirstObjectByType<BandeiraFaseController>().MundoId, "a tenda e deste mundo");
+        for (int i = mundo + 1; i < 5; i++) Assert.IsNull(Botao(abas[i]), abas[i] + " trancado");
+        for (int i = 2; i <= 10; i++) Assert.IsNull(Botao("Fase" + i), "fase " + i + " trancada");
+        yield return Clicar("Natural");
+        Assert.IsTrue(Mostra("10 vencida"), "da para voltar ao primeiro mundo");
+        yield return Clicar(abas[mundo]);
+        yield return Clicar("Fase1");
+        Assert.IsTrue(Mostra("Fase 1: " + abas[mundo]));
+        yield return Clicar("Começar a batalha");
+        Assert.AreEqual(MenuMapa.Ids[mundo] + "_1", FaseIdentificacao.FaseAtualId);
+        Assert.AreEqual(MenuMapa.Ids[mundo] + "_1(Clone)", Object.FindFirstObjectByType<MapaDaFase>().name.Replace(" (Clone)", "(Clone)"), "entra no mapa certo");
+    }
+
+    [UnityTest]
     public IEnumerator Should_HireHeroAndTakeRelic_InTent()
     {
         Jornada(TipoRaca.Goblin).uuid = "tenda_mista_1"; // o tipo da tenda sai deste código: fixo, a tenda tem sempre herói e relíquia

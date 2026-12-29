@@ -8,7 +8,7 @@
    - Ondas 5, 7, 10, 15, 15, 20, 25, 30, com chefe na 3, 6 e 8 e inimigos mais fortes a cada onda.
 4. **Outros mundos**, um por vez: Gelo (duas entradas que se juntam; gelo acelera), Magma (a lava fecha uma ponte e abre outra), Deserto (castelo no meio, 4 lados, tempestade encurta o alcance), Floresta Sombria (trilha abre em três, névoa). **Mudança pedida em 28/12/2026: cada fase tem um mapa diferente, cada vez mais difícil** (50 mapas). Rotas propostas das 50 fases em `fases.py`, esperando aprovação.
 
-5. **Tamanho aprovado em 28/12/2026: 3840x2160** (120 x 67,5 unidades), com a câmera andando e se ajustando a cada tela (`CameraResponsiva`). As 50 fases já estão no jogo (`Resources/Mapas/<fase>.prefab`), com teste de inimigo andando em cada estrada. Traçados em `natural/campo_fases.py`. **Nenhuma fase pode repetir o caminho de outra** (pedido do usuário): `fases.py` compara as 50 e dá erro acima de 70%. Falta abrir os mundos 2 a 5 no menu, as regras de cada mundo e a dificuldade por fase.
+5. **Tamanho aprovado em 28/12/2026: 3840x2160** (120 x 67,5 unidades), com a câmera andando e se ajustando a cada tela (`CameraResponsiva`). As 50 fases já estão no jogo (`Resources/Mapas/<fase>.prefab`), com teste de inimigo andando em cada estrada. Traçados em `natural/campo_fases.py`. **Nenhuma fase pode repetir o caminho de outra** (pedido do usuário): `fases.py` compara as 50 e dá erro acima de 70%. Os mundos 2 a 5 abrem no menu ao vencer a fase 10 do anterior (`MenuMapa`). Faltam as criaturas e as regras de cada mundo e a dificuldade por fase.
 
 Cada etapa mostra o visual para aprovação antes de entrar no jogo.
 

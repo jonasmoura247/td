@@ -41,6 +41,18 @@ public static class AplicarMapaDeFase
     [MenuItem("TD/Jogar o Mapa Sombria 1")]
     public static void JogarSombria1() => Jogar("sombria_1");
 
+    private const string Liberar = "TD/Liberar todas as fases (teste)";
+
+    [MenuItem(Liberar)]
+    private static void LiberarFases() => SessionState.SetBool("TD_TudoLiberado", !BandeiraFaseController.TudoLiberado);
+
+    [MenuItem(Liberar, true)]
+    private static bool MarcarLiberadas()
+    {
+        Menu.SetChecked(Liberar, BandeiraFaseController.TudoLiberado);
+        return true;
+    }
+
     private static void Jogar(string fase)
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

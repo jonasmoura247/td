@@ -4,12 +4,25 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>Mapa de fases do mundo Natural. As regras seguem nas bandeiras da cena (BandeiraFaseController) e na tenda; aqui é só o desenho e os cliques.</summary>
+/// <summary>Mapa de fases dos cinco mundos. As regras seguem nas bandeiras da cena (BandeiraFaseController) e na tenda; aqui é só o desenho e os cliques.</summary>
 public class MenuMapa : MenuBase
 {
-    // Pé da bandeira de cada fase no desenho do mapa.
-    private static readonly Vector2[] Fases = { P(112, 236), P(308, 138), P(922, 256), P(1418, 351), P(1664, 194), P(273, 815), P(750, 762), P(1114, 665), P(1582, 676), P(1248, 944) };
+    // Pé da bandeira de cada fase no desenho de cada mundo.
+    private static readonly Vector2[][] Lugares =
+    {
+        new[] { P(112, 236), P(308, 138), P(922, 256), P(1418, 351), P(1664, 194), P(273, 815), P(750, 762), P(1114, 665), P(1582, 676), P(1248, 944) },
+        new[] { P(500, 800), P(430, 510), P(700, 230), P(950, 420), P(1200, 220), P(1640, 200), P(1800, 480), P(1620, 760), P(1160, 740), P(1350, 930) },
+        new[] { P(420, 810), P(300, 420), P(560, 250), P(800, 200), P(1010, 450), P(1330, 430), P(1650, 500), P(1420, 800), P(990, 690), P(1180, 930) },
+        new[] { P(200, 780), P(270, 480), P(520, 250), P(880, 300), P(1160, 460), P(1480, 230), P(1770, 330), P(1640, 660), P(1270, 700), P(1060, 930) },
+        new[] { P(430, 800), P(170, 560), P(420, 330), P(760, 330), P(1010, 220), P(1290, 290), P(1700, 330), P(1590, 620), P(1730, 870), P(1240, 860) }
+    };
     private static readonly string[] Mundos = { "Natural", "Gelo", "Magma", "Deserto", "Floresta Sombria" };
+
+    /// <summary>Começo do id das fases de cada mundo: "gelo_1".</summary>
+    public static readonly string[] Ids = { "natural", "gelo", "magma", "deserto", "sombria" };
+    private static int _pedido = -1; // aba clicada, para quando a cena reabrir
+    private int _mundo;
+    private Vector2[] Fases => Lugares[_mundo];
 
     /// <summary>Monstros e chefes que o Mapa_1 sorteia, na ordem da cena. Um teste confere com o WaveManager.</summary>
     public static readonly string[] Monstros = { "Rato", "Formiga", "Aranha", "Lobo", "Tigre", "Harpia", "Esqueleto", "Amazona", "Espantalho", "Zumbi", "Orc" }, Chefes = { "Ogro", "Minotauro", "Golem" };
@@ -18,6 +31,24 @@ public class MenuMapa : MenuBase
     private TendaMarcadorMapa _tenda;
 
     private static Vector2 P(float x, float y) => new Vector2(x, y);
+
+    // Antes do Start da tenda, que procura a próxima fase nas bandeiras.
+    protected override void Awake()
+    {
+        base.Awake();
+        _mundo = _pedido >= 0 ? _pedido : Enumerable.Range(1, 4).LastOrDefault(m => Aberto(m) && !BandeiraFaseController.TudoLiberado); // sem escolha, o mundo mais longe
+        _pedido = -1;
+        foreach (BandeiraFaseController b in FindObjectsByType<BandeiraFaseController>(FindObjectsSortMode.None)) b.MudarDeMundo(Ids, _mundo);
+    }
+
+    private static bool Aberto(int mundo) => mundo == 0 || BandeiraFaseController.TudoLiberado || PerfilJogadorAtivo.TemPerfilAtivo && PerfilJogadorAtivo.Dados.progressaoFases.FaseVencida(Ids[mundo - 1] + "_10");
+
+    private static void Ir(int mundo)
+    {
+        if (Transicao.Ativa) return;
+        _pedido = mundo;
+        Transicao.Para(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
+    }
 
     private IEnumerator Start()
     {
@@ -35,11 +66,15 @@ public class MenuMapa : MenuBase
         int proxima = System.Array.FindIndex(_bandeiras, b => b.ObterEstado() == EstadoBandeira.Disponivel);
 
         RectTransform p = NovaTela(PerfilJogadorAtivo.Raca);
-        Foto(p, "Menus/mundo", 0, 0, 1980, 1080);
+        Foto(p, _mundo == 0 ? "Menus/mundo" : "Menus/mundo_" + Ids[_mundo], 0, 0, 1980, 1080);
         Animar(p, null, (g, t) => Trilha(g, t, proxima));
         float x = 392;
-        for (int i = 0; i < Mundos.Length; i++) x = Aba(p, Mundos[i], x, 26, i == 0, () => { }, i > 0);
-        foreach (Button aba in p.GetComponentsInChildren<Button>()) aba.enabled = false; // só um mundo aberto: não há o que trocar
+        for (int i = 0; i < Mundos.Length; i++)
+        {
+            int mundo = i;
+            x = Aba(p, Mundos[i], x, 26, i == _mundo, () => Ir(mundo), !Aberto(i));
+        }
+        foreach (Button aba in p.GetComponentsInChildren<Button>()) aba.enabled = aba.name != Mundos[_mundo]; // já está neste
         for (int i = 0; i < _bandeiras.Length; i++) Bandeira(p, i);
         if (_tenda != null && proxima >= 0)
         {
@@ -106,7 +141,7 @@ public class MenuMapa : MenuBase
 
     private void Fase(int i)
     {
-        RectTransform j = Janela($"Fase {i + 1}: {Mundos[0]}", 1240, 800);
+        RectTransform j = Janela($"Fase {i + 1}: {Mundos[_mundo]}", 1240, 800);
         float x = Ficha(j, WaveManager.TotalOndas + " ondas", 3, 84, 36);
         Ficha(j, "Chefes nas ondas 3, 6 e 8", x, 84, 36);
         Escrever(j, "Quem pode atacar", 0, 186, 30, _suave);
