@@ -1,0 +1,1 @@
+B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"; cd "$(dirname "$0")"; timeout 560 "$B" -b --factory-startup --disable-autoexec --python orc4.py -- "$(cygpath -m $PWD/../tresd)" "$(cygpath -m $PWD)/$1" $2 $3 </dev/null 2>&1 | command grep -E "ORC4|Error|line [0-9]+, in|VAZIO"

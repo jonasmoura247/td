@@ -1,0 +1,1 @@
+python vitrine.py Deserto 8a6a44 ../criaturas "escaravelho=Escaravelho" "~abutre=Abutre" "mumia=Múmia" "escorpiao=Escorpião gigante" "naga=Naga=38981c,78d02c,f4ffc8" "genio=Gênio=481878,c060f0,fff0ff:3" "corposeco=Corpo-seco (folclore)" "maedoouro=Mãe-do-ouro (folclore)=dc9818,fcd040,ffffe8:3" "+verme=Verme da areia" "+farao=Faraó (chefe)=dc9818,fcd040,ffffe8:4"

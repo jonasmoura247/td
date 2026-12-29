@@ -2,8 +2,8 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// Protege as regras do bestiário: registro de mortes, milestones, pontos,
-/// desbloqueio de runas, equipamento exclusivo e custo de remoção.
+/// Protege as regras do bestiário: registro de mortes, estágios,
+/// espaços para runas e custo de remoção.
 /// BestiarioModoTeste.Ativo deve estar false (padrão) para estes testes.
 /// </summary>
 public class BestiarioRegrasTests
@@ -33,23 +33,21 @@ public class BestiarioRegrasTests
     }
 
     private static BestiarioCriaturaDef CriarCriatura(
-        string id, int[] marcos, int[] pontos, string racaId = "Humano")
+        string id, int[] marcos, string racaId = "Humano")
     {
         return new BestiarioCriaturaDef
         {
             id = id, racaId = racaId, nomeExibicao = id,
-            marcosMortes = marcos, pontosPorEstagio = pontos
+            marcosMortes = marcos
         };
     }
 
     private static BestiarioRunaDef CriarRuna(
-        string id, int custoPontos, int estagiosMinimos = 1)
+        string id)
     {
         return new BestiarioRunaDef
         {
             id = id, nomeExibicao = id,
-            custoPontosLiberacao = custoPontos,
-            estagiosMinimos = estagiosMinimos,
             tipoEfeito = TipoEfeitoRuna.Nenhum
         };
     }
@@ -66,7 +64,7 @@ public class BestiarioRegrasTests
     [Test]
     public void Should_IncrementKillCount_When_EnemyDies()
     {
-        var criatura = CriarCriatura("goblin_guerreiro", new[] { 100 }, new[] { 10 });
+        var criatura = CriarCriatura("goblin_guerreiro", new[] { 100 });
         var db = CriarDatabase(new[] { criatura });
         var dados = CriarSave();
 
@@ -78,7 +76,7 @@ public class BestiarioRegrasTests
     [Test]
     public void Should_AccumulateKillCount_AcrossMultipleDeaths()
     {
-        var criatura = CriarCriatura("goblin_guerreiro", new[] { 100 }, new[] { 10 });
+        var criatura = CriarCriatura("goblin_guerreiro", new[] { 100 });
         var db = CriarDatabase(new[] { criatura });
         var dados = CriarSave();
 
@@ -107,7 +105,7 @@ public class BestiarioRegrasTests
         var prog = BestiarioRegras.ObterOuCriarProgresso(dados.bestiario, "teste");
         prog.mortes = -5;
 
-        var criatura = CriarCriatura("teste", new[] { 100 }, new[] { 10 });
+        var criatura = CriarCriatura("teste", new[] { 100 });
         var db = CriarDatabase(new[] { criatura });
 
         BestiarioRegras.RegistrarMorte("teste", db, dados);
@@ -116,73 +114,12 @@ public class BestiarioRegrasTests
         Assert.GreaterOrEqual(BestiarioRegras.ObterMortes(dados, "teste"), 0);
     }
 
-    // ── MILESTONES E PONTOS ────────────────────────────────────────────────
-
-    [Test]
-    public void Should_AwardPoints_When_KillMilestoneIsReached()
-    {
-        var criatura = CriarCriatura("goblin_guerreiro", new[] { 3 }, new[] { 10 });
-        var db = CriarDatabase(new[] { criatura });
-        var dados = CriarSave();
-
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados); // 3ª morte = milestone
-
-        Assert.AreEqual(10, dados.bestiario.pontosBestiario);
-    }
-
-    [Test]
-    public void Should_NotAwardPoints_Before_MilestoneReached()
-    {
-        var criatura = CriarCriatura("goblin_guerreiro", new[] { 5 }, new[] { 10 });
-        var db = CriarDatabase(new[] { criatura });
-        var dados = CriarSave();
-
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-
-        Assert.AreEqual(0, dados.bestiario.pontosBestiario);
-    }
-
-    [Test]
-    public void Should_NotAwardPointsTwice_ForSameMilestone()
-    {
-        var criatura = CriarCriatura("goblin_guerreiro", new[] { 2 }, new[] { 10 });
-        var db = CriarDatabase(new[] { criatura });
-        var dados = CriarSave();
-
-        // Atingir e ultrapassar o milestone
-        for (int i = 0; i < 6; i++)
-            BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-
-        Assert.AreEqual(10, dados.bestiario.pontosBestiario,
-            "Pontos do milestone devem ser concedidos exatamente uma vez");
-    }
-
-    [Test]
-    public void Should_AwardPointsForEachMilestoneOnce_WhenMultipleMilestones()
-    {
-        var criatura = CriarCriatura("goblin_guerreiro",
-            new[] { 2, 4 }, new[] { 10, 20 });
-        var db = CriarDatabase(new[] { criatura });
-        var dados = CriarSave();
-
-        // 2 mortes → milestone 1 (10 pts)
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-        Assert.AreEqual(10, dados.bestiario.pontosBestiario);
-
-        // 4 mortes → milestone 2 (+20 pts)
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-        BestiarioRegras.RegistrarMorte("goblin_guerreiro", db, dados);
-        Assert.AreEqual(30, dados.bestiario.pontosBestiario);
-    }
+    // ── ESTÁGIOS ───────────────────────────────────────────────────────────
 
     [Test]
     public void Should_ObterEstagiosCompletos_ReturnCorrectCountForAllBoundaries()
     {
-        var criatura = CriarCriatura("id", new[] { 100, 300, 500 }, new[] { 10, 20, 30 });
+        var criatura = CriarCriatura("id", new[] { 100, 300, 500 });
 
         Assert.AreEqual(0, BestiarioRegras.ObterEstagiosCompletos(criatura, 0));
         Assert.AreEqual(0, BestiarioRegras.ObterEstagiosCompletos(criatura, 99));
@@ -193,160 +130,66 @@ public class BestiarioRegrasTests
         Assert.AreEqual(3, BestiarioRegras.ObterEstagiosCompletos(criatura, 9999));
     }
 
-    // ── DESBLOQUEIO DE RUNAS ───────────────────────────────────────────────
-
-    [Test]
-    public void Should_NotUnlockRuna_When_PointsInsufficient()
-    {
-        var runa = CriarRuna("runa_eco", 50);
-        var db = CriarDatabase(runas: new[] { runa });
-        var dados = CriarSave();
-        dados.bestiario.pontosBestiario = 30;
-
-        bool resultado = BestiarioRegras.TentarLiberarRuna("runa_eco", db, dados);
-
-        Assert.IsFalse(resultado);
-        Assert.IsFalse(BestiarioRegras.RunaEstaLiberada(dados.bestiario, "runa_eco"));
-    }
-
-    [Test]
-    public void Should_UnlockRuna_And_DeductPoints_When_PointsSufficient()
-    {
-        var runa = CriarRuna("runa_eco", 50);
-        var db = CriarDatabase(runas: new[] { runa });
-        var dados = CriarSave();
-        dados.bestiario.pontosBestiario = 100;
-
-        bool resultado = BestiarioRegras.TentarLiberarRuna("runa_eco", db, dados);
-
-        Assert.IsTrue(resultado);
-        Assert.IsTrue(BestiarioRegras.RunaEstaLiberada(dados.bestiario, "runa_eco"));
-        Assert.AreEqual(50, dados.bestiario.pontosBestiario);
-    }
-
-    [Test]
-    public void Should_NotUnlockSameRunaTwice()
-    {
-        var runa = CriarRuna("runa_eco", 10);
-        var db = CriarDatabase(runas: new[] { runa });
-        var dados = CriarSave();
-        dados.bestiario.pontosBestiario = 100;
-
-        BestiarioRegras.TentarLiberarRuna("runa_eco", db, dados);
-        bool segundaTentativa = BestiarioRegras.TentarLiberarRuna("runa_eco", db, dados);
-
-        Assert.IsFalse(segundaTentativa);
-        Assert.AreEqual(90, dados.bestiario.pontosBestiario, "Pontos só devem ser deduzidos uma vez");
-    }
-
-    [Test]
-    public void Should_NeverHaveNegativePointsBestiario_AfterUnlock()
-    {
-        var runa = CriarRuna("runa_eco", 10);
-        var db = CriarDatabase(runas: new[] { runa });
-        var dados = CriarSave();
-        dados.bestiario.pontosBestiario = 10; // exatamente o suficiente
-
-        BestiarioRegras.TentarLiberarRuna("runa_eco", db, dados);
-
-        Assert.GreaterOrEqual(dados.bestiario.pontosBestiario, 0);
-    }
-
     // ── EQUIPAMENTO DE RUNAS ───────────────────────────────────────────────
 
-    [Test]
-    public void Should_NotEquipRuna_When_NotUnlocked()
+    /// <summary>Uma criatura com espaços em 1 e 2 mortes e as runas pedidas na mochila.</summary>
+    private static (BestiarioDatabase, DadosSlotSave) Bancada(int mortes, params string[] guardadas)
     {
-        var criatura = CriarCriatura("goblin_archer", new[] { 1 }, new[] { 100 });
-        var runa = CriarRuna("runa_crit", 10, estagiosMinimos: 1);
-        var db = CriarDatabase(new[] { criatura }, new[] { runa });
+        var db = CriarDatabase(new[] { CriarCriatura("lobo", new[] { 1, 2 }), CriarCriatura("orc", new[] { 1, 2 }) }, new[] { CriarRuna("eco"), CriarRuna("crit"), CriarRuna("veneno") });
         var dados = CriarSave();
-        BestiarioRegras.RegistrarMorte("goblin_archer", db, dados);
-        dados.bestiario.pontosBestiario = 100;
-        // Intencionalmente não desbloqueia a runa
-
-        bool resultado = BestiarioRegras.TentarEquiparRuna("goblin_archer", "runa_crit", db, dados);
-
-        Assert.IsFalse(resultado);
+        foreach (string c in new[] { "lobo", "orc" }) BestiarioRegras.ObterOuCriarProgresso(dados.bestiario, c).mortes = mortes;
+        dados.bestiario.runasGuardadas.AddRange(guardadas);
+        return (db, dados);
     }
 
     [Test]
-    public void Should_NotEquipRuna_When_StageRequirementNotMet()
+    public void Should_NotEquipRuna_When_NoneStored()
     {
-        var criatura = CriarCriatura("goblin_archer", new[] { 100 }, new[] { 50 });
-        var runa = CriarRuna("runa_crit", 10, estagiosMinimos: 1); // exige estágio 1
-        var db = CriarDatabase(new[] { criatura }, new[] { runa });
-        var dados = CriarSave();
-        // Sem mortes → estágio 0 < estagiosMinimos=1
-        dados.bestiario.pontosBestiario = 100;
-        BestiarioRegras.TentarLiberarRuna("runa_crit", db, dados);
-
-        bool resultado = BestiarioRegras.TentarEquiparRuna("goblin_archer", "runa_crit", db, dados);
-
-        Assert.IsFalse(resultado);
+        var (db, dados) = Bancada(1);
+        Assert.IsFalse(BestiarioRegras.TentarEquiparRuna("lobo", "eco", db, dados));
     }
 
     [Test]
-    public void Should_EquipRuna_Successfully_When_AllRequirementsMet()
+    public void Should_NotEquipRuna_When_NoSpaceOpened()
     {
-        var criatura = CriarCriatura("goblin_archer", new[] { 1 }, new[] { 100 });
-        var runa = CriarRuna("runa_crit", 10, estagiosMinimos: 1);
-        var db = CriarDatabase(new[] { criatura }, new[] { runa });
-        var dados = CriarSave();
-        BestiarioRegras.RegistrarMorte("goblin_archer", db, dados);
-        dados.bestiario.pontosBestiario = 100;
-        BestiarioRegras.TentarLiberarRuna("runa_crit", db, dados);
-
-        bool resultado = BestiarioRegras.TentarEquiparRuna("goblin_archer", "runa_crit", db, dados);
-
-        Assert.IsTrue(resultado);
-        Assert.AreEqual("runa_crit",
-            BestiarioRegras.ObterRunaEquipadaNaCriatura(dados.bestiario, "goblin_archer"));
+        var (db, dados) = Bancada(0, "eco");
+        Assert.IsFalse(BestiarioRegras.TentarEquiparRuna("lobo", "eco", db, dados));
+        Assert.AreEqual(1, dados.bestiario.runasGuardadas.Count);
     }
 
     [Test]
-    public void Should_NotEquipSameRuna_OnTwoDifferentCreatures()
+    public void Should_FitOneRunePerStage()
     {
-        var criatura1 = CriarCriatura("goblin_1", new[] { 1 }, new[] { 100 });
-        var criatura2 = CriarCriatura("goblin_2", new[] { 1 }, new[] { 100 });
-        var runa = CriarRuna("runa_crit", 10, estagiosMinimos: 1);
-        var db = CriarDatabase(new[] { criatura1, criatura2 }, new[] { runa });
-        var dados = CriarSave();
-
-        BestiarioRegras.RegistrarMorte("goblin_1", db, dados);
-        BestiarioRegras.RegistrarMorte("goblin_2", db, dados);
-        dados.bestiario.pontosBestiario = 200;
-        BestiarioRegras.TentarLiberarRuna("runa_crit", db, dados);
-
-        BestiarioRegras.TentarEquiparRuna("goblin_1", "runa_crit", db, dados);
-        bool segundoEquipamento = BestiarioRegras.TentarEquiparRuna("goblin_2", "runa_crit", db, dados);
-
-        Assert.IsFalse(segundoEquipamento,
-            "A mesma runa não pode ser equipada em duas criaturas ao mesmo tempo");
+        var (db, dados) = Bancada(1, "eco", "crit", "veneno");
+        Assert.IsTrue(BestiarioRegras.TentarEquiparRuna("lobo", "eco", db, dados));
+        Assert.IsFalse(BestiarioRegras.TentarEquiparRuna("lobo", "crit", db, dados), "só um espaço aberto");
+        BestiarioRegras.RegistrarMorte("lobo", db, dados);
+        Assert.IsTrue(BestiarioRegras.TentarEquiparRuna("lobo", "crit", db, dados), "o segundo marco abre outro");
+        Assert.IsFalse(BestiarioRegras.TentarEquiparRuna("lobo", "veneno", db, dados));
+        CollectionAssert.AreEqual(new[] { "eco", "crit" }, BestiarioRegras.RunasNaCriatura(dados.bestiario, "lobo"));
     }
 
     [Test]
-    public void Should_NotEquipTwoDifferentRunas_OnSameCreature()
+    public void Should_UseOneCopyPerCreature_AndNeverTwiceOnTheSame()
     {
-        var criatura = CriarCriatura("goblin_warrior", new[] { 1 }, new[] { 100 });
-        var runa1 = CriarRuna("runa_eco", 10, estagiosMinimos: 1);
-        var runa2 = CriarRuna("runa_crit", 10, estagiosMinimos: 1);
-        var db = CriarDatabase(new[] { criatura }, new[] { runa1, runa2 });
-        var dados = CriarSave();
+        var (db, dados) = Bancada(2, "eco", "eco");
+        Assert.IsTrue(BestiarioRegras.TentarEquiparRuna("lobo", "eco", db, dados));
+        Assert.IsFalse(BestiarioRegras.TentarEquiparRuna("lobo", "eco", db, dados), "não soma com ela mesma");
+        Assert.IsTrue(BestiarioRegras.TentarEquiparRuna("orc", "eco", db, dados));
+        Assert.IsEmpty(dados.bestiario.runasGuardadas);
+    }
 
-        BestiarioRegras.RegistrarMorte("goblin_warrior", db, dados);
-        dados.bestiario.pontosBestiario = 200;
-        BestiarioRegras.TentarLiberarRuna("runa_eco", db, dados);
-        BestiarioRegras.TentarLiberarRuna("runa_crit", db, dados);
-        BestiarioRegras.TentarEquiparRuna("goblin_warrior", "runa_eco", db, dados);
-
-        bool segundoEquipamento = BestiarioRegras.TentarEquiparRuna("goblin_warrior", "runa_crit", db, dados);
-
-        Assert.IsFalse(segundoEquipamento,
-            "Uma criatura só pode ter uma runa equipada por vez");
-        Assert.AreEqual("runa_eco",
-            BestiarioRegras.ObterRunaEquipadaNaCriatura(dados.bestiario, "goblin_warrior"),
-            "A runa original deve permanecer equipada");
+    [Test]
+    public void Should_GiveRuneBack_When_RemovedWithGold()
+    {
+        var (db, dados) = Bancada(1, "eco");
+        BestiarioRegras.TentarEquiparRuna("lobo", "eco", db, dados);
+        dados.ouro = 50;
+        Assert.IsFalse(BestiarioRegras.TentarRemoverRunaComOuro("lobo", "eco", db, dados), "falta ouro");
+        dados.ouro = 130;
+        Assert.IsTrue(BestiarioRegras.TentarRemoverRunaComOuro("lobo", "eco", db, dados));
+        Assert.AreEqual(30, dados.ouro);
+        CollectionAssert.AreEqual(new[] { "eco" }, dados.bestiario.runasGuardadas);
     }
 
     // ── CUSTO DE REMOÇÃO ───────────────────────────────────────────────────

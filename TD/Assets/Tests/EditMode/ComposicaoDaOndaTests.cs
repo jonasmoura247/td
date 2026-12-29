@@ -38,12 +38,32 @@ public class ComposicaoDaOndaTests
     [Test]
     public void Should_KnowWorld_FromPhase()
     {
-        Assert.AreEqual("Lobo", ComposicaoDaOnda.DoMundo("gelo_10").monstros[0]);
-        Assert.AreEqual("Rato", ComposicaoDaOnda.DoMundo(null).monstros[0], "sem fase vale o primeiro mundo");
+        Assert.AreEqual("Lobo", ComposicaoDaOnda.DaFase("gelo_10").monstros[0]);
+        CollectionAssert.AreEqual(ComposicaoDaOnda.DaFase("natural_1").monstros, ComposicaoDaOnda.DaFase(null).monstros, "sem fase vale a primeira");
         CollectionAssert.AreEqual(MenuMapa.Ids, ComposicaoDaOnda.Mundos.Keys);
         Assert.AreEqual((0, 2), ComposicaoDaOnda.Janela(1, 4), "a mais forte do mundo nao vem na primeira onda");
         Assert.AreEqual((1, 3), ComposicaoDaOnda.Janela(8, 4));
         Assert.AreEqual((0, 0), ComposicaoDaOnda.Janela(5, 1));
+    }
+
+    [Test]
+    public void Should_BringExactlyOneNewCreature_EachPhase([ValueSource(typeof(MenuMapa), nameof(MenuMapa.Ids))] string mundo)
+    {
+        (string[] todos, string subchefe, string chefe) = ComposicaoDaOnda.Mundos[mundo];
+        var vistas = ComposicaoDaOnda.DaFase(mundo + "_1").monstros.ToList();
+        Assert.AreEqual(3, vistas.Count);
+        for (int fase = 1; fase <= 10; fase++)
+        {
+            (string[] monstros, string[] chefes) = ComposicaoDaOnda.DaFase(mundo + "_" + fase);
+            string[] novas = monstros.Concat(chefes).Except(vistas).Distinct().ToArray();
+            if (fase > 1) Assert.AreEqual(1, novas.Length, mundo + "_" + fase);
+            if (fase == 5) Assert.AreEqual(subchefe, novas[0]);
+            if (fase == 10) Assert.AreEqual(chefe, novas[0]);
+            if (fase < 5) Assert.AreEqual(monstros[^1], chefes.Single(), "ate o subchefe, a mais nova vem gigante");
+            vistas.AddRange(novas);
+        }
+        CollectionAssert.AreEquivalent(todos.Append(subchefe).Append(chefe), vistas, "na fase 10 o jogador ja viu as 12");
+        Assert.AreEqual(chefe, ComposicaoDaOnda.DaFase(mundo + "_10").chefes[^1], "o chefe do mundo fecha a ultima onda");
     }
 
     [Test]
@@ -62,7 +82,7 @@ public class ComposicaoDaOndaTests
         Assert.AreEqual(0, so.FindProperty("configuracoesWaves").arraySize, "vale a tabela 5, 7, 10, 15, 15, 20, 25, 30");
         string[] cadastrados = Prefabs(so.FindProperty("monstros")).Concat(Prefabs(so.FindProperty("chefesMonstros"))).Select(p => TelaPixel.SimboloDe(p.name)).ToArray();
         CollectionAssert.AllItemsAreUnique(cadastrados);
-        CollectionAssert.AreEquivalent(cadastrados, ComposicaoDaOnda.Mundos.Values.SelectMany(m => m.monstros.Union(m.chefes)), "toda criatura mora em um mundo, e em um so");
+        CollectionAssert.AreEquivalent(cadastrados, ComposicaoDaOnda.Mundos.Values.SelectMany(m => m.monstros.Append(m.subchefe).Append(m.chefe)), "toda criatura mora em um mundo, e em um so");
         SerializedProperty racas = so.FindProperty("configuracoesRacas");
         Assert.AreEqual(4, racas.arraySize);
         for (int i = 0; i < 4; i++)

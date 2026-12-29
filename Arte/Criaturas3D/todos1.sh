@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; rm -f novos/d1_*; for n in ${*:-anao_g anao_gf anao_m anao_mf elfo_c elfo_cf elfo_a elfo_af elfo_m elfo_mf gob_g gob_b gob_l gob_lf gob_m gob_mf hum_g hum_gf hum_m hum_mf hum_a hum_af hum_f hum_ff}; do echo $n; done | xargs -P2 -I{} bash -c 'bash um.sh {} tudo 1; touch novos/d1_{}'

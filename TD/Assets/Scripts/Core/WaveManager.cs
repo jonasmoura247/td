@@ -141,7 +141,7 @@ public class WaveManager : MonoBehaviour
     private void Awake()
     {
         rotasPai = MapaDaFase.Colocar(FaseIdentificacao.FaseAtualId) ?? rotasPai;
-        (string[] daqui, string[] chefes) = ComposicaoDaOnda.DoMundo(FaseIdentificacao.FaseAtualId);
+        (string[] daqui, string[] chefes) = ComposicaoDaOnda.DaFase(FaseIdentificacao.FaseAtualId);
         GameObject[] todos = monstros.Concat(chefesMonstros).ToArray();
         (monstros, chefesMonstros) = (Escolher(todos, daqui), Escolher(todos, chefes));
 
@@ -243,8 +243,11 @@ public class WaveManager : MonoBehaviour
 
         bool ondaBoss = waveNumero == 3 || waveNumero == 6 || waveNumero == TotalOndas;
         GameObject boss = raca.bossPrefab;
-        if (boss == null && chefesMonstros != null && chefesMonstros.Length > 0)
-            boss = chefesMonstros[Mathf.Min(ComposicaoDaOnda.IndiceDoChefe(waveNumero), chefesMonstros.Length - 1)];
+        if (chefesMonstros != null && chefesMonstros.Length > 0)
+        {
+            GameObject daqui = chefesMonstros[Mathf.Min(ComposicaoDaOnda.IndiceDoChefe(waveNumero), chefesMonstros.Length - 1)];
+            if (boss == null || !monstros.Contains(daqui)) boss = daqui; // o chefe do mundo vem na frente do chefe da raça; o gigante, não
+        }
         int bosses = ondaBoss && boss != null ? 1 : 0;
 
         return new WaveConfig
@@ -407,7 +410,7 @@ public class WaveManager : MonoBehaviour
         _faltaNascer = _fila.Count;
         foreach ((GameObject prefab, GameObject feminino) in _fila)
         {
-            Spawnar(prefab, feminino, rota, _faltaNascer == _fila.Count && configWaveAtual.quantidadeBoss > 0 && monstros.Contains(prefab));
+            Spawnar(prefab, feminino, rota, _fila.Count - _faltaNascer < configWaveAtual.quantidadeBoss);
             _faltaNascer--;
             yield return new WaitForSeconds(intervaloEntreSpawns);
         }
@@ -522,8 +525,9 @@ public class WaveManager : MonoBehaviour
         return null;
     }
 
-    private void Spawnar(GameObject prefabMasculino, GameObject prefabFeminino, Transform rota, bool gigante)
+    private void Spawnar(GameObject prefabMasculino, GameObject prefabFeminino, Transform rota, bool chefe)
     {
+        bool gigante = chefe && monstros.Contains(prefabMasculino);
         GameObject prefab = SeletorPrefabPorSexo.Selecionar(prefabMasculino, prefabFeminino, out _);
 
         if (prefab == null)
@@ -542,14 +546,15 @@ public class WaveManager : MonoBehaviour
         Vector2 offset = Random.insideUnitCircle * offsetSpawn;
 
         GameObject inimigo = Nascer(prefab, pontoInicial.position + (Vector3)offset, gigante ? ComposicaoDaOnda.ForcaDoGigante : 1f);
+        inimigo.GetComponent<UnidadeController>().Chefe = chefe;
         if (gigante) inimigo.transform.localScale *= ComposicaoDaOnda.TamanhoDoGigante;
         if (inimigo.TryGetComponent(out MovimentoUnidade mov)) mov.DefinirRota(rota);
     }
 
-    /// <summary>Mais uma igual a <paramref name="quem"/> no meio da onda, seguindo a mesma estrada. A onda espera por ela.</summary>
-    public UnidadeController Reforcar(UnidadeController quem, Vector3 onde, float forca, float tamanho)
+    /// <summary>Mais uma igual a <paramref name="quem"/> (ou outro <paramref name="prefab"/>) no meio da onda, seguindo a mesma estrada. A onda espera por ela.</summary>
+    public UnidadeController Reforcar(UnidadeController quem, Vector3 onde, float forca, float tamanho, GameObject prefab = null)
     {
-        var novo = Nascer(quem.Prefab, onde, forca).GetComponent<UnidadeController>();
+        var novo = Nascer(prefab != null ? prefab : quem.Prefab, onde, forca).GetComponent<UnidadeController>();
         novo.Reforco = true;
         novo.transform.localScale *= tamanho;
         novo.GetComponent<MovimentoUnidade>().SeguirComo(quem.GetComponent<MovimentoUnidade>());

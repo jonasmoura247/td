@@ -36,11 +36,12 @@ public static class AplicarOndas
     public static void Aplicar()
     {
         AplicarVisualIsometrico.CriarFada();
+        AplicarVisualIsometrico.CriarNovas();
         var cena = EditorSceneManager.OpenScene(Mapa, OpenSceneMode.Single);
         var so = new SerializedObject(cena.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WaveManager>(true)).First());
         so.FindProperty("configuracoesWaves").arraySize = 0; // vale a tabela do projeto: 5, 7, 10, 15, 15, 20, 25, 30
         so.FindProperty("intervaloEntreSpawns").floatValue = 0.8f;
-        Preencher(so.FindProperty("monstros"), Monstros);
+        Preencher(so.FindProperty("monstros"), Monstros.Concat(AplicarVisualIsometrico.Novas.Select(c => $"{N}{c.folha}/Mob{c.folha}")).ToArray()); // quem é chefe em qual fase está na ComposicaoDaOnda
         Preencher(so.FindProperty("chefesMonstros"), Chefes);
         SerializedProperty racas = so.FindProperty("configuracoesRacas");
         racas.arraySize = Tropas.Length;

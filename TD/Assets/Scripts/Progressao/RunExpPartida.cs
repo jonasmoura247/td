@@ -72,7 +72,9 @@ public class RunExpPartida : MonoBehaviour
             if (d == null) return;
             if (d.progressaoFases == null) d.progressaoFases = new ProgressaoFases();
             d.progressaoFases.RegistrarVitoria(faseId);
+            d.ouro += ProgressaoFases.OuroDaVitoria(faseId);
         });
+        if (NotificacaoToastUI.Instance != null) NotificacaoToastUI.Instance.Mostrar($"Vitória! Você ganhou {ProgressaoFases.OuroDaVitoria(faseId)} de ouro para gastar nas tendas.");
     }
 
     public void ConcluirComDerrota()

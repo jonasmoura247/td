@@ -16,9 +16,6 @@ public static class BestiarioRegras
         dados.NormalizarBestiario();
         var prog = ObterOuCriarProgresso(dados.bestiario, criaturaId);
         prog.mortes = Mathf.Max(0, prog.mortes + 1);
-
-        var def = database.ObterCriatura(criaturaId);
-        AplicarRecompensasEstagio(dados.bestiario, prog, def);
     }
 
     public static BestiarioCriaturaProgresso ObterOuCriarProgresso(DadosBestiario b, string criaturaId)
@@ -30,7 +27,7 @@ public static class BestiarioRegras
             if (b.progressoPorCriatura[i] != null && b.progressoPorCriatura[i].criaturaId == criaturaId)
                 return b.progressoPorCriatura[i];
         }
-        var novo = new BestiarioCriaturaProgresso { criaturaId = criaturaId, mortes = 0, estagiosRecompensados = 0 };
+        var novo = new BestiarioCriaturaProgresso { criaturaId = criaturaId, mortes = 0 };
         b.progressoPorCriatura.Add(novo);
         return novo;
     }
@@ -64,25 +61,19 @@ public static class BestiarioRegras
         return c;
     }
 
-    private static void AplicarRecompensasEstagio(DadosBestiario b, BestiarioCriaturaProgresso prog, BestiarioCriaturaDef def)
+    /// <summary>Runas que estão nesta criatura.</summary>
+    public static List<string> RunasNaCriatura(DadosBestiario b, string criaturaId)
     {
-        if (def?.marcosMortes == null || def.pontosPorEstagio == null)
-            return;
-        while (prog.estagiosRecompensados < def.marcosMortes.Length &&
-               prog.mortes >= def.marcosMortes[prog.estagiosRecompensados])
-        {
-            int pts = prog.estagiosRecompensados < def.pontosPorEstagio.Length
-                ? def.pontosPorEstagio[prog.estagiosRecompensados]
-                : 0;
-            b.pontosBestiario = Mathf.Max(0, b.pontosBestiario + Mathf.Max(0, pts));
-            prog.estagiosRecompensados++;
-        }
+        var lista = new List<string>();
+        if (b?.runasEquipadas != null)
+            foreach (BestiarioRunaEquipada e in b.runasEquipadas)
+                if (e != null && e.criaturaId == criaturaId) lista.Add(e.runaId);
+        return lista;
     }
 
-    public static bool RunaEstaLiberada(DadosBestiario b, string runaId)
-    {
-        return b?.runasLiberadas != null && !string.IsNullOrEmpty(runaId) && b.runasLiberadas.Contains(runaId);
-    }
+    /// <summary>Quantas runas cabem na criatura: uma por marco de mortes.</summary>
+    public static int Espacos(BestiarioCriaturaDef criatura, DadosSlotSave dados) =>
+        BestiarioModoTeste.Ativo ? criatura.QuantidadeEstagios : ObterEstagiosCompletos(criatura, ObterMortes(dados, criatura.id));
 
     public static int CalcularCustoOuroRemocaoRuna(DadosSlotSave dados)
     {
@@ -90,58 +81,6 @@ public static class BestiarioRegras
             return 0;
         int nv = dados.ObterNivelRaca(dados.raca);
         return Mathf.Max(0, OuroRemocaoRunaPorNivelJogador * nv);
-    }
-
-    public static bool PodeLiberarRuna(
-        string runaId,
-        BestiarioDatabase database,
-        DadosSlotSave dados,
-        out string motivoFalha)
-    {
-        motivoFalha = "";
-        database = BestiarioCatalogoUtil.CarregarOuNull(database);
-        if (database == null || dados == null || string.IsNullOrEmpty(runaId))
-        {
-            motivoFalha = "Dados invalidos.";
-            return false;
-        }
-        dados.NormalizarBestiario();
-        var runa = database.ObterRuna(runaId);
-        if (runa == null)
-        {
-            motivoFalha = "Runa desconhecida.";
-            return false;
-        }
-        if (RunaEstaLiberada(dados.bestiario, runaId))
-        {
-            motivoFalha = "Runa ja liberada.";
-            return false;
-        }
-        if (BestiarioModoTeste.Ativo)
-            return true;
-        if (dados.bestiario.pontosBestiario < runa.custoPontosLiberacao)
-        {
-            motivoFalha = "Pontos de bestiario insuficientes.";
-            return false;
-        }
-        return true;
-    }
-
-    public static bool TentarLiberarRuna(string runaId, BestiarioDatabase database, DadosSlotSave dados)
-    {
-        if (!PodeLiberarRuna(runaId, database, dados, out _))
-            return false;
-        database = BestiarioCatalogoUtil.CarregarOuNull(database);
-        var runa = database.ObterRuna(runaId);
-        dados.NormalizarBestiario();
-        if (!BestiarioModoTeste.Ativo)
-        {
-            dados.bestiario.pontosBestiario -= runa.custoPontosLiberacao;
-            dados.bestiario.pontosBestiario = Mathf.Max(0, dados.bestiario.pontosBestiario);
-        }
-        if (!dados.bestiario.runasLiberadas.Contains(runaId))
-            dados.bestiario.runasLiberadas.Add(runaId);
-        return true;
     }
 
     public static bool PodeEquiparRuna(
@@ -166,42 +105,22 @@ public static class BestiarioRegras
             motivoFalha = "Runa ou criatura desconhecida.";
             return false;
         }
-        if (!BestiarioModoTeste.Ativo)
+        List<string> postas = RunasNaCriatura(dados.bestiario, criaturaId);
+        if (postas.Contains(runaId))
         {
-            if (!RunaEstaLiberada(dados.bestiario, runaId))
-            {
-                motivoFalha = "Libere a runa com pontos antes de equipar.";
-                return false;
-            }
-
-            var prog = ObterOuCriarProgresso(dados.bestiario, criaturaId);
-            int estagios = ObterEstagiosCompletos(criatura, prog.mortes);
-            if (estagios < runa.estagiosMinimos)
-            {
-                motivoFalha = "Estagios insuficientes nesta criatura.";
-                return false;
-            }
-        }
-
-        if (ObterCriaturaQueEquipaRuna(dados.bestiario, runaId, out string outra) && outra != criaturaId)
-        {
-            motivoFalha = "Runa ja equipada noutra criatura.";
+            motivoFalha = "Esta runa já está aqui.";
             return false;
         }
-
-        string atualNaCriatura = ObterRunaEquipadaNaCriatura(dados.bestiario, criaturaId);
-        if (!string.IsNullOrEmpty(atualNaCriatura) && atualNaCriatura != runaId)
+        if (postas.Count >= Espacos(criatura, dados))
         {
-            motivoFalha = "Remova a runa atual (custo em ouro) antes de equipar outra.";
+            motivoFalha = "Não há espaço livre nesta criatura.";
             return false;
         }
-
-        if (ObterRunaEquipadaNaCriatura(dados.bestiario, criaturaId) == runaId)
+        if (!BestiarioModoTeste.Ativo && !dados.bestiario.runasGuardadas.Contains(runaId))
         {
-            motivoFalha = "Ja equipada aqui.";
+            motivoFalha = "Você não tem esta runa guardada.";
             return false;
         }
-
         return true;
     }
 
@@ -210,14 +129,7 @@ public static class BestiarioRegras
         if (!PodeEquiparRuna(criaturaId, runaId, database, dados, out _))
             return false;
 
-        database = BestiarioCatalogoUtil.CarregarOuNull(database);
-        dados.NormalizarBestiario();
-
-        if (BestiarioModoTeste.Ativo && !RunaEstaLiberada(dados.bestiario, runaId) &&
-            !string.IsNullOrEmpty(runaId) && dados.bestiario.runasLiberadas != null)
-            dados.bestiario.runasLiberadas.Add(runaId);
-
-        RemoverRunaGlobal(dados.bestiario, runaId);
+        dados.bestiario.runasGuardadas.Remove(runaId);
         dados.bestiario.runasEquipadas.Add(new BestiarioRunaEquipada { runaId = runaId, criaturaId = criaturaId });
         return true;
     }
@@ -242,7 +154,7 @@ public static class BestiarioRegras
             motivoFalha = "Runa desconhecida.";
             return false;
         }
-        if (ObterRunaEquipadaNaCriatura(dados.bestiario, criaturaId) != runaId)
+        if (!RunasNaCriatura(dados.bestiario, criaturaId).Contains(runaId))
         {
             motivoFalha = "Runa nao esta equipada nesta criatura.";
             return false;
@@ -275,81 +187,12 @@ public static class BestiarioRegras
             if (e != null && e.runaId == runaId && e.criaturaId == criaturaId)
             {
                 dados.bestiario.runasEquipadas.RemoveAt(i);
+                dados.bestiario.runasGuardadas.Add(runaId);
                 break;
             }
         }
 
         OuroPerfilUtil.AplicarOuroDoPerfilAoManager(dados);
         return true;
-    }
-
-    public static string ObterRunaEquipadaNaCriatura(DadosBestiario b, string criaturaId)
-    {
-        if (b?.runasEquipadas == null)
-            return null;
-        for (int i = 0; i < b.runasEquipadas.Count; i++)
-        {
-            if (b.runasEquipadas[i] != null && b.runasEquipadas[i].criaturaId == criaturaId)
-                return b.runasEquipadas[i].runaId;
-        }
-        return null;
-    }
-
-    public static bool ObterCriaturaQueEquipaRuna(DadosBestiario b, string runaId, out string criaturaId)
-    {
-        criaturaId = null;
-        if (b?.runasEquipadas == null)
-            return false;
-        for (int i = 0; i < b.runasEquipadas.Count; i++)
-        {
-            if (b.runasEquipadas[i] != null && b.runasEquipadas[i].runaId == runaId)
-            {
-                criaturaId = b.runasEquipadas[i].criaturaId;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static void RemoverRunaGlobal(DadosBestiario b, string runaId)
-    {
-        if (b?.runasEquipadas == null)
-            return;
-        for (int i = b.runasEquipadas.Count - 1; i >= 0; i--)
-        {
-            if (b.runasEquipadas[i] != null && b.runasEquipadas[i].runaId == runaId)
-                b.runasEquipadas.RemoveAt(i);
-        }
-    }
-
-    /// <summary>Catálogo: destaque se a runa está liberada, pode ser liberada agora, ou está equipada em alguma criatura.</summary>
-    public static bool RunaHabilitadaNoCatalogo(
-        string runaId,
-        BestiarioDatabase database,
-        DadosSlotSave dados,
-        out string motivoBloqueio)
-    {
-        motivoBloqueio = "";
-        database = BestiarioCatalogoUtil.CarregarOuNull(database);
-        if (database == null || dados == null || string.IsNullOrEmpty(runaId))
-        {
-            motivoBloqueio = "Dados invalidos.";
-            return false;
-        }
-        dados.NormalizarBestiario();
-        if (BestiarioModoTeste.Ativo)
-            return true;
-        if (RunaEstaLiberada(dados.bestiario, runaId))
-            return true;
-        if (ObterCriaturaQueEquipaRuna(dados.bestiario, runaId, out _))
-            return true;
-        if (PodeLiberarRuna(runaId, database, dados, out _))
-            return true;
-        var runa = database.ObterRuna(runaId);
-        if (runa != null && dados.bestiario.pontosBestiario < runa.custoPontosLiberacao)
-            motivoBloqueio = "Pontos insuficientes para liberar.";
-        else
-            motivoBloqueio = "Bloqueada.";
-        return false;
     }
 }

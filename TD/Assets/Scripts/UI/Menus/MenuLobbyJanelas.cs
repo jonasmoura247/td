@@ -17,6 +17,13 @@ public partial class MenuLobby
         ["mob_ogre"] = ("Ogro", () => TabelaDeArmaduras.Do(typeof(MobOgre))), ["mob_rato"] = ("Rato", () => TabelaDeArmaduras.Do(typeof(MobRato))), ["mob_fada"] = ("Fada", () => TabelaDeArmaduras.Do(typeof(MobFada)))
     };
 
+    static MenuLobby()
+    {
+        // As criaturas mais novas têm o mesmo nome no script, no desenho e no bestiário.
+        foreach (System.Type t in TabelaDeArmaduras.TodosOsMonstros)
+            if (!Bichos.Values.Any(b => "Mob" + b.criatura == t.Name)) Bichos.TryAdd(t.Name.ToLowerInvariant().Replace("mob", "mob_"), (t.Name[3..], () => TabelaDeArmaduras.Do(t)));
+    }
+
     private string _aberta, _no, _bicho, _item, _confirma;
     private int _abaBestiario, _abaEstatisticas;
 
@@ -232,7 +239,7 @@ public partial class MenuLobby
         RectTransform j = Janela("Bestiário", 1560, 900);
         float x = Aba(j, "Criaturas", 330, 0, _abaBestiario == 0, () => { _abaBestiario = 0; Bestiario(); });
         Aba(j, "Runas", x, 0, _abaBestiario == 1, () => { _abaBestiario = 1; Bestiario(); });
-        Ficha(j, "Pontos: " + Colorir(Dados.bestiario.pontosBestiario.ToString(), Dourado), 1330, 4, 36, true);
+        Ficha(j, "Runas guardadas: " + Colorir(Dados.bestiario.runasGuardadas.Count.ToString(), Dourado), 1330, 4, 36, true);
         if (_abaBestiario == 0) Criaturas(j, db); else Runas(j, db);
         Focar(foco);
     }
@@ -242,12 +249,22 @@ public partial class MenuLobby
         BestiarioCriaturaDef[] todas = db.ObterCriaturasParaBestiarioDoJogador(Dados.raca).Where(c => Bichos.ContainsKey(c.id)).ToArray();
         BestiarioCriaturaDef atual = todas.FirstOrDefault(c => c.id == _bicho) ?? todas.OrderByDescending(c => BestiarioRegras.ObterMortes(Dados, c.id)).First();
         _bicho = atual.id;
+        // Uma aba por lugar: as 12 de cada mundo e as tropas das outras raças.
+        string[] lugares = { "Raças", "Natural", "Gelo", "Magma", "Deserto", "Sombria" };
+        int Lugar(BestiarioCriaturaDef c) => 1 + ComposicaoDaOnda.Mundos.Values.ToList().FindIndex(m => m.monstros.Append(m.subchefe).Append(m.chefe).Contains(Bichos[c.id].criatura));
+        float ax = 0;
+        for (int l = 0; l < lugares.Length; l++)
+        {
+            BestiarioCriaturaDef primeira = todas.FirstOrDefault(c => Lugar(c) == l);
+            if (primeira != null) ax = Aba(j, lugares[l], l == 3 ? 0 : ax, l < 3 ? 104 : 178, Lugar(atual) == l, () => { (_bicho, _confirma) = (primeira.id, null); Bestiario(); });
+        }
+        todas = todas.Where(c => Lugar(c) == Lugar(atual)).ToArray();
         for (int i = 0; i < todas.Length; i++)
         {
             BestiarioCriaturaDef c = todas[i];
             int m = BestiarioRegras.ObterMortes(Dados, c.id);
             string simbolo = RacasDoMenu.Simbolo(Bichos[c.id].criatura);
-            Image casa = Casa(j, i % 5 * 162, 112 + i / 5 * 160, 150, Desenho(simbolo + "_46"), 82, m > 0 ? CorDoFundo(simbolo) : Color.Lerp(_placa, _suave, .3f), () => { (_bicho, _confirma) = (c.id, null); Bestiario(); }, "Bicho_" + c.id, c == atual);
+            Image casa = Casa(j, i % 5 * 162, 262 + i / 5 * 160, 150, Desenho(simbolo + "_46"), 82, m > 0 ? CorDoFundo(simbolo) : Color.Lerp(_placa, _suave, .3f), () => { (_bicho, _confirma) = (c.id, null); Bestiario(); }, "Bicho_" + c.id, c == atual);
             if (m > 0) Escrever(casa.transform, m.ToString(), 130, 122, 28, _texto, TextAnchor.MiddleRight);
             else casa.GetComponentsInChildren<Image>().First(im => im.name == "Icone").color = new Color(0f, 0f, 0f, .6f); // só a silhueta
         }
@@ -279,15 +296,15 @@ public partial class MenuLobby
             fx = Ficha(d, $"{dano}: " + (v >= 1f ? Colorir("imune", Ruim) : v > 0f ? Colorir($"resiste {v * 100:0}%", Ruim) : Colorir($"leva +{-v * 100:0}%", Bom)), fx, fy, 25);
         }
 
-        string posta = BestiarioRegras.ObterRunaEquipadaNaCriatura(Dados.bestiario, atual.id);
+        List<string> postas = BestiarioRegras.RunasNaCriatura(Dados.bestiario, atual.id);
         int custo = BestiarioRegras.CalcularCustoOuroRemocaoRuna(Dados), rx = 28;
         string aviso = null;
         BestiarioRunaDef[] runas = db.ObterRunasOrdenadas();
         foreach (BestiarioRunaDef r in runas)
         {
-            bool aqui = posta == r.id;
+            bool aqui = postas.Contains(r.id);
             bool pode = aqui ? BestiarioRegras.PodeRemoverRunaComOuro(atual.id, r.id, db, Dados, out string motivo) : BestiarioRegras.PodeEquiparRuna(atual.id, r.id, db, Dados, out motivo);
-            if (aqui) aviso = !pode ? $"Runa ativa: {r.nomeExibicao}. Tirar custa {custo} de ouro." : _confirma == r.id ? $"Clique de novo para tirar por {custo} de ouro." : $"Runa ativa: {r.nomeExibicao}. Clique nela para tirar.";
+            if (aqui && pode && _confirma == r.id) aviso = $"Clique de novo para tirar {r.nomeExibicao} por {custo} de ouro.";
             Image casa = Casa(d, rx, 536, 104, r.icone, 68, null, () =>
             {
                 if (!aqui) Salvar(s => BestiarioRegras.TentarEquiparRuna(atual.id, r.id, db, s));
@@ -295,12 +312,15 @@ public partial class MenuLobby
                 else _confirma = r.id;
                 Bestiario();
             }, "Runa_" + r.id, aqui, pode);
+            int guardadas = Dados.bestiario.runasGuardadas.Count(g => g == r.id);
+            if (guardadas > 0) Escrever(casa.transform, "x" + guardadas, 92, 88, 26, _texto, TextAnchor.MiddleRight);
             if (!pode && !aqui) casa.GetComponentsInChildren<Image>().First(im => im.name == "Icone").color = new Color(.38f, .36f, .4f);
             rx += 112;
         }
-        int minimo = runas.Min(r => r.estagiosMinimos);
-        bool alguma = runas.Any(r => BestiarioRegras.PodeEquiparRuna(atual.id, r.id, db, Dados, out _));
-        aviso ??= alguma ? "Escolha uma runa para esta criatura." : estagio < minimo ? $"Runas a partir do estágio {minimo}." : "Libere outra runa na aba Runas.";
+        int espacos = BestiarioRegras.Espacos(atual, Dados);
+        aviso ??= espacos == 0 ? $"O primeiro espaço para runa abre com {atual.marcosMortes[0]} derrotas."
+            : postas.Count < espacos ? $"Runas: {postas.Count} de {espacos}. " + (runas.Any(r => BestiarioRegras.PodeEquiparRuna(atual.id, r.id, db, Dados, out _)) ? "Escolha uma." : "Derrote chefes para achar outra.")
+            : $"Runas: {postas.Count} de {espacos}. Tirar uma custa {custo} de ouro.";
         Paragrafo(d, aviso, rx + 6, 540, 560 - rx - 6, _suave, 26);
     }
 
@@ -313,18 +333,13 @@ public partial class MenuLobby
             Icone(c, r.icone, 30, 22, 150, 150);
             Escrever(c, r.nomeExibicao, 214, 50, 44, _texto);
             Paragrafo(c, r.descricaoCatalogo, 214, 82, 640, _suave);
-            if (BestiarioRegras.RunaEstaLiberada(Dados.bestiario, r.id))
-            {
-                bool emUso = BestiarioRegras.ObterCriaturaQueEquipaRuna(Dados.bestiario, r.id, out string onde);
-                Paragrafo(c, emUso ? "Em uso: " + db.ObterCriatura(onde).nomeExibicao : "Liberada. Coloque numa criatura na aba Criaturas.", 900, 62, 500, Bom);
-            }
-            else
-            {
-                Ficha(c, "Custa " + Colorir(r.custoPontosLiberacao + " pontos", Dourado), 1130, 74, pelaDireita: true);
-                Botao(c, "Liberar", 1160, 58, 250, () => { Salvar(s => BestiarioRegras.TentarLiberarRuna(r.id, db, s)); Bestiario(); }, ligado: BestiarioRegras.PodeLiberarRuna(r.id, db, Dados, out _)).name = "Liberar_" + r.id;
-            }
+            int guardadas = Dados.bestiario.runasGuardadas.Count(g => g == r.id);
+            string[] onde = Dados.bestiario.runasEquipadas.Where(e => e.runaId == r.id).Select(e => db.ObterCriatura(e.criaturaId)?.nomeExibicao).ToArray();
+            Escrever(c, "Guardadas: " + guardadas, 900, 50, 34, guardadas > 0 ? Bom : _suave);
+            Paragrafo(c, onde.Length > 0 ? "Em uso: " + string.Join(", ", onde) : guardadas > 0 ? "Coloque numa criatura na aba Criaturas." : "Ainda não caiu de nenhum chefe.", 900, 82, 510, _suave, 28);
             y += 220;
         }
+        Paragrafo(j, $"Runas caem dos chefes: {RecompensaDoChefe.RunaNaPrimeira * 100:0}% de chance na primeira vitória sobre cada um e {RecompensaDoChefe.RunaDepois * 100:0}% nas seguintes.", 6, y - 4, 1430, _texto, 28);
     }
 
     // ─── Estatísticas ───

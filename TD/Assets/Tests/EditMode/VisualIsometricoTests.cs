@@ -83,6 +83,23 @@ public class VisualIsometricoTests
         Assert.AreEqual(4, d.acoes.Length);
     }
 
+    private static string[] Novas => ComposicaoDaOnda.Mundos.Values.SelectMany(m => m.monstros.Append(m.subchefe).Append(m.chefe)).Except(Folhas).ToArray();
+
+    [Test]
+    public void Should_HaveEveryNewCreature_Complete([ValueSource(nameof(Novas))] string nome)
+    {
+        Should_ImportEveryCreature_WithAllFrames(nome);
+        var p = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Sprites/Npc/{nome}/Mob{nome}.prefab");
+        Assert.AreEqual("Mob" + nome, p.GetComponent<MobController>().GetType().Name);
+        if (p.TryGetComponent(out MobAtirador a)) Assert.IsNotNull(new SerializedObject(a).FindProperty("tiroPrefab").objectReferenceValue, "tem o que atirar");
+        Assert.AreEqual(nome, TelaPixel.SimboloDe(p.name + "(Clone)"));
+        foreach (int lado in new[] { 41, 46 }) Assert.IsNotNull(Resources.Load<Sprite>($"Hud/{nome}_{lado}"), "simbolo de " + lado);
+        string id = p.GetComponent<IdentificadorBestiarioInimigo>().CriaturaId;
+        Assert.AreEqual(nome, MenuLobby.DesenhoDoBicho(id));
+        var livro = AssetDatabase.LoadAssetAtPath<BestiarioDatabase>("Assets/Resources/Bestiario/BestiarioDatabase.asset");
+        Assert.AreEqual(1, livro.criaturas.Count(c => c.id == id));
+    }
+
     [Test]
     public void Should_DressEveryCreaturePrefab()
     {
@@ -90,7 +107,7 @@ public class VisualIsometricoTests
             .Append(AssetDatabase.AssetPathToGUID("Assets/Prefabs/Characters/Goblins/BossGoblinNivel3.prefab"))
             .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
             .Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
-        Assert.AreEqual(17, prefabs.Length);
+        Assert.AreEqual(62, prefabs.Length);
         CollectionAssert.AllItemsAreUnique(prefabs.Where(p => p.GetComponent<MobController>() != null).Select(p => p.GetComponent<IdentificadorBestiarioInimigo>().CriaturaId), "cada criatura conta a propria morte");
         foreach (GameObject p in prefabs)
         {
@@ -99,7 +116,7 @@ public class VisualIsometricoTests
             Assert.IsNull(p.GetComponent<AnimacaoAtaqueSprite>(), p.name);
         }
         string[] usadas = prefabs.Select(p => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite)).ToArray();
-        Assert.AreEqual(17, usadas.Distinct().Count(), "cada criatura com a sua folha");
+        Assert.AreEqual(62, usadas.Distinct().Count(), "cada criatura com a sua folha");
         Assert.IsTrue(usadas.All(u => u.EndsWith("Isometrico.png")));
     }
 

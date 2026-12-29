@@ -32,7 +32,7 @@ public class EstadoDaUnidade : MonoBehaviour
     }
 
     /// <summary>Não anda nem ataca. Falso se ainda descansa do último.</summary>
-    public bool Atordoar(float segundos) => Prender(segundos, "tonto", 8f);
+    public bool Atordoar(float segundos, string marca = "tonto") => Prender(segundos, marca, 8f);
 
     /// <summary>Corre para longe de <paramref name="de"/> e volta.</summary>
     public bool Assustar(Vector2 de, float segundos)
@@ -60,9 +60,9 @@ public class EstadoDaUnidade : MonoBehaviour
     }
 
     /// <summary>Anda e ataca neste ritmo (0.5 = metade).</summary>
-    public void Desacelerar(float ritmo, float segundos)
+    public void Desacelerar(float ritmo, float segundos, string marca = "teia")
     {
-        if (Time.time >= _lentaAte) EfeitoVisual.Tocar("teia", transform.position, 1f, -1, segundos, 0f, transform);
+        if (Time.time >= _lentaAte) EfeitoVisual.Tocar(marca, transform.position, 1f, -1, segundos, 0f, transform);
         (_ritmoDaTeia, _lentaAte) = (ritmo, Time.time + segundos);
     }
 

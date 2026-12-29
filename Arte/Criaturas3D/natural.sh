@@ -1,0 +1,1 @@
+python vitrine.py Natural 4e7a3e ../criaturas "+centauro=Centauro=684020,cc9850,f0f0f0" "+ent=Ent ancião (chefe)" "javali=Javali" "~vespa=Vespa gigante" "saci=Saci (folclore)" "sapo=Sapo gigante" "curupira=Curupira (folclore)"

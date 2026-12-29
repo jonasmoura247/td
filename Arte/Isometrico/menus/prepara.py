@@ -2,7 +2,7 @@
 import sys,os,json,re,shutil,numpy as np
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../../TD/Assets')+'/'; S=sys.argv[1]+'/'; os.makedirs(S,exist_ok=True); I=R+'Sprites/Isometrico/'
-MONSTROS='Rato Formiga Aranha Lobo Tigre Harpia Esqueleto Amazona Espantalho Zumbi Orc Ogro Minotauro Golem Fada'.split()
+MONSTROS='Rato Formiga Aranha Lobo Tigre Harpia Esqueleto Amazona Espantalho Zumbi Orc Ogro Minotauro Golem Fada Javali Vespa Sapo Centauro Ent Saci Curupira Duende Morsa Serpente Espirito Ipupiara Capelobo Cavaleiro Mamute Yeti Dragao Diabrete Cao Morcego Salamandra Tartaruga Elemental Cultista Senhor Boitata Mula Escaravelho Escorpiao Mumia Verme Naga Abutre Genio Farao CorpoSeco MaeDoOuro Fantasma Lobisomem Bruxa Gargula SemCabeca Lich Cuca Matinta'.split()
 TROPAS=[t+s for t in 'Goblin GoblinLanceiro GoblinFeiticeiro GoblinMineiro HumanoGuerreiro HumanoArqueiro HumanoFeiticeiro HumanoMineiro ElfoAssassino ElfoMago ElfoMineiro AnaoGuerreiro AnaoBucaneiro AnaoMago AnaoMineiro'.split() for s in('','Feminina')]+['Pirata']
 ANDAM=['Orc','Lobo','HumanoGuerreiro','Esqueleto']
 def atlas(pecas,nome,W=2048):

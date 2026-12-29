@@ -10,8 +10,10 @@ public static class BestiarioTextoRunaUtil
         {
             case TipoEfeitoRuna.DanoEcoAoReceberDano:
                 return $"Eco: {Mathf.RoundToInt(r.parametroChance * 100f)}% de {Mathf.RoundToInt(r.parametroValor * 100f)}% vida max.";
-            case TipoEfeitoRuna.CriticoMultiplicadorAtaque:
-                return $"Critico ao castelo: x{r.parametroValor:0.##}";
+            case TipoEfeitoRuna.CriticoAoReceberDano:
+                return $"Critico: {Mathf.RoundToInt(r.parametroChance * 100f)}% de x{r.parametroValor:0.##}";
+            case TipoEfeitoRuna.VenenoAoReceberDano:
+                return $"Veneno: {Mathf.RoundToInt(r.parametroChance * 100f)}% por golpe";
             default:
                 return "Sem efeito configurado.";
         }
@@ -23,8 +25,8 @@ public static class BestiarioTextoRunaUtil
             return "";
         if (!string.IsNullOrWhiteSpace(r.textoRequisitosCatalogo))
             return r.textoRequisitosCatalogo.Trim();
-        string lib = $"Liberar: {r.custoPontosLiberacao} pts (uma vez)";
-        string est = $"Equipar nesta criatura: min. {r.estagiosMinimos} estagio(s) completo(s)";
+        string lib = "Cai dos chefes";
+        string est = "Equipar: um espaco por estagio completo";
         if (criaturaLoreOpcional != null)
             return $"{lib}\n{est}\n(Lore: {criaturaLoreOpcional.nomeExibicao})";
         if (!string.IsNullOrEmpty(r.criaturaAlvoId))

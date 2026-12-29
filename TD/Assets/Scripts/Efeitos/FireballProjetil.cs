@@ -8,12 +8,17 @@ public class FireballProjetil : MonoBehaviour
     [SerializeField] private float velocidade = 12f;
     private const int DanoFireballPadrao = 10;
 
+    [System.NonSerialized] public float distanciaImpacto = 0.3f;
+    private System.Action aoAcertar;
+
     private Transform alvo;
     private string origemNome;
     private int danoAplicar = DanoFireballPadrao;
 
-    public void Inicializar(Transform novoAlvo, int novoDano, string nomeOrigem = null)
+    /// <param name="aoAcertar">No lugar do dano direto: quem lançou resolve o golpe.</param>
+    public void Inicializar(Transform novoAlvo, int novoDano, string nomeOrigem = null, System.Action aoAcertar = null)
     {
+        this.aoAcertar = aoAcertar;
         alvo = novoAlvo;
         origemNome = nomeOrigem;
         danoAplicar = novoDano > 0 ? novoDano : DanoFireballPadrao;
@@ -36,11 +41,12 @@ public class FireballProjetil : MonoBehaviour
 
         float distancia = Vector2.Distance(transform.position, alvo.position);
 
-        if (distancia <= 0.3f)
+        if (distancia <= distanciaImpacto)
         {
             IDanificavel danificavel = alvo.GetComponentInParent<IDanificavel>();
 
-            if (danificavel != null && danificavel.EstaVivo)
+            if (aoAcertar != null) aoAcertar();
+            else if (danificavel != null && danificavel.EstaVivo)
             {
                 ServicoAplicacaoDano.Aplicar(
                     danificavel,

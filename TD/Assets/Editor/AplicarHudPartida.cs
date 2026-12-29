@@ -16,16 +16,21 @@ public static class AplicarHudPartida
         "BotaoUnidadesHumano", "BotaoUnidadesGoblin", "BotaoUnidadesElfo", "BotaoUnidadesAnao"
     };
 
+    public static void Importar(string caminho)
+    {
+        if (AssetImporter.GetAtPath(caminho) is not TextureImporter ti) return; // a textura da fonte não tem importador
+        (ti.textureType, ti.spriteImportMode, ti.filterMode, ti.textureCompression) = (TextureImporterType.Sprite, SpriteImportMode.Single, FilterMode.Point, TextureImporterCompression.Uncompressed);
+        (ti.mipmapEnabled, ti.alphaIsTransparency, ti.npotScale) = (false, true, TextureImporterNPOTScale.None);
+        ti.SaveAndReimport();
+    }
+
     [MenuItem("TD/Visual/Aplicar HUD da partida")]
     public static void Aplicar()
     {
         AssetDatabase.Refresh();
         foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Pasta }))
         {
-            if (AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid)) is not TextureImporter ti) continue; // a textura da fonte não tem importador
-            (ti.textureType, ti.spriteImportMode, ti.filterMode, ti.textureCompression) = (TextureImporterType.Sprite, SpriteImportMode.Single, FilterMode.Point, TextureImporterCompression.Uncompressed);
-            (ti.mipmapEnabled, ti.alphaIsTransparency, ti.npotScale) = (false, true, TextureImporterNPOTScale.None);
-            ti.SaveAndReimport();
+            Importar(AssetDatabase.GUIDToAssetPath(guid));
         }
         var fonte = (TrueTypeFontImporter)AssetImporter.GetAtPath(Pasta + "/Fonte/Jersey10.ttf");
         fonte.fontRenderingMode = FontRenderingMode.HintedRaster;

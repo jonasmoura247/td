@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [Serializable]
 public class BestiarioCriaturaDef
@@ -17,8 +16,6 @@ public class BestiarioCriaturaDef
     public Sprite iconeSilhueta;
     /// <summary>Marcos de mortes para cada estágio (ex.: 100, 300, 500).</summary>
     public int[] marcosMortes = Array.Empty<int>();
-    /// <summary>Pontos de bestiário por estágio completado (mesmo comprimento que marcos).</summary>
-    public int[] pontosPorEstagio = Array.Empty<int>();
 
     public int QuantidadeEstagios => marcosMortes != null ? marcosMortes.Length : 0;
 }
@@ -37,18 +34,13 @@ public class BestiarioRunaDef
     public Sprite iconeSilhueta;
     /// <summary>Opcional: criatura para texto/lore ou foco no catálogo; não restringe equipamento.</summary>
     public string criaturaAlvoId;
-    /// <summary>Pontos de bestiário gastos uma única vez ao <b>liberar</b> a runa no perfil.</summary>
-    [FormerlySerializedAs("custoPontos")]
-    public int custoPontosLiberacao = 1;
-    /// <summary>Estágios completos necessários (ex.: 3 = ter passado o 3º marco).</summary>
-    public int estagiosMinimos = 3;
     /// <summary>Se preenchido, o catálogo mostra isto em vez do texto automático de requisitos (liberar / equipar / lore).</summary>
     [TextArea(3, 10)]
     public string textoRequisitosCatalogo;
     public TipoEfeitoRuna tipoEfeito = TipoEfeitoRuna.Nenhum;
-    [Tooltip("DanoEco: chance 0–1. Critico: ignorado.")]
+    [Tooltip("Chance de agir a cada golpe, de 0 a 1.")]
     public float parametroChance = 0.15f;
-    [Tooltip("DanoEco: fração da vida máxima (ex.: 0.05). Critico: multiplicador quando crítico (ex.: 1.5).")]
+    [Tooltip("DanoEco: fração da vida máxima (ex.: 0.05). Critico: multiplicador do golpe (ex.: 1.5). Veneno: ignorado.")]
     public float parametroValor = 0.05f;
 }
 
@@ -58,6 +50,9 @@ public class BestiarioDatabase : ScriptableObject
     [Header("Combate — crítico base (sem runa)")]
     [Range(0f, 1f)] public float chanceCriticoBase = 0.2f;
     public float multiplicadorCriticoBase = 1.2f;
+
+    [Tooltip("O veneno da runa Toque venenoso.")]
+    public DefinicaoDanoPorTempoSO venenoDaRuna;
 
     public BestiarioCriaturaDef[] criaturas = Array.Empty<BestiarioCriaturaDef>();
     public BestiarioRunaDef[] runas = Array.Empty<BestiarioRunaDef>();

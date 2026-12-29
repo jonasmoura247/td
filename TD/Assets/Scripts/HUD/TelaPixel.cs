@@ -52,7 +52,9 @@ public abstract class TelaPixel : MonoBehaviour
         return Resources.Load<Sprite>("Hud/cadeado");
     }
 
-    public static string SimboloDe(string prefab) => Simbolos.FirstOrDefault(s => prefab.Contains(s.trecho)).simbolo;
+    /// <summary>Nome do desenho na HUD. As criaturas mais novas usam o próprio nome: "MobDragao" é "Dragao".</summary>
+    public static string SimboloDe(string prefab) => Simbolos.FirstOrDefault(s => prefab.Contains(s.trecho)).simbolo ??
+        (prefab.StartsWith("Mob") ? prefab[3..].Replace("(Clone)", "").Trim() : null);
 
     protected static string SimboloDaReliquia(string id) => id == ReliquiaIds.OlhoQueNadaVe ? "reliq_olho" : id == ReliquiaIds.CarvaoEnxofreSalitre ? "reliq_carvao" : id == ReliquiaIds.BussolaVerme ? "reliq_bussola" : null;
 

@@ -26,7 +26,6 @@ public static class BestiarioDatabaseEditorPresets
                 continue;
             c.nivelDificuldade = NivelDificuldadeBestiario.Facil;
             c.marcosMortes = new[] { 50, 150, 300 };
-            c.pontosPorEstagio = new[] { 10, 10, 10 };
         }
         EditorUtility.SetDirty(db);
         AssetDatabase.SaveAssets();
@@ -45,7 +44,6 @@ public static class BestiarioDatabaseEditorPresets
                 continue;
             c.nivelDificuldade = NivelDificuldadeBestiario.Medio;
             c.marcosMortes = new[] { 100, 250, 500 };
-            c.pontosPorEstagio = new[] { 15, 15, 15 };
         }
         EditorUtility.SetDirty(db);
         AssetDatabase.SaveAssets();
@@ -64,7 +62,6 @@ public static class BestiarioDatabaseEditorPresets
                 continue;
             c.nivelDificuldade = NivelDificuldadeBestiario.Dificil;
             c.marcosMortes = new[] { 160, 400, 800 };
-            c.pontosPorEstagio = new[] { 20, 20, 20 };
         }
         EditorUtility.SetDirty(db);
         AssetDatabase.SaveAssets();
@@ -83,7 +80,6 @@ public static class BestiarioDatabaseEditorPresets
                 continue;
             c.nivelDificuldade = NivelDificuldadeBestiario.Expert;
             c.marcosMortes = new[] { 240, 600, 1200 };
-            c.pontosPorEstagio = new[] { 25, 25, 25 };
         }
         EditorUtility.SetDirty(db);
         AssetDatabase.SaveAssets();

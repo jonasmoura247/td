@@ -12,6 +12,8 @@ public enum TipoEfeitoRuna
     Nenhum = 0,
     /// <summary>Ao receber dano, chance de sofrer dano extra = ceil(vidaMax * fração).</summary>
     DanoEcoAoReceberDano = 1,
-    /// <summary>Dano desta unidade ao castelo: crítico usa multiplicador elevado.</summary>
-    CriticoMultiplicadorAtaque = 2
+    /// <summary>Ao receber dano, chance de o golpe ser crítico: soma (valor - 1) do dano dele.</summary>
+    CriticoAoReceberDano = 2,
+    /// <summary>Ao receber dano, chance de ficar com veneno.</summary>
+    VenenoAoReceberDano = 3
 }

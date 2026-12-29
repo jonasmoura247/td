@@ -22,7 +22,7 @@ def ossatura(n,base="ual",ombro=.108,quadril=.046,perna=.80,ossos=(),nuca=-6):
     for b in eb:
         q_=b.name; sg=1 if q_.endswith("_l") else -1; d=ombro*sg if q_.startswith(("upper","lower","hand")+DED) else quadril*sg if q_.startswith(("thigh","calf","foot","ball")) else 0; h,t=b.head.copy(),b.tail.copy(); dz=fz(h.z)-h.z; b.head=V((h.x+d,h.y,h.z+dz)); b.tail=V((t.x+d,t.y,t.z+dz))
     s.J={b.name:b.head.copy() for b in eb}; s.dz=.186-ab; s.perna=perna; s.hd=s.J["hand_r"]+V((-.10,-.03,-.06)); s.he=s.J["hand_l"]+V((.10,-.03,-.06))
-    for nome,pai,p in list(ossos)+[("arma","hand_r",s.hd),("orbe","arma",s.hd+V((0,-.9,0)))]: b=eb.new(nome); p=V(p); b.head=p; b.tail=p+V((0,0,.1)); b.parent=eb[pai]; s.J[nome]=p
+    for nome,pai,p in [("arma","hand_r",s.hd),("orbe","arma",s.hd+V((0,-.9,0)))]+list(ossos): b=eb.new(nome); p=V(p); b.head=p; b.tail=p+V((0,0,.1)); b.parent=eb[pai]; s.J[nome]=p
     bpy.ops.object.mode_set(mode="OBJECT"); s.mw=o.matrix_world.copy(); s.mods=[]; o.hide_render=True; s.o=o; s.M=[]; return s
 def RABO(z,y=.17,n=4,passo=.16,cai=.10): return [(f"rabo{i+1}","pelvis" if i==0 else f"rabo{i}",(0,y+passo*i,z-cai*i+.045*max(0,i-1)**2)) for i in range(n)]
 def CAPA(z,y=.15): return [(f"capa{i+1}","spine_03" if i==0 else f"capa{i}",(0,y+.03*i,z-.30*i)) for i in range(3)]

@@ -120,7 +120,7 @@ public class PainelBestiario : MonoBehaviour
             return;
         PerfilJogadorAtivo.Dados.NormalizarBestiario();
         if (textoPontos != null)
-            textoPontos.text = "Pontos bestiario: " + PerfilJogadorAtivo.Dados.bestiario.pontosBestiario;
+            textoPontos.text = "Runas guardadas: " + PerfilJogadorAtivo.Dados.bestiario.runasGuardadas.Count;
         if (textoOuro != null)
             textoOuro.text = "Ouro: " + PerfilJogadorAtivo.Dados.ouro;
     }
@@ -129,18 +129,6 @@ public class PainelBestiario : MonoBehaviour
     {
         criaturaSelecionadaId = criaturaId;
         AtualizarPainelDetalhe();
-    }
-
-    public void TentarLiberarRunaPainel(string runaId)
-    {
-        if (!GarantirPerfilESlot())
-            return;
-        var db = BestiarioCatalogoUtil.CarregarOuNull(database);
-        if (db == null)
-            return;
-        SaveSlotManager.Instance.AtualizarSlotAtivo(d =>
-            BestiarioRegras.TentarLiberarRuna(runaId, db, d));
-        RefrescarAposMudancaRuna();
     }
 
     public void TentarEquiparRunaPainel(string runaId)
@@ -332,8 +320,8 @@ public class PainelBestiario : MonoBehaviour
             if (r == null)
                 continue;
             var criLore = string.IsNullOrEmpty(r.criaturaAlvoId) ? null : db.ObterCriatura(r.criaturaAlvoId);
-            bool habilitada = BestiarioRegras.RunaHabilitadaNoCatalogo(
-                r.id, db, PerfilJogadorAtivo.Dados, out string motivo);
+            bool habilitada = PerfilJogadorAtivo.Dados.bestiario.runasGuardadas.Contains(r.id) || PerfilJogadorAtivo.Dados.bestiario.runasEquipadas.Exists(e => e.runaId == r.id);
+            const string motivo = "Cai dos chefes.";
             string cidFoco = ObterCriaturaIdFocoCatalogo(db, r);
             Sprite fallback = criLore != null ? (criLore.icone != null ? criLore.icone : criLore.iconeSilhueta) : null;
 
@@ -400,8 +388,7 @@ public class PainelBestiario : MonoBehaviour
         PerfilJogadorAtivo.Dados.NormalizarBestiario();
         int mortes = BestiarioRegras.ObterMortes(PerfilJogadorAtivo.Dados, criaturaSelecionadaId);
         int estagios = BestiarioRegras.ObterEstagiosCompletos(criatura, mortes);
-        string equipada = BestiarioRegras.ObterRunaEquipadaNaCriatura(
-            PerfilJogadorAtivo.Dados.bestiario, criaturaSelecionadaId);
+        string equipada = string.Join(", ", BestiarioRegras.RunasNaCriatura(PerfilJogadorAtivo.Dados.bestiario, criaturaSelecionadaId));
         int custoRem = BestiarioRegras.CalcularCustoOuroRemocaoRuna(PerfilJogadorAtivo.Dados);
 
         if (textoInfoCriatura != null)
@@ -444,10 +431,7 @@ public class PainelBestiario : MonoBehaviour
         int custoRemocaoOuro)
     {
         var b = PerfilJogadorAtivo.Dados.bestiario;
-        bool liberada = BestiarioRegras.RunaEstaLiberada(b, r.id);
-        bool jaEquipadaAqui = equipadaId == r.id;
-        bool outraCriaturaSegura = BestiarioRegras.ObterCriaturaQueEquipaRuna(b, r.id, out string cidOutra)
-            && !string.Equals(cidOutra, criaturaSelecionadaId, System.StringComparison.Ordinal);
+        bool jaEquipadaAqui = BestiarioRegras.RunasNaCriatura(b, criaturaSelecionadaId).Contains(r.id);
 
         string linhaBase = $"{r.nomeExibicao} — {BestiarioTextoRunaUtil.ResumoEfeito(r)}";
         string textoBotao = "";
@@ -456,16 +440,7 @@ public class PainelBestiario : MonoBehaviour
         System.Action<string> aoClicar = null;
         string extraLinha = "";
 
-        if (!liberada)
-        {
-            bool podeLib = BestiarioRegras.PodeLiberarRuna(r.id, db, PerfilJogadorAtivo.Dados, out string motLib);
-            textoBotao = "Liberar";
-            interact = podeLib;
-            cor = corBotaoLiberarEquipar;
-            aoClicar = _ => TentarLiberarRunaPainel(r.id);
-            extraLinha = podeLib ? $"\nLiberar: {r.custoPontosLiberacao} pts." : "\n" + motLib;
-        }
-        else if (jaEquipadaAqui)
+        if (jaEquipadaAqui)
         {
             bool podeRem = BestiarioRegras.PodeRemoverRunaComOuro(
                 criaturaSelecionadaId, r.id, db, PerfilJogadorAtivo.Dados, out string motRem);
@@ -475,16 +450,6 @@ public class PainelBestiario : MonoBehaviour
             aoClicar = _ => TentarRemoverRunaPainel(r.id);
             extraLinha = podeRem ? "" : "\n" + motRem;
         }
-        else if (outraCriaturaSegura)
-        {
-            var defOutra = db.ObterCriatura(cidOutra);
-            string nomeOutra = defOutra != null ? defOutra.nomeExibicao : cidOutra;
-            textoBotao = "Ocupada";
-            interact = false;
-            cor = corBotaoBloqueado;
-            aoClicar = null;
-            extraLinha = $"\nEquipada em: {nomeOutra}";
-        }
         else
         {
             bool podeEq = BestiarioRegras.PodeEquiparRuna(criaturaSelecionadaId, r.id, db, PerfilJogadorAtivo.Dados, out string motEq);
@@ -492,7 +457,7 @@ public class PainelBestiario : MonoBehaviour
             interact = podeEq;
             cor = corBotaoLiberarEquipar;
             aoClicar = _ => TentarEquiparRunaPainel(r.id);
-            extraLinha = podeEq ? $"\nRequer {r.estagiosMinimos} estagio(s) nesta criatura." : "\n" + motEq;
+            extraLinha = podeEq ? "" : "\n" + motEq;
         }
 
         GameObject inst = Instantiate(layout.prefabLinhaRuna, areaBotoesRunas);

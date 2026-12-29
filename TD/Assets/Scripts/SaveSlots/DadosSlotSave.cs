@@ -150,17 +150,14 @@ public class DadosSlotSave
             bestiario.runasLiberadas = new List<string>();
         if (bestiario.runasEquipadas == null)
             bestiario.runasEquipadas = new List<BestiarioRunaEquipada>();
-        bestiario.pontosBestiario = Mathf.Max(0, bestiario.pontosBestiario);
+        bestiario.runasGuardadas ??= new List<string>();
+        bestiario.chefes ??= new List<ChefeVencido>();
         NormalizarOuroMeta();
 
-        for (int i = 0; bestiario.runasEquipadas != null && i < bestiario.runasEquipadas.Count; i++)
-        {
-            var e = bestiario.runasEquipadas[i];
-            if (e == null || string.IsNullOrEmpty(e.runaId))
-                continue;
-            if (!bestiario.runasLiberadas.Contains(e.runaId))
-                bestiario.runasLiberadas.Add(e.runaId);
-        }
+        foreach (string runa in bestiario.runasLiberadas)
+            if (!bestiario.runasEquipadas.Exists(e => e != null && e.runaId == runa))
+                bestiario.runasGuardadas.Add(runa);
+        bestiario.runasLiberadas.Clear();
     }
 
     public void NormalizarOuroMeta()

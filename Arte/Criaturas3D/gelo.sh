@@ -1,0 +1,1 @@
+python vitrine.py Gelo 6f93b4 ../criaturas "duende=Duende do gelo" "morsa=Morsa guerreira" "serpente=Serpente de gelo" "espirito=Espírito da nevasca=24589c,8cd8f4,ffffff" "cavaleiro=Cavaleiro congelado" "+mamute=Mamute" "ipupiara=Ipupiara (folclore)" "capelobo=Capelobo (folclore)" "+yeti=Yeti (subchefe)=1e68a8,78ccee,f4ffff:4" "+~dragao=Dragão de gelo (chefe)"

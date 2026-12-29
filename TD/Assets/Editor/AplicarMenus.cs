@@ -102,9 +102,9 @@ public static class AplicarMenus
         b.ObterCriatura("mob_zumbie").nomeExibicao = "Zumbi";
         b.ObterCriatura("ana_guerreiro").nomeExibicao = "Anão Guerreiro";
         void Runa(string id, string nome, string texto) { BestiarioRunaDef r = b.ObterRuna(id); (r.nomeExibicao, r.descricaoCatalogo) = (nome, texto); }
-        Runa("runa_eco_guerreiro", "Eco de dor", "A criatura pode sofrer um segundo golpe quando você a atinge.");
-        Runa("runa_crit_guerreiro", "Crítico brutal", "Aumenta o dano crítico quando a criatura atinge o castelo.");
-        Runa("toque_venenoso", "Toque venenoso", "Cada ataque aliado tem 10% de chance de causar dano de veneno.");
+        Runa("runa_eco_guerreiro", "Eco de dor", "Cada golpe seu tem 15% de chance de tirar mais 5% da vida total.");
+        Runa("runa_crit_guerreiro", "Crítico brutal", "Cada golpe seu tem 20% de chance de ser crítico e causar 150% do dano.");
+        Runa("toque_venenoso", "Toque venenoso", "Cada golpe seu tem 10% de chance de envenenar.");
         EditorUtility.SetDirty(b);
         AssetDatabase.SaveAssets();
     }

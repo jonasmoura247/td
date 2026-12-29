@@ -121,7 +121,7 @@ public class SistemaTendasManager : MonoBehaviour
         return evento;
     }
 
-    public bool ReivindicarReliquiaPerfilAtivo(EventoGerado evento, string idReliquia)
+    public bool ComprarReliquiaPerfilAtivo(EventoGerado evento, string idReliquia, int preco)
     {
         if (evento == null || string.IsNullOrEmpty(idReliquia))
             return false;
@@ -140,9 +140,10 @@ public class SistemaTendasManager : MonoBehaviour
 
             if (dados.reliquiasPossuidas == null)
                 dados.reliquiasPossuidas = new System.Collections.Generic.List<string>();
-            if (dados.reliquiasPossuidas.Contains(idReliquia))
+            if (dados.reliquiasPossuidas.Contains(idReliquia) || dados.ouro < preco)
                 return;
 
+            dados.ouro -= preco;
             dados.reliquiasPossuidas.Add(idReliquia);
             salvo.reliquiaResgatada = true;
             salvo.foiVisitada = true;

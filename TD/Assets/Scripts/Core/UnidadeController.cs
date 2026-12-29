@@ -41,6 +41,8 @@ public class UnidadeController : MonoBehaviour, IDanificavel
 
     /// <summary>Nasceu de outra criatura no meio da onda: não paga ouro nem experiência.</summary>
     public bool Reforco { get; set; }
+    /// <summary>Veio como chefe da onda: ao cair, pode deixar runa e relíquia.</summary>
+    public bool Chefe { get; set; }
 
     [Header("Combate")]
     [Tooltip("Intervalo em segundos entre ataques (vale para unidades e para o castelo). Menor = mais rápido.")]
@@ -345,17 +347,21 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     }
 
     /// <summary>O golpe corpo a corpo acertando.</summary>
-    protected void Ferir(UnidadeController alvo)
+    protected void Ferir(UnidadeController alvo, TipoDanoCombate tipo = TipoDanoCombate.Fisico, float vezes = 1f)
     {
-        int dano = GetDanoAtaque();
-        ServicoAplicacaoDano.Aplicar(
+        int dano = Mathf.RoundToInt(GetDanoAtaque() * vezes);
+        bool pegou = ServicoAplicacaoDano.Aplicar(
             alvo,
             alvo.transform.position,
             dano,
-            PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
-            dispararProcsRunaBestiario: faccao == Faccao.Inimigo);
+            PedidoDanoFlutuante.Criar(dano, tipo),
+            dispararProcsRunaBestiario: true);
         if (!alvo.EstaVivo) AoMatar(alvo);
+        else if (pegou) AoAcertar(alvo);
     }
+
+    /// <summary>O golpe pegou e o alvo continua de pé.</summary>
+    protected virtual void AoAcertar(UnidadeController alvo) { }
 
     protected virtual void AoMatar(UnidadeController alvo) { }
 }

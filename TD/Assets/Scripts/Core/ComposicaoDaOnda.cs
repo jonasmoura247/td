@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>Regras de quem vem em cada onda: metade tropa da raça inimiga, metade monstros, que ficam mais fortes a cada onda.</summary>
@@ -6,19 +7,31 @@ public static class ComposicaoDaOnda
 {
     private const int JanelaDeMonstros = 4;
 
-    /// <summary>Que criaturas vivem em cada mundo, pelo símbolo, da mais fraca à mais forte. Nenhuma se repete em outro mundo.</summary>
-    public static readonly Dictionary<string, (string[] monstros, string[] chefes)> Mundos = new()
+    private const int NoComeco = 3, FaseDoSubchefe = 5, FaseDoChefe = 10;
+
+    /// <summary>Que criaturas vivem em cada mundo, pelo símbolo, na ordem em que aparecem. Nenhuma se repete em outro mundo.</summary>
+    public static readonly Dictionary<string, (string[] monstros, string subchefe, string chefe)> Mundos = new()
     {
-        ["natural"] = (new[] { "Rato", "Formiga", "Tigre", "Amazona" }, new[] { "Ogro" }),
-        ["gelo"] = (new[] { "Lobo", "Harpia" }, new[] { "Lobo" }), // até o Yeti chegar, o chefe é um lobo gigante
-        ["magma"] = (new[] { "Orc" }, new[] { "Golem" }),
-        ["deserto"] = (new[] { "Esqueleto" }, new[] { "Minotauro" }),
-        ["sombria"] = (new[] { "Aranha", "Fada", "Espantalho", "Zumbi" }, new[] { "Zumbi" }) // até o Lich chegar, um zumbi gigante
+        ["natural"] = (new[] { "Rato", "Formiga", "Vespa", "Javali", "Sapo", "Tigre", "Amazona", "Saci", "Centauro", "Curupira" }, "Ogro", "Ent"),
+        ["gelo"] = (new[] { "Lobo", "Duende", "Harpia", "Serpente", "Espirito", "Morsa", "Ipupiara", "Capelobo", "Cavaleiro", "Mamute" }, "Yeti", "Dragao"),
+        ["magma"] = (new[] { "Diabrete", "Morcego", "Orc", "Cao", "Salamandra", "Cultista", "Mula", "Elemental", "Tartaruga", "Boitata" }, "Golem", "Senhor"),
+        ["deserto"] = (new[] { "Esqueleto", "Escaravelho", "Abutre", "Escorpiao", "Mumia", "Naga", "CorpoSeco", "Genio", "MaeDoOuro", "Verme" }, "Minotauro", "Farao"),
+        ["sombria"] = (new[] { "Aranha", "Fada", "Zumbi", "Espantalho", "Fantasma", "Matinta", "Bruxa", "Gargula", "Lobisomem", "Cuca" }, "SemCabeca", "Lich")
     };
 
-    /// <summary>"gelo_3" é do mundo "gelo"; sem fase, vale o primeiro mundo.</summary>
-    public static (string[] monstros, string[] chefes) DoMundo(string fase) =>
-        Mundos.TryGetValue((fase ?? "").Split('_')[0], out var m) ? m : Mundos["natural"];
+    /// <summary>
+    /// Quem vem em "gelo_3": começa com 3 criaturas e cada fase traz uma nova. O subchefe estreia na fase 5 e o chefe na 10;
+    /// antes deles o chefe é a criatura mais nova, gigante. Sem fase, vale a primeira.
+    /// </summary>
+    public static (string[] monstros, string[] chefes) DaFase(string fase)
+    {
+        string[] partes = (fase ?? "").Split('_');
+        if (!Mundos.TryGetValue(partes[0], out var m)) m = Mundos["natural"];
+        int n = partes.Length > 1 && int.TryParse(partes[1], out int lido) ? Mathf.Clamp(lido, 1, FaseDoChefe) : 1;
+        int quantas = NoComeco + n - 1 - (n >= FaseDoSubchefe ? 1 : 0) - (n >= FaseDoChefe ? 1 : 0); // nessas duas a novidade é o chefe
+        string[] monstros = m.monstros.Take(quantas).ToArray();
+        return (monstros, n >= FaseDoChefe ? new[] { m.subchefe, m.subchefe, m.chefe } : new[] { n >= FaseDoSubchefe ? m.subchefe : monstros[^1] });
+    }
 
     /// <summary>Uma criatura comum no lugar do chefe vem maior e mais forte.</summary>
     public const float ForcaDoGigante = 2.5f, TamanhoDoGigante = 1.5f;

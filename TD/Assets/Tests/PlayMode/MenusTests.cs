@@ -219,30 +219,35 @@ public class MenusTests
     }
 
     [UnityTest]
-    public IEnumerator Should_UnlockEquipAndRemoveRune()
+    public IEnumerator Should_EquipAndRemoveRune()
     {
         const string runa = "toque_venenoso", lobo = "mob_lobo";
         DadosSlotSave d = Jornada(TipoRaca.Goblin);
-        d.bestiario.pontosBestiario = 60;
+        d.bestiario.runasGuardadas.Add(runa);
         d.ouro = 1000;
         BestiarioRegras.ObterOuCriarProgresso(d.bestiario, lobo).mortes = 900;
         yield return Abrir("LobbyGoblin");
         yield return Clicar("Bestiário");
-        Assert.IsFalse(Botao("Runa_" + runa).interactable, "runa ainda presa");
+        Assert.IsTrue(Botao("Runa_" + runa).interactable);
+        Assert.IsFalse(Botao("Runa_runa_eco_guerreiro").interactable, "essa ainda nao caiu de nenhum chefe");
         yield return Clicar("Runas");
-        yield return Clicar("Liberar_" + runa);
-        Assert.AreEqual(10, Dados.bestiario.pontosBestiario);
-        Assert.IsFalse(Botao("Liberar_runa_eco_guerreiro").interactable, "faltam pontos para a segunda");
+        Assert.IsTrue(Mostra("Guardadas: 1"));
         yield return Clicar("Criaturas");
+        foreach (var (aba, quantas) in new[] { ("Natural", 12), ("Deserto", 12), ("Sombria", 12), ("Magma", 12) })
+        {
+            yield return Clicar(aba);
+            Assert.AreEqual(quantas, Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None).Count(b => b.name.StartsWith("Bicho_")), aba);
+        }
         yield return Clicar("Bicho_mob_orc");
         Assert.IsTrue(Mostra("Desconhecida"), "nunca derrotado");
+        yield return Clicar("Gelo");
         yield return Clicar("Bicho_" + lobo);
         yield return Clicar("Runa_" + runa);
-        Assert.AreEqual(runa, BestiarioRegras.ObterRunaEquipadaNaCriatura(Dados.bestiario, lobo));
+        CollectionAssert.AreEqual(new[] { runa }, BestiarioRegras.RunasNaCriatura(Dados.bestiario, lobo));
         yield return Clicar("Runa_" + runa);
         Assert.AreEqual(1000, Dados.ouro, "o primeiro clique so avisa o preco");
         yield return Clicar("Runa_" + runa);
-        Assert.IsNull(BestiarioRegras.ObterRunaEquipadaNaCriatura(Dados.bestiario, lobo));
+        Assert.IsEmpty(BestiarioRegras.RunasNaCriatura(Dados.bestiario, lobo));
         Assert.AreEqual(900, Dados.ouro);
     }
 
@@ -263,8 +268,8 @@ public class MenusTests
         Assert.AreEqual("natural_2", FaseIdentificacao.FaseAtualId);
         var ondas = Object.FindFirstObjectByType<WaveManager>();
         string[] Simbolos(string campo) => ((GameObject[])typeof(WaveManager).GetField(campo, Privado).GetValue(ondas)).Select(p => TelaPixel.SimboloDe(p.name)).ToArray();
-        CollectionAssert.AreEqual(new[] { "Rato", "Formiga", "Tigre", "Amazona" }, Simbolos("monstros"), "so quem mora no mundo natural");
-        CollectionAssert.AreEqual(new[] { "Ogro" }, Simbolos("chefesMonstros"));
+        CollectionAssert.AreEqual(new[] { "Rato", "Formiga", "Vespa", "Javali" }, Simbolos("monstros"), "so quem mora no mundo natural");
+        CollectionAssert.AreEqual(new[] { "Javali" }, Simbolos("chefesMonstros"), "ate a fase 5 a mais nova vem gigante");
     }
 
     [UnityTest]
@@ -293,7 +298,7 @@ public class MenusTests
     }
 
     [UnityTest]
-    public IEnumerator Should_HireHeroAndTakeRelic_InTent()
+    public IEnumerator Should_HireHeroAndBuyRelic_InTent()
     {
         Jornada(TipoRaca.Goblin).uuid = "tenda_mista_1"; // o tipo da tenda sai deste código: fixo, a tenda tem sempre herói e relíquia
         yield return Abrir("LobbyGoblin");
@@ -303,7 +308,14 @@ public class MenusTests
         yield return Clicar("Contratar_" + HeroiIds.Pirata);
         Assert.AreEqual(3, HeroisManager.Instance.GetContrato(HeroiIds.Pirata).fasesRestantes);
         Assert.IsNull(Botao("Contratar_" + HeroiIds.Pirata), "um contrato por tenda");
-        yield return Clicar(Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(b => b.name.StartsWith("Pegar_")).name);
+        Button Reliquia() => Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(b => b.name.StartsWith("Comprar_"));
+        Assert.IsFalse(Reliquia().interactable, "sem ouro nao compra");
+        Dados.ouro = 5000;
+        yield return Clicar("Sair da tenda");
+        yield return Clicar("Tenda");
+        int preco = int.Parse(Reliquia().GetComponentInChildren<Text>().text.Split(' ')[^1]);
+        yield return Clicar(Reliquia().name);
+        Assert.AreEqual(5000 - preco, Dados.ouro);
         Assert.AreEqual(antes + 1, Dados.reliquiasPossuidas.Count);
         yield return Clicar("Sair da tenda");
         yield return null;

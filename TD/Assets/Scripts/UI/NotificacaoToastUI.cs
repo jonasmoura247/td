@@ -15,6 +15,7 @@ public class NotificacaoToastUI : MonoBehaviour
     [Tooltip("Offset vertical em relacao ao topo da tela (valor negativo = abaixo do topo).")]
     [SerializeField] private float offsetVerticalTopo = -60f;
 
+    private readonly System.Collections.Generic.Queue<string> fila = new();
     private Coroutine rotina;
     private RectTransform _rt;
 
@@ -65,10 +66,20 @@ public class NotificacaoToastUI : MonoBehaviour
     {
         if (texto == null || canvasGroup == null)
             return;
-        texto.text = mensagem;
-        if (rotina != null)
-            StopCoroutine(rotina);
-        rotina = StartCoroutine(AnimarToast());
+        fila.Enqueue(mensagem); // um aviso espera o outro: a runa não some atrás da criatura descoberta
+        rotina ??= StartCoroutine(AnimarFila());
+    }
+
+    private void OnDisable() => rotina = null;
+
+    private IEnumerator AnimarFila()
+    {
+        while (fila.TryDequeue(out string mensagem))
+        {
+            texto.text = mensagem;
+            yield return AnimarToast();
+        }
+        rotina = null;
     }
 
     private IEnumerator AnimarToast()
@@ -92,6 +103,5 @@ public class NotificacaoToastUI : MonoBehaviour
         }
         canvasGroup.alpha = 0f;
         texto.gameObject.SetActive(false);
-        rotina = null;
     }
 }

@@ -22,7 +22,7 @@ public class HabilidadesTests
         foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None)) if (go != null) Object.DestroyImmediate(go);
     }
 
-    private static UnidadeController Mob(string caminho, float x, float y = 0f, bool ia = false)
+    internal static UnidadeController Mob(string caminho, float x, float y = 0f, bool ia = false)
     {
         var p = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Sprites/Npc/{caminho}.prefab");
         var u = Object.Instantiate(p, new Vector3(x, y), Quaternion.identity).GetComponent<UnidadeController>();
@@ -31,7 +31,7 @@ public class HabilidadesTests
         return u;
     }
 
-    private static UnidadeController Tropa(float x, float y = 0f, int vida = 1000)
+    internal static UnidadeController Tropa(float x, float y = 0f, int vida = 1000)
     {
         var go = new GameObject("Tropa", typeof(Rigidbody2D), typeof(CircleCollider2D)) { layer = LayerMask.NameToLayer("Jogador") };
         go.transform.position = new Vector3(x, y);
@@ -41,20 +41,20 @@ public class HabilidadesTests
         return u;
     }
 
-    private static TorreController Torre(float x) =>
+    internal static TorreController Torre(float x) =>
         Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Torres/TorreGoblinLanceira.prefab"), new Vector3(x, 0f), Quaternion.identity).GetComponent<TorreController>();
 
-    private static bool Bater(UnidadeController u, bool golpe = true) =>
+    internal static bool Bater(UnidadeController u, bool golpe = true) =>
         ServicoAplicacaoDano.Aplicar(u, u.transform.position, 10, PedidoDanoFlutuante.Criar(10, TipoDanoCombate.Magico), false, golpe);
 
-    private static IEnumerator Ate(System.Func<bool> chegou, float limite)
+    internal static IEnumerator Ate(System.Func<bool> chegou, float limite)
     {
         for (float t = 0f; t < limite && !chegou(); t += Time.deltaTime) yield return null;
         Assert.IsTrue(chegou(), "nao aconteceu a tempo");
     }
 
     [UnityTest]
-    public IEnumerator Should_DefendByChance_OnAnyHit([Values("Rato/MobRato", "Esqueleto/MobEsqueleto")] string caso)
+    public IEnumerator Should_DefendByChance_OnAnyHit([Values("Rato/MobRato", "Esqueleto/MobEsqueleto", "Morsa/MobMorsa", "Diabrete/MobDiabrete")] string caso)
     {
         var u = (MobController)Mob(caso, 0f);
         yield return null;
@@ -200,7 +200,7 @@ public class HabilidadesTests
         Assert.AreEqual(75, m.DanoNoCastelo(), "tem limite");
     }
 
-    private static IEnumerator Abrir(string fase)
+    internal static IEnumerator Abrir(string fase)
     {
         PerfilJogadorAtivo.DefinirPerfil(new DadosSlotSave { ocupado = true, raca = TipoRaca.Goblin });
         FaseIdentificacao.FaseAtualId = fase;
@@ -244,27 +244,28 @@ public class HabilidadesTests
     }
 
     [UnityTest]
-    public IEnumerator Should_OnlyBringCreatures_FromThisWorld([Values("natural", "gelo", "magma", "deserto", "sombria")] string mundo)
+    public IEnumerator Should_OnlyBringCreatures_FromThisWorld([Values("natural", "gelo", "magma", "deserto", "sombria")] string mundo, [Values(1, 5, 10)] int fase)
     {
-        yield return Abrir(mundo + "_1");
+        yield return Abrir(mundo + "_" + fase);
         var ondas = Object.FindFirstObjectByType<WaveManager>();
-        (string[] monstros, string[] chefes) = ComposicaoDaOnda.Mundos[mundo];
+        (string[] monstros, string[] chefes) = ComposicaoDaOnda.DaFase(mundo + "_" + fase);
         CollectionAssert.AreEqual(monstros, Lista(ondas, "monstros").Select(p => TelaPixel.SimboloDe(p.name)));
-        string[] outros = ComposicaoDaOnda.Mundos.Where(m => m.Key != mundo).SelectMany(m => m.Value.monstros.Concat(m.Value.chefes)).ToArray();
+        CollectionAssert.AreEqual(chefes, Lista(ondas, "chefesMonstros").Select(p => TelaPixel.SimboloDe(p.name)));
+        string[] outros = ComposicaoDaOnda.Mundos.Where(m => m.Key != mundo).SelectMany(m => m.Value.monstros.Append(m.Value.subchefe).Append(m.Value.chefe)).ToArray();
         for (int onda = 0; onda < WaveManager.TotalOndas; onda++)
         {
             typeof(WaveManager).GetField("numeroWave", Privado).SetValue(ondas, onda);
             typeof(WaveManager).GetMethod("DefinirProximaWave", Privado).Invoke(ondas, null);
             string[] fila = ondas.ResumoDaOnda().Select(r => TelaPixel.SimboloDe(r.nome)).ToArray();
             CollectionAssert.IsEmpty(fila.Intersect(outros), "onda " + (onda + 1));
-            if (onda is 2 or 5 or 7) Assert.AreEqual(chefes[0], fila[0], "chefe na frente");
+            if (onda is 2 or 5 or 7) Assert.AreEqual(chefes[chefes.Length == 1 || onda == 2 ? 0 : onda == 5 ? 1 : 2], fila[0], "chefe na frente");
         }
     }
 
     [UnityTest]
-    public IEnumerator Should_BringGiantAsBoss_WhereWorldHasNoneYet([Values("gelo", "sombria")] string mundo)
+    public IEnumerator Should_BringNewestAsGiantBoss_BeforeSubchief([Values("gelo_1", "sombria_4")] string fase)
     {
-        yield return Abrir(mundo + "_1");
+        yield return Abrir(fase);
         var ondas = Object.FindFirstObjectByType<WaveManager>();
         typeof(WaveManager).GetField("numeroWave", Privado).SetValue(ondas, 2);
         typeof(WaveManager).GetMethod("DefinirProximaWave", Privado).Invoke(ondas, null);

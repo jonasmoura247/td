@@ -52,15 +52,30 @@ public partial class HudPartida : TelaPixel
         RunExpPartida.OnExpTemporariaAlterada += MostrarNivel;
         WaveManager.OnProximaWaveDefinida += AoDefinirOnda;
         PauseManager.OnPauseAlterado += _pausa.SetActive;
+        UnidadeController.OnUnidadeMorreu += AoCairChefe;
         MostrarNivel();
         MostrarInimigos();
     }
 
     private void OnDestroy()
     {
+        UnidadeController.OnUnidadeMorreu -= AoCairChefe;
         RunExpPartida.OnExpTemporariaAlterada -= MostrarNivel;
         WaveManager.OnProximaWaveDefinida -= AoDefinirOnda;
         if (_pausa != null) PauseManager.OnPauseAlterado -= _pausa.SetActive;
+    }
+
+    private void AoCairChefe(UnidadeController u)
+    {
+        if (!u.Chefe || !PerfilJogadorAtivo.TemPerfilAtivo || SaveSlotManager.Instance == null) return;
+        string chefe = u.TryGetComponent(out IdentificadorBestiarioInimigo id) && id.CriaturaId != "" ? id.CriaturaId : u.Prefab.name;
+        BestiarioDatabase banco = BestiarioCatalogoUtil.CarregarOuNull(null);
+        ReliquiaDef dele = reliquias != null ? reliquias.entradas.FirstOrDefault(r => r != null && r.chefe == chefe) : null;
+        (string runa, string reliquia) = (null, null);
+        SaveSlotManager.Instance.AtualizarSlotAtivo(d => (runa, reliquia) = RecompensaDoChefe.Vencer(d, chefe, banco.ObterRunasOrdenadas().Select(r => r.id).ToArray(), dele != null ? dele.idReliquia : null, Random.value, Random.value, Random.value));
+        if (NotificacaoToastUI.Instance == null) return;
+        if (runa != null) NotificacaoToastUI.Instance.Mostrar($"O chefe deixou cair uma runa: {banco.ObterRuna(runa).nomeExibicao}!");
+        if (reliquia != null) NotificacaoToastUI.Instance.Mostrar($"O chefe deixou cair uma relíquia: {dele.nomeExibicao}!");
     }
 
     private void AoDefinirOnda(LadoSpawn _) => MostrarInimigos();

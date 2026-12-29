@@ -142,7 +142,8 @@ public class MenuMapa : MenuBase
         RectTransform j = Janela($"Fase {i + 1}: {Mundos[_mundo]}", 1240, 800);
         float x = Ficha(j, WaveManager.TotalOndas + " ondas", 3, 84, 36);
         Ficha(j, "Chefes nas ondas 3, 6 e 8", x, 84, 36);
-        (string[] monstros, string[] chefes) = ComposicaoDaOnda.DoMundo(Ids[_mundo]);
+        (string[] monstros, string[] chefes) = ComposicaoDaOnda.DaFase($"{Ids[_mundo]}_{i + 1}");
+        chefes = chefes.Distinct().ToArray();
         Escrever(j, "Quem pode atacar", 0, 186, 30, _suave);
         string[] tropas = new[] { "GoblinGuerreiro", "HumanoGuerreiro", "ElfoMago", "AnaoGuerreiro" }.Where((_, r) => r != _raca).ToArray();
         x = 0;
@@ -169,14 +170,15 @@ public class MenuMapa : MenuBase
         }
         if (tipo == TipoTenda.Mercador || tipo == TipoTenda.Mista)
         {
-            Escrever(j, e.reliquiaResgatada ? "Relíquia: você já pegou a sua" : "Relíquia: escolha uma", 0, (int)y + 14, 36, _suave);
+            Escrever(j, e.reliquiaResgatada ? "Relíquia: você já comprou a sua" : "Relíquia: compre uma", 0, (int)y + 14, 36, _suave);
+            Ficha(j, "Seu ouro: " + Colorir(PerfilJogadorAtivo.Dados.ouro.ToString(), Dourado), 1124, y - 10, pelaDireita: true);
             y += 50;
             if (e.opcoesReliquias.Count == 0) { Escrever(j, "Nenhuma por aqui: você já tem todas.", 0, (int)y + 24, 31, _texto); y += 60; }
             foreach (string id in e.opcoesReliquias)
             {
                 ReliquiaDef def = reliquias.ObterPorId(id);
                 bool minha = PerfilJogadorAtivo.Dados.reliquiasPossuidas.Contains(id);
-                Linha(j, ref y, SimboloDaReliquia(id) is string s ? Desenho(s + "_46") : def.icone, FundoReliquia, def.nomeExibicao, minha ? "Já é sua" : e.reliquiaResgatada ? null : "Pegar", minha, "Pegar_" + id, () => SistemaTendasManager.Instance.ReivindicarReliquiaPerfilAtivo(e, id));
+                Linha(j, ref y, SimboloDaReliquia(id) is string s ? Desenho(s + "_46") : def.icone, FundoReliquia, def.nomeExibicao, minha ? "Já é sua" : e.reliquiaResgatada ? null : $"Comprar por {def.Preco}", minha, "Comprar_" + id, () => SistemaTendasManager.Instance.ComprarReliquiaPerfilAtivo(e, id, def.Preco), PerfilJogadorAtivo.Dados.ouro >= def.Preco);
             }
             y += 14;
         }
@@ -197,13 +199,13 @@ public class MenuMapa : MenuBase
         Focar(foco);
     }
 
-    private void Linha(RectTransform j, ref float y, Sprite icone, Color fundo, string nome, string botao, bool soTexto, string id, System.Action acao)
+    private void Linha(RectTransform j, ref float y, Sprite icone, Color fundo, string nome, string botao, bool soTexto, string id, System.Action acao, bool ligado = true)
     {
         RectTransform c = Caixa(j, 4, y, 1120, 96);
         Casa(c, 8, 8, 80, icone, 46, fundo);
         Escrever(c, nome, 112, 46, 34, _texto);
         if (soTexto) Escrever(c, botao, 1090, 46, 30, Bom, TextAnchor.MiddleRight);
-        else if (botao != null) Botao(c, botao, 730, 10, 376, () => { acao(); Tenda(); }).name = id;
+        else if (botao != null) Botao(c, botao, 730, 10, 376, () => { acao(); Tenda(); }, ligado: ligado).name = id;
         y += 112;
     }
 

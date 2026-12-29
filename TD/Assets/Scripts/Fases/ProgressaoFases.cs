@@ -30,6 +30,10 @@ public class ProgressaoFases
             fasesVencidas.Add(faseId);
     }
 
+    /// <summary>Ouro do perfil por vencer a fase ("gelo_3"); vale também ao repetir. As mais avançadas pagam mais.</summary>
+    public static int OuroDaVitoria(string faseId) =>
+        int.TryParse((faseId ?? "").Split('_')[^1], out int n) ? 100 + 20 * n : 100;
+
     public void Normalizar()
     {
         if (fasesVencidas == null)

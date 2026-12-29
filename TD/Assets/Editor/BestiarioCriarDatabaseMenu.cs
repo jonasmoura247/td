@@ -38,8 +38,7 @@ public static class BestiarioCriarDatabaseMenu
                 descricaoTooltip = "Guerreiro goblin comum das ondas.",
                 icone = sprGuerreiro,
                 iconeSilhueta = sprGuerreiro,
-                marcosMortes = new[] { 50, 150, 300 },
-                pontosPorEstagio = new[] { 10, 10, 10 }
+                marcosMortes = new[] { 50, 150, 300 }
             },
             new BestiarioCriaturaDef
             {
@@ -50,8 +49,7 @@ public static class BestiarioCriarDatabaseMenu
                 descricaoTooltip = "Lanceiro goblin que atira no castelo.",
                 icone = CarregarSpriteGoblinLanceiro(),
                 iconeSilhueta = CarregarSpriteGoblinLanceiro(),
-                marcosMortes = new[] { 50, 150, 300 },
-                pontosPorEstagio = new[] { 10, 10, 10 }
+                marcosMortes = new[] { 50, 150, 300 }
             }
         };
 
@@ -66,8 +64,6 @@ public static class BestiarioCriarDatabaseMenu
                 icone = sprGuerreiro,
                 iconeSilhueta = sprGuerreiro,
                 criaturaAlvoId = "",
-                custoPontosLiberacao = 50,
-                estagiosMinimos = 3,
                 tipoEfeito = TipoEfeitoRuna.DanoEcoAoReceberDano,
                 parametroChance = 0.15f,
                 parametroValor = 0.05f
@@ -81,9 +77,7 @@ public static class BestiarioCriarDatabaseMenu
                 icone = sprGuerreiro,
                 iconeSilhueta = sprGuerreiro,
                 criaturaAlvoId = "",
-                custoPontosLiberacao = 60,
-                estagiosMinimos = 3,
-                tipoEfeito = TipoEfeitoRuna.CriticoMultiplicadorAtaque,
+                tipoEfeito = TipoEfeitoRuna.CriticoAoReceberDano,
                 parametroChance = 0f,
                 parametroValor = 1.5f
             }

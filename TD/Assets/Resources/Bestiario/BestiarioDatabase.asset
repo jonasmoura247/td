@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BestiarioDatabase
   chanceCriticoBase: 0.2
   multiplicadorCriticoBase: 1.2
+  venenoDaRuna: {fileID: 11400000, guid: e2f3a4b5c6d70819202122232425262b, type: 2}
   criaturas:
   - id: gob_guerreiro
     racaId: Goblin
@@ -24,7 +25,6 @@ MonoBehaviour:
     icone: {fileID: -4476789289913834123, guid: eca6f52e89af3be408b1187892497691, type: 3}
     iconeSilhueta: {fileID: -4476789289913834123, guid: eca6f52e89af3be408b1187892497691, type: 3}
     marcosMortes: 32000000960000002c010000
-    pontosPorEstagio: 0a0000000a0000000a000000
   - id: gob_lanceiro
     racaId: Goblin
     nivelDificuldade: 0
@@ -33,7 +33,6 @@ MonoBehaviour:
     icone: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     iconeSilhueta: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     marcosMortes: 32000000960000002c010000
-    pontosPorEstagio: 0a0000000a0000000a000000
   - id: gob_guerreiro_n
     racaId: Goblin
     nivelDificuldade: 0
@@ -42,7 +41,6 @@ MonoBehaviour:
     icone: {fileID: -4185907746492740500, guid: 44827bcad7aec5541b197834ea76375c, type: 3}
     iconeSilhueta: {fileID: -4185907746492740500, guid: 44827bcad7aec5541b197834ea76375c, type: 3}
     marcosMortes: 32000000960000002c010000
-    pontosPorEstagio: 0a0000000a0000000a000000
   - id: hum_guerreiro
     racaId: Humano
     nivelDificuldade: 1
@@ -51,7 +49,6 @@ MonoBehaviour:
     icone: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     iconeSilhueta: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     marcosMortes: 64000000fa000000f4010000
-    pontosPorEstagio: 0f0000000f0000000f000000
   - id: elf_assassino
     racaId: Elfo
     nivelDificuldade: 1
@@ -60,7 +57,6 @@ MonoBehaviour:
     icone: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     iconeSilhueta: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     marcosMortes: 64000000fa000000f4010000
-    pontosPorEstagio: 0f0000000f0000000f000000
   - id: elf_mago
     racaId: Elfo
     nivelDificuldade: 1
@@ -69,7 +65,6 @@ MonoBehaviour:
     icone: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     iconeSilhueta: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     marcosMortes: 64000000fa000000f4010000
-    pontosPorEstagio: 0f0000000f0000000f000000
   - id: ana_guerreiro
     racaId: Anao
     nivelDificuldade: 2
@@ -78,7 +73,6 @@ MonoBehaviour:
     icone: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     iconeSilhueta: {fileID: -67394864285873386, guid: 16023fdb8104b954caa49ad0d53fcd8f, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_espantalho
     racaId: mobs
     nivelDificuldade: 2
@@ -87,7 +81,6 @@ MonoBehaviour:
     icone: {fileID: 618659022279787517, guid: 8fcdf4e7e37794046bd27c0ad587e9e9, type: 3}
     iconeSilhueta: {fileID: 618659022279787517, guid: 8fcdf4e7e37794046bd27c0ad587e9e9, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_zumbie
     racaId: mobs
     nivelDificuldade: 2
@@ -96,7 +89,6 @@ MonoBehaviour:
     icone: {fileID: 4159893528504270919, guid: 9efb15523182a574b878214ee553eafe, type: 3}
     iconeSilhueta: {fileID: 4159893528504270919, guid: 9efb15523182a574b878214ee553eafe, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_esqueleto
     racaId: mobs
     nivelDificuldade: 2
@@ -105,7 +97,6 @@ MonoBehaviour:
     icone: {fileID: 4939953305634260615, guid: b88c1593e309dff41947ac45676cc52e, type: 3}
     iconeSilhueta: {fileID: 4939953305634260615, guid: b88c1593e309dff41947ac45676cc52e, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_orc
     racaId: mobs
     nivelDificuldade: 2
@@ -114,7 +105,6 @@ MonoBehaviour:
     icone: {fileID: 1676670796149895568, guid: 1eadec19aefca0d49950da507e83b597, type: 3}
     iconeSilhueta: {fileID: 1676670796149895568, guid: 1eadec19aefca0d49950da507e83b597, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_lobo
     racaId: mobs
     nivelDificuldade: 2
@@ -123,7 +113,6 @@ MonoBehaviour:
     icone: {fileID: 9115550656368128668, guid: 4955173bed9fd7d47b3f0eb814a06654, type: 3}
     iconeSilhueta: {fileID: -5608982469895928062, guid: 410ba01e22e073142aac33518f36d896, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_aranha
     racaId: mobs
     nivelDificuldade: 2
@@ -132,7 +121,6 @@ MonoBehaviour:
     icone: {fileID: -2361700710594863181, guid: 7e759fc07578eb44d88302ac2406a76b, type: 3}
     iconeSilhueta: {fileID: -5097292090983642242, guid: f827e9ed9dadf1e489af2656616fc032, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_harpia
     racaId: mobs
     nivelDificuldade: 2
@@ -141,7 +129,6 @@ MonoBehaviour:
     icone: {fileID: 7632816475342822007, guid: c97d2c7d87adf9c48bb3c2ba7983810b, type: 3}
     iconeSilhueta: {fileID: 7632816475342822007, guid: c97d2c7d87adf9c48bb3c2ba7983810b, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_formiga
     racaId: mobs
     nivelDificuldade: 2
@@ -150,7 +137,6 @@ MonoBehaviour:
     icone: {fileID: -5705808376240732004, guid: 98de164c65e37884aaf42bd7ba55fc7e, type: 3}
     iconeSilhueta: {fileID: -5705808376240732004, guid: 98de164c65e37884aaf42bd7ba55fc7e, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_tigre
     racaId: mobs
     nivelDificuldade: 2
@@ -159,7 +145,6 @@ MonoBehaviour:
     icone: {fileID: 3541734497707530181, guid: 44a55f79c97e628489232adfa23771a9, type: 3}
     iconeSilhueta: {fileID: 7773437158841553248, guid: 827a693667174cd4a85fcc68437f071e, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_amazon
     racaId: mobs
     nivelDificuldade: 2
@@ -168,7 +153,6 @@ MonoBehaviour:
     icone: {fileID: -8826475575539095809, guid: b3e9c63852359524987fe96b202d606f, type: 3}
     iconeSilhueta: {fileID: -8826475575539095809, guid: b3e9c63852359524987fe96b202d606f, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_golempedra
     racaId: mobs
     nivelDificuldade: 2
@@ -177,7 +161,6 @@ MonoBehaviour:
     icone: {fileID: -6743142802308978994, guid: 3a3f96ce42e0e50458f7371b1821bc80, type: 3}
     iconeSilhueta: {fileID: -6743142802308978994, guid: 3a3f96ce42e0e50458f7371b1821bc80, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_minotauro
     racaId: mobs
     nivelDificuldade: 2
@@ -186,7 +169,6 @@ MonoBehaviour:
     icone: {fileID: -2323715351147967271, guid: ab55ee084df9e594db67fbb2c3aed130, type: 3}
     iconeSilhueta: {fileID: -2323715351147967271, guid: ab55ee084df9e594db67fbb2c3aed130, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_ogre
     racaId: mobs
     nivelDificuldade: 2
@@ -195,7 +177,6 @@ MonoBehaviour:
     icone: {fileID: 103550330516798639, guid: 63ba6f94cda59314b895a3bb08f3b6e2, type: 3}
     iconeSilhueta: {fileID: 103550330516798639, guid: 63ba6f94cda59314b895a3bb08f3b6e2, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_rato
     racaId: mobs
     nivelDificuldade: 2
@@ -204,7 +185,6 @@ MonoBehaviour:
     icone: {fileID: -2567254594162143863, guid: 0afd9a3eb066241448e713586c83f92f, type: 3}
     iconeSilhueta: {fileID: -2567254594162143863, guid: 0afd9a3eb066241448e713586c83f92f, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   - id: mob_fada
     racaId: mobs
     nivelDificuldade: 2
@@ -213,7 +193,6 @@ MonoBehaviour:
     icone: {fileID: -1741515680, guid: 3363e536be6086741844cdfd14fc9c5e, type: 3}
     iconeSilhueta: {fileID: -1741515680, guid: 3363e536be6086741844cdfd14fc9c5e, type: 3}
     marcosMortes: a00000009001000020030000
-    pontosPorEstagio: 140000001400000014000000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor
@@ -224,24 +203,20 @@ MonoBehaviour:
     icone: {fileID: -4243275058067700186, guid: 7afa256aff015fe4a9b55af9a6e3a237, type: 3}
     iconeSilhueta: {fileID: -4243275058067700186, guid: 7afa256aff015fe4a9b55af9a6e3a237, type: 3}
     criaturaAlvoId: 
-    custoPontosLiberacao: 50
-    estagiosMinimos: 3
-    textoRequisitosCatalogo: 50 pts
+    textoRequisitosCatalogo: Cai dos chefes
     tipoEfeito: 1
     parametroChance: 0.15
     parametroValor: 0.05
   - id: runa_crit_guerreiro
     nomeExibicao: "Cr\xEDtico brutal"
-    descricaoTooltip: Criticos ao castelo usam 150% em vez de 120%.
-    descricaoCatalogo: "Aumenta o dano cr\xEDtico quando a criatura atinge o castelo."
+    descricaoTooltip: 20% de chance de levar um golpe critico de 150%.
+    descricaoCatalogo: "Cada golpe seu tem 20% de chance de ser cr\xEDtico e causar 150% do dano."
     icone: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
     iconeSilhueta: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
     criaturaAlvoId: 
-    custoPontosLiberacao: 50
-    estagiosMinimos: 3
-    textoRequisitosCatalogo: 50 pts
+    textoRequisitosCatalogo: Cai dos chefes
     tipoEfeito: 2
-    parametroChance: 0
+    parametroChance: 0.2
     parametroValor: 1.5
   - id: toque_venenoso
     nomeExibicao: Toque venenoso
@@ -251,9 +226,7 @@ MonoBehaviour:
     icone: {fileID: 7724256273548432313, guid: fa4a3bc2cbb1aa545884b79f09d45197, type: 3}
     iconeSilhueta: {fileID: 7724256273548432313, guid: fa4a3bc2cbb1aa545884b79f09d45197, type: 3}
     criaturaAlvoId: 
-    custoPontosLiberacao: 50
-    estagiosMinimos: 3
-    textoRequisitosCatalogo: 50 pts
-    tipoEfeito: 0
-    parametroChance: 0
+    textoRequisitosCatalogo: Cai dos chefes
+    tipoEfeito: 3
+    parametroChance: 0.1
     parametroValor: 1.5

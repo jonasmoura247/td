@@ -31,11 +31,58 @@ public static class TabelaDeArmaduras
         [typeof(MobOrc)] = (0.25f, 0f, Fraco, 0f),
         [typeof(MobOgre)] = (0.2f, 0f, 0f, Fraco),
         [typeof(MobMinotauro)] = (0.25f, 0f, Fraco, 0f),
-        [typeof(MobGolemPedra)] = (0.4f, Resiste, 0f, Fraco)
+        [typeof(MobGolemPedra)] = (0.4f, Resiste, 0f, Fraco),
+        [typeof(MobJavali)] = (0f, Fraco, 0f, 0f),
+        [typeof(MobVespa)] = (0f, Fraco, Resiste, 0f),
+        [typeof(MobSapo)] = (0f, 0f, Resiste, Fraco),
+        [typeof(MobSaci)] = (0f, 0f, 0f, Fraco),
+        [typeof(MobCentauro)] = (0.25f, 0f, Fraco, 0f),
+        [typeof(MobCurupira)] = (0f, Resiste, 0f, Fraco),
+        [typeof(MobEnt)] = (0.3f, Fraco, 0f, 0f),
+        [typeof(MobDuende)] = (0f, Fraco, 0f, 0f),
+        [typeof(MobMorsa)] = (0.25f, Fraco, 0f, 0f),
+        [typeof(MobSerpente)] = (0f, Fraco, Resiste, 0f),
+        [typeof(MobEspirito)] = (Resiste, Fraco, Resiste, 0f),
+        [typeof(MobIpupiara)] = (0f, Fraco, 0f, 0f),
+        [typeof(MobCapelobo)] = (0f, 0.6f, 0.6f, 0.6f),
+        [typeof(MobCavaleiro)] = (0.4f, Fraco, Resiste, 0f),
+        [typeof(MobMamute)] = (0.2f, Fraco, 0f, 0f),
+        [typeof(MobYeti)] = (0.2f, Fraco, 0f, 0f),
+        [typeof(MobDragao)] = (0.2f, Fraco, 0f, 0f),
+        [typeof(MobDiabrete)] = (0f, 1f, 0f, Fraco),
+        [typeof(MobMorcego)] = (Fraco, Resiste, 0f, 0f),
+        [typeof(MobCao)] = (0f, 1f, Fraco, 0f),
+        [typeof(MobSalamandra)] = (0f, 1f, 0f, Fraco),
+        [typeof(MobCultista)] = (Fraco, Resiste, 0f, 0f),
+        [typeof(MobMula)] = (0f, 1f, Fraco, 0f),
+        [typeof(MobElemental)] = (Resiste, 1f, 1f, Fraco),
+        [typeof(MobTartaruga)] = (0.4f, Resiste, 0f, Fraco),
+        [typeof(MobBoitata)] = (0f, 1f, 0f, 0f),
+        [typeof(MobSenhor)] = (0.3f, 1f, 0f, 0f),
+        [typeof(MobEscaravelho)] = (0.25f, Fraco, 0f, 0f),
+        [typeof(MobAbutre)] = (Fraco, 0f, Resiste, 0f),
+        [typeof(MobEscorpiao)] = (0.25f, 0f, 1f, Fraco),
+        [typeof(MobMumia)] = (0f, Fraco, 1f, 0f),
+        [typeof(MobNaga)] = (0f, 0f, 1f, Fraco),
+        [typeof(MobCorpoSeco)] = (0f, Fraco, 1f, 0f),
+        [typeof(MobGenio)] = (Resiste, 0f, 0f, Fraco),
+        [typeof(MobMaeDoOuro)] = (0f, 1f, 0f, Fraco),
+        [typeof(MobVerme)] = (0.3f, 0f, Fraco, 0f),
+        [typeof(MobFarao)] = (0.2f, 0f, 1f, Fraco),
+        [typeof(MobFantasma)] = (0.7f, 0.5f, 0.7f, Fraco),
+        [typeof(MobMatinta)] = (Fraco, 0f, 0f, Resiste),
+        [typeof(MobGargula)] = (0.4f, Resiste, 1f, Fraco),
+        [typeof(MobBruxa)] = (0f, Fraco, Resiste, 0f),
+        [typeof(MobLobisomem)] = (0f, Fraco, 0f, 0f),
+        [typeof(MobCuca)] = (0f, 0f, Resiste, Fraco),
+        [typeof(MobSemCabeca)] = (0.35f, 0f, 1f, Fraco),
+        [typeof(MobLich)] = (0.2f, 0f, 1f, 0f)
     };
 
     public static (float fisico, float fogo, float veneno, float magia) Da(TipoRaca raca) => Racas[raca];
     public static (float fisico, float fogo, float veneno, float magia) Do(Type monstro) => Monstros[monstro];
+
+    public static IEnumerable<Type> TodosOsMonstros => Monstros.Keys;
 
     public static TipoRaca? RacaDe(UnidadeController u) => u switch
     {

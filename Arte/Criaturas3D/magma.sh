@@ -1,0 +1,1 @@
+python vitrine.py Magma 6a4a48 ../criaturas "diabrete=Diabrete=e04810,fc8c1c,fff4b0" "cao=Cão infernal" "~morcego=Morcego de brasa" "salamandra=Salamandra" "elemental=Elemental de fogo" "tartaruga=Tartaruga vulcânica" "cultista=Cultista do fogo=e04810,fc8c1c,fff4b0:3" "+boitata=Boitatá (folclore)" "+mula=Mula sem cabeça (folclore)" "+senhor=Senhor do vulcão (chefe)"

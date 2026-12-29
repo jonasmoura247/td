@@ -1,16 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Estado de runa aplicado ao spawn (somente leitura em runtime).</summary>
+/// <summary>Runas que o jogador pôs nesta criatura, prontas para agir a cada golpe que ela leva.</summary>
 public class RunaEstadoInimigo : MonoBehaviour
 {
-    public bool temDanoEco;
-    public float chanceDanoEco;
-    [Tooltip("Fração da vida máxima (ex.: 0.05)")]
-    public float fracaoVidaParaEco = 0.05f;
-
-    public bool temCriticoAprimorado;
-    public float multiplicadorCriticoComRuna = 1.5f;
-
-    public float chanceCritico = 0.2f;
-    public float multiplicadorCriticoBase = 1.2f;
+    public readonly List<BestiarioRunaDef> Runas = new();
+    public DefinicaoDanoPorTempoSO Veneno;
 }

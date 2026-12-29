@@ -82,6 +82,58 @@ public static class AplicarVisualIsometrico
         ("GoblinFeiticeiroFeminina", FeiticeiraGoblin, 0.55f),
     };
 
+    /// <summary>Folha (e script, sem o "Mob"), nome no bestiário, raio, alcance (0 = o do Rato), tiro e mal que passa.</summary>
+    public static readonly (string folha, string nome, float raio, float alcance, string tiro, string mal)[] Novas =
+    {
+        ("Javali", "Javali", 0.7f, 0f, "", ""),
+        ("Vespa", "Vespa gigante", 0.6f, 6f, "Ferrao", "Veneno"),
+        ("Sapo", "Sapo gigante", 0.75f, 4f, "", ""),
+        ("Saci", "Saci", 0.5f, 0f, "", ""),
+        ("Centauro", "Centauro", 0.8f, 7f, "Flecha", ""),
+        ("Curupira", "Curupira", 0.55f, 0f, "", ""),
+        ("Ent", "Ent ancião", 1.1f, 3f, "", ""),
+        ("Duende", "Duende do gelo", 0.5f, 0f, "", ""),
+        ("Morsa", "Morsa guerreira", 0.8f, 0f, "", ""),
+        ("Serpente", "Serpente de gelo", 0.7f, 0f, "", ""),
+        ("Espirito", "Espírito da nevasca", 0.6f, 6f, "OrbeAzul", ""),
+        ("Ipupiara", "Ipupiara", 0.65f, 0f, "", ""),
+        ("Capelobo", "Capelobo", 0.75f, 0f, "", ""),
+        ("Cavaleiro", "Cavaleiro congelado", 0.65f, 0f, "", ""),
+        ("Mamute", "Mamute", 1.1f, 2.6f, "", ""),
+        ("Yeti", "Yeti", 1f, 6f, "BlocoDeGelo", ""),
+        ("Dragao", "Dragão de gelo", 1.1f, 7f, "OrbeAzul", ""),
+        ("Diabrete", "Diabrete", 0.5f, 6f, "OrbeLaranja", ""),
+        ("Cao", "Cão infernal", 0.7f, 0f, "", "Queimadura"),
+        ("Morcego", "Morcego de brasa", 0.55f, 0f, "", ""),
+        ("Salamandra", "Salamandra", 0.75f, 6f, "OrbeLaranja", "Queimadura"),
+        ("Elemental", "Elemental de fogo", 0.75f, 0f, "", "Queimadura"),
+        ("Tartaruga", "Tartaruga vulcânica", 0.9f, 6f, "OrbeLaranja", ""),
+        ("Cultista", "Cultista do fogo", 0.55f, 6f, "OrbeLaranja", ""),
+        ("Senhor", "Senhor do vulcão", 1.1f, 3f, "", "Queimadura"),
+        ("Boitata", "Boitatá", 0.8f, 6f, "OrbeLaranja", "Queimadura"),
+        ("Mula", "Mula sem cabeça", 0.8f, 0f, "", "Queimadura"),
+        ("Escaravelho", "Escaravelho", 0.6f, 0f, "", ""),
+        ("Escorpiao", "Escorpião gigante", 0.8f, 2.2f, "", "Veneno"),
+        ("Mumia", "Múmia", 0.6f, 0f, "", ""),
+        ("Verme", "Verme da areia", 0.9f, 2.4f, "", ""),
+        ("Naga", "Naga", 0.7f, 6f, "OrbeVerde", "Veneno"),
+        ("Abutre", "Abutre", 0.6f, 0f, "", ""),
+        ("Genio", "Gênio", 0.65f, 6f, "OrbeAzul", ""),
+        ("Farao", "Faraó", 0.7f, 7f, "OrbeLaranja", ""),
+        ("CorpoSeco", "Corpo-seco", 0.6f, 0f, "", ""),
+        ("MaeDoOuro", "Mãe-do-ouro", 0.6f, 6f, "OrbeLaranja", ""),
+        ("Fantasma", "Fantasma", 0.55f, 0f, "", ""),
+        ("Lobisomem", "Lobisomem", 0.7f, 0f, "", ""),
+        ("Bruxa", "Bruxa", 0.6f, 6f, "Pocao", "Veneno"),
+        ("Gargula", "Gárgula", 0.7f, 0f, "", ""),
+        ("SemCabeca", "Cavaleiro sem cabeça", 0.95f, 2.4f, "", ""),
+        ("Lich", "Lich", 0.7f, 7f, "OrbeVerde", ""),
+        ("Cuca", "Cuca", 0.75f, 6f, "OrbeRoxo", ""),
+        ("Matinta", "Matinta Pereira", 0.55f, 0f, "", ""),
+    };
+
+    public static string PrefabDe(string folha) => $"Assets/Sprites/Npc/{folha}/Mob{folha}.prefab";
+
     private static readonly (string prefab, TipoTorre tipo)[] Torres =
     {
         ("Assets/Prefabs/Torres/TorreGoblinLanceira.prefab", TipoTorre.Besta),
@@ -103,6 +155,7 @@ public static class AplicarVisualIsometrico
             Editar($"{Anoes}AnaoBucaneiro{s}.prefab", VirarAtirador<AnaoBucaneiro>);
         }
         CriarFada();
+        CriarNovas();
         foreach (var c in Criaturas) Editar(c.prefab, raiz => VestirCriatura(raiz, c.folha, c.raio));
         Editar(GuerreiroAnao, raiz => EscolherAlvoPelaFaccao(raiz.GetComponent<SistemaIAUnidade>()));
         Editar(GuerreiroGoblin, LigarCombate);
@@ -198,31 +251,77 @@ public static class AplicarVisualIsometrico
             TrocarScript<MobController, MobFada>(raiz);
             VestirCriatura(raiz, "Fada", 0.55f);
             Definir<MobFada>(raiz, "magiaPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(Tiros + "/OrbeVerde.prefab"));
-            var so = new SerializedObject(raiz.GetComponent<IdentificadorBestiarioInimigo>());
-            so.FindProperty("criaturaId").stringValue = "mob_fada";
-            so.ApplyModifiedPropertiesWithoutUndo();
+            Identificar(raiz, "mob_fada");
             var ia = raiz.GetComponent<SistemaIAUnidade>();
             (ia.alcanceAtaque, ia.ehRanged, ia.distanciaSegurancaKite) = (6f, true, 0f);
         });
 
+        Cadastrar("mob_fada", "Fada", "Fada");
+        AssetDatabase.SaveAssets();
+    }
+
+    /// <summary>As outras criaturas de cada mundo, também de cópias do Rato. Pode rodar de novo.</summary>
+    [MenuItem("TD/Criar Criaturas Novas")]
+    public static void CriarNovas()
+    {
+        AssetDatabase.Refresh();
+        foreach (string tiro in new[] { "BlocoDeGelo", "Pocao", "Ferrao" })
+        {
+            ImportadorFolhaBlender.ConfigurarTextura($"{Pasta}/{tiro}.png", 32, SpriteImportMode.Single);
+            CriarTiro<LancaProjetil>(tiro);
+        }
+        foreach (var c in Novas)
+        {
+            ImportadorFolhaBlender.Importar($"{Pasta}/{c.folha}Isometrico.json");
+            foreach (int lado in new[] { 41, 46 }) AplicarHudPartida.Importar($"Assets/Resources/Hud/{c.folha}_{lado}.png");
+            string prefab = PrefabDe(c.folha);
+            Directory.CreateDirectory(Path.GetDirectoryName(prefab));
+            AssetDatabase.Refresh();
+            Copiar("Assets/Sprites/Npc/Rato/MobRato.prefab", prefab);
+            Editar(prefab, raiz =>
+            {
+                raiz.name = "Mob" + c.folha;
+                TrocarScript<MobController>(raiz, typeof(MobController).Assembly.GetType(raiz.name, true));
+                VestirCriatura(raiz, c.folha, c.raio);
+                if (c.tiro != "") Definir<MobController>(raiz, "tiroPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(c.tiro == "Flecha" ? "Assets/Resources/Projetis/Flecha.prefab" : $"{Tiros}/{c.tiro}.prefab"));
+                if (c.mal != "") Definir<MobController>(raiz, "mal", AssetDatabase.LoadAssetAtPath<DefinicaoDanoPorTempoSO>($"Assets/Data/Combate/Definicao{c.mal}Goblin.asset"));
+                Identificar(raiz, "mob_" + c.folha.ToLowerInvariant());
+                var ia = raiz.GetComponent<SistemaIAUnidade>();
+                if (c.alcance > 0f) (ia.alcanceAtaque, ia.ehRanged, ia.distanciaSegurancaKite) = (c.alcance, c.tiro != "", 0f);
+            });
+            Cadastrar("mob_" + c.folha.ToLowerInvariant(), c.nome, c.folha);
+        }
+        Editar(PrefabDe("Farao"), raiz => Definir<MobFarao>(raiz, "servo", AssetDatabase.LoadAssetAtPath<GameObject>(PrefabDe("Mumia"))));
+        AssetDatabase.SaveAssets();
+        Debug.Log("[AplicarVisualIsometrico] criaturas novas prontas");
+    }
+
+    private static void Identificar(GameObject raiz, string id)
+    {
+        var so = new SerializedObject(raiz.GetComponent<IdentificadorBestiarioInimigo>());
+        so.FindProperty("criaturaId").stringValue = id;
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static void Cadastrar(string id, string nome, string folha)
+    {
         var livro = new SerializedObject(AssetDatabase.LoadAssetAtPath<BestiarioDatabase>("Assets/Resources/Bestiario/BestiarioDatabase.asset"));
         SerializedProperty criaturas = livro.FindProperty("criaturas");
-        if (Enumerable.Range(0, criaturas.arraySize).Any(i => criaturas.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == "mob_fada")) return;
+        if (Enumerable.Range(0, criaturas.arraySize).Any(i => criaturas.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == id)) return;
         criaturas.InsertArrayElementAtIndex(criaturas.arraySize - 1); // repete a última e troca o que é dela
         SerializedProperty nova = criaturas.GetArrayElementAtIndex(criaturas.arraySize - 1);
-        nova.FindPropertyRelative("id").stringValue = "mob_fada";
-        nova.FindPropertyRelative("nomeExibicao").stringValue = nova.FindPropertyRelative("descricaoTooltip").stringValue = "Fada";
+        nova.FindPropertyRelative("id").stringValue = id;
+        nova.FindPropertyRelative("nomeExibicao").stringValue = nova.FindPropertyRelative("descricaoTooltip").stringValue = nome;
         nova.FindPropertyRelative("icone").objectReferenceValue = nova.FindPropertyRelative("iconeSilhueta").objectReferenceValue =
-            AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>(Pasta + "/FadaIsometrico.asset").quadros[0];
+            AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>($"{Pasta}/{folha}Isometrico.asset").quadros[0];
         livro.ApplyModifiedPropertiesWithoutUndo();
-        AssetDatabase.SaveAssets();
     }
 
     // Arremessa de longe e não recua.
     private static void ArmarHarpia(GameObject raiz)
     {
         var so = new SerializedObject(raiz.GetComponent<MobHarpia>());
-        so.FindProperty("lancaPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(Lanca);
+        so.FindProperty("tiroPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(Lanca);
         so.ApplyModifiedPropertiesWithoutUndo();
         var ia = raiz.GetComponent<SistemaIAUnidade>();
         ia.alcanceAtaque = 7f;
@@ -255,10 +354,12 @@ public static class AplicarVisualIsometrico
         raiz.GetComponent<MovimentoUnidade>().velocidade = 8f; // a do guerreiro (21) é a da arrancada
     }
 
-    private static void TrocarScript<TDe, TPara>(GameObject raiz) where TDe : MonoBehaviour where TPara : TDe
+    private static void TrocarScript<TDe, TPara>(GameObject raiz) where TDe : MonoBehaviour where TPara : TDe => TrocarScript<TDe>(raiz, typeof(TPara));
+
+    private static void TrocarScript<TDe>(GameObject raiz, System.Type para) where TDe : MonoBehaviour
     {
-        if (raiz.TryGetComponent(out TPara _)) return;
-        var temporario = new GameObject().AddComponent<TPara>();
+        if (raiz.GetComponent(para) != null) return;
+        var temporario = (MonoBehaviour)new GameObject().AddComponent(para);
         var so = new SerializedObject(raiz.GetComponent<TDe>());
         so.FindProperty("m_Script").objectReferenceValue = MonoScript.FromMonoBehaviour(temporario);
         so.ApplyModifiedPropertiesWithoutUndo();

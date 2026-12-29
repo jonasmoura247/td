@@ -127,6 +127,37 @@ for q in range(5):
         if r > 2: d.ellipse((X-r*.7,Y-r*.7,X+r*.4,Y+r*.2), (255,255,255,255))
     poe('poeira', q, contorno(im, (120,120,120,255)), 48, 38)
 
+# gelo: cristais que prendem os pes da tropa
+AZ = [(84,150,214,255), (150,208,246,255), (226,246,255,255)]
+def cristal(d, x, y, w, h):
+    d.polygon([(x-w,y),(x-w,y-h*.55),(x,y-h),(x,y)], AZ[1]); d.polygon([(x,y),(x,y-h),(x+w,y-h*.6),(x+w,y)], AZ[0]); d.line([(x-w+1,y-1),(x-w+1,y-h*.5)], AZ[2])
+im, d = novo(64, 46)
+for x, y, w, h in ((20,30,4,18),(44,30,4,20),(32,28,5,14),(11,36,4,17),(53,36,4,15),(23,41,5,22),(41,41,5,25),(32,43,4,13)): cristal(d, x, y, w, h)
+poe('gelo', 0, contorno(im, (34,62,112,255)), 32, 36)
+
+# raiz: raizes enroladas nos pes
+im, d = novo(68, 44); random.seed(6)
+for k in range(9):
+    x = 8+k*6.5; y = 34+3*math.sin(k*2.1); alt = 10+(k*7 % 11); v = 1 if k % 2 else -1
+    pts = [(x,y),(x+v*3,y-alt*.4),(x-v*2,y-alt*.75),(x+v*4,y-alt)]
+    d.line(pts, (92,62,38,255), 4); d.line([(a-1,b) for a, b in pts], (146,102,60,255), 1)
+    if k % 3 == 0: d.rectangle((x+v*4-2,y-alt-3,x+v*4+1,y-alt), (112,186,70,255))
+d.arc((6,26,62,42), 0, 360, (92,62,38,255), 3); poe('raiz', 0, contorno(im), 34, 34)
+
+# neve: flocos rodando em volta da torre congelada
+FLO = ['...W...', '.W.W.W.', '..WWW..', 'WWWBWWW', '..WWW..', '.W.W.W.', '...W...']
+for q in range(4):
+    im, d = novo(92, 46); pts = [(q/4+k)/5*2*math.pi for k in range(5)]
+    for a in sorted(pts, key=math.sin): mapa(d, round(46+38*math.cos(a))-3, round(23+15*math.sin(a))-3, FLO, {'W': (236,250,255,255), 'B': (130,196,244,255)})
+    poe('neve', q, contorno(im, (52,92,150,255)), 46, 23)
+
+# sono: tres Z subindo
+ZZ = [['ZZZZ', '..Z.', '.Z..', 'ZZZZ'], ['ZZZZZZ', '....Z.', '...Z..', '..Z...', '.Z....', 'ZZZZZZ'], ['ZZZZZZZZ', 'ZZZZZZZZ', '.....ZZ.', '....ZZ..', '...ZZ...', '..ZZ....', 'ZZZZZZZZ', 'ZZZZZZZZ']]
+for q in range(4):
+    im, d = novo(44, 40); o = [0, 1, 2, 1][q]
+    for (x, y), z in zip(((6,29),(14+o,18),(25-o,5)), ZZ): mapa(d, x, y-o//2, z, {'Z': (214,176,255,255)})
+    poe('sono', q, contorno(im, (74,44,120,255)), 22, 38+CABECA-10)
+
 # folha
 L = 512; x = y = alto = 0; lugares = []
 for n, im, px, py in quadros:

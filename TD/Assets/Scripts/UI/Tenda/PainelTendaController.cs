@@ -195,7 +195,7 @@ public class PainelTendaController : MonoBehaviour
         if (_eventoAtual == null || SistemaTendasManager.Instance == null)
             return;
 
-        bool sucesso = SistemaTendasManager.Instance.ReivindicarReliquiaPerfilAtivo(_eventoAtual, idReliquia);
+        bool sucesso = SistemaTendasManager.Instance.ComprarReliquiaPerfilAtivo(_eventoAtual, idReliquia, reliquiaDatabase.ObterPorId(idReliquia).Preco);
         Debug.Log(sucesso
             ? $"[TENDA] Relíquia escolhida: {idReliquia}"
             : $"[TENDA] Não foi possível resgatar a relíquia: {idReliquia}");

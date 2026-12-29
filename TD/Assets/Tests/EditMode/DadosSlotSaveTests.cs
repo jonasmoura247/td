@@ -109,15 +109,8 @@ public class DadosSlotSaveTests
         Assert.IsNotNull(dados.bestiario.progressoPorCriatura);
         Assert.IsNotNull(dados.bestiario.runasLiberadas);
         Assert.IsNotNull(dados.bestiario.runasEquipadas);
-    }
-
-    [Test]
-    public void Should_ClampNegativePontosBestiario_ToZero_OnNormalizacao()
-    {
-        var dados = CriarSave();
-        dados.bestiario.pontosBestiario = -100;
-        dados.NormalizarBestiario();
-        Assert.AreEqual(0, dados.bestiario.pontosBestiario);
+        Assert.IsNotNull(dados.bestiario.runasGuardadas);
+        Assert.IsNotNull(dados.bestiario.chefes);
     }
 
     [Test]

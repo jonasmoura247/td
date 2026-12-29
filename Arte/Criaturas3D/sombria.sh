@@ -1,0 +1,1 @@
+python vitrine.py Sombria 3e3a50 ../criaturas "gargula=Gárgula" "lobisomem=Lobisomem" "bruxa=Bruxa=2c7018,88f038,f0ffb0:3" "fantasma=Fantasma" "cuca=Cuca (folclore)=481878,c060f0,fff0ff:3" "matinta=Matinta Pereira (folclore)" "+semcabeca=Cavaleiro sem cabeça (subchefe)" "+lich=Lich (chefe)=1c88b0,38ccd0,f4fff4:4"
