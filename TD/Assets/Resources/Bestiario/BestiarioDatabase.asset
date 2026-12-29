@@ -193,6 +193,366 @@ MonoBehaviour:
     icone: {fileID: -1741515680, guid: 3363e536be6086741844cdfd14fc9c5e, type: 3}
     iconeSilhueta: {fileID: -1741515680, guid: 3363e536be6086741844cdfd14fc9c5e, type: 3}
     marcosMortes: a00000009001000020030000
+  - id: mob_javali
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Javali
+    descricaoTooltip: Javali
+    icone: {fileID: 605855457, guid: ba3afd6806310fc499ea59f0ad64ade0, type: 3}
+    iconeSilhueta: {fileID: 605855457, guid: ba3afd6806310fc499ea59f0ad64ade0, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_vespa
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Vespa gigante
+    descricaoTooltip: Vespa gigante
+    icone: {fileID: 176722837, guid: cb042089e44d58c44b07e1043522ef26, type: 3}
+    iconeSilhueta: {fileID: 176722837, guid: cb042089e44d58c44b07e1043522ef26, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_sapo
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Sapo gigante
+    descricaoTooltip: Sapo gigante
+    icone: {fileID: -746202493, guid: c672a4203b40e7d44abd5563a2219483, type: 3}
+    iconeSilhueta: {fileID: -746202493, guid: c672a4203b40e7d44abd5563a2219483, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_saci
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Saci
+    descricaoTooltip: Saci
+    icone: {fileID: -707697273, guid: b7bc10c8d7de9f54f9a5d1e0121a57de, type: 3}
+    iconeSilhueta: {fileID: -707697273, guid: b7bc10c8d7de9f54f9a5d1e0121a57de, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_centauro
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Centauro
+    descricaoTooltip: Centauro
+    icone: {fileID: -128185641, guid: 6e660fc44b6378244945195af7948b1a, type: 3}
+    iconeSilhueta: {fileID: -128185641, guid: 6e660fc44b6378244945195af7948b1a, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_curupira
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Curupira
+    descricaoTooltip: Curupira
+    icone: {fileID: -1092212936, guid: eebc78655b0d1384fa005800a457cfce, type: 3}
+    iconeSilhueta: {fileID: -1092212936, guid: eebc78655b0d1384fa005800a457cfce, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_ent
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Ent anci\xE3o"
+    descricaoTooltip: "Ent anci\xE3o"
+    icone: {fileID: -852233855, guid: d542ba40908d9c641807acc353f9337c, type: 3}
+    iconeSilhueta: {fileID: -852233855, guid: d542ba40908d9c641807acc353f9337c, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_duende
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Duende do gelo
+    descricaoTooltip: Duende do gelo
+    icone: {fileID: -1864308724, guid: 5384a4b3d1ff6ec41afb56ffb2489257, type: 3}
+    iconeSilhueta: {fileID: -1864308724, guid: 5384a4b3d1ff6ec41afb56ffb2489257, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_morsa
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Morsa guerreira
+    descricaoTooltip: Morsa guerreira
+    icone: {fileID: -145089978, guid: 964c9e62ef6426e4fb700a6f351be176, type: 3}
+    iconeSilhueta: {fileID: -145089978, guid: 964c9e62ef6426e4fb700a6f351be176, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_serpente
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Serpente de gelo
+    descricaoTooltip: Serpente de gelo
+    icone: {fileID: 1691271931, guid: 95e37913ebea05445a6777e366817a0b, type: 3}
+    iconeSilhueta: {fileID: 1691271931, guid: 95e37913ebea05445a6777e366817a0b, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_espirito
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Esp\xEDrito da nevasca"
+    descricaoTooltip: "Esp\xEDrito da nevasca"
+    icone: {fileID: -218407199, guid: 5f28a810731324748b27ab2b74fbe9e6, type: 3}
+    iconeSilhueta: {fileID: -218407199, guid: 5f28a810731324748b27ab2b74fbe9e6, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_ipupiara
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Ipupiara
+    descricaoTooltip: Ipupiara
+    icone: {fileID: -845864612, guid: e46521784f8e45a4ebdade114083fedb, type: 3}
+    iconeSilhueta: {fileID: -845864612, guid: e46521784f8e45a4ebdade114083fedb, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_capelobo
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Capelobo
+    descricaoTooltip: Capelobo
+    icone: {fileID: -452666273, guid: ad2a406ab3ce23946ae4a5776783f3d7, type: 3}
+    iconeSilhueta: {fileID: -452666273, guid: ad2a406ab3ce23946ae4a5776783f3d7, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_cavaleiro
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Cavaleiro congelado
+    descricaoTooltip: Cavaleiro congelado
+    icone: {fileID: -1962507111, guid: bb13017fbbda0ab47a0a1cc4bbebbe95, type: 3}
+    iconeSilhueta: {fileID: -1962507111, guid: bb13017fbbda0ab47a0a1cc4bbebbe95, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_mamute
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Mamute
+    descricaoTooltip: Mamute
+    icone: {fileID: -1622861725, guid: dd62d80bde3f4274daac5d0978f178ef, type: 3}
+    iconeSilhueta: {fileID: -1622861725, guid: dd62d80bde3f4274daac5d0978f178ef, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_yeti
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Yeti
+    descricaoTooltip: Yeti
+    icone: {fileID: 1542514955, guid: d66e81f36b31ff04a977093da8ce4694, type: 3}
+    iconeSilhueta: {fileID: 1542514955, guid: d66e81f36b31ff04a977093da8ce4694, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_dragao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Drag\xE3o de gelo"
+    descricaoTooltip: "Drag\xE3o de gelo"
+    icone: {fileID: 1933625981, guid: c0a51ff3e82eb6644acd0124598dab0f, type: 3}
+    iconeSilhueta: {fileID: 1933625981, guid: c0a51ff3e82eb6644acd0124598dab0f, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_diabrete
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Diabrete
+    descricaoTooltip: Diabrete
+    icone: {fileID: -1613178153, guid: 90da4a3f434ec2a4a911a8a53a407c30, type: 3}
+    iconeSilhueta: {fileID: -1613178153, guid: 90da4a3f434ec2a4a911a8a53a407c30, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_cao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "C\xE3o infernal"
+    descricaoTooltip: "C\xE3o infernal"
+    icone: {fileID: 1372267902, guid: 94a00bf923d078e40943829b1ec6c99d, type: 3}
+    iconeSilhueta: {fileID: 1372267902, guid: 94a00bf923d078e40943829b1ec6c99d, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_morcego
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Morcego de brasa
+    descricaoTooltip: Morcego de brasa
+    icone: {fileID: -963084447, guid: 14d7d757b35af144d91a6af646baf54c, type: 3}
+    iconeSilhueta: {fileID: -963084447, guid: 14d7d757b35af144d91a6af646baf54c, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_salamandra
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Salamandra
+    descricaoTooltip: Salamandra
+    icone: {fileID: -992520572, guid: 8ddf4ddbb0402b74abf780de1080f99b, type: 3}
+    iconeSilhueta: {fileID: -992520572, guid: 8ddf4ddbb0402b74abf780de1080f99b, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_elemental
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Elemental de fogo
+    descricaoTooltip: Elemental de fogo
+    icone: {fileID: -495649251, guid: eba7fba2901b122419de54b496057993, type: 3}
+    iconeSilhueta: {fileID: -495649251, guid: eba7fba2901b122419de54b496057993, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_tartaruga
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Tartaruga vulc\xE2nica"
+    descricaoTooltip: "Tartaruga vulc\xE2nica"
+    icone: {fileID: -199072834, guid: 9e5620e362c62af44bfa14c2d0f63ea4, type: 3}
+    iconeSilhueta: {fileID: -199072834, guid: 9e5620e362c62af44bfa14c2d0f63ea4, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_cultista
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Cultista do fogo
+    descricaoTooltip: Cultista do fogo
+    icone: {fileID: -1735353384, guid: 9a285c4fdbc2edd48ab002bded364a86, type: 3}
+    iconeSilhueta: {fileID: -1735353384, guid: 9a285c4fdbc2edd48ab002bded364a86, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_senhor
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Senhor do vulc\xE3o"
+    descricaoTooltip: "Senhor do vulc\xE3o"
+    icone: {fileID: 1499042340, guid: 26d2e273f4a808d4ab3a51c5cdeba641, type: 3}
+    iconeSilhueta: {fileID: 1499042340, guid: 26d2e273f4a808d4ab3a51c5cdeba641, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_boitata
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Boitat\xE1"
+    descricaoTooltip: "Boitat\xE1"
+    icone: {fileID: -1375058798, guid: fd72cf5bdbb4d984493787cd797e7d19, type: 3}
+    iconeSilhueta: {fileID: -1375058798, guid: fd72cf5bdbb4d984493787cd797e7d19, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_mula
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Mula sem cabe\xE7a"
+    descricaoTooltip: "Mula sem cabe\xE7a"
+    icone: {fileID: 1941993934, guid: 8548006430050174cb1ef6a0dc87a595, type: 3}
+    iconeSilhueta: {fileID: 1941993934, guid: 8548006430050174cb1ef6a0dc87a595, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_escaravelho
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Escaravelho
+    descricaoTooltip: Escaravelho
+    icone: {fileID: 453188879, guid: 7c551c00486dd6048b75ccaf8f0e8b16, type: 3}
+    iconeSilhueta: {fileID: 453188879, guid: 7c551c00486dd6048b75ccaf8f0e8b16, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_escorpiao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Escorpi\xE3o gigante"
+    descricaoTooltip: "Escorpi\xE3o gigante"
+    icone: {fileID: 1395424017, guid: 4d97204532334fa49979f8bd82589357, type: 3}
+    iconeSilhueta: {fileID: 1395424017, guid: 4d97204532334fa49979f8bd82589357, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_mumia
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "M\xFAmia"
+    descricaoTooltip: "M\xFAmia"
+    icone: {fileID: -1577641565, guid: c6b3f45246b0fc140901869f95162321, type: 3}
+    iconeSilhueta: {fileID: -1577641565, guid: c6b3f45246b0fc140901869f95162321, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_verme
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Verme da areia
+    descricaoTooltip: Verme da areia
+    icone: {fileID: -1170243575, guid: fd7c8fc4287caad4fb40df503ee8966d, type: 3}
+    iconeSilhueta: {fileID: -1170243575, guid: fd7c8fc4287caad4fb40df503ee8966d, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_naga
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Naga
+    descricaoTooltip: Naga
+    icone: {fileID: 1603835665, guid: 2567075c1a1a1d64cbb279e8f815bd6c, type: 3}
+    iconeSilhueta: {fileID: 1603835665, guid: 2567075c1a1a1d64cbb279e8f815bd6c, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_abutre
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Abutre
+    descricaoTooltip: Abutre
+    icone: {fileID: -1136456489, guid: 04eb6e28bba9a1a47bce89ef1710e964, type: 3}
+    iconeSilhueta: {fileID: -1136456489, guid: 04eb6e28bba9a1a47bce89ef1710e964, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_genio
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "G\xEAnio"
+    descricaoTooltip: "G\xEAnio"
+    icone: {fileID: 1034841837, guid: b6a73939800693d40a8242631e24aae2, type: 3}
+    iconeSilhueta: {fileID: 1034841837, guid: b6a73939800693d40a8242631e24aae2, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_farao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Fara\xF3"
+    descricaoTooltip: "Fara\xF3"
+    icone: {fileID: 1723711470, guid: 8e03352b2cf2de845a2f03775534c13c, type: 3}
+    iconeSilhueta: {fileID: 1723711470, guid: 8e03352b2cf2de845a2f03775534c13c, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_corposeco
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Corpo-seco
+    descricaoTooltip: Corpo-seco
+    icone: {fileID: -860768923, guid: be7f74266b9ecb44a948e02bd6382b71, type: 3}
+    iconeSilhueta: {fileID: -860768923, guid: be7f74266b9ecb44a948e02bd6382b71, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_maedoouro
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "M\xE3e-do-ouro"
+    descricaoTooltip: "M\xE3e-do-ouro"
+    icone: {fileID: 122397866, guid: 3b01c086cebcb4f4796763cdf1b35139, type: 3}
+    iconeSilhueta: {fileID: 122397866, guid: 3b01c086cebcb4f4796763cdf1b35139, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_fantasma
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Fantasma
+    descricaoTooltip: Fantasma
+    icone: {fileID: 453470623, guid: fa8735472636e874082331c4f1933270, type: 3}
+    iconeSilhueta: {fileID: 453470623, guid: fa8735472636e874082331c4f1933270, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_lobisomem
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Lobisomem
+    descricaoTooltip: Lobisomem
+    icone: {fileID: 1273847894, guid: a90b9f80d7214f5488f23f513148c3c0, type: 3}
+    iconeSilhueta: {fileID: 1273847894, guid: a90b9f80d7214f5488f23f513148c3c0, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_bruxa
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Bruxa
+    descricaoTooltip: Bruxa
+    icone: {fileID: -127507301, guid: 74e62bfe26f606943a80187cd81dc6c0, type: 3}
+    iconeSilhueta: {fileID: -127507301, guid: 74e62bfe26f606943a80187cd81dc6c0, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_gargula
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "G\xE1rgula"
+    descricaoTooltip: "G\xE1rgula"
+    icone: {fileID: -1512138577, guid: e46ae0f7f78ae4545aebadc7728abf92, type: 3}
+    iconeSilhueta: {fileID: -1512138577, guid: e46ae0f7f78ae4545aebadc7728abf92, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_semcabeca
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Cavaleiro sem cabe\xE7a"
+    descricaoTooltip: "Cavaleiro sem cabe\xE7a"
+    icone: {fileID: -376008445, guid: 69dc912c2487adc40928d87e81cab5c8, type: 3}
+    iconeSilhueta: {fileID: -376008445, guid: 69dc912c2487adc40928d87e81cab5c8, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_lich
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Lich
+    descricaoTooltip: Lich
+    icone: {fileID: 1943228816, guid: 487006abfaaf10341b6d8ed995841dd6, type: 3}
+    iconeSilhueta: {fileID: 1943228816, guid: 487006abfaaf10341b6d8ed995841dd6, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_cuca
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Cuca
+    descricaoTooltip: Cuca
+    icone: {fileID: 1960529957, guid: 16047a0dc9c5b064c8f7b87878da80db, type: 3}
+    iconeSilhueta: {fileID: 1960529957, guid: 16047a0dc9c5b064c8f7b87878da80db, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_matinta
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Matinta Pereira
+    descricaoTooltip: Matinta Pereira
+    icone: {fileID: 1092748644, guid: 1c96a1b34646649419fbdc651b672767, type: 3}
+    iconeSilhueta: {fileID: 1092748644, guid: 1c96a1b34646649419fbdc651b672767, type: 3}
+    marcosMortes: a00000009001000020030000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor
@@ -210,7 +570,8 @@ MonoBehaviour:
   - id: runa_crit_guerreiro
     nomeExibicao: "Cr\xEDtico brutal"
     descricaoTooltip: 20% de chance de levar um golpe critico de 150%.
-    descricaoCatalogo: "Cada golpe seu tem 20% de chance de ser cr\xEDtico e causar 150% do dano."
+    descricaoCatalogo: "Cada golpe seu tem 20% de chance de ser cr\xEDtico e causar
+      150% do dano."
     icone: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
     iconeSilhueta: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
     criaturaAlvoId: 

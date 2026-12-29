@@ -178,6 +178,8 @@ class Gente:
             if not morto and "Head" not in ext: poe("Head",dq(arm.pose.bones["Head"]).slerp(Quaternion((1,0,0),math.radians(k.get("nuca",s.nuca))),k.get("firme",.88)))   # olhar firme para a frente
             for n in("capa1","cab1","rabo1"):                      # pendem pela gravidade, nao pelo tronco
                 if n in arm.pose.bones and not morto: bpy.context.view_layer.update(); pb=arm.pose.bones[n]; poe(n,Quaternion((1,0,0),math.radians(ve*(1 if n!="rabo1" else .3)+5*bal*math.sin(fa*2-1)))@dq(pb.parent).slerp(ID,.8)@Quaternion((0,0,1),math.radians((10 if n=="rabo1" else 5)*bal*math.sin(fa-.8))))
+            if "escudo" in arm.pose.bones and any("escudo" in o.vertex_groups for o in vivos_(arm)):      # em pe, na frente e do lado de fora do braco, seja qual for a pose do antebraco
+                guarda(arm,k,i,mor,dq,poe)
             if "mira" in k: poe("arma",Quaternion((1,0,0),math.radians(k["mira"])))      # lanca apontada para o alvo, nao para onde a mao vira
             if k.get("solta"): arm.pose.bones["arma"].matrix_basis=Matrix.Scale(.001,4)
             al=k.get("al",0); esc=k.get("esc",1)
@@ -190,6 +192,20 @@ class Gente:
                     g.rotation_euler=(math.radians(k.get("pi",0)),math.radians(k.get("rola",0)),math.radians(45*d+k.get("ya",0))); bpy.context.view_layer.update(); inv=g.matrix_world.inverted()@Matrix.Rotation(r,4,"Z")
                     for z in s.sol: z.poe(k["t"]); z.o.matrix_parent_inverse=inv
                 fotografa(g,mz,out,f"q{i:02}",[d],0,k.get("pi",0),k.get("ya",0),k.get("rola",0))
+def guarda(arm,k,i,mor,dq,poe):
+    """guarda de escudo (medida em Idle_Shield_Loop e no cavaleiro do KayKit): cotovelo dobrado para fora, antebraco na frente do ombro
+    e o escudo em pe, preso nas costas do antebraco. esc_m: punho em relacao ao ombro, no giro do tronco; na morte vai com o braco"""
+    B=arm.pose.bones; at=bpy.context.view_layer.update; at(); u,e,h=B["upperarm_l"],B["lowerarm_l"],B["hand_l"]
+    if not mor or i<26:
+        t_=dq(B["spine_02"])@Vector((0,-1,0)); G=Quaternion((0,0,1),math.atan2(t_.x,-t_.y)*k.get("esc_g",.5)); S=u.matrix.translation.copy(); a=(e.matrix.translation-S).length; b=(h.matrix.translation-e.matrix.translation).length
+        d=G@Vector(k.get("esc_m",(-.08,-.70,-.52)))*(a+b); l=min(d.length,(a+b)*.98); d.normalize(); c=(a*a-b*b+l*l)/(2*l); p=G@Vector(k.get("esc_c",(.95,.25,-.35))); p=(p-d*p.dot(d)).normalized(); E=S+d*c+p*math.sqrt(max(0,a*a-c*c))
+        def vai(b_,q): b_.matrix=Matrix.Translation(b_.matrix.translation)@(q@b_.matrix.to_quaternion()).to_matrix().to_4x4(); at()
+        vai(u,(e.matrix.translation-S).rotation_difference(E-S)); o=e.matrix.translation.copy(); vai(e,(h.matrix.translation-o).rotation_difference(S+d*l-o)); h.matrix_basis=Matrix(); at()
+    m=dq(e)@Quaternion((1,0,0),math.radians(-90))@Quaternion((0,1,0),math.pi); f=(h.matrix.translation-e.matrix.translation); n=f.cross(Vector((0,0,1)))
+    if n.length<.05: D=m
+    else: n.normalize(); n=-n if n.y>0 and abs(n.y)>abs(n.x) or n.x<0 and abs(n.x)>=abs(n.y) else n; D=Quaternion((0,0,1),math.atan2(n.x,-n.y)*.45)@Quaternion((1,0,0),math.radians(k.get("esc_rx",-8)))
+    poe("escudo",D.slerp(m,min(1,max(0,i-25)/4)) if mor else D)
+def vivos_(arm): return [o for o in arm.children_recursive if o.type=="MESH" and not o.hide_render]
 def q(a,f,**k): return dict(a=a,f=f)|k
 def ciclo(a,fim,n,**k): return [q(a,i*fim/n,fase=i/n,**k) for i in range(n)]
 MORTE=lambda **k:[q("Death01",f,bal=.3,**k) for f in(4,10,16,22,28,36,46,58)]

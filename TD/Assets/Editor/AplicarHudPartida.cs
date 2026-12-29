@@ -19,6 +19,7 @@ public static class AplicarHudPartida
     public static void Importar(string caminho)
     {
         if (AssetImporter.GetAtPath(caminho) is not TextureImporter ti) return; // a textura da fonte não tem importador
+        ti.textureShape = TextureImporterShape.Texture2D; // meta só com o guid nasce como cubo
         (ti.textureType, ti.spriteImportMode, ti.filterMode, ti.textureCompression) = (TextureImporterType.Sprite, SpriteImportMode.Single, FilterMode.Point, TextureImporterCompression.Uncompressed);
         (ti.mipmapEnabled, ti.alphaIsTransparency, ti.npotScale) = (false, true, TextureImporterNPOTScale.None);
         ti.SaveAndReimport();

@@ -67,6 +67,7 @@ public static class ImportadorFolhaBlender
     public static void ConfigurarTextura(string png, int pixelsPorUnidade, SpriteImportMode modo)
     {
         var importador = (TextureImporter)AssetImporter.GetAtPath(png);
+        importador.textureShape = TextureImporterShape.Texture2D; // meta só com o guid nasce como cubo
         importador.textureType = TextureImporterType.Sprite;
         importador.spriteImportMode = modo;
         importador.spritePixelsPerUnit = pixelsPorUnidade;
