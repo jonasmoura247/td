@@ -1,4 +1,4 @@
-"""pecas renderizadas -> folhas do Unity: ChaoNatural.png, MapaNatural.png/.json (faixas por profundidade + agua) e Castelos.png/.json. recorte.py f/n pasta [Gelo]: com nome de mundo, as folhas saem com ele e o traçado vem de duas estradas"""
+"""pecas renderizadas -> folhas do Unity: ChaoNatural.png, MapaNatural.png/.json (faixas por profundidade + agua) e Castelos.png/.json. recorte.py f/n pasta [Gelo]: com outro nome (Gelo, Natural1), as folhas saem com ele e o traçado vem do _rota.npz"""
 import sys,json,numpy as np
 from PIL import Image,ImageFilter
 B,OUT=sys.argv[1:3]; N=sys.argv[3] if len(sys.argv)>3 else "Natural"; NAT=N=="Natural"; W,H=Image.open(f"{B}_base.png").size; E=48.083; im=lambda n:np.asarray(Image.open(f"{B}_{n}.png").convert("RGBA")).copy(); z_=lambda n:np.load(f"{B}_{n}_z.npy"); T=[t[0] for t in json.load(open(f"{B}_base.json" if NAT else f"{B}_p0.json"))]
@@ -18,12 +18,12 @@ FUNDO=0 if NAT else float(np.load(f"{B}_rota.npz")["fundo"]); base=im("base"); z
 # ---- faixas: cada pixel alto fica na profundidade do pe dele
 yy,xx=np.mgrid[0:H,0:W]; u=(yy+.5-H/2)/(E/2); alt=(70-(zb+30)-.6124*u)/2.0; w=u+58.89/(E/2)*alt; s=(xx+.5-W/2)/E; pe=H/2+w*E/2
 chato=np.isin(M,[T.index(n) for n in("grama","terra","laje","agua","queda","capim","flor","florb","neve","gelo") if n in T]); alto=(alt>.20)&~chato&~((w<(-15.5 if NAT else -FUNDO)+.0*s)&(alt>.0))
-pecas=[]; pos=[]; PASSO=12
+pecas=[]; pos=[]; PASSO,VAO=(12,10) if N in("Natural","Gelo") else (20,3)      # a mata densa do Natural grande nao cabe na folha com faixas de 12
 for k in range(int(pe[alto].min()//PASSO),int(pe[alto].max()//PASSO)+1):
     m=alto&(pe//PASSO==k)
     if not m.any(): continue
     r0=np.nonzero(m.any(1))[0]; r0,r1=r0[0],r0[-1]+1; m=m[r0:r1]
-    c=np.nonzero(m.any(0))[0]; cortes=np.split(c,np.nonzero(np.diff(c)>10)[0]+1); Y=(k+.5)*PASSO
+    c=np.nonzero(m.any(0))[0]; cortes=np.split(c,np.nonzero(np.diff(c)>VAO)[0]+1); Y=(k+.5)*PASSO
     for g in cortes:
         q=m.copy(); q[:,:g[0]]=False; q[:,g[-1]+1:]=False
         if q.sum()<12: continue
@@ -43,7 +43,17 @@ if NAT:
     AG=[T.index("agua"),T.index("queda")]; ms=[np.isin(np.load(f"{B}_agua{i}_m.npy"),AG) for i in range(8)]; x0,y0,x1,y1=caixa(np.any(ms,0))
     for i in range(8): a=im(f"agua{i}")[y0:y1,x0:x1]; a[~ms[i][y0:y1,x0:x1]]=0; pecas.append((f"agua_{i}",a,0,0))
     pos.append(dict(nome="agua",x=ux(1000+x0),y=uy(y0)))
-else: RT=pontos(RZ["A"],lambda R:(np.abs(R[:,0]-FG["centro"][0])<.3)&(R[:,1]>FG["centro"][1]-3.8)); TRAC=dict(rota=lista(RT),rotaB=lista(pontos(RZ["B"],lambda R:(np.abs(R[:,0]-FG["centro"][0])<.3)&(R[:,1]>FG["centro"][1]-3.8))),rio=lista(tela(*p) for p in RZ["rio"]),lago=lista(tela(*p) for p in RZ["lago"]),penhasco=lista(tela(*p) for p in RZ["penhasco"]))
+else:
+    fim=lambda R:(np.abs(R[:,0]-FG["centro"][0])<.3)&(R[:,1]>FG["centro"][1]-3.8); RT=pontos(RZ["A"],fim); TRAC=dict(rota=lista(RT)); ps=8 if "ponte" in RZ else 1
+    if "B" in RZ: TRAC["rotaB"]=lista(pontos(RZ["B"],fim))
+    for n in("rio","lago","penhasco","ponte"):
+        if n in RZ: TRAC[n]=lista(tela(*p) for p in RZ[n][::ps if n=="rio" else 1])
+    if "ponte" in RZ:                                        # agua animada em folha propria: acima (A) e abaixo (B) da ponte
+        AG=[T.index("agua"),T.index("queda")]; ap=[]; ag=[]
+        for l,(X0,Y0) in dict(A=(2190,0),B=(2540,1440)).items():
+            ms=[np.isin(np.load(f"{B}_agua{l}{i}_m.npy"),AG) for i in range(8)]; x0,y0,x1,y1=caixa(np.any(ms,0)); ag.append(dict(nome="agua"+l,x=ux(X0+x0),y=uy(Y0+y0)))
+            for i in range(8): a=im(f"agua{l}{i}")[y0:y1,x0:x1]; a[~ms[i][y0:y1,x0:x1]]=0; ap.append((f"agua{l}_{i}",a,0,0))
+        folha(f"Agua{N}",ap,dict(posicoes=ag))
 def fogo(p): X,Y=tela(*p); return dict(nome="",x=ux(X),y=uy(Y),pe=uy(tela(p[0],p[1],0)[1]))
 folha(f"Mapa{N}",pecas,dict(posicoes=pos,**TRAC,fogos=[fogo(p) for p in FG["base"]]))
 # ---- castelos: o que ficou na frente do mapa vazio e castelo; o que so mudou de cor no chao e sombra

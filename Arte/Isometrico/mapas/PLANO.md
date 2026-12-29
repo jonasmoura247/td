@@ -8,7 +8,7 @@
    - Ondas 5, 7, 10, 15, 15, 20, 25, 30, com chefe na 3, 6 e 8 e inimigos mais fortes a cada onda.
 4. **Outros mundos**, um por vez: Gelo (duas entradas que se juntam; gelo acelera), Magma (a lava fecha uma ponte e abre outra), Deserto (castelo no meio, 4 lados, tempestade encurta o alcance), Floresta Sombria (trilha abre em três, névoa). **Mudança pedida em 28/12/2026: cada fase tem um mapa diferente, cada vez mais difícil** (50 mapas). Rotas propostas das 50 fases em `fases.py`, esperando aprovação.
 
-5. **Tamanho aprovado em 28/12/2026: 3840x2160** (120 x 67,5 unidades), com a câmera andando e se ajustando a cada tela (`CameraResponsiva`). `gelo_1` já está no jogo como `Resources/Mapas/gelo_1.prefab`; as outras fases ainda abrem o mapa Natural pequeno. Falta: refazer o Natural neste tamanho, abrir os mundos 2 a 5 no menu, força por fase, gelo que acelera.
+5. **Tamanho aprovado em 28/12/2026: 3840x2160** (120 x 67,5 unidades), com a câmera andando e se ajustando a cada tela (`CameraResponsiva`). `natural_1` e `gelo_1` já estão no jogo (`Resources/Mapas/<fase>.prefab`); as outras fases ainda abrem o mapa Natural pequeno. Falta: fases 2 a 10 do Natural neste tamanho, abrir os mundos 2 a 5 no menu, força por fase, gelo que acelera.
 
 Cada etapa mostra o visual para aprovação antes de entrar no jogo.
 
@@ -16,3 +16,5 @@ Cada etapa mostra o visual para aprovação antes de entrar no jogo.
 `natural/tudo.sh` (Blender 5.3, ~2 min) → `python recorte.py f/n <TD/Assets/Sprites/Isometrico>` → no Unity, menu **TD > Aplicar Mapa Natural**.
 
 Gelo: `gelo/jogo.sh <TD/Assets/Sprites/Isometrico>` → no Unity, **TD > Aplicar Mapa Gelo**. Para testar: **TD > Jogar o Mapa de Gelo**.
+
+Natural grande: `natural/campo.sh <fase> goblin:0` desenha uma fase para aprovar. Para o jogo: `campo.sh <fase> <as 12 raca:estado> jogo` → `python recorte.py f/c<fase> <TD/Assets/Sprites/Isometrico> Natural<fase>` → no Unity, **TD > Aplicar Mapa Natural 1**. Para testar: **TD > Jogar o Mapa Natural 1**.

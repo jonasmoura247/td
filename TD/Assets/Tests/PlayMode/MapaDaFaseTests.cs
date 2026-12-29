@@ -72,6 +72,36 @@ public class MapaDaFaseTests
     }
 
     [UnityTest]
+    public IEnumerator Should_CrossRiver_OnlyByBridge_OnFirstPhase()
+    {
+        yield return Abrir("natural_1");
+        var mapa = Object.FindFirstObjectByType<MapaDaFase>();
+        Assert.AreEqual(new Vector2(120f, 67.5f), _olho.Mapa);
+        Assert.AreEqual(1, mapa.rotas.childCount, "uma entrada so");
+        Assert.AreEqual(1, Object.FindObjectsByType<Rio>(FindObjectsSortMode.None).Length, "o rio do mapa pequeno saiu");
+        Assert.AreEqual(3, Object.FindObjectsByType<CenarioAnimado>(FindObjectsSortMode.None).Length, "tochas e dois trechos de agua");
+
+        Vector2[] p = Rota(0);
+        Assert.That(Vector2.Distance(p[^1], mapa.castelo), Is.InRange(4f, 8f), "chega na escada");
+        var servico = Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include);
+        foreach (Vector2 q in p) Assert.IsFalse(servico.PosicaoValida(q), "torre na estrada " + q);
+        Vector2 NoMapa(float x, float y) => new Vector2((x - 1920f) / 32f, (1080f - y) / 32f);
+        Assert.IsFalse(servico.PosicaoValida(NoMapa(2400, 850)), "rio");
+        Assert.IsTrue(servico.PosicaoValida(NoMapa(1500, 900)), "dentro da curva");
+
+        Vector2 ponte = NoMapa(2565, 1462), desvio = Rio.Caminho(NoMapa(2150, 850), NoMapa(2700, 850));
+        Assert.Less(Vector2.Distance(desvio, ponte), 6f, "de uma margem para a outra, vai pela ponte");
+
+        // De verdade: um orc anda a estrada toda e chega no castelo sem agarrar na ponte.
+        var orc = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Npc/Orc/MobOrc.prefab"), p[0], Quaternion.identity);
+        orc.GetComponent<MovimentoUnidade>().DefinirRota(mapa.rotas.GetChild(0));
+        orc.GetComponent<UnidadeController>().DefinirFaccaoParaSpawn(Faccao.Inimigo);
+        Time.timeScale = 4f;
+        for (float t = 0f; t < 90f && Vector2.Distance(orc.transform.position, mapa.castelo) > 10f; t += Time.deltaTime) yield return null;
+        Assert.Less(Vector2.Distance(orc.transform.position, mapa.castelo), 10.1f, "chegou");
+    }
+
+    [UnityTest]
     public IEnumerator Should_KeepSceneMap_WhenPhaseHasNoOwnMap()
     {
         yield return Abrir("natural_2");
