@@ -21,7 +21,7 @@ public static class ImportadorFolhaBlender
     {
         public int pixelsPorUnidade;
         public Recorte[] sprites;
-        public Posicao[] posicoes, rota, rotaB, rotaC, rio, lago, penhasco, ponte, fogos;
+        public Posicao[] posicoes, rota, rotaB, rotaC, rotaD, rotaE, rotaF, rio, lago, lago2, lago3, penhasco, ponte, fogos;
         public string[] lados;
         public int quadrosPorDirecao, quadroDoGolpe;
         public float velocidadeDoPasso;

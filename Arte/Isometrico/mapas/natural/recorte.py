@@ -56,7 +56,7 @@ else:
     # de que lado cada estrada entra; na bifurcacao as duas saem do mesmo ponto e do mesmo lado
     ini=[tela(*RZ[n][0]) for n in "ABCDEF" if n in RZ]; esq=sorted({round(Y) for X,Y in ini if X<0}); topo=any(X>0 and Y<0 for X,Y in ini); nomes=["Esquerda"] if len(esq)<2 else ["Esquerda","Baixo"] if topo else ["Cima","Baixo"]
     TRAC["lados"]=["Direita" if X>W else "Baixo" if Y>H else "Cima" if X>0 else nomes[esq.index(round(Y))] for X,Y in ini]
-    for n in("rio","lago","penhasco","ponte"):
+    for n in("rio","lago","lago2","lago3","penhasco","ponte"):
         if n in RZ: TRAC[n]=lista(tela(*p) for p in RZ[n][::ps if n=="rio" else 1])
     AR=FASES.get(FASE,{}).get("agua",())
     if AR:                                                   # agua animada em folha propria: um retangulo por trecho
@@ -81,7 +81,7 @@ if not os.path.exists(f"{B}_humano0.png"):                   # o castelo e o mes
     for q in jf["sprites"]:
         if not q["nome"].startswith("sombra"): continue
         x0,y0=round(CX-ax-q["pivoX"]),round(CY-ay-q["pivoY"]); m=F1[q["y"]:q["y"]+q["h"],q["x"]:q["x"]+q["w"],3]>0; m=np.asarray(Image.fromarray((m*255).astype("uint8")).filter(ImageFilter.BoxBlur(4)))>127
-        t=d[y0:y0+q["h"],x0:x0+q["w"]]; o=np.zeros((*t.shape,4),"uint8")
+        assert x0>=0<=y0; t=d[y0:y0+q["h"],x0:x0+q["w"]]; m=m[:t.shape[0],:t.shape[1]]; o=np.zeros((*t.shape,4),"uint8")
         for c,v in LUT.items(): o[m&(t==c)]=(v>>16,v>>8&255,v&255,255)
         P.append((q["nome"],o,q["pivoX"],q["pivoY"]))
     folha("Sombras"+N,P,dict(posicoes=[dict(nome="castelo",x=ux(CX),y=uy(CY))])); RACAS=(); print("cores da sombra",len(LUT))

@@ -108,7 +108,7 @@ public static class AplicarMapaDeFase
         Debug.Log("[AplicarMapaDeFase] pronto " + fase);
     }
 
-    private static ImportadorFolhaBlender.Posicao[][] Estradas(ImportadorFolhaBlender.Folha dados) => new[] { dados.rota, dados.rotaB, dados.rotaC }.Where(Tem).ToArray();
+    private static ImportadorFolhaBlender.Posicao[][] Estradas(ImportadorFolhaBlender.Folha dados) => new[] { dados.rota, dados.rotaB, dados.rotaC, dados.rotaD, dados.rotaE, dados.rotaF }.Where(Tem).ToArray();
 
     private static bool Tem(ImportadorFolhaBlender.Posicao[] linha) => linha != null && linha.Length > 0;
 
@@ -140,6 +140,8 @@ public static class AplicarMapaDeFase
         foreach (Vector2[] forma in new[]
         {
             Tem(dados.lago) ? dados.lago.Select(AplicarVisualIsometrico.Lugar).ToArray() : null,
+            Tem(dados.lago2) ? dados.lago2.Select(AplicarVisualIsometrico.Lugar).ToArray() : null,
+            Tem(dados.lago3) ? dados.lago3.Select(AplicarVisualIsometrico.Lugar).ToArray() : null,
             pe.Append(new Vector2(pe[^1].x, alto)).Append(new Vector2(pe[0].x, alto)).ToArray(),
             AplicarVisualIsometrico.Losango(9.1f).Take(4).Select(p => p + mapa.castelo).ToArray()
         }.Where(f => f != null))

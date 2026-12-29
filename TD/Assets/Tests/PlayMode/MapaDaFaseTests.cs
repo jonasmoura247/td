@@ -104,10 +104,22 @@ public class MapaDaFaseTests
     // Lados das entradas, pontes e lagos de cada fase que tem mapa próprio.
     private static readonly System.Collections.Generic.Dictionary<string, (string lados, int pontes, int lagos)> Fases = new()
     {
-        ["natural_2"] = ("Cima", 0, 0), ["natural_3"] = ("Esquerda", 0, 1), ["natural_4"] = ("Esquerda", 0, 1), ["natural_5"] = ("Esquerda,Esquerda", 0, 0),
-        ["natural_6"] = ("Cima,Baixo", 0, 0), ["natural_7"] = ("Cima,Baixo", 2, 0), ["natural_8"] = ("Esquerda,Direita", 0, 0), ["natural_9"] = ("Cima,Esquerda,Baixo", 0, 0),
-        ["natural_10"] = ("Cima,Direita,Baixo", 0, 0), ["gelo_2"] = ("Direita,Direita", 0, 0), ["magma_1"] = ("Esquerda,Esquerda", 2, 0),
-        ["deserto_1"] = ("Esquerda,Direita", 0, 1), ["sombria_1"] = ("Direita,Direita,Direita", 0, 0)
+        ["natural_2"] = ("Cima", 0, 0), ["natural_3"] = ("Esquerda", 0, 1), ["natural_4"] = ("Esquerda", 0, 1),
+        ["natural_5"] = ("Esquerda,Esquerda", 0, 0), ["natural_6"] = ("Cima,Baixo", 0, 0), ["natural_7"] = ("Cima,Baixo", 2, 0),
+        ["natural_8"] = ("Esquerda,Direita", 0, 0), ["natural_9"] = ("Cima,Esquerda,Baixo", 0, 0), ["natural_10"] = ("Cima,Direita,Baixo", 0, 0),
+        ["gelo_2"] = ("Direita,Direita", 0, 0), ["gelo_3"] = ("Direita,Esquerda", 0, 0), ["gelo_4"] = ("Cima,Baixo", 0, 0),
+        ["gelo_5"] = ("Baixo,Baixo", 0, 0), ["gelo_6"] = ("Cima,Cima", 0, 0), ["gelo_7"] = ("Cima,Cima", 0, 0),
+        ["gelo_8"] = ("Baixo,Baixo,Direita", 0, 0), ["gelo_9"] = ("Cima,Esquerda,Baixo,Direita", 0, 0), ["gelo_10"] = ("Direita,Direita,Baixo,Esquerda", 0, 0),
+        ["magma_1"] = ("Esquerda,Esquerda", 2, 0), ["magma_2"] = ("Baixo,Baixo", 0, 1), ["magma_3"] = ("Direita,Direita,Direita", 2, 0),
+        ["magma_4"] = ("Direita,Direita", 2, 0), ["magma_5"] = ("Baixo,Baixo,Baixo", 1, 0), ["magma_6"] = ("Direita,Direita,Direita", 2, 0),
+        ["magma_7"] = ("Esquerda,Esquerda", 3, 0), ["magma_8"] = ("Cima,Direita,Cima,Direita", 0, 1), ["magma_9"] = ("Esquerda,Cima,Baixo", 0, 1),
+        ["magma_10"] = ("Cima,Direita,Baixo,Baixo", 2, 0), ["deserto_1"] = ("Esquerda,Direita", 0, 1), ["deserto_2"] = ("Cima,Esquerda", 0, 1),
+        ["deserto_3"] = ("Direita,Cima", 0, 0), ["deserto_4"] = ("Cima,Baixo", 0, 0), ["deserto_5"] = ("Esquerda,Direita", 0, 1),
+        ["deserto_6"] = ("Cima,Esquerda", 0, 0), ["deserto_7"] = ("Direita,Direita,Direita", 0, 1), ["deserto_8"] = ("Direita,Cima,Direita,Baixo", 0, 0),
+        ["deserto_9"] = ("Esquerda,Cima,Esquerda,Baixo,Direita", 0, 0), ["deserto_10"] = ("Esquerda,Cima,Baixo,Baixo,Direita", 0, 0), ["sombria_1"] = ("Direita,Direita,Direita", 0, 0),
+        ["sombria_2"] = ("Direita,Direita", 0, 1), ["sombria_3"] = ("Cima,Direita,Direita", 0, 0), ["sombria_4"] = ("Cima,Cima,Esquerda", 0, 0),
+        ["sombria_5"] = ("Esquerda,Cima,Direita,Baixo", 0, 0), ["sombria_6"] = ("Esquerda,Baixo,Cima,Baixo", 0, 0), ["sombria_7"] = ("Cima,Cima,Esquerda,Direita", 0, 0),
+        ["sombria_8"] = ("Direita,Direita,Direita,Baixo", 0, 0), ["sombria_9"] = ("Cima,Baixo,Baixo,Baixo,Baixo", 0, 0), ["sombria_10"] = ("Cima,Esquerda,Baixo,Cima,Direita,Baixo", 0, 0)
     };
     private static System.Collections.Generic.IEnumerable<string> NomesDasFases => Fases.Keys;
 
@@ -149,10 +161,39 @@ public class MapaDaFaseTests
         var chegou = new bool[andando.Count];
         for (float t = 0f; t < 40f && chegou.Contains(false); t += Time.unscaledDeltaTime)
         {
-            for (int i = 0; i < chegou.Length; i++) chegou[i] |= andando[i] != null && Vector2.Distance(andando[i].transform.position, mapa.castelo) < 10f;
+            for (int i = 0; i < chegou.Length; i++)
+                if (andando[i] != null && Vector2.Distance(andando[i].transform.position, mapa.castelo) < 10f)
+                {
+                    chegou[i] = true;
+                    Object.Destroy(andando[i]); // senão quem chega primeiro derruba o castelo e a partida para antes do último
+                }
             yield return null;
         }
         Assert.IsFalse(chegou.Contains(false), "parados em " + string.Join(" ", andando.Select(a => a == null ? "morto" : a.transform.position.ToString())) + " tempo " + Time.timeScale);
+    }
+
+    [Test]
+    public void Should_HaveOwnMap_OnAllFiftyPhases([Values("natural", "gelo", "magma", "deserto", "sombria")] string mundo, [NUnit.Framework.Range(1, 10)] int fase)
+        => Assert.IsNotNull(Resources.Load<GameObject>($"Mapas/{mundo}_{fase}"));
+
+    // Centro do lago na imagem do mapa e raio; a fase pode ter até três.
+    [UnityTest]
+    public IEnumerator Should_BlockTowers_OnEveryFrozenLake([Values("gelo_6", "gelo_8", "gelo_9", "gelo_10")] string fase)
+    {
+        yield return Abrir(fase);
+        var servico = Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include);
+        foreach (var (x, y, raio) in fase switch
+        {
+            "gelo_6" => new[] { (840f, 880f, 5.5f), (3080f, 1500f, 6f) },
+            "gelo_8" => new[] { (840f, 1800f, 4.5f), (2720f, 1750f, 5f) },
+            "gelo_9" => new[] { (1480f, 660f, 4f), (660f, 1180f, 5f), (2560f, 1760f, 5f) },
+            _ => new[] { (2500f, 1120f, 5.5f), (2200f, 1790f, 5f) }
+        })
+            for (int i = 0; i < 16; i++)
+            {
+                Vector2 q = new Vector2((x - 1920f) / 32f, (1080f - y) / 32f) + new Vector2(Mathf.Cos(i * Mathf.PI / 8f) * 2f, Mathf.Sin(i * Mathf.PI / 8f)) * raio * 0.85f;
+                Assert.IsFalse(servico.PosicaoValida(q), "torre no gelo " + q);
+            }
     }
 
     [UnityTest]
@@ -184,7 +225,7 @@ public class MapaDaFaseTests
     [UnityTest]
     public IEnumerator Should_KeepSceneMap_WhenPhaseHasNoOwnMap()
     {
-        yield return Abrir("magma_2");
+        yield return Abrir("fase_sem_mapa");
         Assert.IsNull(Object.FindFirstObjectByType<MapaDaFase>());
         Assert.IsNotNull(GameObject.Find("SpriteChao"));
         Assert.AreEqual(new Vector2(60f, 33.75f), _olho.Mapa);
