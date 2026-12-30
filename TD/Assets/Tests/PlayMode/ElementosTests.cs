@@ -339,6 +339,27 @@ public class ElementosTests
         Assert.IsFalse(Tem(rival, Veneno), "habilidade de tropa nao vale na torre");
     }
 
+    [UnityTest]
+    public IEnumerator Should_Bleed_WhenAnyAssassinHits([Values] TipoRaca raca, [Values] Faccao lado, [Values(UnidadeSubtipo.Assassino, UnidadeSubtipo.Guerreiro)] UnidadeSubtipo classe)
+    {
+        UnidadeController autor = Inimigo(-20f), alvo = Inimigo(0f);
+        autor.faccao = lado;
+        var id = autor.gameObject.AddComponent<UnidadeIdentidade>();
+        (id.raca, id.subtipo) = (raca, classe);
+        yield return new WaitForFixedUpdate();
+        float antes = ElementoDaClasse.ChanceDoAssassino;
+        try
+        {
+            ElementoDaClasse.ChanceDoAssassino = 0f;
+            autor.GolpePegou(alvo);
+            Assert.IsFalse(Tem(alvo, Elemento.Sangramento), "e chance, nao certeza");
+            ElementoDaClasse.ChanceDoAssassino = 1f;
+            autor.GolpePegou(alvo);
+        }
+        finally { ElementoDaClasse.ChanceDoAssassino = antes; }
+        Assert.AreEqual(classe == UnidadeSubtipo.Assassino, Tem(alvo, Elemento.Sangramento), "so o assassino, de qualquer raca");
+    }
+
     [Test]
     public void Should_HaveIconAndTextForEveryAbility([Values] TipoRaca raca)
     {

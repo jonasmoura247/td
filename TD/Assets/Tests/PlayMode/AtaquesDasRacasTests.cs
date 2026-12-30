@@ -76,6 +76,20 @@ public class AtaquesDasRacasTests
     }
 
     [UnityTest]
+    public IEnumerator Should_Bleed_WhenArrowOfRealAssassinHits([Values("ElfoAssassinoAliado", "ElfoAssassinoFemininaAliado")] string elfo)
+    {
+        float antes = ElementoDaClasse.ChanceDoAssassino;
+        ElementoDaClasse.ChanceDoAssassino = 1f;
+        UnidadeController alvo = Alvo(new Vector3(-8f, 0f));
+        alvo.vidaMaxima = 1000;
+        alvo.SincronizarVidaAposSpawn();
+        Criar(S + "Elfos/" + elfo, Vector3.zero, Faccao.Jogador);
+        try { for (float t = 0f; t < 4f && !ElementosDaUnidade.Tem(alvo, Elemento.Sangramento); t += Time.deltaTime) yield return null; }
+        finally { ElementoDaClasse.ChanceDoAssassino = antes; }
+        Assert.IsTrue(ElementosDaUnidade.Tem(alvo, Elemento.Sangramento));
+    }
+
+    [UnityTest]
     public IEnumerator Should_HitWithAnimation_WhenWarrior([Values("Anoes/AnaoGuerreiro", "Anoes/AnaoGuerreiroFeminina", "Goblins/GoblinGuerreiro_Prefab", "Goblins/GoblinGuerreiroFeminina", "Humanos/HumanoGuerreiro", "Humanos/HumanoGuerreiroFeminina")] string prefab)
     {
         UnidadeController alvo = Alvo(new Vector3(-1.5f, 0f)), u = Criar(P + prefab, Vector3.zero, Faccao.Jogador);

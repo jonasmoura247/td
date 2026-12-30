@@ -380,6 +380,8 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>O golpe desta unidade pegou, de perto ou de longe: hora das habilidades com chance.</summary>
     public void GolpePegou(UnidadeController alvo)
     {
+        if (!alvo.EstaVivo) return;
+        ElementoDaClasse.NoGolpe(this, alvo);
         if (alvo.EstaVivo && TryGetComponent(out UnidadeModificadores m)) m.NoGolpe(alvo);
     }
 

@@ -214,8 +214,8 @@ MonoBehaviour:
         valorPercentual: 15
     - id: elf_lamina
       nomeExibicao: "L\xE2mina fina"
-      descricaoTooltip: "Assassinos t\xEAm 25% de chance de fazer sangrar. O corte
-        d\xF3i mais enquanto o alvo anda."
+      descricaoTooltip: "Todo assassino j\xE1 pode fazer sangrar. Com esta, cada
+        golpe ganha mais uma chance, de 25%."
       coluna: 1
       linha: 0
       icone: {fileID: -568653289, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
