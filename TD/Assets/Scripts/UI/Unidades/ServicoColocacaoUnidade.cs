@@ -176,37 +176,37 @@ public class ServicoColocacaoUnidade : MonoBehaviour
             mgr = FindFirstObjectByType<UnidadesManager>(FindObjectsInactive.Exclude);
 
         int madeira = ColetaRegras.MadeiraPara(_prefabAtual);
-        if (OuroManager.Instance == null || OuroManager.Instance.Madeira.GetOuro() < madeira || !OuroManager.Instance.GastarOuro(_dadosAtual.custoOuro))
+        if (OuroManager.Instance == null || OuroManager.Instance.Madeira.GetOuro() < madeira || !OuroManager.Instance.GastarOuro(HabilidadeDoJogador.CustoDaTropa(_dadosAtual.custoOuro)))
             return;
         OuroManager.Instance.Madeira.GastarOuro(madeira);
 
-        if (mgr != null)
+        int quantas = HabilidadeDoJogador.PorCompra();
+        Nascer(mgr, _prefabAtual, _nomeInstanciaAtual, posicaoMundo);
+        for (int i = 1; i < quantas; i++)
         {
-            UnidadeController uc = mgr.InstanciarUnidade(
-                _prefabAtual,
-                posicaoMundo,
-                Quaternion.identity,
-                _nomeInstanciaAtual);
-            if (uc != null)
-            {
-                uc.DefinirFaccaoParaSpawn(Faccao.Jogador);
-                PatrulhaUnidade.Preparar(uc);
-            }
-        }
-        else
-        {
-            GameObject instancia = Instantiate(_prefabAtual, posicaoMundo, Quaternion.identity);
-            if (!string.IsNullOrEmpty(_nomeInstanciaAtual))
-                instancia.name = _nomeInstanciaAtual;
-            UnidadeController uc = instancia.GetComponent<UnidadeController>();
-            if (uc != null)
-            {
-                uc.DefinirFaccaoParaSpawn(Faccao.Jogador);
-                PatrulhaUnidade.Preparar(uc);
-            }
+            GameObject prefab = _dadosAtual.ObterPrefabAleatorio(out bool feminino);
+            Vector3 aoLado = posicaoMundo + (i % 2 == 1 ? Vector3.right : Vector3.left) * EntreIrmas;
+            Nascer(mgr, prefab, _dadosAtual.ObterNomeInstancia(prefab, feminino), PosicaoValida(aoLado) ? aoLado : posicaoMundo);
         }
 
         CancelarColocacao();
+    }
+
+    private const float EntreIrmas = 1.4f; // as que vêm juntas não nascem uma em cima da outra
+
+    private static void Nascer(UnidadesManager mgr, GameObject prefab, string nome, Vector3 onde)
+    {
+        UnidadeController uc;
+        if (mgr != null) uc = mgr.InstanciarUnidade(prefab, onde, Quaternion.identity, nome);
+        else
+        {
+            GameObject instancia = Instantiate(prefab, onde, Quaternion.identity);
+            if (!string.IsNullOrEmpty(nome)) instancia.name = nome;
+            uc = instancia.GetComponent<UnidadeController>();
+        }
+        if (uc == null) return;
+        uc.DefinirFaccaoParaSpawn(Faccao.Jogador);
+        PatrulhaUnidade.Preparar(uc);
     }
 
     private static readonly Vector2 Pes = new Vector2(1f, 0.6f);

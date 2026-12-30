@@ -9,6 +9,7 @@ public static class TalentosRegras
         dados.NormalizarTalentos();
         if (dados.talentos.nosDesbloqueados.Contains(no.id)) return "Já aprendido.";
         if (dados.ObterNivelRaca(dados.raca) < no.nivelMinimoRaca) return $"Precisa do nível {no.nivelMinimoRaca}.";
+        if (!string.IsNullOrEmpty(no.anteriorId) && !dados.talentos.nosDesbloqueados.Contains(no.anteriorId)) return $"Falta aprender {database.ObterNo(dados.raca, no.anteriorId)?.ObterNomeCurto()}.";
         database.RecalcularPontosDisponiveis(dados);
         if (dados.talentos.pontosDisponiveis < no.custoPontos) return "Faltam pontos de talento.";
         foreach (string item in no.requisitosItemIds ?? new string[0])

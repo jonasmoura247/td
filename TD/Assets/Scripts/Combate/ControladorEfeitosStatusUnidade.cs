@@ -54,7 +54,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
             bool veneno = tipo == TipoEfeitoStatusDot.Veneno;
             e.marca = EfeitoVisual.Tocar(veneno ? "tox" : "queima", transform.position, veneno ? 8f : 10f, 2, float.MaxValue, 0f, transform);
         }
-        (e.def, e.forca, e.ticks) = (definicao, Mathf.Max(forca, e.forca), Mathf.Max(e.ticks, ticks > 0 ? ticks : definicao.quantidadeTicks));
+        (e.def, e.forca, e.ticks) = (definicao, Mathf.Max(forca, e.forca), Mathf.Max(e.ticks, ticks > 0 ? ticks : tipo == TipoEfeitoStatusDot.Veneno ? HabilidadeDoJogador.DuracaoDoVeneno(_unidade, definicao.quantidadeTicks) : definicao.quantidadeTicks));
         Pintar();
         e.rotina ??= StartCoroutine(TirarVida(tipo, e));
     }
@@ -113,7 +113,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
             yield return new WaitForSeconds(e.def.intervaloSegundos / (tipo == TipoEfeitoStatusDot.Veneno && ElementosDaUnidade.Tem(_unidade, Elemento.Sangramento) ? 2f : 1f)); // pela ferida o veneno corre em dobro
             e.ticks--;
             if (!_unidade.EstaVivo) yield break;
-            int dano = Mathf.Max(1, Mathf.RoundToInt(e.def.danoPorTick * e.forca));
+            int dano = Mathf.Max(1, Mathf.RoundToInt(e.def.danoPorTick * e.forca * HabilidadeDoJogador.DanoPorTempo(_unidade, tipo)));
             ServicoAplicacaoDano.Aplicar(_unidade, transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDoDano(tipo)), dispararProcsRunaBestiario: false, golpe: false);
         }
         e.rotina = null;

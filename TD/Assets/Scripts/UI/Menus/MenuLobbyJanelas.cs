@@ -46,6 +46,12 @@ public partial class MenuLobby
             return;
         }
         arvore.RecalcularPontosDisponiveis(Dados);
+        if (nos.All(n => !string.IsNullOrEmpty(n.caminho)))
+        {
+            Caminhos(arvore, nos);
+            Focar(foco);
+            return;
+        }
         RectTransform j = Janela("Talentos", 1560, 880);
         Ficha(j, "Pontos: " + Colorir(Dados.talentos.pontosDisponiveis.ToString(), Dourado), 1330, 4, 36, true);
 
@@ -101,6 +107,90 @@ public partial class MenuLobby
             Botao(d, "Aprender", 34, 536, 432, () => { Salvar(x => TalentosRegras.TentarDesbloquear(no.id, arvore, x)); Talentos(); }, h: 92, tamanho: 42, ligado: motivo == null);
         }
         Focar(foco);
+    }
+
+    // Três caminhos de seis, os poderes da batalha e, à direita, o que está escolhido.
+    private void Caminhos(TalentTreeDatabase arvore, TalentNodeEntry[] nos)
+    {
+        const int Lado = 104, Entre = 118;
+        TalentNodeEntry[] poderes = arvore.ObterPoderes(Dados.raca);
+        int nivel = Dados.ObterNivelRaca(Dados.raca);
+        Color fraca = _suave * .8f;
+        fraca.a = 1f;
+        bool Tem(TalentNodeEntry n) => Dados.talentos.nosDesbloqueados.Contains(n.id);
+        bool Falta(TalentNodeEntry n) => n.anteriorId != "" && !Dados.talentos.nosDesbloqueados.Contains(n.anteriorId);
+        string Motivo(TalentNodeEntry n) => TalentosRegras.MotivoBloqueio(n, arvore, Dados);
+
+        RectTransform j = Janela("Talentos", 1800, 980);
+        Ficha(j, "Pontos: " + Colorir(Dados.talentos.pontosDisponiveis.ToString(), Dourado), 1580, 4, 36, true);
+        Ficha(j, $"{RacasDoMenu.De(Dados.raca).nome} nível {nivel}", 290, 4, 36);
+        TalentNodeEntry no = nos.Concat(poderes).FirstOrDefault(n => n.id == _no) ?? nos[0];
+        _no = no.id;
+
+        void Quadro(TalentNodeEntry n, float x, float y, bool acesa)
+        {
+            Image casa = Casa(j, x, y, Lado, n.icone, Lado, null, () => { _no = n.id; Talentos(); }, "Talento_" + n.id);
+            if (!acesa) foreach (Image im in casa.GetComponentsInChildren<Image>().Where(i => i.sprite == n.icone)) im.color = new Color(.38f, .36f, .4f);
+            if (n == no) Icone(casa.transform, Desenho("selecionado_" + Raca), -13, -13, 130, 130);
+        }
+
+        foreach (var caminho in nos.GroupBy(n => n.coluna))
+        {
+            TalentNodeEntry[] c = caminho.OrderBy(n => n.linha).ToArray();
+            int x = caminho.Key * 336;
+            Caixa(j, x + 4, 92, 316, 772);
+            Escrever(j, c[0].caminho, x + 22, 122, 38, Dourado);
+            Escrever(j, $"{c.Count(Tem)}/{c.Length}", x + 304, 122, 30, _suave, TextAnchor.MiddleRight);
+            for (int k = 0; k < c.Length; k++)
+            {
+                TalentNodeEntry n = c[k];
+                int y = 150 + k * Entre;
+                bool tem = Tem(n), pode = !tem && Motivo(n) == null;
+                if (k < c.Length - 1)
+                {
+                    Retangulo(j, x + 66, y + 100, 16, 26, _contorno);
+                    Retangulo(j, x + 70, y + 98, 8, 28, tem ? Tem(c[k + 1]) ? Dourado : _suave : _placa);
+                }
+                Quadro(n, x + 22, y, tem || pode);
+                Paragrafo(j, n.nomeExibicao.Replace("-", "-\n"), x + 142, y + 14, 176, tem || pode ? _texto : fraca, 30);
+                string estado = tem ? "Aprendida" : pode ? "Pode aprender" : nivel < n.nivelMinimoRaca ? $"Nível {n.nivelMinimoRaca}" : Falta(n) ? "Falta a anterior" : "Faltam pontos";
+                Escrever(j, estado, x + 142, y + 86, 24, tem ? Bom : pode ? Dourado : fraca);
+            }
+        }
+
+        Caixa(j, 1012, 92, 200, 772);
+        Escrever(j, "Poderes", 1112, 122, 38, Dourado, TextAnchor.MiddleCenter);
+        for (int k = 0; k < poderes.Length; k++)
+        {
+            int y = 154 + k * 178;
+            Quadro(poderes[k], 1060, y, false);
+            Escrever(j, poderes[k].nomeExibicao, 1112, y + 130, 24, fraca, TextAnchor.MiddleCenter);
+            Escrever(j, "Em breve", 1112, y + 154, 22, fraca, TextAnchor.MiddleCenter);
+        }
+
+        RectTransform d = Caixa(j, 1244, 92, 440, 772);
+        Icone(d, no.icone, 142, 36, 156, 156);
+        Paragrafo(d, no.nomeExibicao, 20, 210, 400, _texto, 46, TextAnchor.UpperCenter);
+        Paragrafo(d, no.descricaoTooltip, 34, 284, 372, _texto, 30);
+        float fx = Ficha(d, "Nível " + no.nivelMinimoRaca, 34, 500);
+        if (poderes.Contains(no))
+        {
+            Paragrafo(d, "Poder de batalha: não gasta ponto. Ainda não dá para usar.", 34, 560, 372, _suave, 28);
+            return;
+        }
+        Ficha(d, "Custa " + Colorir(no.custoPontos + (no.custoPontos > 1 ? " pontos" : " ponto"), Dourado), fx, 500);
+        if (Tem(no))
+        {
+            TalentNodeEntry proxima = nos.FirstOrDefault(n => n.anteriorId == no.id && Tem(n));
+            Escrever(d, "Aprendida", 220, 574, 36, Bom, TextAnchor.MiddleCenter);
+            if (proxima != null) Paragrafo(d, "Desfazer também desfaz as seguintes.", 34, 600, 372, _suave, 26, TextAnchor.UpperCenter);
+            Botao(d, "Desfazer", 34, 660, 372, () => { Salvar(x => TalentosRegras.TentarReverter(no.id, arvore, x)); Talentos(); }, h: 88, tamanho: 42);
+            return;
+        }
+        string motivo = Motivo(no);
+        if (motivo != null) Paragrafo(d, motivo, 34, 566, 372, Ruim, 28);
+        else if (no.custoPontos > 1) Paragrafo(d, "Final do caminho: forte, e com um preço.", 34, 566, 372, Dourado, 28);
+        Botao(d, "Aprender", 34, 660, 372, () => { Salvar(x => TalentosRegras.TentarDesbloquear(no.id, arvore, x)); Talentos(); }, h: 88, tamanho: 42, ligado: motivo == null);
     }
 
     /// <summary>O texto do banco começa repetindo o nome em negrito; aqui o nome já é o título.</summary>

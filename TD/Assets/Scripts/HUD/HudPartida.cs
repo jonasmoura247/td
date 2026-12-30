@@ -176,7 +176,7 @@ public partial class HudPartida : TelaPixel
             {
                 DadosSlotConstrucaoUnidade d = unicas[i];
                 int slot = 3 + i;
-                Tropa(p, slot, d.prefabUnidade.name, d.custoOuro, () => { if (ServicoColocacaoUnidade.Instancia != null) ServicoColocacaoUnidade.Instancia.IniciarColocacao(d, slot); }, ColetaRegras.MadeiraPara(d.prefabUnidade));
+                Tropa(p, slot, d.prefabUnidade.name, HabilidadeDoJogador.CustoDaTropa(d.custoOuro), () => { if (ServicoColocacaoUnidade.Instancia != null) ServicoColocacaoUnidade.Instancia.IniciarColocacao(d, slot); }, ColetaRegras.MadeiraPara(d.prefabUnidade));
             }
         }
 

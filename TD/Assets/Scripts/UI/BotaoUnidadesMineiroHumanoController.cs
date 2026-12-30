@@ -41,7 +41,7 @@ public class BotaoUnidadesMineiroHumanoController : MonoBehaviour
             textoCusto.text = custoOuro.ToString();
     }
 
-    public int Custo => custoOuro;
+    public int Custo => HabilidadeDoJogador.CustoDaTropa(custoOuro);
 
     public static GameObject[] Versoes(string tipo) => Resources.LoadAll<GameObject>("Trabalhadores/" + tipo);
 
@@ -59,7 +59,7 @@ public class BotaoUnidadesMineiroHumanoController : MonoBehaviour
         if (versoes.Length == 0)
             return;
 
-        if (!OuroManager.Instance.GastarOuro(custoOuro))
+        if (!OuroManager.Instance.GastarOuro(Custo))
             return;
 
         Vector2 posicaoSpawn = MineiroAliadoController.PortaDoCastelo;

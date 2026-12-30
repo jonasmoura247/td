@@ -34,7 +34,7 @@ public class TorreController : MonoBehaviour, IDanificavel
     public PrioridadeAlvoTorre Prioridade { get; private set; }
     public float Alcance => _atributos.ObterAlcanceEfetivo();
     public int CustoDaMelhoria => TorreEconomia.CustoDaMelhoria(dados.custoConstrucao, Nivel);
-    public int ValorDeVenda => TorreEconomia.ValorDeVenda(dados.custoConstrucao, Nivel);
+    public int ValorDeVenda => TorreEconomia.ValorDeVenda(dados.custoConstrucao, Nivel, HabilidadeDoJogador.ParteDaVenda(TorreEconomia.ParteDaVenda));
 
     /// <summary>Paga e sobe um nível. Falso se já está no máximo ou falta ouro.</summary>
     public bool Melhorar()

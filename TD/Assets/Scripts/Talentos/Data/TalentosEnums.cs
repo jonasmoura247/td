@@ -14,7 +14,8 @@ public enum StatTalento
     ChanceSangrar = 10,
     ChanceMolhar = 11,
     ChanceTornado = 12,
-    ChanceSangrarEmVolta = 13
+    ChanceSangrarEmVolta = 13,
+    ChancePrender = 14
 }
 
 public enum AlvoEfeitoTalento

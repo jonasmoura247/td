@@ -114,19 +114,20 @@ public static class Combinacoes
         ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.CriarComCorOverride(dano, TipoDanoCombate.Elemental, cor, forte), dispararProcsRunaBestiario: false, golpe: false);
 
     /// <summary>Gasta o veneno e o fogo de todos em volta em uma explosão só.</summary>
-    public static void Explodir(UnidadeController centro, float forca)
+    public static void Explodir(UnidadeController centro, float forca, string aviso = "Veneno + fogo!")
     {
         Vector3 onde = centro.transform.position;
-        List<UnidadeController> alvos = Vizinhos(onde, RaioDaExplosao, centro.faccao);
+        float tamanho = HabilidadeDoJogador.TamanhoDaExplosao;
+        List<UnidadeController> alvos = Vizinhos(onde, RaioDaExplosao * tamanho, centro.faccao);
         if (!alvos.Contains(centro)) alvos.Add(centro);
         foreach (UnidadeController a in alvos)
             if (a.TryGetComponent(out ControladorEfeitosStatusUnidade e)) e.Limpar();
 
         EfeitoVisual.Apagar("gas", onde, RaioDaExplosao);
-        EfeitoVisual.Tocar("combo", onde, 17f, 32);
+        if (EfeitoVisual.Tocar("combo", onde, 17f, 32) is EfeitoVisual v) v.Pintar(Color.white, tamanho);
         TiroDeTorre.MarcarChao(onde, new Color(0.75f, 1f, 0.2f), 1.6f, 1f);
         TremorDaCamera.Tremer();
-        Avisar(centro, "Veneno + fogo!", new Color32(255, 226, 74, 255));
+        Avisar(centro, aviso, new Color32(255, 226, 74, 255));
 
         int dano = Mathf.RoundToInt(DanoDaExplosao * forca) + EfeitoCarvaoEnxofreSalitre.DanoExtra();
         foreach (UnidadeController a in alvos)

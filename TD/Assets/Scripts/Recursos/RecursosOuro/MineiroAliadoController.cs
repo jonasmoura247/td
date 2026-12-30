@@ -141,6 +141,7 @@ public abstract class MineiroAliadoController : UnidadeController
     {
         if (OuroManager.Instance != null)
         {
+            if (trabalho == Trabalho.Ouro) _carga = HabilidadeDoJogador.OuroDaMina(_carga);
             if (trabalho == Trabalho.Ouro) OuroManager.Instance.AdicionarOuro(_carga);
             else OuroManager.Instance.Madeira.AdicionarOuro(_carga);
             Combinacoes.Avisar(this, trabalho == Trabalho.Ouro ? $"+{_carga} ouro" : $"+{_carga} madeira", trabalho == Trabalho.Ouro ? CorDoOuro : CorDaMadeira);

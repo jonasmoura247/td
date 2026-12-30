@@ -24,6 +24,10 @@ public class TalentNodeEntry
     public int custoPontos = 1;
     public int nivelMinimoRaca = 1;
     public string grupoEscolhaId = "";
+    /// <summary>Coluna da tela a que pertence; vazio = árvore antiga, por linhas.</summary>
+    public string caminho = "";
+    /// <summary>Precisa desta aprendida antes.</summary>
+    public string anteriorId = "";
     public string[] requisitosItemIds = Array.Empty<string>();
     public TalentEffectEntry[] efeitos = Array.Empty<TalentEffectEntry>();
 
@@ -47,4 +51,6 @@ public class TalentRaceBundle
 {
     public TipoRaca raca;
     public TalentNodeEntry[] nos = Array.Empty<TalentNodeEntry>();
+    /// <summary>Usados na batalha; abrem sozinhos pelo nível.</summary>
+    public TalentNodeEntry[] poderes = Array.Empty<TalentNodeEntry>();
 }

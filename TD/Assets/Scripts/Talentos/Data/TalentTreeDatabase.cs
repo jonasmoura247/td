@@ -19,6 +19,8 @@ public class TalentTreeDatabase : ScriptableObject
         return null;
     }
 
+    public TalentNodeEntry[] ObterPoderes(TipoRaca raca) => System.Array.Find(arvoresPorRaca, a => a != null && a.raca == raca)?.poderes ?? System.Array.Empty<TalentNodeEntry>();
+
     public TalentNodeEntry ObterNo(TipoRaca raca, string noId)
     {
         if (string.IsNullOrEmpty(noId))
@@ -34,6 +36,14 @@ public class TalentTreeDatabase : ScriptableObject
         return null;
     }
 
+    /// <summary>Tira do save o que saiu da árvore ou perdeu a anterior do caminho; os pontos voltam.</summary>
+    private void EsquecerSemBase(DadosSlotSave dados)
+    {
+        if (ObterNos(dados.raca) == null) return;
+        var tem = dados.talentos.nosDesbloqueados;
+        while (tem.RemoveAll(id => ObterNo(dados.raca, id) is not { } no || !string.IsNullOrEmpty(no.anteriorId) && !tem.Contains(no.anteriorId)) > 0) { }
+    }
+
     public void RecalcularPontosDisponiveis(DadosSlotSave dados)
     {
         if (dados == null)
@@ -43,6 +53,7 @@ public class TalentTreeDatabase : ScriptableObject
         int nivel = NivelRacaCalculadora.CalcularNivelPorExpTotal(exp);
         int intervalo = Mathf.Max(1, niveisPorNivelGanho);
         int pontosTotais = (nivel / intervalo) * Mathf.Max(0, pontosPorGanho);
+        EsquecerSemBase(dados);
         int gastos = 0;
         var nos = ObterNos(dados.raca);
         if (nos != null && dados.talentos.nosDesbloqueados != null)

@@ -176,17 +176,18 @@ public class MenusTests
             var icone = (RectTransform)casa.transform.Find("Icone");
             Assert.Less(Vector2.Distance(icone.TransformPoint(icone.rect.center), casa.rectTransform.TransformPoint(casa.rectTransform.rect.center)), .01f, casa.name + " torto");
         }
-        yield return Clicar("Talento_gob_l2_a");
-        yield return Clicar("Aprender");
-        CollectionAssert.AreEqual(new[] { "gob_l2_a" }, Dados.talentos.nosDesbloqueados);
-        Assert.AreEqual(total - 1, Dados.talentos.pontosDisponiveis);
-        yield return Clicar("Talento_gob_l2_b");
-        yield return Clicar("Aprender");
-        CollectionAssert.AreEqual(new[] { "gob_l2_b" }, Dados.talentos.nosDesbloqueados, "um so por linha");
-        yield return Clicar("Talento_gob_l10_adaga");
+        yield return Clicar("Talento_gob_empurra");
         Assert.IsFalse(Botao("Aprender").interactable);
-        Assert.IsTrue(Mostra("Precisa do item " + Adaga));
-        yield return Clicar("Talento_gob_l2_b");
+        Assert.IsTrue(Mostra("Falta aprender Bando"));
+        yield return Clicar("Talento_gob_bando");
+        yield return Clicar("Aprender");
+        yield return Clicar("Talento_gob_empurra");
+        yield return Clicar("Aprender");
+        CollectionAssert.AreEqual(new[] { "gob_bando", "gob_empurra" }, Dados.talentos.nosDesbloqueados);
+        Assert.AreEqual(total - 2, Dados.talentos.pontosDisponiveis);
+        yield return Clicar("Talento_gob_p_bombas");
+        Assert.IsNull(Botao("Aprender"), "poder nao se aprende com ponto");
+        yield return Clicar("Talento_gob_bando");
         yield return Clicar("Desfazer");
         Assert.IsEmpty(Dados.talentos.nosDesbloqueados);
         Assert.AreEqual(total, Dados.talentos.pontosDisponiveis);

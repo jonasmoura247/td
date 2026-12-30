@@ -14,7 +14,7 @@ public class EstadoDaUnidade : MonoBehaviour
     private SistemaIAUnidade _ia;
     private Rigidbody2D _rb;
     private bool _presa, _iaLigada;
-    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas;
+    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _golpe = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas;
     private Vector2 _fuga;
     private EfeitoVisual _marca;
 
@@ -27,6 +27,8 @@ public class EstadoDaUnidade : MonoBehaviour
     /// <summary>Lentidão do frio e do óleo.</summary>
     public float RitmoDosElementos { get; set; } = 1f;
     public float Dano => Time.time < _furiaAte ? _dano : 1f;
+    /// <summary>Quantas vezes mais rápido ela bate; não muda o passo.</summary>
+    public float PressaNoGolpe => Time.time < _furiaAte ? _golpe : 1f;
 
     public static EstadoDaUnidade De(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) ? e : u.gameObject.AddComponent<EstadoDaUnidade>();
 
@@ -99,10 +101,10 @@ public class EstadoDaUnidade : MonoBehaviour
 
     public static bool Barrado(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._protegidaAte;
 
-    public void Enfurecer(float dano, float segundos)
+    public void Enfurecer(float dano, float segundos, float golpe = 1f)
     {
         if (Time.time >= _furiaAte) EfeitoVisual.Tocar("furia", transform.position, 4f, NaFrente, segundos, 0f, transform);
-        (_dano, _furiaAte) = (dano, Time.time + segundos);
+        (_dano, _golpe, _furiaAte) = (dano, golpe, Time.time + segundos);
     }
 
     private void Update()

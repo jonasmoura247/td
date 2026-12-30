@@ -9,8 +9,6 @@ public static class PrimeirasHabilidades
 
     private static readonly (TipoRaca raca, string id, string nome, string texto, int coluna, int nivel, string folha, string icone, AlvoEfeitoTalento alvo, UnidadeSubtipo quem, StatTalento stat, float chance)[] Lista =
     {
-        (TipoRaca.Goblin, "gob_barril", "Barril furado", "Suas torres têm 15% de chance de sujar o alvo de óleo. O óleo deixa lento, e com fogo o chão vira um incêndio.", 1, 4, Elementos, "oleo_q02", AlvoEfeitoTalento.Torres, UnidadeSubtipo.Indefinido, StatTalento.ChanceOleo, 15),
-        (TipoRaca.Goblin, "gob_boca_suja", "Boca suja", "Lanceiros têm 25% de chance de envenenar.", 2, 6, Elementos, "icone_gas", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Lanceiro, StatTalento.ChanceEnvenenar, 25),
         (TipoRaca.Humano, "hum_incendiaria", "Flecha incendiária", "Arqueiros têm 20% de chance de queimar o alvo.", 0, 2, Efeitos, "chama_q02", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Arqueiro, StatTalento.ChanceQueimar, 20),
         (TipoRaca.Humano, "hum_faisca", "Faísca", "A magia tem 25% de chance de dar choque. Com choque, o alvo leva 25% mais dano de tudo.", 0, 4, Elementos, "estalo_q01", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Feiticeira, StatTalento.ChanceChoque, 25),
         (TipoRaca.Elfo, "elf_orvalho", "Orvalho", "Suas tropas têm 15% de chance de molhar o alvo. Molhado, ele congela na hora com frio.", 0, 2, Elementos, "molhado_q01", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Indefinido, StatTalento.ChanceMolhar, 15),
@@ -21,11 +19,73 @@ public static class PrimeirasHabilidades
         (TipoRaca.Anao, "ana_brasa", "Balas de brasa", "Bucaneiros têm 20% de chance de queimar o alvo.", 0, 4, Elementos, "icone_queima", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Bucaneiro, StatTalento.ChanceQueimar, 20)
     };
 
+    private const string Tropas = "tropa", Torres = "torre";
+
+    private static string P(float parte) => Mathf.RoundToInt(parte * 100f) + "%";
+
+    /// <summary>Um caminho por linha, na ordem de aprender. Chance = a que vem do banco; as outras valem em HabilidadeDoJogador.</summary>
+    private static (string caminho, (string id, string nome, string texto, string onde, UnidadeSubtipo quem, StatTalento stat, float chance)[] nos)[] Goblin() => new[]
+    {
+        ("Matilha", new[]
+        {
+            Regra("gob_bando", "Bando", $"Goblins custam {P(HabilidadeDoJogador.Desconto)} menos ouro."),
+            Regra("gob_empurra", "Empurra-empurra", $"Cada goblin perto dá {P(HabilidadeDoJogador.DanoPorPerto)} mais dano, até {P(HabilidadeDoJogador.DanoPorPerto * HabilidadeDoJogador.MaximoPerto)}."),
+            Regra("gob_correria", "Correria", $"Goblins andam {P(HabilidadeDoJogador.Correria)} mais rápido."),
+            Regra("gob_mais_um", "Mais um", $"{P(HabilidadeDoJogador.ChanceMaisUm)} de chance de vir outro goblin de graça na compra de uma tropa."),
+            Regra("gob_raiva", "Raiva", $"Quando um goblin morre, os que estão perto batem {P(HabilidadeDoJogador.PressaDaRaiva)} mais rápido por {HabilidadeDoJogador.TempoDaRaiva:0} segundos."),
+            Regra("gob_horda", "Horda", $"Cada compra traz o dobro de tropas, mas elas têm {P(HabilidadeDoJogador.VidaPerdidaNaHorda)} menos vida.")
+        }),
+        ("Veneno e fogo", new[]
+        {
+            Regra("gob_gosma", "Gosma grossa", $"O veneno dura {P(HabilidadeDoJogador.VenenoMaisLongo)} mais."),
+            Regra("gob_pavio", "Pavio curto", $"O fogo queima {P(HabilidadeDoJogador.FogoMaisForte)} mais forte."),
+            ("gob_barril", "Barril furado", "Torres têm 15% de chance de sujar o alvo de óleo. O óleo deixa lento, e com fogo o chão vira um incêndio.", Torres, UnidadeSubtipo.Indefinido, StatTalento.ChanceOleo, 15f),
+            ("gob_boca_suja", "Boca suja", "Lanceiros ganham mais 25% de chance de envenenar.", Tropas, UnidadeSubtipo.Lanceiro, StatTalento.ChanceEnvenenar, 25f),
+            Regra("gob_estouro", "Estouro maior", $"A explosão de veneno com fogo alcança {P(HabilidadeDoJogador.ExplosaoMaior)} mais longe."),
+            Regra("gob_tudo_explode", "Tudo explode", $"Inimigos com veneno explodem ao morrer, mas o veneno sozinho dá {P(HabilidadeDoJogador.VenenoMaisFraco)} menos dano.")
+        }),
+        ("Trapaça", new[]
+        {
+            Regra("gob_mao_leve", "Mão leve", $"{P(HabilidadeDoJogador.ChanceMaoLeve)} de chance de o inimigo deixar o dobro de ouro."),
+            Regra("gob_sucata", "Sucata", $"Vender torre devolve {P(HabilidadeDoJogador.VendaComSucata)} do ouro gasto, em vez de {P(TorreEconomia.ParteDaVenda)}."),
+            ("gob_armadilha", "Armadilha", "Golpes das tropas têm 10% de chance de prender o alvo no lugar.", Tropas, UnidadeSubtipo.Indefinido, StatTalento.ChancePrender, 10f),
+            Regra("gob_fuga", "Fuga", $"Com menos de {P(HabilidadeDoJogador.PoucaVida)} da vida, goblins têm {P(HabilidadeDoJogador.ChanceDeFugir)} de chance de escapar do golpe."),
+            Regra("gob_suborno", "Suborno", $"Golpe em inimigo com menos de {P(HabilidadeDoJogador.PoucaVida)} da vida tem {P(HabilidadeDoJogador.ChanceDeSuborno)} de chance de ele desistir e ir embora, sem pagar ouro. Chefes e voadores não aceitam."),
+            Regra("gob_saqueador", "Saqueador", "Inimigos deixam o dobro de ouro, mas a mina não rende nada entre as ondas.")
+        })
+    };
+
+    private static readonly (string id, string nome, string texto)[] PoderesDoGoblin =
+    {
+        ("gob_p_bombas", "Chuva de bombas", "Bombas caem na parte do caminho que você escolher."),
+        ("gob_p_gosma", "Poça de gosma", "Uma poça que envenena e deixa lento quem pisa."),
+        ("gob_p_grito", "Grito da horda", "Todas as suas tropas batem mais rápido por um tempo."),
+        ("gob_p_tunel", "Túnel", "Leva suas tropas para outro ponto do mapa.")
+    };
+
+    private static (string, string, string, string, UnidadeSubtipo, StatTalento, float) Regra(string id, string nome, string texto) => (id, nome, texto, null, UnidadeSubtipo.Indefinido, StatTalento.Dano, 0f);
+
+    /// <summary>Três caminhos de seis: níveis 2 a 12, cada uma pede a anterior, a última custa 2. Poderes nos níveis 3, 6, 9 e 12.</summary>
+    private static void Plantar(TalentTreeDatabase banco, TipoRaca raca, (string caminho, (string id, string nome, string texto, string onde, UnidadeSubtipo quem, StatTalento stat, float chance)[] nos)[] caminhos, (string id, string nome, string texto)[] poderes)
+    {
+        Sprite[] icones = AssetDatabase.LoadAllAssetsAtPath("Assets/Resources/Talentos/icones.png").OfType<Sprite>().ToArray();
+        Sprite Icone(int c, int k) => icones.First(s => s.name == $"{raca.ToString().ToLowerInvariant()}_{c}_{k}");
+        TalentRaceBundle arvore = banco.arvoresPorRaca.First(a => a.raca == raca);
+        arvore.nos = caminhos.SelectMany((c, i) => c.nos.Select((n, k) => new TalentNodeEntry
+        {
+            id = n.id, nomeExibicao = n.nome, descricaoTooltip = n.texto, caminho = c.caminho, anteriorId = k == 0 ? "" : c.nos[k - 1].id,
+            coluna = i, linha = k, nivelMinimoRaca = 2 * k + 2, custoPontos = k == c.nos.Length - 1 ? 2 : 1, icone = Icone(i, k),
+            efeitos = n.onde == null ? new TalentEffectEntry[0] : new[] { new TalentEffectEntry { alvo = n.onde == Torres ? AlvoEfeitoTalento.Torres : AlvoEfeitoTalento.MesmaRacaPerfil, subtipoFiltro = n.quem, stat = n.stat, valorPercentual = n.chance } }
+        })).ToArray();
+        arvore.poderes = poderes.Select((p, k) => new TalentNodeEntry { id = p.id, nomeExibicao = p.nome, descricaoTooltip = p.texto, caminho = "Poderes", linha = k, nivelMinimoRaca = 3 * k + 3, custoPontos = 0, icone = Icone(3, k) }).ToArray();
+    }
+
     [MenuItem("TD/Aplicar Primeiras Habilidades")]
     public static void Aplicar()
     {
         AssetDatabase.Refresh();
         ImportadorFolhaBlender.Importar("Assets/Resources/Efeitos/elementos.json");
+        ImportadorFolhaBlender.Importar("Assets/Resources/Talentos/icones.json");
         var banco = AssetDatabase.LoadAssetAtPath<TalentTreeDatabase>("Assets/Resources/Talentos/TalentTreeDatabase.asset");
         foreach (var h in Lista)
         {
@@ -39,8 +99,9 @@ public static class PrimeirasHabilidades
             };
             arvore.nos = arvore.nos.Where(n => n.id != h.id).Append(no).ToArray();
         }
+        Plantar(banco, TipoRaca.Goblin, Goblin(), PoderesDoGoblin);
         EditorUtility.SetDirty(banco);
         AssetDatabase.SaveAssets();
-        Debug.Log($"[AplicarVisual] {Lista.Length} habilidades");
+        Debug.Log($"[AplicarVisual] {banco.arvoresPorRaca.Sum(a => a.nos.Length)} habilidades");
     }
 }

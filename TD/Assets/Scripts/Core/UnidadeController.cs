@@ -32,7 +32,9 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         _faccaoForcada = true;
         _faccaoForcadaValor = faccaoForcada;
         VestirFaccao(); // já: até o Start o castelo a veria como inimiga
-        if (faccaoForcada == Faccao.Jogador) ModificadoresPartidaTalentos.Aplicar(this, null);
+        if (faccaoForcada != Faccao.Jogador) return;
+        ModificadoresPartidaTalentos.Aplicar(this, null);
+        HabilidadeDoJogador.AoNascer(this);
     }
 
     private void VestirFaccao()
@@ -253,6 +255,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             return;
 
         estaVivo = false;
+        HabilidadeDoJogador.AoMorrer(this);
 
         OnUnidadeMorreu?.Invoke(this);
 
@@ -290,11 +293,12 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>Dano de um golpe na muralha.</summary>
     public virtual int DanoNoCastelo() => GetDanoAtaque();
 
-    public float GetIntervaloAtaque() => Mathf.Max(0.1f, intervaloAtaque) / (TryGetComponent(out EstadoDaUnidade e) ? e.Ritmo : 1f);
+    public float GetIntervaloAtaque() => Mathf.Max(0.1f, intervaloAtaque) / (TryGetComponent(out EstadoDaUnidade e) ? e.Ritmo * e.PressaNoGolpe : 1f);
 
     protected int AplicarModificadoresTalentosDano(int valor)
     {
         if (TryGetComponent(out EstadoDaUnidade e)) valor = Mathf.RoundToInt(valor * e.Dano);
+        valor = Mathf.RoundToInt(valor * HabilidadeDoJogador.Dano(this));
         var m = GetComponent<UnidadeModificadores>();
         if (m == null)
             return valor;

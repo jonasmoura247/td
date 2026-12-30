@@ -26,7 +26,7 @@ public static class ServicoAplicacaoDano
         {
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
             if (quantidade <= 0) return true; // imune
-            if (golpe && blindado.Defender() || tiro && EstadoDaUnidade.Barrado(blindado)) return false;
+            if (golpe && (blindado.Defender() || HabilidadeDoJogador.Escapou(blindado)) || tiro && EstadoDaUnidade.Barrado(blindado)) return false;
             pedido.Armadura = quantidade.CompareTo(cheio);
             if (ElementosDaUnidade.Tem(blindado, Elemento.Choque)) quantidade = Mathf.CeilToInt(quantidade * ElementosDaUnidade.DanoComChoque);
             pedido.ValorExibicao = quantidade;
@@ -46,6 +46,7 @@ public static class ServicoAplicacaoDano
                 {
                     ImpactoDoGolpe.No(unidade, quantidade, pedido.Critico);
                     Combinacoes.AoLevarGolpe(unidade, pedido.Tipo, cheio);
+                    HabilidadeDoJogador.AoFerir(unidade);
                 }
                 break;
             case TorreController torre:

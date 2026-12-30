@@ -148,6 +148,31 @@ public class HudPartidaTests
         Assert.AreEqual((ouro, 0), (Ouro, madeira.GetOuro()), "sem madeira nao compra, nao cobra e nao fica negativa");
     }
 
+    [UnityTest]
+    public IEnumerator Should_BuyWithDiscountAndExtraTroops_WhenLearned([Values] bool sim)
+    {
+        var perfil = new DadosSlotSave { ocupado = true, raca = TipoRaca.Goblin };
+        perfil.NormalizarTalentos();
+        if (sim) perfil.talentos.nosDesbloqueados.AddRange(new[] { "gob_bando", "gob_empurra", "gob_correria", "gob_mais_um", "gob_raiva", "gob_horda" });
+        try
+        {
+            HabilidadeDoJogador.SorteFixa = 0f;
+            yield return Abrir(TipoRaca.Goblin, 1000, perfil);
+            _ondas.enabled = false;
+            int cheio = Object.FindObjectsByType<ControladorHUDColocacaoUnidades>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(c => c.name.EndsWith("Goblin")).Definicoes[0].custoOuro;
+            int custo = sim ? Mathf.RoundToInt(cheio * .92f) : cheio;
+            Assert.IsTrue(Mostra(custo.ToString()), "o quadrinho mostra o preco que cobra");
+            PatrulhaUnidade[] antes = Object.FindObjectsByType<PatrulhaUnidade>(FindObjectsSortMode.None);
+            yield return Colocar(4, Clareira);
+            Assert.AreEqual(1000 - custo, Ouro, "as que vem junto sao de graca");
+            UnidadeController[] tropas = Object.FindObjectsByType<PatrulhaUnidade>(FindObjectsSortMode.None).Except(antes).Select(t => t.GetComponent<UnidadeController>()).ToArray();
+            Assert.AreEqual(sim ? 3 : 1, tropas.Length);
+            Assert.IsTrue(tropas.All(t => t.faccao == Faccao.Jogador && t.GetVidaAtual() == t.vidaMaxima));
+            Assert.AreEqual(tropas.Length, tropas.Select(t => (Vector2)t.transform.position).Distinct().Count(), "nenhuma em cima da outra");
+        }
+        finally { HabilidadeDoJogador.SorteFixa = null; }
+    }
+
     private IEnumerator Colocar(int slot, Vector2 onde)
     {
         Botao("Slot" + slot).onClick.Invoke();

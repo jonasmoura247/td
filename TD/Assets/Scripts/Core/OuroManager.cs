@@ -33,7 +33,7 @@ public class OuroManager : MonoBehaviour
     /// <summary>Quanto vale derrubar este inimigo: os mais fortes pagam mais.</summary>
     public static int Recompensa(UnidadeController u) => u.faccao == Faccao.Inimigo && !u.Reforco ? Mathf.Max(8, u.vidaMaxima / 8) : 0;
 
-    private void PagarPelaMorte(UnidadeController u) => AdicionarOuro(Recompensa(u));
+    private void PagarPelaMorte(UnidadeController u) => AdicionarOuro(HabilidadeDoJogador.OuroPorMorte(Recompensa(u)));
 
     private void OnDestroy() => UnidadeController.OnUnidadeMorreu -= PagarPelaMorte;
 
