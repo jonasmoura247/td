@@ -48,8 +48,11 @@ public class ColetaTests
     {
         new GameObject("Mina") { transform = { position = new Vector3(5f, 0f) } }.AddComponent<MinaDeOuro>();
         MineiroAliadoController m = Criar();
+        int golpes = 0;
+        m.OnAtaqueExecutado += () => golpes++;
         Time.timeScale = 4f;
         yield return Ate(() => m.DentroDaMina, 15f, "entrou");
+        Assert.AreEqual(0, golpes, "entra direto, sem golpe na porta");
         Assert.IsFalse(m.GetComponent<SpriteRenderer>().enabled, "some na porta");
         Assert.IsTrue(m.GetComponents<Collider2D>().All(c => !c.enabled), "ninguem alcanca");
         ServicoAplicacaoDano.Aplicar(m, m.transform.position, 50, default, false);

@@ -73,9 +73,14 @@ public abstract class MineiroAliadoController : UnidadeController
                 Procurar();
                 break;
             case Passo.Indo when Longe(_mina != null ? _mina.Frente : _arvore.Lugar) <= Perto:
+                if (_mina != null) // entra direto, sem golpe na porta
+                {
+                    (_passo, _ate) = (Passo.Entrando, Time.time + TempoDeEntrar);
+                    IrAte(_mina.Porta);
+                    break;
+                }
                 movimento.PararMovimento();
                 (_passo, _proximoGolpe) = (Passo.Extraindo, 0f);
-                if (_mina != null) _ate = Time.time + EntreGolpes;
                 break;
             case Passo.Extraindo:
                 Extrair();
@@ -118,18 +123,7 @@ public abstract class MineiroAliadoController : UnidadeController
 
     private void Extrair()
     {
-        if (_mina != null)
-        {
-            if (_proximoGolpe == 0f)
-            {
-                _proximoGolpe = float.MaxValue;
-                Golpear(_mina.transform, () => { }); // um golpe na porta, e entra
-            }
-            if (Time.time < _ate) return;
-            (_passo, _ate) = (Passo.Entrando, Time.time + TempoDeEntrar);
-            IrAte(_mina.Porta);
-        }
-        else if (_arvore.EmPe && Time.time >= _proximoGolpe)
+        if (_arvore.EmPe && Time.time >= _proximoGolpe)
         {
             _proximoGolpe = Time.time + Mathf.Max(EntreGolpes, GetIntervaloAtaque());
             ArvoreDeCorte arvore = _arvore;
