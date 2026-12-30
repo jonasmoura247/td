@@ -31,6 +31,14 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     {
         _faccaoForcada = true;
         _faccaoForcadaValor = faccaoForcada;
+        VestirFaccao(); // já: até o Start o castelo a veria como inimiga
+    }
+
+    private void VestirFaccao()
+    {
+        faccao = _faccaoForcadaValor;
+        int layer = LayerMask.NameToLayer(faccao == Faccao.Jogador ? "Jogador" : "Inimigo"); // para o OverlapCircle
+        if (layer >= 0) gameObject.layer = layer;
     }
 
     /// <summary>Multiplica vida e dano no Start, quando a criatura já definiu os próprios números.</summary>
@@ -137,16 +145,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     {
         // Se o WaveManager (ou qualquer sistema de spawn externo) chamou DefinirFaccaoParaSpawn()
         // antes deste Start() rodar, sobrepõe a facção padrão do prefab/subclass.
-        if (_faccaoForcada)
-        {
-            faccao = _faccaoForcadaValor;
-
-            // Garante que o layer bata com a facção para OverlapCircle
-            string layerNome = faccao == Faccao.Jogador ? "Jogador" : "Inimigo";
-            int layer = LayerMask.NameToLayer(layerNome);
-            if (layer >= 0)
-                gameObject.layer = layer;
-        }
+        if (_faccaoForcada) VestirFaccao();
 
         if (ForcaDaOnda != 1f)
         {

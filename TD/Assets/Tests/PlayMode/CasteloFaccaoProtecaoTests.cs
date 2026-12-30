@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections;
+using System.Linq;
 using UnityEngine.TestTools;
 
 /// <summary>
@@ -38,6 +39,33 @@ public class CasteloFaccaoProtecaoTests
         castelo.vidaMaxima = vida;
         return castelo;
     }
+
+#if UNITY_EDITOR
+    /// <summary>O Goblin Lanceiro atirava no próprio castelo quando não tinha inimigo por perto.</summary>
+    [UnityTest]
+    public IEnumerator Should_NoTroopOfPlayer_HurtOwnCastle([Values(Faccao.Jogador, Faccao.Inimigo)] Faccao lado)
+    {
+        LogAssert.ignoreFailingMessages = true;
+        yield return HabilidadesTests.Abrir("gelo_1");
+        Object.FindFirstObjectByType<WaveManager>().enabled = false;
+        var castelo = Object.FindFirstObjectByType<CasteloController>();
+        int cheio = castelo.GetVidaAtual();
+        GameObject[] tropas = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Characters", "Assets/Prefabs/Herois", "Assets/Sprites/Racas" })
+            .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(UnityEditor.AssetDatabase.GUIDToAssetPath(g)))
+            .Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
+        Assert.Greater(tropas.Length, 24, "todas as racas, homem e mulher");
+        for (int i = 0; i < tropas.Length; i++)
+        {
+            float a = i * Mathf.PI * 2f / tropas.Length;
+            var u = Object.Instantiate(tropas[i], castelo.transform.position + new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * 6f, Quaternion.identity).GetComponent<UnidadeController>();
+            u.DefinirFaccaoParaSpawn(lado);
+            Assert.AreEqual((lado, LayerMask.NameToLayer(lado.ToString())), (u.faccao, u.gameObject.layer), "ja nasce do lado certo");
+        }
+        yield return new WaitForSeconds(4f);
+        if (lado == Faccao.Jogador) Assert.AreEqual(cheio, castelo.GetVidaAtual());
+        else Assert.Less(castelo.GetVidaAtual(), cheio, "do outro lado elas ferem: o teste enxerga o dano");
+    }
+#endif
 
     // ── CASTELO NÃO RECEBE DANO DA MESMA FACÇÃO ───────────────────────────
 

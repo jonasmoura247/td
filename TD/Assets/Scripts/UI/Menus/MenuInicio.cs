@@ -20,7 +20,6 @@ public class MenuInicio : MenuBase
     private System.Action _voltar;
     private int _slot = -1;
     private TipoRaca _escolhida;
-    private GeneroChefe _genero = GeneroChefe.Masculino;
 
     private static SaveSlotManager Saves => SaveSlotManager.Instance;
 
@@ -160,7 +159,7 @@ public class MenuInicio : MenuBase
         RacasDoMenu.Ficha d = RacasDoMenu.De(raca);
         SalaoVivo.Montar(p, raca, raca == TipoRaca.Elfo ? -200 : -156);
         for (int i = 1; i < 9; i++) Retangulo(p, 0, 640 + i * 49, 1920, 49, new Color(.03f, .02f, .05f, i * .08f));
-        Tropas(p, d.tropas.Select(t => t.criatura + (_genero == GeneroChefe.Feminino ? "Feminina" : "")).ToArray());
+        Tropas(p, d.tropas.Select(t => t.criatura).ToArray());
 
         Escrever(p, "Escolha sua raça", 60, 84, 64, _texto);
         for (int i = 0; i < 4; i++)
@@ -191,24 +190,28 @@ public class MenuInicio : MenuBase
             Casa(j, i * 138 + 20, 430, 92, Desenho(simbolo + "_46"), 46, CorDoFundo(simbolo));
             Escrever(j, d.tropas[i].nome, i * 138 + 66, 542, 27, _texto, TextAnchor.MiddleCenter);
         }
-        Escrever(j, "Quem comanda", 0, 598, 30, _suave);
-        void Chefe(GeneroChefe g) { _genero = g; EscolherRaca(raca); }
-        x = Aba(j, "Chefe homem", 3, 624, _genero == GeneroChefe.Masculino, () => Chefe(GeneroChefe.Masculino));
-        Aba(j, "Chefe mulher", x, 624, _genero == GeneroChefe.Feminino, () => Chefe(GeneroChefe.Feminino));
+        Paragrafo(j, "Homens e mulheres lutam juntos: na batalha, quem vem é sorteado a cada compra.", 0, 598, 548, _suave);
 
         Botao(p, "Voltar", 52, 952, 200, Voltar);
-        Botao(p, "Começar com os " + d.nome.ToLowerInvariant(), 1212, 900, 660, () => Transicao.Para(() => Saves.CriarPerfilEIniciar(_slot, raca, _genero)), h: 104, tamanho: 46);
+        Botao(p, "Começar com os " + d.nome.ToLowerInvariant(), 1212, 900, 660, () => Transicao.Para(() => Saves.CriarPerfilEIniciar(_slot, raca)), h: 104, tamanho: 46);
         Focar(foco ?? "Raca" + raca);
     }
 
-    /// <summary>As tropas entram uma a uma por baixo e ficam se mexendo.</summary>
+    private const float Volta = 3.1f; // o tempo de um golpe em Pincel.Criatura
+
+    /// <summary>O homem numa volta, a mulher na outra.</summary>
+    public static string QuemAparece(string tropa, float t) => (int)(t / Volta) % 2 == 0 ? tropa : tropa + "Feminina";
+
+    /// <summary>As tropas entram uma a uma por baixo, ficam se mexendo e trocam de homem para mulher a cada golpe, com um pulinho.</summary>
     private static void Tropas(Transform p, string[] nomes) => Animar(p, "cria", (g, t) =>
     {
         for (int i = 0; i < nomes.Length; i++)
         {
             float x = nomes.Length == 4 ? 530 + i * 196 : 590 + i * 240, q = Mathf.Clamp01((t - .12f * i) / .28f), y = 1010f + (1f - q) * (1f - q) * 260f;
             g.Sombra(x, 1012, 64);
-            g.Criatura(nomes[i], x, y, 2f, t + i * .8f, true);
+            float meu = t + i * .8f, troca = Mathf.Min(meu % Volta, Volta - meu % Volta) / .14f;
+            if (troca < 1f && t > 1f) y -= Mathf.Round((1f - troca * troca) * 22f);
+            g.Criatura(QuemAparece(nomes[i], meu), x, y, 2f, meu, true);
         }
     });
 

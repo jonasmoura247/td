@@ -102,11 +102,19 @@ public class MenusTests
         if (raca != TipoRaca.Goblin) yield return Clicar("Raca" + raca);
         Assert.AreEqual(raca == TipoRaca.Elfo ? 3 : 4, RacasDoMenu.De(raca).tropas.Length);
         Assert.IsTrue(Mostra(RacasDoMenu.De(raca).descricao));
-        yield return Clicar("Chefe mulher");
+        Assert.IsNull(Botao("Chefe homem"), "homem ou mulher sai por sorteio, nao se escolhe");
+        Assert.IsNull(Botao("Chefe mulher"));
+        foreach (var t in RacasDoMenu.De(raca).tropas)
+        {
+            string[] vistos = Enumerable.Range(0, 6).Select(v => MenuInicio.QuemAparece(t.criatura, v * 3.1f + 1f)).ToArray();
+            CollectionAssert.AreEqual(new[] { t.criatura, t.criatura + "Feminina" }, vistos.Take(2));
+            CollectionAssert.AreEqual(vistos.Take(2), vistos.Skip(4));
+            foreach (string v in vistos) Assert.IsTrue(Folha.Abrir("cria").Achar(v + "_0", out _, out _), v + " sem desenho");
+        }
         yield return Clicar("Começar com os " + RacasDoMenu.De(raca).nome.ToLowerInvariant());
         Assert.AreEqual(Saves.ObterCenaLobby(raca), SceneManager.GetActiveScene().name);
         Assert.IsFalse(Saves.SlotVazio(2));
-        Assert.AreEqual((raca, GeneroChefe.Feminino), (Dados.raca, Dados.generoChefe));
+        Assert.AreEqual(raca, Dados.raca);
 
         foreach (string janela in new[] { "Talentos", "Heróis", "Relíquias", "Inventário", "Bestiário", "Estatísticas" })
         {

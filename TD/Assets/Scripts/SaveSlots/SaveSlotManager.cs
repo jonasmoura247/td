@@ -156,7 +156,7 @@ public class SaveSlotManager : MonoBehaviour
     }
 
     /// <summary>Cria um novo perfil no slot e inicia o jogo.</summary>
-    public void CriarPerfilEIniciar(int indiceSlot, TipoRaca raca, GeneroChefe genero)
+    public void CriarPerfilEIniciar(int indiceSlot, TipoRaca raca, GeneroChefe genero = GeneroChefe.Masculino)
     {
         if (indiceSlot < 0 || indiceSlot >= QUANTIDADE_SLOTS)
         {
