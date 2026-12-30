@@ -184,7 +184,11 @@ public abstract class MenuBase : TelaPixel
         i.raycastTarget = false;
         float m = Mathf.Round(lado * .16f);
         if (cor != null) Retangulo(i.transform, m, m, lado - 2 * m, lado - 2 * m, cor.Value);
-        if (icone != null) Icone(i.transform, icone, (lado - ladoDoIcone) / 2f, (lado - ladoDoIcone) / 2f, ladoDoIcone, ladoDoIcone);
+        if (icone != null)
+        {
+            Vector2 t = icone.rect.size * (ladoDoIcone / Mathf.Max(icone.rect.width, icone.rect.height)); // no meio, mesmo se não for quadrado
+            Icone(i.transform, icone, (lado - t.x) / 2f, (lado - t.y) / 2f, t.x, t.y);
+        }
         if (escolhida) Icone(i.transform, Desenho("selecionado_" + Raca), -4, -4, lado + 8, lado + 8);
         if (acao != null) Ligar(i, nome, acao, ligado);
         return i;

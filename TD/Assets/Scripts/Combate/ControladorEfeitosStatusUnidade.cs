@@ -19,6 +19,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
     private UnidadeController _unidade;
     private SpriteRenderer[] _renderers;
     private Color[] _coresBase;
+    private Color _tinta = Color.white;
 
     private readonly Dictionary<TipoEfeitoStatusDot, Efeito> _ativos = new();
 
@@ -37,6 +38,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
 
         TipoEfeitoStatusDot tipo = definicao.tipoEfeito;
         if (TryGetComponent(out ResistenciaDano r) && (tipo == TipoEfeitoStatusDot.Veneno ? r.EhImuneVeneno : r.EhImuneFogo)) return;
+        if (tipo == TipoEfeitoStatusDot.Queimadura && TryGetComponent(out ElementosDaUnidade elementos) && elementos.AoPegarFogo() || !_unidade.EstaVivo) return;
 
         TipoEfeitoStatusDot outro = tipo == TipoEfeitoStatusDot.Veneno ? TipoEfeitoStatusDot.Queimadura : TipoEfeitoStatusDot.Veneno;
         if (_ativos.TryGetValue(outro, out Efeito presente))
@@ -83,6 +85,18 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
         foreach (TipoEfeitoStatusDot tipo in _ativos.Keys.ToArray()) Tirar(tipo);
     }
 
+    public void Limpar(TipoEfeitoStatusDot tipo)
+    {
+        if (Tem(tipo)) Tirar(tipo);
+    }
+
+    /// <summary>Cor dos elementos (frio, óleo...) por cima da cor do veneno e do fogo.</summary>
+    public void Tingir(Color cor)
+    {
+        _tinta = cor;
+        Pintar();
+    }
+
     private void Tirar(TipoEfeitoStatusDot tipo)
     {
         Efeito e = _ativos[tipo];
@@ -96,7 +110,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
     {
         while (e.ticks > 0)
         {
-            yield return new WaitForSeconds(e.def.intervaloSegundos);
+            yield return new WaitForSeconds(e.def.intervaloSegundos / (tipo == TipoEfeitoStatusDot.Veneno && ElementosDaUnidade.Tem(_unidade, Elemento.Sangramento) ? 2f : 1f)); // pela ferida o veneno corre em dobro
             e.ticks--;
             if (!_unidade.EstaVivo) yield break;
             int dano = Mathf.Max(1, Mathf.RoundToInt(e.def.danoPorTick * e.forca));
@@ -116,7 +130,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
             _renderers = GetComponentsInChildren<SpriteRenderer>(true).Where(s => !s.name.Contains("Aura")).ToArray();
             _coresBase = System.Array.ConvertAll(_renderers, s => s.color);
         }
-        Color fator = _ativos.Values.Where(e => e.def != null).Aggregate(Color.white, (c, e) => c * e.def.corTint);
+        Color fator = _ativos.Values.Where(e => e.def != null).Aggregate(_tinta, (c, e) => c * e.def.corTint);
         for (int i = 0; i < _renderers.Length; i++)
             if (_renderers[i] != null) _renderers[i].color = _coresBase[i] * fator;
     }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class UnidadeModificadores : MonoBehaviour
@@ -6,6 +7,7 @@ public class UnidadeModificadores : MonoBehaviour
     private float danoPercentual;
     private float vidaMaxFlat;
     private float vidaMaxPercentual;
+    private readonly List<TalentEffectEntry> _chances = new();
 
     public void Limpar()
     {
@@ -13,6 +15,7 @@ public class UnidadeModificadores : MonoBehaviour
         danoPercentual = 0f;
         vidaMaxFlat = 0f;
         vidaMaxPercentual = 0f;
+        _chances.Clear();
     }
 
     public void AcumularEfeito(TalentEffectEntry e)
@@ -35,7 +38,37 @@ public class UnidadeModificadores : MonoBehaviour
                 break;
             case StatTalento.VelocidadeAtaque:
                 break;
+            default:
+                _chances.Add(e);
+                break;
         }
+    }
+
+    public void NoGolpe(UnidadeController alvo)
+    {
+        foreach (TalentEffectEntry e in _chances) Sortear(e, alvo);
+    }
+
+    /// <summary>Sorteia uma habilidade com chance e solta o efeito dela no alvo.</summary>
+    public static void Sortear(TalentEffectEntry e, UnidadeController alvo)
+    {
+        if (!alvo.EstaVivo || Random.value * 100f >= e.valorPercentual) return;
+        switch (e.stat)
+        {
+            case StatTalento.ChanceQueimar: Dot(TipoEfeitoStatusDot.Queimadura); break;
+            case StatTalento.ChanceEnvenenar: Dot(TipoEfeitoStatusDot.Veneno); break;
+            case StatTalento.ChanceFrio: Por(Elemento.Frio); break;
+            case StatTalento.ChanceChoque: Por(Elemento.Choque); break;
+            case StatTalento.ChanceOleo: Por(Elemento.Oleo); break;
+            case StatTalento.ChanceSangrar: Por(Elemento.Sangramento); break;
+            case StatTalento.ChanceMolhar: Por(Elemento.Molhado); break;
+            case StatTalento.ChanceTornado: AreaDeEfeito.Criar(TipoArea.Tornado, alvo.transform.position, 1.6f, 6f); break;
+            case StatTalento.ChanceSangrarEmVolta:
+                foreach (UnidadeController u in Combinacoes.Vizinhos(alvo.transform.position, 2.5f, alvo.faccao)) ElementosDaUnidade.De(u).Aplicar(Elemento.Sangramento);
+                break;
+        }
+        void Dot(TipoEfeitoStatusDot t) => ControladorEfeitosStatusUnidade.De(alvo).AplicarOuRenovar(DefinicaoDanoPorTempoSO.Padrao(t));
+        void Por(Elemento x) => ElementosDaUnidade.De(alvo).Aplicar(x);
     }
 
     public int ModificarDanoFinal(int valorBase)

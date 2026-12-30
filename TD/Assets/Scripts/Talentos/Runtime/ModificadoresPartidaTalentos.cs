@@ -50,6 +50,16 @@ public static class ModificadoresPartidaTalentos
         mods.AplicarVidaMaxima(unidade);
     }
 
+    /// <summary>As habilidades que valem no tiro das torres do jogador.</summary>
+    public static void NoTiroDeTorre(UnidadeController alvo)
+    {
+        TalentTreeDatabase database = PerfilJogadorAtivo.TemPerfilAtivo ? CarregarDatabaseOuNull(null) : null;
+        if (database == null || PerfilJogadorAtivo.Dados?.talentos?.nosDesbloqueados == null) return;
+        foreach (string id in PerfilJogadorAtivo.Dados.talentos.nosDesbloqueados)
+            foreach (TalentEffectEntry e in database.ObterNo(PerfilJogadorAtivo.Dados.raca, id)?.efeitos ?? System.Array.Empty<TalentEffectEntry>())
+                if (e.alvo == AlvoEfeitoTalento.Torres) UnidadeModificadores.Sortear(e, alvo);
+    }
+
     private static bool EfeitoSeAplica(
         TalentEffectEntry e,
         UnidadeController u,
@@ -60,7 +70,7 @@ public static class ModificadoresPartidaTalentos
         switch (e.alvo)
         {
             case AlvoEfeitoTalento.MesmaRacaPerfil:
-                if (racaUnidade != dados.raca)
+                if (racaUnidade != dados.raca || u.faccao != Faccao.Jogador && EhChance(e.stat))
                     return false;
                 if (e.subtipoFiltro != UnidadeSubtipo.Indefinido && subUnidade != e.subtipoFiltro)
                     return false;
@@ -73,4 +83,6 @@ public static class ModificadoresPartidaTalentos
                 return false;
         }
     }
+
+    private static bool EhChance(StatTalento s) => s >= StatTalento.ChanceQueimar;
 }

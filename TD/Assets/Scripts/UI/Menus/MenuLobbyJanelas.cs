@@ -41,7 +41,7 @@ public partial class MenuLobby
         TalentNodeEntry[] nos = arvore != null ? arvore.ObterNos(Dados.raca) : null;
         if (nos == null || nos.Length == 0)
         {
-            Paragrafo(Janela("Talentos", 1000, 420), $"Os {RacasDoMenu.De(Dados.raca).nome.ToLowerInvariant()} ainda não têm talentos. Por enquanto, só os goblins têm.", 0, 110, 888, _texto);
+            Paragrafo(Janela("Talentos", 1000, 420), $"Os {RacasDoMenu.De(Dados.raca).nome.ToLowerInvariant()} ainda não têm talentos.", 0, 110, 888, _texto);
             Focar(null);
             return;
         }
@@ -56,8 +56,9 @@ public partial class MenuLobby
         for (int passo = 0; passo < 2; passo++) // contorno e, por cima, a linha
             for (int l = 1; l < linhas.Count; l++)
                 for (int i = 0; i < linhas[l - 1].Length; i++)
+                foreach (int k in Enumerable.Range(0, linhas[l].Length))
                 {
-                    Vector2 a = Centro(l - 1, i), b = Centro(l, 0);
+                    Vector2 a = Centro(l - 1, i), b = Centro(l, k);
                     Color cor = passo == 0 ? _contorno : Tem(linhas[l - 1][i]) ? Dourado : _placa;
                     float g = passo == 0 ? 8f : 4f, meio = (a.y + b.y) / 2f;
                     Retangulo(j, a.x - g, a.y, 2 * g, meio - a.y + g, cor);

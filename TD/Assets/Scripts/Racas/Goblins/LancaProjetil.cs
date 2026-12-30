@@ -17,6 +17,9 @@ public class LancaProjetil : MonoBehaviour
     private float tempoCriacao;
     private System.Action aoAcertar;
 
+    /// <summary>Quem atirou, para as habilidades dele valerem no acerto.</summary>
+    public UnidadeController Autor { get; set; }
+
     public void Inicializar(
         Transform novoAlvo,
         int novoDano,
@@ -67,13 +70,18 @@ public class LancaProjetil : MonoBehaviour
             else if (vidaAlvo != null && vidaAlvo.EstaVivo)
             {
                 Vector3 posFeedback = alvo.position;
-                ServicoAplicacaoDano.Aplicar(
+                bool pegou = ServicoAplicacaoDano.Aplicar(
                     vidaAlvo,
                     posFeedback,
                     dano,
                     PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
                     dispararProcsRunaBestiario: true,
                     tiro: true);
+                if (pegou && vidaAlvo is UnidadeController u)
+                {
+                    if (TryGetComponent(out FlechaNoMapa flecha)) flecha.Levar(u);
+                    if (Autor != null) Autor.GolpePegou(u);
+                }
                 if (registrarImpactoNoConsole)
                 {
                     string origem = string.IsNullOrEmpty(origemNome) ? "Projetil" : origemNome;

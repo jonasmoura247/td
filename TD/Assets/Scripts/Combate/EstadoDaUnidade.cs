@@ -15,13 +15,16 @@ public class EstadoDaUnidade : MonoBehaviour
     private bool _presa, _iaLigada;
     private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte;
     private Vector2 _fuga;
+    private EfeitoVisual _marca;
 
     /// <summary>Passo de quem corre em bando. 1 = normal.</summary>
     public float Passo { get; set; } = 1f;
     public bool Presa => _presa;
     /// <summary>Correria que outro passou para ela (uivo, rastro de gelo). Não soma: vale a última.</summary>
     public float Pressa => Time.time < _pressaAte ? _pressa : 1f;
-    public float Ritmo => Time.time < _lentaAte ? _ritmoDaTeia : 1f;
+    public float Ritmo => (Time.time < _lentaAte ? _ritmoDaTeia : 1f) * RitmoDosElementos;
+    /// <summary>Lentidão do frio e do óleo.</summary>
+    public float RitmoDosElementos { get; set; } = 1f;
     public float Dano => Time.time < _furiaAte ? _dano : 1f;
 
     public static EstadoDaUnidade De(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) ? e : u.gameObject.AddComponent<EstadoDaUnidade>();
@@ -57,8 +60,16 @@ public class EstadoDaUnidade : MonoBehaviour
             _ia.enabled = false;
         }
         _unidade.enabled = false; // quem atira sem IA decide no próprio Update
-        EfeitoVisual.Tocar(marca, transform.position, fps, NaFrente, segundos, 0f, transform);
+        _marca = EfeitoVisual.Tocar(marca, transform.position, fps, NaFrente, segundos, 0f, transform);
         return true;
+    }
+
+    /// <summary>Acaba antes da hora (o gelo quebrou ou derreteu).</summary>
+    public void Soltar()
+    {
+        if (!_presa) return;
+        _presaAte = Time.time;
+        if (_marca != null) Destroy(_marca.gameObject);
     }
 
     /// <summary>Anda e ataca neste ritmo (0.5 = metade).</summary>

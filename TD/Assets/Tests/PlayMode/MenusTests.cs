@@ -171,6 +171,11 @@ public class MenusTests
         yield return Abrir("LobbyGoblin");
         int total = Dados.ObterNivelRaca(TipoRaca.Goblin) / 2;
         yield return Clicar("Talentos");
+        foreach (Image casa in Object.FindObjectsByType<Image>(FindObjectsSortMode.None).Where(x => x.name.StartsWith("Talento_")))
+        {
+            var icone = (RectTransform)casa.transform.Find("Icone");
+            Assert.Less(Vector2.Distance(icone.TransformPoint(icone.rect.center), casa.rectTransform.TransformPoint(casa.rectTransform.rect.center)), .01f, casa.name + " torto");
+        }
         yield return Clicar("Talento_gob_l2_a");
         yield return Clicar("Aprender");
         CollectionAssert.AreEqual(new[] { "gob_l2_a" }, Dados.talentos.nosDesbloqueados);

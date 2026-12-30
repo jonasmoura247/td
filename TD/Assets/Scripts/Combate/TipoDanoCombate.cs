@@ -6,5 +6,7 @@ public enum TipoDanoCombate
     Veneno = 2,
     ExplosaoAlquimica = 3,
     Magico = 4,
-    EcoRuna = 5
+    EcoRuna = 5,
+    /// <summary>Raio, gelo e sangue das combinações: a armadura não segura.</summary>
+    Elemental = 6
 }

@@ -11,6 +11,9 @@ public class FireballProjetil : MonoBehaviour
     [System.NonSerialized] public float distanciaImpacto = 0.3f;
     private System.Action aoAcertar;
 
+    /// <summary>Quem lançou, para as habilidades dele valerem no acerto.</summary>
+    public UnidadeController Autor { get; set; }
+
     private Transform alvo;
     private string origemNome;
     private int danoAplicar = DanoFireballPadrao;
@@ -48,13 +51,14 @@ public class FireballProjetil : MonoBehaviour
             if (aoAcertar != null) aoAcertar();
             else if (danificavel != null && danificavel.EstaVivo)
             {
-                ServicoAplicacaoDano.Aplicar(
+                bool pegou = ServicoAplicacaoDano.Aplicar(
                     danificavel,
                     alvo.position,
                     danoAplicar,
                     PedidoDanoFlutuante.Criar(danoAplicar, TipoDanoCombate.Magico),
                     dispararProcsRunaBestiario: true,
                     tiro: true);
+                if (pegou && Autor != null && danificavel is UnidadeController u) Autor.GolpePegou(u);
             }
 
             Destroy(gameObject);

@@ -21,13 +21,14 @@ public static class ServicoAplicacaoDano
             return true;
 
         PedidoDanoFlutuante pedido = pedidoApresentacao;
+        int cheio = quantidade;
         if (alvo is UnidadeController blindado)
         {
-            int cheio = quantidade;
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
             if (quantidade <= 0) return true; // imune
             if (golpe && blindado.Defender() || tiro && EstadoDaUnidade.Barrado(blindado)) return false;
             pedido.Armadura = quantidade.CompareTo(cheio);
+            if (ElementosDaUnidade.Tem(blindado, Elemento.Choque)) quantidade = Mathf.CeilToInt(quantidade * ElementosDaUnidade.DanoComChoque);
             pedido.ValorExibicao = quantidade;
         }
         if (pedido.ValorExibicao <= 0)
@@ -41,7 +42,7 @@ public static class ServicoAplicacaoDano
         {
             case UnidadeController unidade:
                 unidade.PerderVida(quantidade, dispararProcsRunaBestiario);
-                Combinacoes.AoLevarGolpe(unidade, pedido.Tipo);
+                if (golpe) Combinacoes.AoLevarGolpe(unidade, pedido.Tipo, cheio);
                 break;
             case TorreController torre:
                 torre.AplicarDanoSomenteVida(quantidade);

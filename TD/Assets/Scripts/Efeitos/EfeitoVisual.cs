@@ -13,12 +13,16 @@ public class EfeitoVisual : MonoBehaviour
     private int _frente;
     private bool _segue;
 
+    /// <summary>Distância de quem ele segue.</summary>
+    public Vector3 Desvio { get; set; }
+
     /// <param name="duracao">0 = toca uma vez; mais que isso = repete até o tempo acabar.</param>
     /// <param name="frente">Passos à frente de quem está na mesma altura. Negativo = pintado no chão.</param>
     public static EfeitoVisual Tocar(string nome, Vector3 onde, float fps, int frente = 1, float duracao = 0f, float espera = 0f, Transform seguir = null)
     {
         Sprite[] quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Efeitos, nome);
         if (quadros.Length == 0) quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Estados, nome);
+        if (quadros.Length == 0) quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Elementos, nome);
         if (quadros.Length == 0) return null;
         var e = new GameObject("Efeito_" + nome).AddComponent<EfeitoVisual>();
         (e._quadros, e._fps, e._frente, e._tempo, e._seguir, e._segue) = (quadros, fps, frente, -espera, seguir, seguir != null);
@@ -52,7 +56,7 @@ public class EfeitoVisual : MonoBehaviour
 
     private void Mostrar()
     {
-        if (_segue) transform.position = _seguir.position;
+        if (_segue) transform.position = _seguir.position + Desvio;
         _sprite.sprite = _tempo < 0f ? null : _quadros[(int)(_tempo * _fps) % _quadros.Length];
         _sprite.sortingOrder = _frente < 0 ? NoChao : OrdemPorProfundidade.Calcular(transform.position.y) + _frente;
     }

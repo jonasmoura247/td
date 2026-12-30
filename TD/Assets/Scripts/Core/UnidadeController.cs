@@ -32,6 +32,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         _faccaoForcada = true;
         _faccaoForcadaValor = faccaoForcada;
         VestirFaccao(); // já: até o Start o castelo a veria como inimiga
+        if (faccaoForcada == Faccao.Jogador) ModificadoresPartidaTalentos.Aplicar(this, null);
     }
 
     private void VestirFaccao()
@@ -121,8 +122,14 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             {
                 lanca.velocidade = VelocidadeDoTiro;
                 lanca.Inicializar(alvo, dano, name);
+                lanca.Autor = this;
+                if (faccao == Faccao.Jogador) FlechaNoMapa.Por(tiro, dano);
             }
-            else if (tiro.TryGetComponent(out FireballProjetil magia)) magia.Inicializar(alvo, dano, name);
+            else if (tiro.TryGetComponent(out FireballProjetil magia))
+            {
+                magia.Inicializar(alvo, dano, name);
+                magia.Autor = this;
+            }
         });
     }
 
@@ -365,8 +372,15 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             dano,
             PedidoDanoFlutuante.Criar(dano, tipo),
             dispararProcsRunaBestiario: true);
+        if (pegou) GolpePegou(alvo);
         if (!alvo.EstaVivo) AoMatar(alvo);
         else if (pegou) AoAcertar(alvo);
+    }
+
+    /// <summary>O golpe desta unidade pegou, de perto ou de longe: hora das habilidades com chance.</summary>
+    public void GolpePegou(UnidadeController alvo)
+    {
+        if (alvo.EstaVivo && TryGetComponent(out UnidadeModificadores m)) m.NoGolpe(alvo);
     }
 
     /// <summary>O golpe pegou e o alvo continua de pé.</summary>

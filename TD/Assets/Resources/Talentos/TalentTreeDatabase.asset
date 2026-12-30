@@ -120,3 +120,186 @@ MonoBehaviour:
         stat: 1
         valorFlat: 0
         valorPercentual: -5
+    - id: gob_barril
+      nomeExibicao: Barril furado
+      descricaoTooltip: "Suas torres t\xEAm 15% de chance de sujar o alvo de \xF3leo.
+        O \xF3leo deixa lento, e com fogo o ch\xE3o vira um inc\xEAndio."
+      coluna: 1
+      linha: 1
+      icone: {fileID: 1199011905, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 2
+        subtipoFiltro: 0
+        racaAlvoInimigo: 0
+        stat: 9
+        valorFlat: 0
+        valorPercentual: 15
+    - id: gob_boca_suja
+      nomeExibicao: Boca suja
+      descricaoTooltip: "Lanceiros t\xEAm 25% de chance de envenenar."
+      coluna: 2
+      linha: 2
+      icone: {fileID: -1718739565, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 2
+        racaAlvoInimigo: 0
+        stat: 6
+        valorFlat: 0
+        valorPercentual: 25
+  - raca: 1
+    nos:
+    - id: hum_incendiaria
+      nomeExibicao: "Flecha incendi\xE1ria"
+      descricaoTooltip: "Arqueiros t\xEAm 20% de chance de queimar o alvo."
+      coluna: 0
+      linha: 0
+      icone: {fileID: -649225608, guid: 99f22afccb91cbf479354b52a8e3fa9d, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 5
+        racaAlvoInimigo: 0
+        stat: 5
+        valorFlat: 0
+        valorPercentual: 20
+    - id: hum_faisca
+      nomeExibicao: "Fa\xEDsca"
+      descricaoTooltip: A magia tem 25% de chance de dar choque. Com choque, o alvo
+        leva 25% mais dano de tudo.
+      coluna: 0
+      linha: 1
+      icone: {fileID: 1982962301, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 6
+        racaAlvoInimigo: 0
+        stat: 8
+        valorFlat: 0
+        valorPercentual: 25
+  - raca: 2
+    nos:
+    - id: elf_orvalho
+      nomeExibicao: Orvalho
+      descricaoTooltip: "Suas tropas t\xEAm 15% de chance de molhar o alvo. Molhado,
+        ele congela na hora com frio."
+      coluna: 0
+      linha: 0
+      icone: {fileID: -642431266, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 0
+        racaAlvoInimigo: 0
+        stat: 11
+        valorFlat: 0
+        valorPercentual: 15
+    - id: elf_lamina
+      nomeExibicao: "L\xE2mina fina"
+      descricaoTooltip: "Assassinos t\xEAm 25% de chance de fazer sangrar. O corte
+        d\xF3i mais enquanto o alvo anda."
+      coluna: 1
+      linha: 0
+      icone: {fileID: -568653289, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 4
+        racaAlvoInimigo: 0
+        stat: 10
+        valorFlat: 0
+        valorPercentual: 25
+    - id: elf_geada
+      nomeExibicao: Geada
+      descricaoTooltip: A magia tem 35% de chance de dar frio. O frio deixa lento,
+        e na terceira vez congela.
+      coluna: 0
+      linha: 1
+      icone: {fileID: -818764560, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 3
+        racaAlvoInimigo: 0
+        stat: 7
+        valorFlat: 0
+        valorPercentual: 35
+    - id: elf_redemoinho
+      nomeExibicao: Redemoinho
+      descricaoTooltip: A magia tem 10% de chance de criar um tornado. Flechas que
+        passam por ele se espalham.
+      coluna: 1
+      linha: 1
+      icone: {fileID: -1102641139, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 3
+        racaAlvoInimigo: 0
+        stat: 12
+        valorFlat: 0
+        valorPercentual: 10
+  - raca: 3
+    nos:
+    - id: ana_estilhaco
+      nomeExibicao: "Estilha\xE7o"
+      descricaoTooltip: "Bucaneiros t\xEAm 20% de chance de fazer sangrar quem est\xE1
+        em volta do alvo."
+      coluna: 0
+      linha: 0
+      icone: {fileID: -568653289, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 9
+        racaAlvoInimigo: 0
+        stat: 13
+        valorFlat: 0
+        valorPercentual: 20
+    - id: ana_brasa
+      nomeExibicao: Balas de brasa
+      descricaoTooltip: "Bucaneiros t\xEAm 20% de chance de queimar o alvo."
+      coluna: 0
+      linha: 1
+      icone: {fileID: -1839257450, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 9
+        racaAlvoInimigo: 0
+        stat: 5
+        valorFlat: 0
+        valorPercentual: 20
