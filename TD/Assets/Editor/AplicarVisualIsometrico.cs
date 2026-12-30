@@ -197,7 +197,38 @@ public static class AplicarVisualIsometrico
         Debug.Log("[AplicarVisualIsometrico] mapa pronto");
     }
 
-    /// <summary>Importa as torres e os efeitos e arma os 3 prefabs de torre.</summary>
+    // Torres que só uma raça tem: custo, dano, alcance e intervalo. Nascem copiadas da torre de veneno.
+    private static readonly (TipoTorre tipo, int custo, int dano, float alcance, float intervalo)[] TorresDeUmaRaca =
+    {
+        (TipoTorre.Raio, 90, 24, 11f, 2.2f), (TipoTorre.Gelo, 80, 12, 12f, 1.8f), (TipoTorre.Vento, 90, 8, 11f, 4.5f), (TipoTorre.Oleo, 70, 8, 11f, 4f)
+    };
+
+    private static void CriarTorresDeUmaRaca()
+    {
+        const string Pasta = "Assets/Resources/Torres/Prefabs", Modelo = "Assets/Prefabs/Torres/TorreGoblinVeneno";
+        Directory.CreateDirectory(Pasta);
+        AssetDatabase.Refresh();
+        foreach (var t in TorresDeUmaRaca)
+        {
+            string destino = $"{Pasta}/Torre{t.tipo}";
+            if (!File.Exists(destino + "Dados.asset")) AssetDatabase.CopyAsset(Modelo + "Dados.asset", destino + "Dados.asset");
+            if (!File.Exists(destino + ".prefab")) AssetDatabase.CopyAsset(Modelo + ".prefab", destino + ".prefab");
+            var dados = AssetDatabase.LoadAssetAtPath<TorreDadosSO>(destino + "Dados.asset");
+            TipoRaca raca = TorresDaRaca.Dona(t.tipo, TipoRaca.Goblin);
+            (dados.raca, dados.tipo, dados.nomeExibicao, dados.efeitoDotAoAcertar) = (raca, t.tipo, TorresDaRaca.Nome(raca, t.tipo), null);
+            (dados.custoConstrucao, dados.danoBase, dados.alcanceAtaque, dados.intervaloEntreAtaques) = (t.custo, t.dano, t.alcance, t.intervalo);
+            EditorUtility.SetDirty(dados);
+            Editar(destino + ".prefab", raiz =>
+            {
+                var so = new SerializedObject(raiz.GetComponent<TorreController>());
+                so.FindProperty("dados").objectReferenceValue = dados;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                VestirTorre(raiz, t.tipo);
+            });
+        }
+    }
+
+    /// <summary>Importa as torres e os efeitos e arma os prefabs de torre.</summary>
     [MenuItem("TD/Aplicar Torres")]
     public static void AplicarTorres()
     {
@@ -205,6 +236,7 @@ public static class AplicarVisualIsometrico
         foreach (string pasta in new[] { "Torres", "Efeitos", "Recursos" })
             foreach (string json in Directory.GetFiles("Assets/Resources/" + pasta, "*.json")) ImportadorFolhaBlender.Importar(json.Replace('\\', '/'));
         foreach (var t in Torres) Editar(t.prefab, raiz => VestirTorre(raiz, t.tipo));
+        CriarTorresDeUmaRaca();
         AssetDatabase.SaveAssets();
         Debug.Log("[AplicarVisualIsometrico] torres prontas");
     }
@@ -523,7 +555,7 @@ public static class AplicarVisualIsometrico
     {
         raiz.transform.localScale = Vector3.one;
         var corpo = raiz.GetComponent<SpriteRenderer>();
-        corpo.sprite = FolhaDeSprites.Um("Torres/goblin", $"corpo_{tipo.ToString().ToLowerInvariant()}_0");
+        corpo.sprite = FolhaDeSprites.Um("Torres/" + TorresDaRaca.Dona(tipo, TipoRaca.Goblin).ToString().ToLowerInvariant(), $"corpo_{tipo.ToString().ToLowerInvariant()}_0");
         Transform velho = raiz.transform.Find("PontoDisparo"), arma = raiz.transform.Find("Arma");
         if (velho != null) Object.DestroyImmediate(velho.gameObject);
         if (arma == null) (arma = new GameObject("Arma").transform).SetParent(raiz.transform, false);

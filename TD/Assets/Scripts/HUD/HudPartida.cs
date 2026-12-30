@@ -147,9 +147,15 @@ public partial class HudPartida : TelaPixel
         RectTransform p = Canto("Obra", 0.5f, 0f);
         Moldura(p, "obra", 440, 876);
 
-        // Os 3 prefabs valem para as 4 raças: o desenho muda com a raça do jogador.
         var torres = FindFirstObjectByType<ControladorHUDConstrucaoTorres>(FindObjectsInactive.Include);
-        DadosSlotConstrucaoTorre[] tipos = torres == null ? new DadosSlotConstrucaoTorre[0] : torres.Definicoes.Where(d => d.prefabTorre != null && d.dados != null).GroupBy(d => d.prefabTorre).Select(g => g.First()).Take(3).ToArray();
+        // Balestra, fogo e veneno vêm da cena e mudam de desenho com a raça; as outras são de uma raça só.
+        DadosSlotConstrucaoTorre[] tipos = torres == null ? new DadosSlotConstrucaoTorre[0] : TorresDaRaca.De(raca).Select(t =>
+        {
+            DadosSlotConstrucaoTorre daCena = torres.Definicoes.FirstOrDefault(d => d.prefabTorre != null && d.dados != null && d.dados.tipo == t);
+            if (daCena != null) return daCena;
+            GameObject prefab = TorresDaRaca.Prefab(t);
+            return new DadosSlotConstrucaoTorre { prefabTorre = prefab, dados = prefab.GetComponent<TorreController>().Dados };
+        }).ToArray();
         for (int i = 0; i < tipos.Length; i++)
         {
             DadosSlotConstrucaoTorre d = tipos[i];

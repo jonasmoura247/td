@@ -68,6 +68,11 @@ public class HudPartidaTests
         bool Icone(string nome) => _hud.GetComponentsInChildren<Image>(true).Any(i => i.sprite != null && i.sprite.name == nome + "_46");
         Assert.AreEqual(raca == TipoRaca.Anao, Icone("torre_canhao"), "so o anao tem canhao duplo");
         Assert.AreEqual(raca != TipoRaca.Anao, Icone("torre_besta"));
+        foreach (var (dona, simbolo) in new[] { (TipoRaca.Goblin, "torre_veneno"), (TipoRaca.Humano, "torre_raio"), (TipoRaca.Elfo, "torre_gelo"), (TipoRaca.Elfo, "torre_vento"), (TipoRaca.Anao, "torre_oleo") })
+            Assert.AreEqual(raca == dona, Icone(simbolo), simbolo + " so da raca dela");
+        Botao("Slot3").onClick.Invoke();
+        Assert.IsTrue(ServicoColocacaoTorre.Instancia.ModoColocacaoAtivo, "a terceira torre pode ser posta");
+        ServicoColocacaoTorre.Instancia.CancelarColocacao();
         Assert.IsTrue(Mostra("Onda 1/8"));
         Assert.IsTrue(Mostra("100"), "ouro");
     }
@@ -229,7 +234,7 @@ public class HudPartidaTests
         for (float t = 0f; t < 4f && orc.GetVidaAtual() == vida; t += Time.deltaTime) yield return null;
         Assert.Less(orc.GetVidaAtual(), vida);
         Assert.AreEqual(slot == 2, orc.TryGetComponent(out ControladorEfeitosStatusUnidade a) && a.Tem(TipoEfeitoStatusDot.Queimadura));
-        Assert.AreEqual(slot == 3, orc.TryGetComponent(out ControladorEfeitosStatusUnidade b) && b.Tem(TipoEfeitoStatusDot.Veneno));
+        Assert.AreEqual(slot == 3, ElementosDaUnidade.Tem(orc, Elemento.Choque), "a terceira torre do humano e a de raio");
     }
 
     [UnityTest]

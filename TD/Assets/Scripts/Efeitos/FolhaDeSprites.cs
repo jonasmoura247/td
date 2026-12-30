@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>Sprites recortados de uma folha em Resources, achados pelo nome. Só carrega a folha que for usada.</summary>
 public static class FolhaDeSprites
 {
-    public const string Efeitos = "Efeitos/efeitos", Estados = "Efeitos/estados", Elementos = "Efeitos/elementos", Impacto = "Efeitos/impacto";
+    public const string Efeitos = "Efeitos/efeitos", Estados = "Efeitos/estados", Elementos = "Efeitos/elementos", Impacto = "Efeitos/impacto", Tiros = "Efeitos/tiros";
 
     private static readonly Dictionary<string, Dictionary<string, Sprite>> Folhas = new();
 

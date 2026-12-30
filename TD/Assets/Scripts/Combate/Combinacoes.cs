@@ -96,13 +96,17 @@ public static class Combinacoes
     }
 
     /// <summary>O desenho do raio esticado entre dois pontos.</summary>
-    private static void Ligar(Vector3 de, Vector3 ate)
+    public static void Ligar(Vector3 de, Vector3 ate)
     {
         const float Comprimento = 3f; // do desenho, em unidades
         Vector2 d = ate - de;
-        if (EfeitoVisual.Tocar("raio", de + Vector3.up * TiroDeTorre.AlturaDoPeito, 14f, 60, 0.5f) is not EfeitoVisual r) return;
-        r.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
-        r.transform.localScale = new Vector3(d.magnitude / Comprimento, 1f, 1f);
+        int partes = Mathf.Max(1, Mathf.RoundToInt(d.magnitude / Comprimento)); // emendado, para não esticar os pixels
+        for (int i = 0; i < partes; i++)
+        {
+            if (EfeitoVisual.Tocar("raio", de + (Vector3)d * i / partes + Vector3.up * TiroDeTorre.AlturaDoPeito, 14f, 150, 0.35f) is not EfeitoVisual r) return;
+            r.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+            r.transform.localScale = new Vector3(d.magnitude / partes / Comprimento, 1f, 1f);
+        }
     }
 
     /// <summary>Dano de combinação: a armadura não segura e não puxa outra combinação.</summary>

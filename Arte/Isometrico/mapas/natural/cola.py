@@ -7,7 +7,7 @@ C=np.array(Image.open(O+"/corpo.png")); CZ=np.load(O+"/corpo_z.npy"); CP=json.lo
 yy,xx=np.mgrid[-165:45,-120:120]
 def frente(z,X,Y,W,H,k):                                     # distancia em direcao a camera, contada do pe
     s=(X-W/2)/48.083; d=(Y-H/2)/24.0415; return 40-z-((s+d)/2*DR[0]+(s-d)/2*DR[1])-(14*k-20)
-for parte in range(10):
+for parte in range(len(__import__("glob").glob(f"{O}/a{n}_*_z.npy"))):
     im=np.array(Image.open(f"{O}/a{n}_{parte}.png")); z=np.load(f"{O}/a{n}_{parte}_z.npy"); pe=json.load(open(f"{O}/a{n}_{parte}_pe.json")); H,W=z.shape
     for nome,(X,Y,k) in pe.items():
         r,t=nome.split("_")[:2]; BX,BY,alt,bk=CP[f"torre_{r}_{t}_{n}"]; sl=np.s_[Y-165:Y+45,X-120:X+120]; a=im[sl].copy(); az=frente(z[sl],X,Y,W,H,k); by=BY-round(alt*58.89); bs=np.s_[by-165:by+45,BX-90:BX+90]; b=np.zeros((210,240,4),np.uint8); b[:,30:210]=C[bs]; cz=np.full((210,240),99.); cz[:,30:210]=CZ[bs]; bz=frente(cz,BX,BY,*CZ.shape[::-1],bk)-alt*.5      # -alt*DR.z: mesmo zero da arma (piso)

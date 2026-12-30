@@ -29,11 +29,11 @@ public class TorresTests
     }
 
     [Test]
-    public void Should_HaveEveryWeapon_InAllDirectionsAndLevels([Values("goblin", "humano", "elfo", "anao")] string raca)
+    public void Should_HaveEveryWeapon_InAllDirectionsAndLevels([Values] TipoRaca raca)
     {
-        string folha = "Torres/" + raca;
+        string folha = "Torres/" + raca.ToString().ToLowerInvariant();
         var bocas = Resources.Load<TextAsset>(folha).text;
-        foreach (string tipo in new[] { "besta", "fogo", "veneno" })
+        foreach (string tipo in TorresDaRaca.De(raca).Select(t => t.ToString().ToLowerInvariant()))
             for (int nivel = 0; nivel <= TorreEconomia.NivelMaximo; nivel++)
             {
                 Assert.IsNotNull(FolhaDeSprites.Um(folha, $"corpo_{tipo}_{nivel}"));
@@ -42,6 +42,17 @@ public class TorresTests
                     for (int q = 0; q < (tipo == "besta" ? 2 : 3); q++)
                         Assert.IsNotNull(FolhaDeSprites.Um(folha, $"arma_{tipo}_{nivel}_d{d:00}_q{q}"), $"{raca} {tipo} {nivel} {d} {q}");
             }
+    }
+
+    [Test]
+    public void Should_HaveShots_OfElementTowers()
+    {
+        for (int d = 0; d < VisualTorre.Direcoes; d++)
+            foreach (string tiro in new[] { "gelo", "oleo" })
+                for (int q = 0; q < 2; q++) Assert.IsNotNull(FolhaDeSprites.Um(FolhaDeSprites.Tiros, $"{tiro}_d{d:00}_q{q:00}"));
+        foreach (string nome in new[] { "vento", "poca", "splash" }) Assert.IsNotEmpty(FolhaDeSprites.Quadros(FolhaDeSprites.Tiros, nome), nome);
+        foreach (string nome in new[] { "raio", "estalo" }) Assert.IsNotEmpty(FolhaDeSprites.Quadros(FolhaDeSprites.Elementos, nome), nome);
+        Assert.IsNotEmpty(FolhaDeSprites.Quadros(FolhaDeSprites.Impacto, "jorra_gelo"));
     }
 
     [Test]

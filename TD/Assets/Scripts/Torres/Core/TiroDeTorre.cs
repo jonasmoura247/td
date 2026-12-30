@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Dardo, bola de fogo ou veneno: sai da boca da arma, persegue o alvo e acerta um (dardo) ou a área toda.</summary>
+/// <summary>O que sai da boca da arma: persegue o alvo e acerta um (dardo, raio) ou a área toda.</summary>
 public class TiroDeTorre : MonoBehaviour
 {
     public const float AlturaDoPeito = 0.95f;
-    private const float RaioDoFogo = 2.35f, RaioDoVeneno = 2.65f;
+    private const float RaioDoFogo = 2.35f, RaioDoVeneno = 2.65f, RaioDoGelo = 1.9f, RaioDoTornado = 1.4f;
+    public const int SaltosDoRaio = 2;
+    public const float RaioDoSalto = 4.5f, TempoDoTornado = 3f, TempoDaPoca = 4f;
 
     private TipoTorre _tipo;
     private Transform _alvo;
@@ -15,7 +17,9 @@ public class TiroDeTorre : MonoBehaviour
     private DefinicaoDanoPorTempoSO _efeito;
     private SpriteRenderer _sprite;
 
-    private float Arco => _tipo == TipoTorre.Besta ? 0f : _tipo == TipoTorre.Fogo ? 0.45f : 1.05f;
+    private float Arco => _tipo switch { TipoTorre.Fogo => 0.45f, TipoTorre.Veneno or TipoTorre.Oleo => 1.05f, _ => 0f };
+
+    private static float Velocidade(TipoTorre tipo) => tipo switch { TipoTorre.Raio => 400f, TipoTorre.Besta => 19f, TipoTorre.Gelo => 16f, TipoTorre.Fogo => 12.5f, _ => 10f };
 
     public static TiroDeTorre Criar(Vector3 saida, Transform alvo, TipoTorre tipo, int dano, DefinicaoDanoPorTempoSO efeito, float forca)
     {
@@ -23,8 +27,7 @@ public class TiroDeTorre : MonoBehaviour
         t._sprite = t.gameObject.AddComponent<SpriteRenderer>();
         t._sprite.sortingOrder = OrdemPorProfundidade.AcimaDeTudo;
         (t._tipo, t._alvo, t._saida, t._fim, t._dano, t._efeito, t._forca) = (tipo, alvo, saida, alvo.position, dano, efeito, forca);
-        float velocidade = tipo == TipoTorre.Besta ? 19f : tipo == TipoTorre.Fogo ? 12.5f : 10f;
-        t._duracao = Mathf.Max(0.1f, Vector2.Distance(saida, alvo.position) / velocidade);
+        t._duracao = Mathf.Max(tipo == TipoTorre.Raio ? 0.01f : 0.1f, Vector2.Distance(saida, alvo.position) / Velocidade(tipo));
         if (tipo == TipoTorre.Besta) FlechaNoMapa.Por(t.gameObject, dano);
         t.Mover();
         return t;
@@ -46,8 +49,15 @@ public class TiroDeTorre : MonoBehaviour
         transform.position = _saida + d * _u + Vector3.up * (Arco * 4f * _u * (1f - _u));
 
         var rumo = new Vector2(d.x, d.y + Arco * 4f * (1f - 2f * _u));
-        _sprite.sprite = _tipo == TipoTorre.Besta ? Dardo(PerfilJogadorAtivo.Raca, rumo)
-            : FolhaDeSprites.Um(FolhaDeSprites.Efeitos, $"{_tipo.ToString().ToLowerInvariant()}_d{Direcao(rumo):00}_q{(int)(Time.time * 12f) % (_tipo == TipoTorre.Fogo ? 4 : 2)}");
+        int passo = (int)(Time.time * 12f);
+        _sprite.sprite = _tipo switch
+        {
+            TipoTorre.Besta => Dardo(PerfilJogadorAtivo.Raca, rumo),
+            TipoTorre.Raio => null, // o raio liga os dois pontos de uma vez
+            TipoTorre.Vento => FolhaDeSprites.Um(FolhaDeSprites.Tiros, $"vento_q{passo % 6:00}"),
+            TipoTorre.Gelo or TipoTorre.Oleo => FolhaDeSprites.Um(FolhaDeSprites.Tiros, $"{_tipo.ToString().ToLowerInvariant()}_d{Direcao(rumo):00}_q{passo % 2:00}"),
+            _ => FolhaDeSprites.Um(FolhaDeSprites.Efeitos, $"{_tipo.ToString().ToLowerInvariant()}_d{Direcao(rumo):00}_q{passo % (_tipo == TipoTorre.Fogo ? 4 : 2)}")
+        };
     }
 
     private static int Direcao(Vector2 rumo)
@@ -62,6 +72,20 @@ public class TiroDeTorre : MonoBehaviour
 
     private void Acertar()
     {
+        switch (_tipo)
+        {
+            case TipoTorre.Raio: Eletrocutar(); return;
+            case TipoTorre.Gelo: Gelar(); return;
+            case TipoTorre.Vento:
+                FerirArea(RaioDoTornado, TipoDanoCombate.Fisico);
+                AreaDeEfeito.Criar(TipoArea.Tornado, _fim, RaioDoTornado, TempoDoTornado);
+                return;
+            case TipoTorre.Oleo:
+                EfeitoVisual.Tocar("splash", _fim, 14f, 12);
+                FerirArea(RaioDoVeneno, TipoDanoCombate.Elemental);
+                AreaDeEfeito.Criar(TipoArea.Oleo, _fim, RaioDoVeneno, TempoDaPoca);
+                return;
+        }
         if (_tipo == TipoTorre.Besta)
         {
             EfeitoVisual.Tocar("golpe", _fim, 18f, 9);
@@ -91,9 +115,43 @@ public class TiroDeTorre : MonoBehaviour
         }
     }
 
-    private bool Ferir(UnidadeController u, TipoDanoCombate tipo)
+    // Acerta o alvo e salta para quem estiver perto, cada vez mais fraco.
+    private void Eletrocutar()
     {
-        if (!ServicoAplicacaoDano.Aplicar(u, u.transform.position, _dano, PedidoDanoFlutuante.Criar(_dano, tipo), dispararProcsRunaBestiario: true, tiro: true)) return false;
+        Vector3 de = _saida - Vector3.up * AlturaDoPeito;
+        var ja = new List<UnidadeController>();
+        UnidadeController u = _alvo != null ? _alvo.GetComponent<UnidadeController>() : null;
+        if (u == null) Combinacoes.Ligar(de, _fim);
+        for (int salto = 0; u != null && salto <= SaltosDoRaio; salto++)
+        {
+            Vector3 aqui = u.transform.position;
+            Combinacoes.Ligar(de, aqui);
+            EfeitoVisual.Tocar("estalo", aqui, 15f, 40);
+            ja.Add(u);
+            if (Ferir(u, TipoDanoCombate.Elemental, Mathf.Max(1, _dano * (SaltosDoRaio + 1 - salto) / (SaltosDoRaio + 1))) && u.EstaVivo) ElementosDaUnidade.De(u).Aplicar(Elemento.Choque);
+            de = aqui;
+            u = null;
+            float perto = float.MaxValue;
+            foreach (UnidadeController v in Combinacoes.Vizinhos(aqui, RaioDoSalto, Faccao.Inimigo))
+                if (!ja.Contains(v) && Vector2.Distance(aqui, v.transform.position) < perto) (u, perto) = (v, Vector2.Distance(aqui, v.transform.position));
+        }
+    }
+
+    private void Gelar()
+    {
+        EfeitoVisual.Tocar("jorra_gelo", _fim + Vector3.up * AlturaDoPeito * 0.5f, 16f, 12);
+        foreach (UnidadeController u in FerirArea(RaioDoGelo, TipoDanoCombate.Elemental)) ElementosDaUnidade.De(u).Aplicar(Elemento.Frio);
+    }
+
+    /// <summary>Quem levou o golpe e continua vivo.</summary>
+    private List<UnidadeController> FerirArea(float raio, TipoDanoCombate tipo) =>
+        Combinacoes.Vizinhos(_fim, raio, Faccao.Inimigo).FindAll(u => Ferir(u, tipo) && u.EstaVivo);
+
+    private bool Ferir(UnidadeController u, TipoDanoCombate tipo) => Ferir(u, tipo, _dano);
+
+    private static bool Ferir(UnidadeController u, TipoDanoCombate tipo, int dano)
+    {
+        if (!ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, tipo), dispararProcsRunaBestiario: true, tiro: true)) return false;
         ModificadoresPartidaTalentos.NoTiroDeTorre(u);
         return true;
     }

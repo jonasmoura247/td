@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public enum TipoArea { Tornado, TornadoDeFogo, TornadoDeVeneno, Fogo, Veneno }
+public enum TipoArea { Tornado, TornadoDeFogo, TornadoDeVeneno, Fogo, Veneno, Oleo }
 
-/// <summary>Tornado, incêndio ou nuvem no mapa. Fere os inimigos em cima, e muda a flecha que passa por dentro.</summary>
+/// <summary>Tornado, incêndio, nuvem ou poça no mapa. Fere os inimigos em cima, e muda a flecha que passa por dentro.</summary>
 public class AreaDeEfeito : MonoBehaviour
 {
     private const float Intervalo = 0.5f, VelocidadeDoTornado = 1.6f, AlturaDoTornado = 4f, Visao = 9f;
@@ -30,6 +30,7 @@ public class AreaDeEfeito : MonoBehaviour
         a.transform.position = onde;
         (a.Tipo, a._raio, a._ate, a._fere) = (tipo, raio, Time.time + segundos, fere);
         if (a.EhTornado) a.Vestir();
+        else if (tipo == TipoArea.Oleo) a._visual = EfeitoVisual.Tocar("poca", onde, 6f, -1, segundos, 0f, a.transform);
         else if (tipo == TipoArea.Fogo && fere)
             for (int i = 0; i < 9; i++)
             {
@@ -69,6 +70,11 @@ public class AreaDeEfeito : MonoBehaviour
 
         List<UnidadeController> alvos = Combinacoes.Vizinhos(transform.position, _raio, Faccao.Inimigo);
         if (Tipo == TipoArea.Tornado) Misturar(alvos);
+        if (Tipo == TipoArea.Oleo)
+        {
+            Sujar(alvos);
+            return;
+        }
         foreach (UnidadeController u in alvos)
         {
             if (EhTornado) ServicoAplicacaoDano.Aplicar(u, u.transform.position, DanoDoTornado, PedidoDanoFlutuante.Criar(DanoDoTornado, TipoDanoCombate.Fisico), false, golpe: false);
@@ -87,13 +93,28 @@ public class AreaDeEfeito : MonoBehaviour
         else transform.position = Vector2.MoveTowards(transform.position, perto.transform.position, VelocidadeDoTornado * Time.deltaTime);
     }
 
+    private bool Encosta(System.Func<AreaDeEfeito, bool> qual) => Lista.Any(a => qual(a) && Vector2.Distance(a.transform.position, transform.position) <= a._raio + _raio);
+    private static bool Leva(List<UnidadeController> alvos, TipoEfeitoStatusDot t) => alvos.Any(u => u.TryGetComponent(out ControladorEfeitosStatusUnidade e) && e.Tem(t));
+
+    /// <summary>Quem pisa na poça fica com óleo. Fogo ou choque em cima dela acende tudo de uma vez.</summary>
+    private void Sujar(List<UnidadeController> alvos)
+    {
+        if (Encosta(a => a.TemFogo) || Leva(alvos, TipoEfeitoStatusDot.Queimadura) || alvos.Any(u => ElementosDaUnidade.Tem(u, Elemento.Choque)))
+        {
+            Criar(TipoArea.Fogo, transform.position, _raio, 3f);
+            TextoDanoFlutuante.Criar(transform.position + Vector3.up * AlturaDoTornado, "Incêndio!", ElementosDaUnidade.Fogo, 40, 1.4f);
+            Destroy(gameObject);
+            enabled = false;
+            return;
+        }
+        foreach (UnidadeController u in alvos) ElementosDaUnidade.De(u).Aplicar(Elemento.Oleo);
+    }
+
     /// <summary>O tornado suga o fogo ou o veneno que encostar nele: do chão ou do corpo de um inimigo.</summary>
     private void Misturar(List<UnidadeController> alvos)
     {
-        bool Encosta(System.Func<AreaDeEfeito, bool> qual) => Lista.Any(a => qual(a) && Vector2.Distance(a.transform.position, transform.position) <= a._raio + _raio);
-        bool Leva(TipoEfeitoStatusDot t) => alvos.Any(u => u.TryGetComponent(out ControladorEfeitosStatusUnidade e) && e.Tem(t));
-        if (Encosta(a => a.TemFogo) || Leva(TipoEfeitoStatusDot.Queimadura)) Tipo = TipoArea.TornadoDeFogo;
-        else if (Encosta(a => a.TemVeneno) || Leva(TipoEfeitoStatusDot.Veneno)) Tipo = TipoArea.TornadoDeVeneno;
+        if (Encosta(a => a.TemFogo) || Leva(alvos, TipoEfeitoStatusDot.Queimadura)) Tipo = TipoArea.TornadoDeFogo;
+        else if (Encosta(a => a.TemVeneno) || Leva(alvos, TipoEfeitoStatusDot.Veneno)) Tipo = TipoArea.TornadoDeVeneno;
         else return;
         Vestir();
         TextoDanoFlutuante.Criar(transform.position + Vector3.up * AlturaDoTornado, TemFogo ? "Tornado de fogo!" : "Tornado de veneno!", TemFogo ? ElementosDaUnidade.Fogo : new Color32(180, 236, 68, 255), 40, 1.4f);

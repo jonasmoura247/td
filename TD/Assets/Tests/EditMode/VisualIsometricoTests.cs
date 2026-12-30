@@ -203,6 +203,33 @@ public class VisualIsometricoTests
         }
     }
 
+    [Test]
+    public void Should_HaveThreeTowers_FullyDrawn_ForEveryRace([Values] TipoRaca raca)
+    {
+        TipoTorre[] tipos = TorresDaRaca.De(raca);
+        Assert.AreEqual(3, tipos.Distinct().Count());
+        string folha = "Torres/" + raca.ToString().ToLowerInvariant();
+        foreach (TipoTorre tipo in tipos)
+        {
+            string t = tipo.ToString().ToLowerInvariant();
+            Assert.AreEqual(raca, TorresDaRaca.Dona(tipo, raca));
+            Assert.AreNotEqual(tipo.ToString(), TorresDaRaca.Nome(raca, tipo), "tem nome proprio");
+            for (int n = 0; n <= TorreEconomia.NivelMaximo; n++)
+            {
+                Assert.IsNotNull(FolhaDeSprites.Um(folha, $"corpo_{t}_{n}"), $"{raca} {t} {n}");
+                for (int d = 0; d < VisualTorre.Direcoes; d++)
+                    for (int q = 0; q < (tipo == TipoTorre.Besta ? 2 : 3); q++) Assert.IsNotNull(FolhaDeSprites.Um(folha, $"arma_{t}_{n}_d{d:00}_q{q}"), $"{raca} {t} {n} {d} {q}");
+            }
+            if (tipo <= TipoTorre.Veneno) continue;
+            GameObject prefab = TorresDaRaca.Prefab(tipo);
+            TorreDadosSO dados = prefab.GetComponent<TorreController>().Dados;
+            Assert.AreEqual((tipo, raca), (dados.tipo, dados.raca));
+            Assert.IsTrue(dados.custoConstrucao > 0 && dados.danoBase > 0);
+            Assert.IsNotNull(Resources.Load<Sprite>($"Hud/{TelaPixel.SimboloDe(prefab.name)}_46"));
+            Assert.IsNotNull(Resources.Load<Sprite>($"Hud/{TelaPixel.SimboloDe(prefab.name)}_41"));
+        }
+    }
+
     private static void TodosDiferentes(SerializedProperty lista, int total)
     {
         var itens = Enumerable.Range(0, lista.arraySize).Select(i => lista.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();

@@ -1,5 +1,5 @@
 """torres dos elementos novos (raio, gelo, vento, oleo), porta da mina de cada raca e arvore caindo. blender -b --python recursos.py -- saida [prova]"""
-import sys,os; D=os.path.dirname(os.path.abspath(__file__)); _src=open(os.path.join(D,"torres.py"),encoding="utf8").read(); _argv=sys.argv; SAIDA=sys.argv[sys.argv.index("--")+1]
+import sys,os,json; D=os.path.dirname(os.path.abspath(__file__)); _src=open(os.path.join(D,"torres.py"),encoding="utf8").read(); _argv=sys.argv; SAIDA=sys.argv[sys.argv.index("--")+1]
 exec(_src[:_src.index('CELULAS=[')])
 _c=open(os.path.join(D,"comum.py"),encoding="utf8").read(); exec(_c[_c.index("def arvore("):_c.index("def pinheiro(")]); OCUP=[]
 _az=PAL["azul"]; pano=lambda c:(c,)+tuple(_az[1:])
@@ -14,10 +14,12 @@ def canhaoraio(x,y,z,e,n):                                   # humano: forquilha
     for l in(-1,1):
         X=[w.P(.55,l*.10),w.P(.78,l*.42),w.P(1.12,l*.48),w.P(1.46,l*.32)]; o=novo(); [torno("ouro",p,q,[(0,r*e),(1,(r-.015)*e)],.62,8,o) for p,q,r in zip(X,X[1:],(.085,.075,.06))]; w.bola("ouro",1.46,l*.32,0,.10,.75); [faisca(X[i],w.P(1.08,0,0),5*i+l+Q*7,r=.022) for i in(1,3)]
     esfera("fxraio",w.P(1.08,0,.02),(.27+.02*Q)*e,.40); esfera("fxraio",w.P(1.08,0,.02)+DR*.22*e,.17*e,.95); torno("bronze",w.P(-.30,0,.24),w.P(-.30,0,.66),[(0,.10*e),(.5,.13*e),(1,.06*e)],.6,10); w.bola("ouro",-.30,0,.76,.15,.7)
+    if TIRO: w.clarao(1.10,0,0,.62,"fxraio")
     if n>=2: [w.bola("fxraio",-.30+.16*math.cos(a),.16*math.sin(a),.76+.1*math.sin(a*2),.045,.9) for a in(0,2.1,4.2)]
 def canhaogelo(x,y,z,e,n):                                   # elfo: flor de marfim com um cristal de gelo na boca
     w=Arma(x,y,z,e,"marfimc","ouro",.17,.66,.40); w.tubo("marfim",-.66,1.0,[(0,.05),(.08,.24),(.25,.28),(.6,.17),(.85,.20),(1,.30)],(.5,.7),0,0,18); [w.tubo("ouro",a,a+.10,[(0,r),(.5,r+.04),(1,r)],.7,0,0,18) for a,r in((-.40,.25),(.10,.22),(.60,.20))]
-    w.tubo("fxgelo",.80,1.75,[(0,.10),(.30,.21),(1,.005)],(.45,.8),0,0,6)
+    if TIRO: w.clarao(1.05,0,0,.62,"fxgelo")
+    else: w.tubo("fxgelo",.80,1.75,[(0,.10),(.30,.21),(1,.005)],(.45,.8+.25*Q),0,0,6)
     for k in range(6): a=k*math.pi/3+.3; c,s=math.cos(a),math.sin(a); L=.42+.16*(k%2); torno("fxgelo",w.P(.92,.16*c,.16*s),w.P(.92+L,.52*c,.52*s),[(0,.07*e),(.35,.095*e),(1,.005)],(.4,.85),6)
     for k in range(3): torno("fxgelo",w.P(-.42+.30*k,0,.20),w.P(-.52+.30*k,0,.52+.10*(k==1)),[(0,.05*e),(.35,.075*e),(1,.005)],(.4,.85),6)
 def canhaovento(x,y,z,e,n):                                  # elfo: corneta com helice de folhas e o ar girando na boca
@@ -25,11 +27,13 @@ def canhaovento(x,y,z,e,n):                                  # elfo: corneta com
     for k in range(6):
         a=k*math.pi/3+Q*.35; c,s=math.cos(a),math.sin(a); c2,s2=math.cos(a+.55),math.sin(a+.55); b=-.42; V=[w.P(b,.10*c,.10*s),w.P(b+.10,.40*c,.40*s),w.P(b+.04,.66*c2,.66*s2),w.P(b-.10,.40*c2,.40*s2)]; add("folhat",V+[v+w.d*.03 for v in V],[np.array([[0,1,2,3],[7,6,5,4],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])],.45+.12*(k%2))
     w.bola("ouro",-.50,0,0,.14,.7)
+    if TIRO: [torno("fxvento",w.P(1.1,.34*math.cos(a),.34*math.sin(a)),w.P(1.95,.20*math.cos(a+.5),.20*math.sin(a+.5)),[(0,.05*e),(.5,.07*e),(1,.005)],.85,6) for a in np.arange(7)*2*math.pi/7]
     for j,(L,r0) in enumerate(((1.20,.40),(1.45,.30),(1.68,.19))):
         o=novo(); X=[w.P(L+.16*t,r0*math.cos(t*4.6+j*2.1+Q),r0*math.sin(t*4.6+j*2.1+Q)) for t in np.linspace(0,1,11)]; [torno("fxvento",p,q,[(0,.045*e*(1-abs(2*i/10-1))+.012),(1,.045*e*(1-abs(2*(i+1)/10-1))+.012)],.75,6,o) for i,(p,q) in enumerate(zip(X,X[1:]))]
 def canhaooleo(x,y,z,e,n):                                   # anao: caldeirao de bronze com barril em cima, pingando oleo
     w=Arma(x,y,z,e,"basaltoc","ouro",.30,.62,.54); L=.98; cano(w,"bronze","ferro",L,.40,0,0,"oleo",(.22,.55,.90)); w.tubo("madeira",-.72,.06,[(0,.24),(.5,.31),(1,.24)],.5,0,.60,16); [w.tubo("ferro",a,a+.08,[(0,.28),(.5,.31),(1,.28)],.6,0,.60,16) for a in(-.62,-.12)]; w.tubo("oleo",.05,.08,[(0,.19),(1,.17)],.6,0,.60,14); torno("bronze",w.P(.02,0,.44),w.P(.22,0,.20),[(0,.08*e),(1,.08*e)],.55,8)
-    for b,q in((-.16,.30),(.06,.52),(.20,.22)): p=w.P(L,b,-.30); esfera("oleo",p-UP*q*.5*e,(.05*e,.05*e,q*.5*e),.6); esfera("oleo",p-UP*q*e,(.075*e,.075*e,.10*e),.7)
+    if TIRO: [w.bola("oleo",L+.10+.55*k,.13*math.sin(k*9),.12*math.cos(k*7),.24-.15*k,.6) for k in np.linspace(0,1,7)]
+    for b,q in((-.16,.30+.10*Q),(.06,.52-.12*Q),(.20,.22+.08*Q)): p=w.P(L,b,-.30); esfera("oleo",p-UP*q*.5*e,(.05*e,.05*e,q*.5*e),.6); esfera("oleo",p-UP*q*e,(.075*e,.075*e,.10*e),.7)
     w.bola("oleo",L-.02,0,-.06,.30,.5)
 NOVAS=dict(raio=("humano",canhaoraio),gelo=("elfo",canhaogelo),vento=("elfo",canhaovento),oleo=("anao",canhaooleo))
 def torrenova(t,n,x,y,z):
@@ -94,7 +98,19 @@ def do_mundo(m):
     exec(open(os.path.join(D,"mundos.py"),encoding="utf8").read(),g)
     return dict(magma=lambda x,y,e:g["seca"](x,y,e*1.1,"tronco","folha3"),deserto=lambda x,y,e:g["palmeira"](x,y,e),sombria=lambda x,y,e:g["_arv"](x,y,e,"folha3",CHAO[0]))[m]
 CHAO=[0]; ANGULOS=(0,3,7,14,25,40,58,75,88,85)
-if __name__=="__main__" and "pecas" in _argv:                # recursos.py -- saida pecas mundo: celulas de 340x300, pe em (120,235); a mina ocupa duas
+if __name__=="__main__" and "torres" in _argv:               # recursos.py -- saida torres corpo | torres estagio parte corpo_pe.json: mesmas celulas do torres.py, para o cola.py
+    PE={}; q=_argv[_argv.index("torres")+1:]
+    if q[0]=="corpo":
+        for n in range(4):
+            for c,(t,(r,_)) in enumerate(NOVAS.items()):
+                X,Y,k=90+c*180,285+n*330,(c+2*n)%4; x,y=mundo(X,Y); x,y,z=A(x,y,0)+DR*(14*k-20); TROCA.clear(); TROCA["azul"]=COR[t]; globals()["rng"]=np.random.default_rng(100+n); topo=CORPO[r](x,y,z,n); TROCA.clear(); PE[f"torre_{r}_{t}_{n}"]=[X,Y,topo-z,k]
+    else:
+        n,parte=int(q[0]),int(q[1]); ALT=json.load(open(q[2])); C=[(t,d,i) for t in NOVAS for d in range(16) for i in range(3)]
+        for c,(t,d,i) in enumerate(C[parte*54:parte*54+54]):
+            X,Y=120+c%9*240,165+c//9*210; k=(c+2*(c//9))%4; r,f=NOVAS[t]; h=ALT[f"torre_{r}_{t}_{n}"][2]*58.89; x,y=mundo(X,Y); x,y,z=A(x,y,0)+DR*(14*k-20)
+            MIRA=d*math.pi/8; Q=i; TIRO=i==2; f(x,y,z+(h-round(h))/58.89,.92+.02*n,n); PE[f"{r}_{t}_{n}_d{d:02d}_q{i}"]=[X,Y,k]
+    json.dump(PE,open(SAIDA+"_pe.json","w")); monta(); foto(SAIDA,3)
+elif __name__=="__main__" and "pecas" in _argv:                # recursos.py -- saida pecas mundo: celulas de 340x300, pe em (120,235); a mina ocupa duas
     M=_argv[_argv.index("pecas")+1]; planta=do_mundo(M); PE={}
     def cel(i,j,nome,dx=120,k=0): X,Y=20+340*i+dx,300*j+235; x,y=mundo(X,Y); z=A(x,y,0)+DR*(14*k-20); PE[nome]=[X,Y]; return z
     for i,gr in enumerate(ANGULOS):

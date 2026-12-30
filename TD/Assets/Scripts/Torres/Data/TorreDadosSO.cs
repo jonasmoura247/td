@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum TipoTorre { Besta, Fogo, Veneno }
+public enum TipoTorre { Besta, Fogo, Veneno, Raio, Gelo, Vento, Oleo }
 
 [CreateAssetMenu(fileName = "TorreDados", menuName = "TD/Torre Dados", order = 0)]
 public class TorreDadosSO : ScriptableObject

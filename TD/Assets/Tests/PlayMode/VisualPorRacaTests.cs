@@ -68,8 +68,9 @@ public class VisualPorRacaTests
         var arma = new GameObject("Arma").AddComponent<SpriteRenderer>();
         arma.transform.SetParent(go.transform);
         var visual = go.AddComponent<VisualTorre>();
-        visual.Configurar(TipoTorre.Fogo, arma);
-        Sprite corpo = FolhaDeSprites.Um("Torres/" + raca.ToString().ToLowerInvariant(), "corpo_fogo_0");
+        TipoTorre tipo = TorresDaRaca.De(raca)[2];
+        visual.Configurar(tipo, arma);
+        Sprite corpo = FolhaDeSprites.Um("Torres/" + raca.ToString().ToLowerInvariant(), $"corpo_{tipo.ToString().ToLowerInvariant()}_0");
         Assert.IsNotNull(corpo);
         Assert.AreEqual(corpo, UtilSpritesPrefab.ObterSpritePrincipal(go), "icone e previa");
         go.SetActive(true);

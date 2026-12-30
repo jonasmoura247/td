@@ -26,7 +26,7 @@ public abstract class TelaPixel : MonoBehaviour
         ("BossGoblin", "ChefeGoblin"), ("ChefeGoblin", "ChefeGoblin"), ("Lanceiro", "GoblinLanceiro"), ("GoblinFeiticeir", "GoblinFeiticeiro"), ("GoblinGuerreir", "GoblinGuerreiro"), ("GoblinMineir", "GoblinMineiro"),
         ("HumanoArqueir", "HumanoArqueiro"), ("HumanoFeiticeir", "HumanoFeiticeiro"), ("HumanoGuerreir", "HumanoGuerreiro"), ("HumanoMineir", "HumanoMineiro"),
         ("ElfoAssassin", "ElfoAssassino"), ("ElfoMag", "ElfoMago"), ("ElfoMineir", "ElfoMineiro"), ("AnaoMineir", "AnaoMineiro"), ("AnaoMag", "AnaoMago"), ("AnaoBucaneir", "AnaoBucaneiro"), ("Anao", "AnaoGuerreiro"),
-        ("Lanceira", "torre_besta"), ("TorreGoblinFogo", "torre_fogo"), ("TorreGoblinVeneno", "torre_veneno"),
+        ("Lanceira", "torre_besta"), ("TorreRaio", "torre_raio"), ("TorreGelo", "torre_gelo"), ("TorreVento", "torre_vento"), ("TorreOleo", "torre_oleo"), ("TorreGoblinFogo", "torre_fogo"), ("TorreGoblinVeneno", "torre_veneno"),
         ("Pirata", "Pirata"), ("Orc", "Orc"), ("Lobo", "Lobo"), ("Rato", "Rato"), ("Tigre", "Tigre"), ("Minotauro", "Minotauro"), ("Esqueleto", "Esqueleto"), ("Aranha", "Aranha"), ("Formiga", "Formiga"),
         ("Zumbi", "Zumbi"), ("Golem", "Golem"), ("Harpia", "Harpia"), ("Ogr", "Ogro"), ("Amazon", "Amazona"), ("Espantalho", "Espantalho"), ("Fada", "Fada"), ("Goblin", "Goblin")
     };

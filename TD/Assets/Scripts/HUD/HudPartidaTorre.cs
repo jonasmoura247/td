@@ -8,15 +8,6 @@ public partial class HudPartida
 {
     private const int LarguraDoMenu = 324, AlturaDoMenu = 312;
 
-    // Nome da arma por raça (ordem de TipoRaca) e por tipo.
-    private static readonly string[][] Armas =
-    {
-        new[] { "Balestra de osso", "Canhão de presas", "Morteiro de veneno" },
-        new[] { "Balestra de ferro", "Canhão de ferro", "Canhão de veneno" },
-        new[] { "Balestra de cristal", "Canhão de marfim", "Canhão de seiva" },
-        new[] { "Canhão duplo", "Morteiro de forja", "Caldeira de veneno" }
-    };
-
     // Na ordem de PrioridadeAlvoTorre.
     private static readonly string[] AlvosDaTorre = { "Primeiro", "Último", "Mais forte", "Mais fraco", "Voadores", "De longe", "Chefes" };
 
@@ -96,7 +87,7 @@ public partial class HudPartida
         if (torre == null) return;
 
         bool noMaximo = torre.Nivel >= TorreEconomia.NivelMaximo;
-        _nomeTorre.text = $"{Armas[_raca][(int)torre.Dados.tipo]} {torre.Nivel + 1}";
+        _nomeTorre.text = $"{TorresDaRaca.Nome((TipoRaca)_raca, torre.Dados.tipo)} {torre.Nivel + 1}";
         _opcaoMelhorar.SetActive(!noMaximo);
         _noMaximo.gameObject.SetActive(noMaximo);
         _precoMelhoria.text = torre.CustoDaMelhoria.ToString();

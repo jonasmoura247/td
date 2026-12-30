@@ -23,8 +23,7 @@ public class VisualTorre : MonoBehaviour
     private float _angulo = DirecaoInicial * Passo, _desdeOTiro = 99f;
     private int _nivel;
 
-    private static string Raca => PerfilJogadorAtivo.Raca.ToString().ToLowerInvariant();
-    private static string Folha => "Torres/" + Raca;
+    private string Folha => "Torres/" + TorresDaRaca.Dona(tipo, PerfilJogadorAtivo.Raca).ToString().ToLowerInvariant();
     private string Nome => tipo.ToString().ToLowerInvariant();
     private int Direcao => Mathf.RoundToInt(_angulo / Passo) % Direcoes;
 
