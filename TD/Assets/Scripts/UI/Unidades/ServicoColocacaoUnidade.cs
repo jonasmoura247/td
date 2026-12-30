@@ -188,6 +188,7 @@ public class ServicoColocacaoUnidade : MonoBehaviour
             if (uc != null)
             {
                 uc.DefinirFaccaoParaSpawn(Faccao.Jogador);
+                PatrulhaUnidade.Preparar(uc);
             }
         }
         else
@@ -199,6 +200,7 @@ public class ServicoColocacaoUnidade : MonoBehaviour
             if (uc != null)
             {
                 uc.DefinirFaccaoParaSpawn(Faccao.Jogador);
+                PatrulhaUnidade.Preparar(uc);
             }
         }
 

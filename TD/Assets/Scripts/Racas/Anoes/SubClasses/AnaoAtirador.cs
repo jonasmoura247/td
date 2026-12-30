@@ -9,9 +9,13 @@ public abstract class AnaoAtirador : AnoesController
 
     private float _proximoAtaque;
 
+    public override float AlcanceDeTiro => distanciaAtaque;
+
+    public override void ExecutarAtaqueIA(UnidadeController alvo) => Atirar(tiroPrefab, alvo.transform, GetDanoAtaque());
+
     private void Update()
     {
-        if (!estaVivo) return;
+        if (!estaVivo || IAManda) return;
 
         UnidadeController alvo = EncontrarInimigoMaisProximo(distanciaAtaque);
         if (alvo == null)

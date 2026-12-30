@@ -31,6 +31,7 @@ public class TorreController : MonoBehaviour, IDanificavel
     public bool EstaVivo => EstaViva;
 
     public int Nivel { get; private set; }
+    public PrioridadeAlvoTorre Prioridade { get; private set; }
     public float Alcance => _atributos.ObterAlcanceEfetivo();
     public int CustoDaMelhoria => TorreEconomia.CustoDaMelhoria(dados.custoConstrucao, Nivel);
     public int ValorDeVenda => TorreEconomia.ValorDeVenda(dados.custoConstrucao, Nivel);
@@ -91,6 +92,7 @@ public class TorreController : MonoBehaviour, IDanificavel
         _atributos.Configurar(dados, _mods);
 
         _alvejamento = new TorreAlvejamentoCore();
+        if (dados != null) Prioridade = dados.prioridadeAlvo;
 
         if (dados != null)
             _vida.Inicializar(_atributos.ObterVidaMaximaEfetiva());
@@ -109,8 +111,7 @@ public class TorreController : MonoBehaviour, IDanificavel
                 referenciaObjetivoTrajetoFallback = castelo.transform;
         }
 
-        PrioridadeAlvoTorre prioridade = dados != null ? dados.prioridadeAlvo : PrioridadeAlvoTorre.Primeiro;
-        _alvejamento.Configurar(transform, _atributos, referenciaObjetivoTrajetoFallback, prioridade);
+        _alvejamento.Configurar(transform, _atributos, referenciaObjetivoTrajetoFallback, Prioridade);
 
         TorresManager mgr = TorresManager.Instancia;
         if (mgr == null)
@@ -171,6 +172,7 @@ public class TorreController : MonoBehaviour, IDanificavel
     /// </summary>
     public void DefinirPrioridadeAlvo(PrioridadeAlvoTorre prioridade)
     {
+        Prioridade = prioridade;
         _alvejamento?.DefinirPrioridade(prioridade);
     }
 

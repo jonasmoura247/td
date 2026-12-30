@@ -11,6 +11,10 @@ public class ElfoMago : UnidadeController
     private float proximoAtaque;
     private Transform castelo;
 
+    public override float AlcanceDeTiro => distanciaAtaque;
+
+    public override void ExecutarAtaqueIA(UnidadeController alvo) => Atirar(magiaPrefab, alvo.transform, GetDanoAtaque());
+
     protected override void Start()
     {
         faccao = Faccao.Inimigo;
@@ -24,7 +28,7 @@ public class ElfoMago : UnidadeController
 
     private void Update()
     {
-        if (!estaVivo) return;
+        if (!estaVivo || IAManda) return;
 
         Transform alvo = castelo;
         if (alvo == null)

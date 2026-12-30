@@ -101,6 +101,24 @@ public sealed class EstrategiaAlvoMaisFraco : IEstrategiaSelecionarAlvo
     }
 }
 
+// ─── Um tipo antes dos outros ──────────────────────────────────────────────
+public sealed class EstrategiaAlvoPreferido : IEstrategiaSelecionarAlvo
+{
+    private readonly System.Predicate<CandidatoAlvo> _preferido;
+    private readonly EstrategiaAlvoPrimeiro _primeiro = new EstrategiaAlvoPrimeiro();
+
+    public EstrategiaAlvoPreferido(System.Predicate<CandidatoAlvo> preferido) => _preferido = preferido;
+
+    public Transform SelecionarAlvo(Transform origemTorre, CandidatoAlvo[] candidatos, int contagem)
+    {
+        // Junta os preferidos no começo; sem nenhum, vale o mais avançado de todos.
+        int n = 0;
+        for (int i = 0; i < contagem; i++)
+            if (_preferido(candidatos[i])) { (candidatos[n], candidatos[i]) = (candidatos[i], candidatos[n]); n++; }
+        return _primeiro.SelecionarAlvo(origemTorre, candidatos, n > 0 ? n : contagem);
+    }
+}
+
 /// <summary>Factory que retorna a implementação correta dado o enum.</summary>
 public static class EstrategiaAlvoFactory
 {
@@ -111,6 +129,9 @@ public static class EstrategiaAlvoFactory
             PrioridadeAlvoTorre.Ultimo     => new EstrategiaAlvoUltimo(),
             PrioridadeAlvoTorre.MaisForte  => new EstrategiaAlvoMaisForte(),
             PrioridadeAlvoTorre.MaisFraco  => new EstrategiaAlvoMaisFraco(),
+            PrioridadeAlvoTorre.Voadores   => new EstrategiaAlvoPreferido(c => c.voa),
+            PrioridadeAlvoTorre.DeLonge    => new EstrategiaAlvoPreferido(c => c.deLonge),
+            PrioridadeAlvoTorre.Chefes     => new EstrategiaAlvoPreferido(c => c.chefe),
             _                              => new EstrategiaAlvoPrimeiro(),
         };
     }

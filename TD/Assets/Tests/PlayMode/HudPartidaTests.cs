@@ -267,4 +267,87 @@ public class HudPartidaTests
         yield return null;
         Assert.IsTrue(Mostra($"{castelo.vidaMaxima - 1}/{castelo.vidaMaxima}"));
     }
+
+    private PatrulhaUnidade ColocarTropa(int slot, Vector2 onde)
+    {
+        Botao("Slot" + slot).onClick.Invoke();
+        ServicoColocacaoUnidade.Instancia.TentarConfirmarColocacao(onde);
+        PatrulhaUnidade tropa = HudPartida.TropaEm(onde + Vector2.up);
+        Assert.IsNotNull(tropa, "a tropa do quadrinho " + slot + " aceita ordens");
+        return tropa;
+    }
+
+    [UnityTest]
+    public IEnumerator Should_CommandTroop_FromItsMenu([Values] TipoRaca raca)
+    {
+        yield return Abrir(raca, 5000);
+        _ondas.enabled = false;
+        Vector2 naEstrada = _ondas.Rotas.GetChild(0).GetChild(2).position;
+        Vector2 castelo = Object.FindFirstObjectByType<CasteloController>().transform.position;
+        for (int slot = 4; slot <= 6; slot++)
+        {
+            if (_hud.Bloqueado(slot - 1)) continue;
+            PatrulhaUnidade tropa = ColocarTropa(slot, Clareira);
+            yield return null;
+            Assert.AreEqual(EstadoIA.Patrulhando, tropa.GetComponent<SistemaIAUnidade>().Estado, "defende onde nasceu");
+            float tiro = tropa.GetComponent<UnidadeController>().AlcanceDeTiro;
+            if (raca != TipoRaca.Elfo && tiro > 0f) Assert.AreEqual(tiro, tropa.GetComponent<SistemaIAUnidade>().alcanceAtaque, "atira tao longe quanto antes");
+            _hud.Escolher(tropa);
+            Assert.IsFalse(_hud.MarcarPonto(naEstrada), "sem escolher posto ou rota, o toque nao marca");
+
+            Botao("PostoTropa").onClick.Invoke();
+            Assert.IsFalse(Botao("PostoTropa").gameObject.activeInHierarchy, "o menu sai da frente do mapa");
+            Assert.IsFalse(_hud.MarcarPonto(castelo), "dentro do castelo nao");
+            Assert.IsTrue(_hud.MarcarPonto(naEstrada), "na estrada pode");
+            CollectionAssert.AreEqual(new[] { naEstrada }, tropa.Pontos);
+            Time.timeScale = 6f;
+            for (float t = 0f; t < 60f && tropa.Indo; t += Time.deltaTime) yield return null;
+            Time.timeScale = 1f;
+            Assert.LessOrEqual(Vector2.Distance(tropa.transform.position, naEstrada), 2.5f, "chega ao posto");
+
+            Botao("RotaTropa").onClick.Invoke();
+            Assert.IsFalse(Botao("ProntoOrdem").gameObject.activeInHierarchy, "rota precisa de 2 pontos");
+            _hud.MarcarPonto(naEstrada);
+            _hud.MarcarPonto(Clareira);
+            yield return null;
+            Botao("ProntoOrdem").onClick.Invoke();
+            Assert.AreEqual(2, tropa.Pontos.Count);
+
+            Botao("RotaTropa").onClick.Invoke();
+            Botao("CancelarOrdem").onClick.Invoke();
+            Assert.AreEqual(2, tropa.Pontos.Count, "cancelar mantem a ordem antiga");
+
+            var ia = tropa.GetComponent<SistemaIAUnidade>();
+            var vistos = new System.Collections.Generic.HashSet<TipoPrioridadeAlvo>();
+            for (int i = 0; i < 6; i++)
+            {
+                Botao("AlvoTropa").onClick.Invoke();
+                vistos.Add(ia.prioridade);
+                Assert.AreEqual(ia.prioridade == TipoPrioridadeAlvo.Voadores && !ia.ehRanged, Mostra("De perto não alcança quem voa"));
+            }
+            Assert.AreEqual(6, vistos.Count, "passa por todos os alvos");
+            Object.Destroy(tropa.gameObject);
+            yield return null;
+            yield return null;
+            Assert.IsFalse(Botao("PostoTropa").gameObject.activeInHierarchy, "tropa caiu, menu fecha");
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ShootFirstAtChosenTarget()
+    {
+        yield return Abrir(TipoRaca.Goblin, 1000);
+        _ondas.enabled = false;
+        yield return Construir(1, Clareira);
+        TorreController torre = TorresManager.Instancia.TorresRegistadas[0];
+        _hud.Escolher(torre);
+        Assert.IsTrue(Mostra("Primeiro"));
+        for (int i = 0; i < 4; i++) Botao("AlvoTorre").onClick.Invoke();
+        Assert.IsTrue(Mostra("Voadores"));
+        Assert.AreEqual(PrioridadeAlvoTorre.Voadores, torre.Prioridade);
+        for (int i = 0; i < 3; i++) Botao("AlvoTorre").onClick.Invoke();
+        Assert.AreEqual(PrioridadeAlvoTorre.Primeiro, torre.Prioridade, "da a volta");
+        _hud.Escolher(ColocarTropa(4, Clareira + Vector2.right * 4f));
+        Assert.IsNull(_hud.TorreEscolhida, "um menu por vez");
+    }
 }

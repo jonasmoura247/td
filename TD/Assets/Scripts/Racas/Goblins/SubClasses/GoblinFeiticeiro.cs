@@ -9,9 +9,13 @@ public class GoblinFeiticeiro : GoblinController
 
     private float _proximoAtaque;
 
+    public override float AlcanceDeTiro => distanciaAtaque;
+
+    public override void ExecutarAtaqueIA(UnidadeController alvo) => Atirar(magiaPrefab, alvo.transform, GetDanoAtaque());
+
     private void Update()
     {
-        if (!estaVivo) return;
+        if (!estaVivo || IAManda) return;
 
         UnidadeController alvo = EncontrarInimigoMaisProximo(distanciaAtaque);
         if (alvo == null)

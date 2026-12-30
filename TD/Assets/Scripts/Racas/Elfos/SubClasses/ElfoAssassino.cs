@@ -12,9 +12,11 @@ public class ElfoAssassino : ElfoController
     private SistemaIAUnidade _ia;
     private PatrulhaUnidade _patrulha;
 
+    public override float AlcanceDeTiro => 25f; // vale antes do Start, que põe o mesmo valor no prefab
+
     protected override void Start()
     {
-        alcanceAtaque = 25f;
+        alcanceAtaque = AlcanceDeTiro;
         danoFlecha = 2;
         base.Start();
         _ia = GetComponent<SistemaIAUnidade>();

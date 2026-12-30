@@ -15,4 +15,13 @@ public enum PrioridadeAlvoTorre
 
     /// <summary>Inimigo com menor vida atual.</summary>
     MaisFraco = 3,
+
+    /// <summary>Voadores antes dos outros; entre eles, o mais avançado.</summary>
+    Voadores = 4,
+
+    /// <summary>Quem ataca de longe antes dos outros.</summary>
+    DeLonge = 5,
+
+    /// <summary>Chefes antes dos outros.</summary>
+    Chefes = 6,
 }

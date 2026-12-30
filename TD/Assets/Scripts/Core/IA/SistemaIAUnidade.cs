@@ -339,10 +339,12 @@ public class SistemaIAUnidade : MonoBehaviour
 
     private void Escanear()
     {
-        // Em Combate ou Atacando com alvo válido: não troca alvo
-        if (AlvoAtual != null && AlvoAtual.EstaVivo &&
-            (Estado == EstadoIA.Atacando || Estado == EstadoIA.Combate))
-            return;
+        if (_patrulha != null && _patrulha.Indo) return;
+
+        // Em luta não troca de alvo, a não ser para um do tipo que o jogador escolheu.
+        bool lutando = AlvoAtual != null && AlvoAtual.EstaVivo &&
+            (Estado == EstadoIA.Atacando || Estado == EstadoIA.Combate);
+        if (lutando && Preferido(AlvoAtual)) return;
 
         var filtroScan = new ContactFilter2D();
         filtroScan.SetLayerMask(layerAlvos);
@@ -351,16 +353,17 @@ public class SistemaIAUnidade : MonoBehaviour
 
         if (count == 0)
         {
-            if (AlvoAtual != null) LimparAlvo();
+            if (AlvoAtual != null && !lutando) LimparAlvo();
             return;
         }
 
         UnidadeController melhor = SelecionarAlvo(count);
+        if (lutando && (melhor == null || !Preferido(melhor))) return;
 
         if (melhor != null && melhor != AlvoAtual)
         {
             AlvoAtual = melhor;
-            if (Estado == EstadoIA.Ocioso || Estado == EstadoIA.Patrulhando)
+            if (lutando || Estado == EstadoIA.Ocioso || Estado == EstadoIA.Patrulhando)
                 MudarEstado(DefinirProximoEstadoParaAlvo());
         }
         else if (melhor == null && AlvoAtual != null)
@@ -383,7 +386,7 @@ public class SistemaIAUnidade : MonoBehaviour
 
             // Torres e estruturas não têm UnidadeController → ignoradas automaticamente
             UnidadeController u = col.GetComponentInParent<UnidadeController>();
-            if (u == null || u == _eu || !u.EstaVivo || u.faccao == _eu.faccao)
+            if (u == null || u == _eu || !u.EstaVivo || u.faccao == _eu.faccao || !Alcanca(u))
                 continue;
 
             float score = CalcularScore(u);
@@ -397,12 +400,36 @@ public class SistemaIAUnidade : MonoBehaviour
         return melhor;
     }
 
+    private const float DepoisDosPreferidos = 1000f;
+
+    // Só segue quem está perto do posto ou da rota; e espada não alcança voador, a não ser o que desceu para brigar com ela.
+    private bool Alcanca(UnidadeController u)
+    {
+        if (_patrulha != null && !_patrulha.Cobre(u.transform.position, alcanceDeteccao + 1f)) return false;
+        return ehRanged || _eu.faccao != Faccao.Jogador || !u.Voa || Vector2.Distance(transform.position, u.transform.position) <= alcanceAtaque + 1f;
+    }
+
+    private bool Preferido(UnidadeController u) => prioridade switch
+    {
+        TipoPrioridadeAlvo.Voadores => u.Voa,
+        TipoPrioridadeAlvo.DeLonge => u.AtacaDeLonge,
+        TipoPrioridadeAlvo.Chefes => u.Chefe,
+        _ => true,
+    };
+
+    /// <summary>Passa a cumprir as ordens do jogador.</summary>
+    public void Obedecer(PatrulhaUnidade ordem) => _patrulha = ordem;
+
     private float CalcularScore(UnidadeController alvo)
     {
+        if (!Preferido(alvo)) return DepoisDosPreferidos + Vector2.Distance(transform.position, alvo.transform.position);
         switch (prioridade)
         {
             case TipoPrioridadeAlvo.MenorVida:
                 return alvo.GetVidaAtual();
+
+            case TipoPrioridadeAlvo.MaisForte:
+                return -alvo.GetVidaAtual();
 
             case TipoPrioridadeAlvo.MaiorAmeaca:
                 return -alvo.danoBase;
@@ -567,7 +594,6 @@ public class SistemaIAUnidade : MonoBehaviour
                     _rb.bodyType = RigidbodyType2D.Dynamic;
                     _rb.linearVelocity = Vector2.zero;
                 }
-                Debug.Log($"[SistemaIA] {name} — entrou em Patrulhando. Chamando RetomarPatrulha.");
                 _patrulha?.RetomarPatrulha();
                 break;
 

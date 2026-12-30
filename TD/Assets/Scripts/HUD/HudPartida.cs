@@ -46,6 +46,7 @@ public partial class HudPartida : TelaPixel
         MontarHerois();
         MontarReliquias();
         MontarMenuTorre();
+        MontarMenuTropa();
         MontarPausa();
         MontarAvisos();
 
@@ -95,9 +96,9 @@ public partial class HudPartida : TelaPixel
             if (Input.GetKeyDown(KeyCode.Alpha1 + i)) Usar(i);
         }
 
-        // Esc primeiro cancela a colocação ou fecha o menu da torre; só pausa se não havia nenhum.
-        bool ocupado = _colocava || TorreEscolhida != null;
-        AtualizarMenuTorre(_colocava || escolhido >= 0);
+        // Esc primeiro cancela a colocação ou fecha o menu aberto; só pausa se não havia nenhum.
+        bool ocupado = _colocava || TorreEscolhida != null || TropaEscolhida != null;
+        if (!AtualizarMenuTropa(_colocava || escolhido >= 0)) AtualizarMenuTorre(_colocava || escolhido >= 0);
         if (Input.GetKeyDown(KeyCode.Escape) && !ocupado && PauseManager.Instance != null) PauseManager.Instance.AlternarPause();
         _colocava = escolhido >= 0;
     }

@@ -13,10 +13,12 @@ public class GoblinLanceiro : GoblinController
     private SistemaIAUnidade _ia;
     private EstruturasController _casteloCache;
 
+    public override float AlcanceDeTiro => 25f; // vale antes do Start, que põe o mesmo valor no prefab
+
     protected override void Start()
     {
         faccao = Faccao.Inimigo;
-        distanciaDeAtaque = 25f;
+        distanciaDeAtaque = AlcanceDeTiro;
         danoFlecha = 2;
         base.Start();
         _ia = GetComponent<SistemaIAUnidade>();

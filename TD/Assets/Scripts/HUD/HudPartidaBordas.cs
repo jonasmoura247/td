@@ -61,7 +61,9 @@ public partial class HudPartida
 
     private void LateUpdate()
     {
-        if (TorreEscolhida != null) PosicionarMenu(); // a câmera anda com o menu aberto
+        // A câmera anda com o menu aberto, e a tropa também.
+        if (TorreEscolhida != null) PosicionarMenu(_menuTorre, TorreEscolhida.GetComponent<SpriteRenderer>().bounds);
+        if (TropaEscolhida != null) PosicionarMenu(_menuTropa, new Bounds(TropaEscolhida.transform.position + Vector3.up * AlturaDoPeito, new Vector3(1f, 2.4f)));
         AtualizarAvisos();
     }
 

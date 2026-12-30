@@ -184,6 +184,7 @@ public class HeroisManager : MonoBehaviour
         }
 
         var go = Instantiate(def.prefab, posicao, Quaternion.identity);
+        PatrulhaUnidade.Preparar(go.GetComponent<UnidadeController>());
         return go;
     }
 

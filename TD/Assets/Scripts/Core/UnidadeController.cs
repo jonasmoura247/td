@@ -129,6 +129,13 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>Quem atira no castelo por conta própria não leva o golpe automático de quem encosta na muralha.</summary>
     public virtual bool AtacaCasteloDeLonge => false;
 
+    /// <summary>Até onde esta tropa atira; 0 = corpo a corpo.</summary>
+    public virtual float AlcanceDeTiro => 0f;
+    public bool AtacaDeLonge => AtacaCasteloDeLonge || AlcanceDeTiro > 0f;
+    public bool Voa => movimento != null && movimento.Voa;
+    /// <summary>Com a IA ligada, é ela quem escolhe o alvo e manda atacar.</summary>
+    protected bool IAManda => TryGetComponent(out SistemaIAUnidade ia) && ia.enabled;
+
     protected virtual void Awake()
     {
         NomePrefab = gameObject.name.Replace("(Clone)", "").Trim();

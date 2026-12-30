@@ -96,4 +96,17 @@ public class TorresTests
             Assert.IsFalse(texto.Contains("m_Font: {fileID: 10102"), caminho);
         }
     }
+
+    [Test]
+    public void Should_PreferChosenKind_AndFallBackToFirst()
+    {
+        var alvos = Enumerable.Range(0, 5).Select(i => new GameObject("alvo" + i).transform).ToArray();
+        // O 0 é o mais avançado. 2 e 3 voam, 4 é chefe, ninguém ataca de longe.
+        CandidatoAlvo[] Todos() => alvos.Select((a, i) => new CandidatoAlvo { pontoAcerto = a, distanciaRestanteTrajeto = 10 + i, voa = i == 2 || i == 3, chefe = i == 4 }).ToArray();
+        Transform Escolhe(PrioridadeAlvoTorre p) => EstrategiaAlvoFactory.Criar(p).SelecionarAlvo(null, Todos(), 5);
+        Assert.AreEqual(alvos[2], Escolhe(PrioridadeAlvoTorre.Voadores), "o voador mais avançado");
+        Assert.AreEqual(alvos[4], Escolhe(PrioridadeAlvoTorre.Chefes));
+        Assert.AreEqual(alvos[0], Escolhe(PrioridadeAlvoTorre.DeLonge), "sem nenhum do tipo, vale o primeiro");
+        foreach (Transform a in alvos) Object.DestroyImmediate(a.gameObject);
+    }
 }

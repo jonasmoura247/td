@@ -189,45 +189,6 @@ public class PatrulhaUnidadeIntegrationTests
             "SistemaIA deve entrar no estado Patrulhando ao detectar patrulha ativa.");
     }
 
-    // ── PAUSA MANUAL ──────────────────────────────────────────────────────
-
-    [UnityTest]
-    public IEnumerator Should_StopMoving_WhenPausarPatrulhaCalled()
-    {
-        var (patrulha, rb) = CriarUnidadePatrulha(Vector3.zero);
-        patrulha.DefinirPontoA(Vector3.zero);
-        patrulha.DefinirPontoB(new Vector3(10f, 0, 0));
-
-        yield return null;
-        yield return new WaitForFixedUpdate();
-        Assert.Greater(rb.linearVelocity.x, 0f, "Pré-condição: deve estar se movendo.");
-
-        patrulha.PausarPatrulha();
-        yield return new WaitForFixedUpdate();
-
-        Assert.IsTrue(patrulha.IsPausada, "IsPausada deve ser true após PausarPatrulha.");
-        Assert.AreEqual(0f, rb.linearVelocity.x, 0.01f, "Velocidade deve ser zero ao pausar.");
-    }
-
-    [UnityTest]
-    public IEnumerator Should_ResumeMoving_WhenDespausarPatrulhaCalled()
-    {
-        var (patrulha, rb) = CriarUnidadePatrulha(Vector3.zero);
-        patrulha.DefinirPontoA(Vector3.zero);
-        patrulha.DefinirPontoB(new Vector3(10f, 0, 0));
-
-        yield return null;
-        patrulha.PausarPatrulha();
-        yield return new WaitForFixedUpdate();
-        Assert.IsTrue(patrulha.IsPausada, "Pré-condição: deve estar pausada.");
-
-        patrulha.DespausarPatrulha();
-        yield return new WaitForFixedUpdate();
-
-        Assert.IsFalse(patrulha.IsPausada, "IsPausada deve ser false após DespausarPatrulha.");
-        Assert.Greater(rb.linearVelocity.x, 0f, "Unidade deve retomar movimento após despausa.");
-    }
-
     // ── PARAR AO DETECTAR INIMIGO ─────────────────────────────────────────
 
     [UnityTest]
@@ -331,5 +292,91 @@ public class PatrulhaUnidadeIntegrationTests
             "Unidade aliada não deve estar morta.");
         Assert.IsTrue(patrulha.EstaPatrulhando,
             "EstaPatrulhando deve permanecer true (intenção de patrulha preservada).");
+    }
+
+    // ── ORDENS DO JOGADOR ─────────────────────────────────────────────────
+
+    private static UnidadeController Criar(Faccao lado, Vector2 onde, int vida = 1000)
+    {
+        var go = new GameObject("Unidade " + lado) { layer = LayerMask.NameToLayer(lado.ToString()) };
+        go.transform.position = onde;
+        go.AddComponent<Rigidbody2D>().gravityScale = 0f;
+        go.AddComponent<CircleCollider2D>().radius = 0.4f;
+        go.AddComponent<MovimentoUnidade>();
+        var u = go.AddComponent<UnidadeController>();
+        u.vidaMaxima = vida;
+        u.SincronizarVidaAposSpawn();
+        u.faccao = lado;
+        return u;
+    }
+
+    private static IEnumerator Ate(System.Func<bool> pronto, float segundos, string oQue)
+    {
+        Time.timeScale = 4f;
+        for (float t = 0f; t < segundos && !pronto(); t += Time.deltaTime) yield return null;
+        Time.timeScale = 1f;
+        Assert.IsTrue(pronto(), oQue);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_WalkPastEnemy_ToNewPost_AndStayThere()
+    {
+        UnidadeController tropa = Criar(Faccao.Jogador, Vector2.zero);
+        PatrulhaUnidade ordem = PatrulhaUnidade.Preparar(tropa);
+        Criar(Faccao.Inimigo, new Vector2(0f, 4f));
+        ordem.Ordenar(new Vector2(20f, 0f));
+        yield return Ate(() => !ordem.Indo, 20f, "chega ao posto mesmo com inimigo por perto");
+        Assert.LessOrEqual(Vector2.Distance(tropa.transform.position, new Vector2(20f, 0f)), 2.5f);
+        yield return new WaitForSeconds(0.5f);
+        Assert.IsNull(tropa.GetComponent<SistemaIAUnidade>().AlvoAtual, "o inimigo ficou fora do posto");
+        Assert.LessOrEqual(Vector2.Distance(tropa.transform.position, new Vector2(20f, 0f)), 2.5f, "fica no posto");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_WalkRoute_BackAndForth()
+    {
+        UnidadeController tropa = Criar(Faccao.Jogador, Vector2.zero);
+        PatrulhaUnidade ordem = PatrulhaUnidade.Preparar(tropa);
+        var pontos = new[] { new Vector2(5f, 0f), new Vector2(5f, 5f), new Vector2(0f, 5f) };
+        ordem.Ordenar(pontos);
+        foreach (int i in new[] { 0, 1, 2, 1, 0, 1 })
+            yield return Ate(() => Vector2.Distance(tropa.transform.position, pontos[i]) < 0.6f, 10f, "passa no ponto " + i);
+    }
+
+    [Test]
+    public void Should_KeepAtMostFivePoints()
+    {
+        PatrulhaUnidade ordem = PatrulhaUnidade.Preparar(Criar(Faccao.Jogador, Vector2.zero));
+        ordem.Ordenar(new Vector2[8]);
+        Assert.AreEqual(PatrulhaUnidade.MaxPontos, ordem.Pontos.Count);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_SwitchToPreferredEnemy_EvenWhileFighting()
+    {
+        SistemaIAUnidade ia = PatrulhaUnidade.Preparar(Criar(Faccao.Jogador, Vector2.zero)).GetComponent<SistemaIAUnidade>();
+        (ia.ehRanged, ia.perseguirAlvo, ia.alcanceAtaque) = (true, false, 15f);
+        UnidadeController perto = Criar(Faccao.Inimigo, new Vector2(4f, 0f), 100000), voador = Criar(Faccao.Inimigo, new Vector2(8f, 0f), 100000);
+        var longe = new GameObject("Destino").transform;
+        longe.position = new Vector2(8f, 0.1f);
+        voador.GetComponent<MovimentoUnidade>().DefinirDestino(longe);
+        voador.GetComponent<MovimentoUnidade>().velocidade = 0f;
+        yield return Ate(() => ia.AlvoAtual == perto && ia.Estado == EstadoIA.Atacando, 5f, "começa pelo mais perto");
+        ia.prioridade = TipoPrioridadeAlvo.Voadores;
+        yield return Ate(() => ia.AlvoAtual == voador, 5f, "troca para o voador no meio da luta");
+        ia.prioridade = TipoPrioridadeAlvo.Chefes;
+        yield return new WaitForSeconds(0.6f);
+        Assert.IsNotNull(ia.AlvoAtual, "sem chefe por perto, ataca os outros");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_NotChaseFlyer_WithSword()
+    {
+        UnidadeController tropa = Criar(Faccao.Jogador, Vector2.zero), voador = Criar(Faccao.Inimigo, new Vector2(8f, 0f));
+        voador.GetComponent<MovimentoUnidade>().DefinirDestino(voador.transform);
+        PatrulhaUnidade.Preparar(tropa);
+        yield return new WaitForSeconds(1f);
+        Assert.IsNull(tropa.GetComponent<SistemaIAUnidade>().AlvoAtual);
+        Assert.Less(tropa.transform.position.magnitude, 1f);
     }
 }

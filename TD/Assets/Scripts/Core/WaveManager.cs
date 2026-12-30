@@ -78,6 +78,8 @@ public class WaveManager : MonoBehaviour
 
     [Header("===== ROTAS =====")]
     [SerializeField] private Transform rotasPai;
+    /// <summary>As estradas da fase, uma por filho.</summary>
+    public Transform Rotas => rotasPai;
 
     [Header("===== CONFIGURACOES DE WAVES =====")]
     [Tooltip("Configuração de cada wave. Índice 0 = Wave 1, índice 1 = Wave 2, etc. Se vazio, usa config padrão.")]

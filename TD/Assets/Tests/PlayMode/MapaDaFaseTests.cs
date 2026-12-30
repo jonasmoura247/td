@@ -100,10 +100,21 @@ public class MapaDaFaseTests
         for (int r = 0; r < mapa.rotas.childCount; r++)
             foreach (Vector2 q in Rota(r)) Assert.IsFalse(tropa.PosicaoValida(q), "tropa na estrada " + q);
 
+        // Mandar a tropa para a estrada pode; para dentro da água e do castelo, não.
+        for (int r = 0; r < mapa.rotas.childCount; r++)
+            foreach (Vector2 q in Rota(r).SkipLast(1)) Assert.IsTrue(PatrulhaUnidade.PodeFicar(q), "posto na estrada " + q);
+        Assert.IsFalse(PatrulhaUnidade.PodeFicar(mapa.castelo), "posto dentro do castelo");
+        Assert.IsTrue(PatrulhaUnidade.PodeFicar(mapa.areaDoOuro.center), "posto no campo");
+        foreach (Lago lago in Object.FindObjectsByType<Lago>(FindObjectsSortMode.None))
+        {
+            var meio = (Vector2)typeof(Lago).GetField("centro", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(lago);
+            if (!Enumerable.Range(0, mapa.rotas.childCount).SelectMany(Rota).Any(q => Vector2.Distance(q, meio) < 6f)) Assert.IsFalse(PatrulhaUnidade.PodeFicar(meio), "posto na agua " + meio);
+        }
+
         slot.onClick.Invoke();
         int ouro = OuroManager.Instance.GetOuro(), antes = Aliados();
-        Vector2 meio = Rota(0)[Rota(0).Length / 2];
-        tropa.TentarConfirmarColocacao(meio);
+        Vector2 naEstrada = Rota(0)[Rota(0).Length / 2];
+        tropa.TentarConfirmarColocacao(naEstrada);
         Assert.AreEqual(ouro, OuroManager.Instance.GetOuro(), "nao cobra");
         Assert.AreEqual(antes, Aliados(), "nao nasce");
         Assert.IsTrue(tropa.ModoColocacaoAtivo, "continua na mao");

@@ -23,4 +23,5 @@ public struct CandidatoAlvo
     public float distanciaRestanteTrajeto;
     public float distanciaTorreSqr;
     public int vidaAtual;
+    public bool voa, deLonge, chefe;
 }

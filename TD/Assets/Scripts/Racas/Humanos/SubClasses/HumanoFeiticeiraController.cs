@@ -15,6 +15,8 @@ public class HumanoFeiticeiraController : HumanoController
     private float proximoAtaque;
     private SistemaIAUnidade _ia;
 
+    public override float AlcanceDeTiro => rangeDeAtaque;
+
     protected override void Start()
     {
         faccao = Faccao.Jogador;

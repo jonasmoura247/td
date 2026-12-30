@@ -91,6 +91,9 @@ public class TorreAlvejamentoCore
                 distanciaRestanteTrajeto = distRestante,
                 distanciaTorreSqr = distTorreSqr,
                 vidaAtual = unidade.GetVidaAtual(),
+                voa = unidade.Voa,
+                deLonge = unidade.AtacaDeLonge,
+                chefe = unidade.Chefe,
             };
 
             if (totalCandidatos >= _bufferCandidatos.Length)
