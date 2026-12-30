@@ -16,7 +16,7 @@ public class TorreController : MonoBehaviour, IDanificavel
     private TorreAtributosCore _atributos;
     private TorreAlvejamentoCore _alvejamento;
     private VisualTorre _visual;
-    private float _proximoTiro, _feiticoAte = -DescansoDoFeitico, _ritmo;
+    private float _proximoTiro, _feiticoAte = -DescansoDoFeitico, _ritmo, _curtaAte;
 
     public const float DescansoDoFeitico = 4f; // depois de um feitiço, este tempo livre de outro
     public bool Enfeiticada => Time.time < _feiticoAte;
@@ -53,6 +53,24 @@ public class TorreController : MonoBehaviour, IDanificavel
         (_ritmo, _feiticoAte) = (ritmo, Time.time + segundos);
         EfeitoVisual.Tocar(marca, transform.position + Vector3.up * AlturaDaMarca, 8f, 140, segundos);
         return true;
+    }
+
+    /// <summary>Enxerga menos por um tempo. Duas nevascas não somam: a segunda só estica o tempo.</summary>
+    public void EncurtarAlcance(float sobra, float segundos)
+    {
+        bool ja = _curtaAte > 0f;
+        _curtaAte = Mathf.Max(_curtaAte, Time.time + segundos);
+        if (!ja) StartCoroutine(FicarCurta(sobra));
+    }
+
+    private System.Collections.IEnumerator FicarCurta(float sobra)
+    {
+        _mods.Adicionar(new ModificadorTorreEntrada { tipo = TipoStatTorre.Alcance, multiplicador = sobra });
+        EfeitoVisual marca = EfeitoVisual.Tocar("neve", transform.position + Vector3.up * AlturaDaMarca, 8f, 140, 60f);
+        while (Time.time < _curtaAte) yield return null;
+        if (marca != null) Destroy(marca.gameObject);
+        _mods.RemoverPrimeiro(m => m.tipo == TipoStatTorre.Alcance && m.multiplicador == sobra);
+        _curtaAte = 0f;
     }
 
     private void SomarNivel(TipoStatTorre stat, float vezes) => _mods.Adicionar(new ModificadorTorreEntrada { tipo = stat, multiplicador = vezes });

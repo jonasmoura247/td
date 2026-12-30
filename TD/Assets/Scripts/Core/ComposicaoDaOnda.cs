@@ -19,9 +19,23 @@ public static class ComposicaoDaOnda
         ["sombria"] = (new[] { "Aranha", "Fada", "Zumbi", "Espantalho", "Fantasma", "Matinta", "Bruxa", "Gargula", "Lobisomem", "Cuca" }, "SemCabeca", "Lich")
     };
 
+    /// <summary>Os 12 chefes de cada mundo, na ordem em que estreiam. Mundo que ainda não está aqui usa o subchefe e o chefe.</summary>
+    public static readonly Dictionary<string, string[]> Chefes = new()
+    {
+        ["gelo"] = new[] { "LoboAlfa", "LadraoMor", "RainhaHarpia", "SerpenteAncia", "DamaNevasca", "MorsaAlmirante", "Yeti", "IpupiaraRei", "CapeloboAnciao", "GeneralCongelado", "MamuteCerco", "Dragao" }
+    };
+
+    /// <summary>Todas as criaturas que moram neste mundo, chefes no fim.</summary>
+    public static string[] Moradores(string mundo)
+    {
+        (string[] monstros, string subchefe, string chefe) = Mundos[mundo];
+        return monstros.Concat(Chefes.TryGetValue(mundo, out string[] c) ? c : new[] { subchefe, chefe }).ToArray();
+    }
+
     /// <summary>
     /// Quem vem em "gelo_3": começa com 3 criaturas e cada fase traz uma nova. O subchefe estreia na fase 5 e o chefe na 10;
     /// antes deles o chefe é a criatura mais nova, gigante. Sem fase, vale a primeira.
+    /// Mundo com 12 chefes: três por fase e um estreia em cada uma (fase 1 = 1, 2 e 3; fase 10 = 10, 11 e 12).
     /// </summary>
     public static (string[] monstros, string[] chefes) DaFase(string fase)
     {
@@ -30,6 +44,7 @@ public static class ComposicaoDaOnda
         int n = partes.Length > 1 && int.TryParse(partes[1], out int lido) ? Mathf.Clamp(lido, 1, FaseDoChefe) : 1;
         int quantas = NoComeco + n - 1 - (n >= FaseDoSubchefe ? 1 : 0) - (n >= FaseDoChefe ? 1 : 0); // nessas duas a novidade é o chefe
         string[] monstros = m.monstros.Take(quantas).ToArray();
+        if (Chefes.TryGetValue(partes[0], out string[] doze)) return (monstros, doze.Skip(n - 1).Take(3).ToArray());
         return (monstros, n >= FaseDoChefe ? new[] { m.subchefe, m.subchefe, m.chefe } : new[] { n >= FaseDoSubchefe ? m.subchefe : monstros[^1] });
     }
 

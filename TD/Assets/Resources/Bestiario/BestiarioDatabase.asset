@@ -553,6 +553,86 @@ MonoBehaviour:
     icone: {fileID: 1092748644, guid: 1c96a1b34646649419fbdc651b672767, type: 3}
     iconeSilhueta: {fileID: 1092748644, guid: 1c96a1b34646649419fbdc651b672767, type: 3}
     marcosMortes: a00000009001000020030000
+  - id: mob_loboalfa
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Lobo Alfa
+    descricaoTooltip: Lobo Alfa
+    icone: {fileID: -1379498380, guid: 17a05a03e79ee4f46a2ac56c7da393eb, type: 3}
+    iconeSilhueta: {fileID: -1379498380, guid: 17a05a03e79ee4f46a2ac56c7da393eb, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_ladraomor
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Duende Ladr\xE3o-Mor"
+    descricaoTooltip: "Duende Ladr\xE3o-Mor"
+    icone: {fileID: -530505392, guid: a7c8e72480287a94fa9232e8f2ae528c, type: 3}
+    iconeSilhueta: {fileID: -530505392, guid: a7c8e72480287a94fa9232e8f2ae528c, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_rainhaharpia
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Rainha Harpia
+    descricaoTooltip: Rainha Harpia
+    icone: {fileID: 63582900, guid: 0b9b7d84ec02ab142b36c761451f5f33, type: 3}
+    iconeSilhueta: {fileID: 63582900, guid: 0b9b7d84ec02ab142b36c761451f5f33, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_serpenteancia
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Serpente Anci\xE3"
+    descricaoTooltip: "Serpente Anci\xE3"
+    icone: {fileID: -443264272, guid: fc6f29c47f3a54346b17d0328faf1f4b, type: 3}
+    iconeSilhueta: {fileID: -443264272, guid: fc6f29c47f3a54346b17d0328faf1f4b, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_damanevasca
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Dama da Nevasca
+    descricaoTooltip: Dama da Nevasca
+    icone: {fileID: 175478457, guid: 269e4895807e25b4d8a0b4dbc7865bed, type: 3}
+    iconeSilhueta: {fileID: 175478457, guid: 269e4895807e25b4d8a0b4dbc7865bed, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_morsaalmirante
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Morsa Almirante
+    descricaoTooltip: Morsa Almirante
+    icone: {fileID: 301047474, guid: 3451bd8793a97964e8c71f050174e7db, type: 3}
+    iconeSilhueta: {fileID: 301047474, guid: 3451bd8793a97964e8c71f050174e7db, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_ipupiararei
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Ipupiara Rei
+    descricaoTooltip: Ipupiara Rei
+    icone: {fileID: 1922820229, guid: eda17d58e4355d34093a50b5caf381f8, type: 3}
+    iconeSilhueta: {fileID: 1922820229, guid: eda17d58e4355d34093a50b5caf381f8, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_capeloboanciao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Capelobo Anci\xE3o"
+    descricaoTooltip: "Capelobo Anci\xE3o"
+    icone: {fileID: -638047436, guid: d0e748f4d7c28094f99989d17942e93f, type: 3}
+    iconeSilhueta: {fileID: -638047436, guid: d0e748f4d7c28094f99989d17942e93f, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_generalcongelado
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: General Congelado
+    descricaoTooltip: General Congelado
+    icone: {fileID: -1132519552, guid: 13053fe9c18d820489c8c3c3a579ebc0, type: 3}
+    iconeSilhueta: {fileID: -1132519552, guid: 13053fe9c18d820489c8c3c3a579ebc0, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_mamutecerco
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Mamute de Cerco
+    descricaoTooltip: Mamute de Cerco
+    icone: {fileID: 1213371245, guid: 1fac742d71e3c9642984d2181f245083, type: 3}
+    iconeSilhueta: {fileID: 1213371245, guid: 1fac742d71e3c9642984d2181f245083, type: 3}
+    marcosMortes: a00000009001000020030000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor

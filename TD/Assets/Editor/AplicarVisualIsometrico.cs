@@ -130,6 +130,17 @@ public static class AplicarVisualIsometrico
         ("Lich", "Lich", 0.7f, 7f, "OrbeVerde", ""),
         ("Cuca", "Cuca", 0.75f, 6f, "OrbeRoxo", ""),
         ("Matinta", "Matinta Pereira", 0.55f, 0f, "", ""),
+        // Chefes do Gelo
+        ("LoboAlfa", "Lobo Alfa", 0.8f, 0f, "", ""),
+        ("LadraoMor", "Duende Ladrão-Mor", 0.6f, 0f, "", ""),
+        ("RainhaHarpia", "Rainha Harpia", 0.75f, 7f, "Lanca", ""),
+        ("SerpenteAncia", "Serpente Anciã", 0.95f, 2.4f, "", ""),
+        ("DamaNevasca", "Dama da Nevasca", 0.7f, 7f, "OrbeAzul", ""),
+        ("MorsaAlmirante", "Morsa Almirante", 0.95f, 2.2f, "", ""),
+        ("IpupiaraRei", "Ipupiara Rei", 0.85f, 2.2f, "", ""),
+        ("CapeloboAnciao", "Capelobo Ancião", 0.95f, 2.2f, "", ""),
+        ("GeneralCongelado", "General Congelado", 0.9f, 2.6f, "", ""),
+        ("MamuteCerco", "Mamute de Cerco", 1.4f, 3f, "", ""),
     };
 
     public static string PrefabDe(string folha) => $"Assets/Sprites/Npc/{folha}/Mob{folha}.prefab";
@@ -283,7 +294,7 @@ public static class AplicarVisualIsometrico
                 raiz.name = "Mob" + c.folha;
                 TrocarScript<MobController>(raiz, typeof(MobController).Assembly.GetType(raiz.name, true));
                 VestirCriatura(raiz, c.folha, c.raio);
-                if (c.tiro != "") Definir<MobController>(raiz, "tiroPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(c.tiro == "Flecha" ? "Assets/Resources/Projetis/Flecha.prefab" : $"{Tiros}/{c.tiro}.prefab"));
+                if (c.tiro != "") Definir<MobController>(raiz, "tiroPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(c.tiro == "Flecha" ? "Assets/Resources/Projetis/Flecha.prefab" : c.tiro == "Lanca" ? Lanca : $"{Tiros}/{c.tiro}.prefab"));
                 if (c.mal != "") Definir<MobController>(raiz, "mal", AssetDatabase.LoadAssetAtPath<DefinicaoDanoPorTempoSO>($"Assets/Data/Combate/Definicao{c.mal}Goblin.asset"));
                 Identificar(raiz, "mob_" + c.folha.ToLowerInvariant());
                 var ia = raiz.GetComponent<SistemaIAUnidade>();

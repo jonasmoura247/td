@@ -21,6 +21,7 @@ public class MobController : UnidadeController
     protected int bonusDanoFixo = 0;
     private bool _intocavel;
     private int _roubado;
+    protected int Roubado => _roubado;
     private float _proximaHabilidade;
 
     /// <summary>Chance (0 a 1) de a habilidade acontecer em cada oportunidade.</summary>

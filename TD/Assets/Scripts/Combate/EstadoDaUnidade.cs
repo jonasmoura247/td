@@ -13,12 +13,14 @@ public class EstadoDaUnidade : MonoBehaviour
     private SistemaIAUnidade _ia;
     private Rigidbody2D _rb;
     private bool _presa, _iaLigada;
-    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _voltaEm;
+    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte;
     private Vector2 _fuga;
 
     /// <summary>Passo de quem corre em bando. 1 = normal.</summary>
     public float Passo { get; set; } = 1f;
     public bool Presa => _presa;
+    /// <summary>Correria que outro passou para ela (uivo, rastro de gelo). Não soma: vale a última.</summary>
+    public float Pressa => Time.time < _pressaAte ? _pressa : 1f;
     public float Ritmo => Time.time < _lentaAte ? _ritmoDaTeia : 1f;
     public float Dano => Time.time < _furiaAte ? _dano : 1f;
 
@@ -66,6 +68,17 @@ public class EstadoDaUnidade : MonoBehaviour
         (_ritmoDaTeia, _lentaAte) = (ritmo, Time.time + segundos);
     }
 
+    public void Acelerar(float pressa, float segundos) => (_pressa, _pressaAte) = (pressa, Time.time + segundos);
+
+    /// <summary>Barreira: nenhum tiro pega por um tempo.</summary>
+    public void Proteger(float segundos)
+    {
+        _protegidaAte = Time.time + segundos;
+        EfeitoVisual.Tocar("escudo", transform.position, 6f, NaFrente, segundos, 0f, transform);
+    }
+
+    public static bool Barrado(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._protegidaAte;
+
     public void Enfurecer(float dano, float segundos)
     {
         if (Time.time >= _furiaAte) EfeitoVisual.Tocar("furia", transform.position, 4f, NaFrente, segundos, 0f, transform);
@@ -83,6 +96,6 @@ public class EstadoDaUnidade : MonoBehaviour
     private void FixedUpdate()
     {
         if (_rb == null || !_unidade.EstaVivo) return;
-        _rb.linearVelocity = _presa ? (Time.time < _voltaEm ? _fuga : -_fuga) : _rb.linearVelocity * (Ritmo * Passo);
+        _rb.linearVelocity = _presa ? (Time.time < _voltaEm ? _fuga : -_fuga) : _rb.linearVelocity * (Ritmo * Passo * Pressa);
     }
 }

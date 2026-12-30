@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -54,6 +55,17 @@ public class MovimentoUnidade : MonoBehaviour
 
     /// <summary>Continua a estrada do ponto em que <paramref name="outro"/> está.</summary>
     public void SeguirComo(MovimentoUnidade outro) => (pontos, pontoAtual, movimentando) = (outro.pontos, outro.pontoAtual, true);
+
+    /// <summary>Volta pela estrada até onde nasceu.</summary>
+    public void DarMeiaVolta()
+    {
+        if (pontos == null) return;
+        pontos = pontos.Take(Mathf.Max(1, pontoAtual)).Reverse().ToArray();
+        pontoAtual = 0;
+        EntrarModoWaypoints();
+    }
+
+    public bool ChegouAoFim => pontos != null && pontoAtual >= pontos.Length;
 
     /// <summary>Vai reto a um único ponto, ignorando a estrada (voadores).</summary>
     public void DefinirDestino(Transform destino)

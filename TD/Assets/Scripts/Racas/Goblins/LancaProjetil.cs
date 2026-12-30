@@ -72,7 +72,8 @@ public class LancaProjetil : MonoBehaviour
                     posFeedback,
                     dano,
                     PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
-                    dispararProcsRunaBestiario: true);
+                    dispararProcsRunaBestiario: true,
+                    tiro: true);
                 if (registrarImpactoNoConsole)
                 {
                     string origem = string.IsNullOrEmpty(origemNome) ? "Projetil" : origemNome;

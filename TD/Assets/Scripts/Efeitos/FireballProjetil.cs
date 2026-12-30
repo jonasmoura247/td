@@ -53,7 +53,8 @@ public class FireballProjetil : MonoBehaviour
                     alvo.position,
                     danoAplicar,
                     PedidoDanoFlutuante.Criar(danoAplicar, TipoDanoCombate.Magico),
-                    dispararProcsRunaBestiario: true);
+                    dispararProcsRunaBestiario: true,
+                    tiro: true);
             }
 
             Destroy(gameObject);

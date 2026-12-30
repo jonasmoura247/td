@@ -6,6 +6,7 @@ public static class ServicoAplicacaoDano
     private static readonly Color DanoNoJogador = new Color32(255, 92, 74, 255);
 
     /// <param name="golpe">Falso para o que já está no corpo (queimadura, veneno): disso ninguém desvia.</param>
+    /// <param name="tiro">Veio voando (torre, flecha, magia): a barreira segura.</param>
     /// <returns>Falso se o alvo se defendeu do golpe.</returns>
     public static bool Aplicar(
         IDanificavel alvo,
@@ -13,7 +14,8 @@ public static class ServicoAplicacaoDano
         int quantidade,
         PedidoDanoFlutuante pedidoApresentacao,
         bool dispararProcsRunaBestiario,
-        bool golpe = true)
+        bool golpe = true,
+        bool tiro = false)
     {
         if (alvo == null || quantidade <= 0 || !alvo.EstaVivo)
             return true;
@@ -24,7 +26,7 @@ public static class ServicoAplicacaoDano
             int cheio = quantidade;
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
             if (quantidade <= 0) return true; // imune
-            if (golpe && blindado.Defender()) return false;
+            if (golpe && blindado.Defender() || tiro && EstadoDaUnidade.Barrado(blindado)) return false;
             pedido.Armadura = quantidade.CompareTo(cheio);
             pedido.ValorExibicao = quantidade;
         }

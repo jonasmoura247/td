@@ -217,7 +217,10 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         }
         else
             ClaraoDeDano.Piscar(this);
+        AoPerderVida(quantidade);
     }
+
+    protected virtual void AoPerderVida(int quantidade) { }
 
     /// <summary>
     /// Chamado pelo castelo ao detectar colisão com esta unidade.

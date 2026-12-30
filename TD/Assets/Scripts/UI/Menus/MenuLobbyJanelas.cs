@@ -249,9 +249,9 @@ public partial class MenuLobby
         BestiarioCriaturaDef[] todas = db.ObterCriaturasParaBestiarioDoJogador(Dados.raca).Where(c => Bichos.ContainsKey(c.id)).ToArray();
         BestiarioCriaturaDef atual = todas.FirstOrDefault(c => c.id == _bicho) ?? todas.OrderByDescending(c => BestiarioRegras.ObterMortes(Dados, c.id)).First();
         _bicho = atual.id;
-        // Uma aba por lugar: as 12 de cada mundo e as tropas das outras raças.
+        // Uma aba por lugar: as de cada mundo e as tropas das outras raças.
         string[] lugares = { "Raças", "Natural", "Gelo", "Magma", "Deserto", "Sombria" };
-        int Lugar(BestiarioCriaturaDef c) => 1 + ComposicaoDaOnda.Mundos.Values.ToList().FindIndex(m => m.monstros.Append(m.subchefe).Append(m.chefe).Contains(Bichos[c.id].criatura));
+        int Lugar(BestiarioCriaturaDef c) => 1 + ComposicaoDaOnda.Mundos.Keys.ToList().FindIndex(m => ComposicaoDaOnda.Moradores(m).Contains(Bichos[c.id].criatura));
         float ax = 0;
         for (int l = 0; l < lugares.Length; l++)
         {
@@ -259,13 +259,15 @@ public partial class MenuLobby
             if (primeira != null) ax = Aba(j, lugares[l], l == 3 ? 0 : ax, l < 3 ? 104 : 178, Lugar(atual) == l, () => { (_bicho, _confirma) = (primeira.id, null); Bestiario(); });
         }
         todas = todas.Where(c => Lugar(c) == Lugar(atual)).ToArray();
+        // Com os 12 chefes são 22 no mesmo quadro: quadrinhos menores.
+        (int colunas, int passo, int lado, int desenho, int numero) = todas.Length > 15 ? (6, 135, 126, 69, 24) : (5, 162, 150, 82, 28);
         for (int i = 0; i < todas.Length; i++)
         {
             BestiarioCriaturaDef c = todas[i];
             int m = BestiarioRegras.ObterMortes(Dados, c.id);
             string simbolo = RacasDoMenu.Simbolo(Bichos[c.id].criatura);
-            Image casa = Casa(j, i % 5 * 162, 262 + i / 5 * 160, 150, Desenho(simbolo + "_46"), 82, m > 0 ? CorDoFundo(simbolo) : Color.Lerp(_placa, _suave, .3f), () => { (_bicho, _confirma) = (c.id, null); Bestiario(); }, "Bicho_" + c.id, c == atual);
-            if (m > 0) Escrever(casa.transform, m.ToString(), 130, 122, 28, _texto, TextAnchor.MiddleRight);
+            Image casa = Casa(j, i % colunas * passo, 262 + i / colunas * (passo - 2), lado, Desenho(simbolo + "_46"), desenho, m > 0 ? CorDoFundo(simbolo) : Color.Lerp(_placa, _suave, .3f), () => { (_bicho, _confirma) = (c.id, null); Bestiario(); }, "Bicho_" + c.id, c == atual);
+            if (m > 0) Escrever(casa.transform, m.ToString(), lado - 20, lado - 28, numero, _texto, TextAnchor.MiddleRight);
             else casa.GetComponentsInChildren<Image>().First(im => im.name == "Icone").color = new Color(0f, 0f, 0f, .6f); // só a silhueta
         }
 

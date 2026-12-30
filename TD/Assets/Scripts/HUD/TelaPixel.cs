@@ -53,8 +53,12 @@ public abstract class TelaPixel : MonoBehaviour
     }
 
     /// <summary>Nome do desenho na HUD. As criaturas mais novas usam o próprio nome: "MobDragao" é "Dragao".</summary>
-    public static string SimboloDe(string prefab) => Simbolos.FirstOrDefault(s => prefab.Contains(s.trecho)).simbolo ??
-        (prefab.StartsWith("Mob") ? prefab[3..].Replace("(Clone)", "").Trim() : null);
+    public static string SimboloDe(string prefab)
+    {
+        string nome = prefab.StartsWith("Mob") ? prefab[3..].Replace("(Clone)", "").Trim() : null;
+        if (ComposicaoDaOnda.Chefes.Values.Any(c => c.Contains(nome))) return nome; // "MobLoboAlfa" não é um Lobo
+        return Simbolos.FirstOrDefault(s => prefab.Contains(s.trecho)).simbolo ?? nome;
+    }
 
     protected static string SimboloDaReliquia(string id) => id == ReliquiaIds.OlhoQueNadaVe ? "reliq_olho" : id == ReliquiaIds.CarvaoEnxofreSalitre ? "reliq_carvao" : id == ReliquiaIds.BussolaVerme ? "reliq_bussola" : null;
 

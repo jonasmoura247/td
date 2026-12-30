@@ -79,7 +79,7 @@ public class TiroDeTorre : MonoBehaviour
     }
 
     private bool Ferir(UnidadeController u, TipoDanoCombate tipo) =>
-        ServicoAplicacaoDano.Aplicar(u, u.transform.position, _dano, PedidoDanoFlutuante.Criar(_dano, tipo), dispararProcsRunaBestiario: true);
+        ServicoAplicacaoDano.Aplicar(u, u.transform.position, _dano, PedidoDanoFlutuante.Criar(_dano, tipo), dispararProcsRunaBestiario: true, tiro: true);
 
     /// <summary>O clarão da explosão no chão e a marca de queimado que fica uns segundos.</summary>
     public static void MarcarChao(Vector3 onde, Color luz, float tamanhoDaLuz, float tamanhoDaMarca)

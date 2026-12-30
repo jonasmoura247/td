@@ -251,7 +251,7 @@ public class HabilidadesTests
         (string[] monstros, string[] chefes) = ComposicaoDaOnda.DaFase(mundo + "_" + fase);
         CollectionAssert.AreEqual(monstros, Lista(ondas, "monstros").Select(p => TelaPixel.SimboloDe(p.name)));
         CollectionAssert.AreEqual(chefes, Lista(ondas, "chefesMonstros").Select(p => TelaPixel.SimboloDe(p.name)));
-        string[] outros = ComposicaoDaOnda.Mundos.Where(m => m.Key != mundo).SelectMany(m => m.Value.monstros.Append(m.Value.subchefe).Append(m.Value.chefe)).ToArray();
+        string[] outros = ComposicaoDaOnda.Mundos.Keys.Where(m => m != mundo).SelectMany(ComposicaoDaOnda.Moradores).ToArray();
         for (int onda = 0; onda < WaveManager.TotalOndas; onda++)
         {
             typeof(WaveManager).GetField("numeroWave", Privado).SetValue(ondas, onda);
@@ -263,7 +263,7 @@ public class HabilidadesTests
     }
 
     [UnityTest]
-    public IEnumerator Should_BringNewestAsGiantBoss_BeforeSubchief([Values("gelo_1", "sombria_4")] string fase)
+    public IEnumerator Should_BringNewestAsGiantBoss_BeforeSubchief([Values("natural_1", "sombria_4")] string fase)
     {
         yield return Abrir(fase);
         var ondas = Object.FindFirstObjectByType<WaveManager>();

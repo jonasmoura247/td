@@ -47,7 +47,20 @@ public class ComposicaoDaOndaTests
     }
 
     [Test]
-    public void Should_BringExactlyOneNewCreature_EachPhase([ValueSource(typeof(MenuMapa), nameof(MenuMapa.Ids))] string mundo)
+    public void Should_BringThreeBosses_AndOneNewBoss_EachPhase([Values("gelo")] string mundo)
+    {
+        string[] doze = ComposicaoDaOnda.Chefes[mundo];
+        Assert.AreEqual(12, doze.Distinct().Count());
+        Assert.AreEqual(ComposicaoDaOnda.Mundos[mundo].chefe, doze[^1]);
+        for (int fase = 1; fase <= 10; fase++)
+            CollectionAssert.AreEqual(new[] { doze[fase - 1], doze[fase], doze[fase + 1] }, ComposicaoDaOnda.DaFase(mundo + "_" + fase).chefes);
+        CollectionAssert.AreEquivalent(ComposicaoDaOnda.Mundos[mundo].monstros, ComposicaoDaOnda.DaFase(mundo + "_10").monstros);
+    }
+
+    private static string[] SemOsDoze => MenuMapa.Ids.Except(ComposicaoDaOnda.Chefes.Keys).ToArray();
+
+    [Test]
+    public void Should_BringExactlyOneNewCreature_EachPhase([ValueSource(nameof(SemOsDoze))] string mundo)
     {
         (string[] todos, string subchefe, string chefe) = ComposicaoDaOnda.Mundos[mundo];
         var vistas = ComposicaoDaOnda.DaFase(mundo + "_1").monstros.ToList();
@@ -82,7 +95,7 @@ public class ComposicaoDaOndaTests
         Assert.AreEqual(0, so.FindProperty("configuracoesWaves").arraySize, "vale a tabela 5, 7, 10, 15, 15, 20, 25, 30");
         string[] cadastrados = Prefabs(so.FindProperty("monstros")).Concat(Prefabs(so.FindProperty("chefesMonstros"))).Select(p => TelaPixel.SimboloDe(p.name)).ToArray();
         CollectionAssert.AllItemsAreUnique(cadastrados);
-        CollectionAssert.AreEquivalent(cadastrados, ComposicaoDaOnda.Mundos.Values.SelectMany(m => m.monstros.Append(m.subchefe).Append(m.chefe)), "toda criatura mora em um mundo, e em um so");
+        CollectionAssert.AreEquivalent(cadastrados, ComposicaoDaOnda.Mundos.Keys.SelectMany(ComposicaoDaOnda.Moradores), "toda criatura mora em um mundo, e em um so");
         SerializedProperty racas = so.FindProperty("configuracoesRacas");
         Assert.AreEqual(4, racas.arraySize);
         for (int i = 0; i < 4; i++)

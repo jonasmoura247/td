@@ -32,7 +32,12 @@ public static class ImportadorFolhaBlender
     public static void ImportarTudo()
     {
         AssetDatabase.Refresh();
-        foreach (string json in Directory.GetFiles(Pasta, "*.json")) Importar(json.Replace('\\', '/'));
+        int n = 0;
+        foreach (string json in Directory.GetFiles(Pasta, "*.json"))
+        {
+            Importar(json.Replace('\\', '/'));
+            if (++n % 8 == 0) EditorUtility.UnloadUnusedAssetsImmediate(); // sem isto, a memória só sobe
+        }
         AssetDatabase.SaveAssets();
     }
 
