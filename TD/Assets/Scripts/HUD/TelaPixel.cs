@@ -23,6 +23,7 @@ public abstract class TelaPixel : MonoBehaviour
     // Trecho do nome do prefab -> símbolo. O primeiro que casar vale.
     private static readonly (string trecho, string simbolo)[] Simbolos =
     {
+        ("ElfoLenhador", "ElfoLenhador"), ("Lenhador", "Lenhador"),
         ("BossGoblin", "ChefeGoblin"), ("ChefeGoblin", "ChefeGoblin"), ("Lanceiro", "GoblinLanceiro"), ("GoblinFeiticeir", "GoblinFeiticeiro"), ("GoblinGuerreir", "GoblinGuerreiro"), ("GoblinMineir", "GoblinMineiro"),
         ("HumanoArqueir", "HumanoArqueiro"), ("HumanoFeiticeir", "HumanoFeiticeiro"), ("HumanoGuerreir", "HumanoGuerreiro"), ("HumanoMineir", "HumanoMineiro"),
         ("ElfoAssassin", "ElfoAssassino"), ("ElfoMag", "ElfoMago"), ("ElfoMineir", "ElfoMineiro"), ("AnaoMineir", "AnaoMineiro"), ("AnaoMag", "AnaoMago"), ("AnaoBucaneir", "AnaoBucaneiro"), ("Anao", "AnaoGuerreiro"),

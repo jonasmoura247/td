@@ -14,8 +14,8 @@ public class ColetaRegrasTests
     }
 
     [TestCase("Assets/Sprites/Racas/Humanos/HumanoArqueiro.prefab", 5)]
-    [TestCase("Assets/Prefabs/Characters/Humanos/HumanoMineiro.prefab", 0)]
-    [TestCase("Assets/Sprites/Racas/Anoes/AnaoMineiro.prefab", 0)]
+    [TestCase("Assets/Resources/Trabalhadores/HumanoMineiro/HumanoMineiro.prefab", 0)]
+    [TestCase("Assets/Resources/Trabalhadores/AnaoLenhador/AnaoLenhador.prefab", 0)]
     public void Should_CostWood_OnlyForSpearAndBow(string prefab, int madeira)
     {
         var p = AssetDatabase.LoadAssetAtPath<GameObject>(prefab);

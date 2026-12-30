@@ -1,20 +1,22 @@
 using System.Linq;
 using UnityEngine;
 
-/// <summary>Trabalhador do jogador: entra na mina e volta com ouro, ou derruba árvores e volta com madeira. Base comum às raças.</summary>
+/// <summary>Trabalhador do jogador: o mineiro entra na mina e volta com um saco de ouro; o lenhador derruba árvores e volta com a tora no ombro. Base comum às raças.</summary>
 public abstract class MineiroAliadoController : UnidadeController
 {
     public enum Trabalho { Ouro, Madeira }
-    private enum Passo { Procurando, Indo, Extraindo, Entrando, Dentro, Voltando }
+    private enum Passo { Procurando, Indo, Extraindo, Entrando, Dentro, Voltando, Largando }
 
     private const float Perto = 0.5f, PertoDaBase = 1f, TempoNaMina = 4f, TempoDeEntrar = 1.5f, EntreBuscas = 1f, EntreGolpes = 0.8f;
     private static readonly Vector2 Escada = new Vector2(-6.6f, -3.9f), MeioCastelo = new Vector2(9.1f, 4.55f); // o castelo é um losango fechado
     private static readonly Color CorDoOuro = new Color32(255, 214, 92, 255), CorDaMadeira = new Color32(222, 164, 104, 255);
 
+    [SerializeField] private Trabalho trabalho;
+
+    private AnimadorCriatura _anim;
     private Passo _passo;
     private float _ate, _proximoGolpe;
     private int _carga;
-    private Trabalho _cargaDe;
     private MinaDeOuro _mina;
     private ArvoreDeCorte _arvore;
     private Transform _castelo, _rota;
@@ -23,7 +25,7 @@ public abstract class MineiroAliadoController : UnidadeController
     /// <summary>Pé da escada do castelo: onde o trabalhador nasce e entrega.</summary>
     public static Vector2 PortaDoCastelo => GameObject.FindWithTag("Castelo") is GameObject c && c != null ? (Vector2)c.transform.position + Escada : Vector2.zero;
 
-    public Trabalho Fazendo { get; private set; }
+    public Trabalho Fazendo => trabalho;
     public int Nivel { get; private set; } = 1;
     public bool DentroDaMina { get; private set; }
     public int Carga => _carga;
@@ -36,20 +38,12 @@ public abstract class MineiroAliadoController : UnidadeController
         danoBase = 1;
         faccao = Faccao.Jogador;
         base.Start();
+        _anim = GetComponent<AnimadorCriatura>();
         AplicarBonusRacialMineiro();
         // Todos usam a mesma trilha: um passa pelo outro, senão quem vai e quem volta se travam.
         movimento.layerUnidades = 0;
         GetComponent<Rigidbody2D>().excludeLayers = LayerMask.GetMask("Default", "Jogador"); // o corpo de alguns está na camada padrão
         _castelo = GameObject.FindWithTag("Castelo")?.transform;
-    }
-
-    /// <summary>Troca o trabalho. Quem já está carregado entrega primeiro; quem está dentro da mina termina a viagem.</summary>
-    public void Mandar(Trabalho trabalho)
-    {
-        if (trabalho == Fazendo) return;
-        Fazendo = trabalho;
-        bool caindo = _arvore != null && !_arvore.EmPe;
-        if (_carga == 0 && !DentroDaMina && !caindo) Recomecar();
     }
 
     public bool Melhorar()
@@ -91,9 +85,14 @@ public abstract class MineiroAliadoController : UnidadeController
                 break;
             case Passo.Dentro when Time.time >= _ate:
                 Sumir(false);
-                Carregar(Trabalho.Ouro);
+                Carregar();
                 break;
             case Passo.Voltando when _castelo != null && Longe((Vector2)_castelo.position + Escada) <= PertoDaBase:
+                movimento.PararMovimento();
+                (_passo, _ate) = (Passo.Largando, Time.time + (_anim != null ? _anim.Largar() : 0f));
+                break;
+            case Passo.Largando when Time.time >= _ate:
+                if (_anim != null) _anim.DeixarCarga();
                 Entregar();
                 break;
         }
@@ -127,13 +126,14 @@ public abstract class MineiroAliadoController : UnidadeController
         {
             _proximoGolpe = Time.time + Mathf.Max(EntreGolpes, GetIntervaloAtaque());
             ArvoreDeCorte arvore = _arvore;
-            Golpear(arvore.transform, () => { if (EstaVivo && _arvore == arvore) arvore.Golpear(() => { if (this != null && EstaVivo) Carregar(Trabalho.Madeira); }); });
+            Golpear(arvore.transform, () => { if (EstaVivo && _arvore == arvore) arvore.Golpear(() => { if (this != null && EstaVivo) Carregar(); }); });
         }
     }
 
-    private void Carregar(Trabalho oQue)
+    private void Carregar()
     {
-        (_carga, _cargaDe, _mina, _arvore, _passo) = (ColetaRegras.Sortear(Nivel), oQue, null, null, Passo.Voltando);
+        (_carga, _mina, _arvore, _passo) = (ColetaRegras.Sortear(Nivel), null, null, Passo.Voltando);
+        if (_anim != null) _anim.Carregando = true;
         if (_castelo != null) IrAte((Vector2)_castelo.position + Escada);
     }
 
@@ -141,9 +141,9 @@ public abstract class MineiroAliadoController : UnidadeController
     {
         if (OuroManager.Instance != null)
         {
-            if (_cargaDe == Trabalho.Ouro) OuroManager.Instance.AdicionarOuro(_carga);
+            if (trabalho == Trabalho.Ouro) OuroManager.Instance.AdicionarOuro(_carga);
             else OuroManager.Instance.Madeira.AdicionarOuro(_carga);
-            Combinacoes.Avisar(this, _cargaDe == Trabalho.Ouro ? $"+{_carga} ouro" : $"+{_carga} madeira", _cargaDe == Trabalho.Ouro ? CorDoOuro : CorDaMadeira);
+            Combinacoes.Avisar(this, trabalho == Trabalho.Ouro ? $"+{_carga} ouro" : $"+{_carga} madeira", trabalho == Trabalho.Ouro ? CorDoOuro : CorDaMadeira);
         }
         _carga = 0;
         Recomecar();

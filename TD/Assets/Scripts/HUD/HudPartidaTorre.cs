@@ -134,8 +134,9 @@ public partial class HudPartida
             return p;
         }
         Vector2 cima = Na(new Vector3(b.center.x, b.max.y)) + Vector2.up * 50f, baixo = Na(new Vector3(b.center.x, b.min.y));
-        const float FaixaDeCima = 150f;
+        const float FaixaDeCima = 150f, FaixaDeBaixo = 215f;
         float y = cima.y + altura < tela.rect.yMax - FaixaDeCima ? cima.y : baixo.y - altura - 10f;
+        y = Mathf.Max(y, tela.rect.yMin + FaixaDeBaixo); // nunca atrás da barra
         float limite = tela.rect.xMax - LarguraDoMenu / 2f - 10f;
         menu.anchoredPosition = new Vector2(Mathf.Round(Mathf.Clamp(cima.x, -limite, limite)), Mathf.Round(y));
     }

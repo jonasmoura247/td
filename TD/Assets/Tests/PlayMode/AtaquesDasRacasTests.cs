@@ -104,15 +104,14 @@ public class AtaquesDasRacasTests
     }
 
     [UnityTest]
-    public IEnumerator Should_WorkOnce_AtTheMineDoor([Values(
-        S + "Anoes/AnaoMineiro", S + "Anoes/AnaoMineiroFeminina", S + "Elfos/ElfoMineiro", S + "Elfos/ElfoMineiroFeminina",
-        S + "Goblins/GoblinMineiro", S + "Goblins/GoblinMineiroFeminina", P + "Humanos/HumanoMineiro", P + "Humanos/HumanoMineiroFeminina")] string prefab)
+    public IEnumerator Should_ChopTree_FacingIt([Values("Humano", "Goblin", "Elfo", "Anao")] string raca, [Values("", "Feminina")] string sexo)
     {
-        new GameObject("Mina") { transform = { position = new Vector3(2f, 0f) } }.AddComponent<MinaDeOuro>();
-        var anim = Criar(prefab, Vector3.zero, Faccao.Jogador).GetComponent<AnimadorCriatura>();
-        for (float t = 0f; t < 2f && anim.Acao != AcaoCriatura.Atacar; t += Time.deltaTime) yield return null;
+        var arvore = new GameObject("Arvore") { transform = { position = new Vector3(2f, 0f) } }.AddComponent<ArvoreDeCorte>();
+        arvore.Vestir("Recursos/natural");
+        var anim = Criar($"Assets/Resources/Trabalhadores/{raca}Lenhador/{raca}Lenhador{sexo}", Vector3.zero, Faccao.Jogador).GetComponent<AnimadorCriatura>();
+        for (float t = 0f; t < 3f && anim.Acao != AcaoCriatura.Atacar; t += Time.deltaTime) yield return null;
         Assert.AreEqual(AcaoCriatura.Atacar, anim.Acao);
-        Assert.AreEqual(3, anim.Direcao, "de costas para nós, virado para a porta");
+        Assert.AreEqual(DirecaoIsometrica.De(arvore.transform.position - anim.transform.position, anim.Direcao), anim.Direcao, "virado para a arvore");
     }
 }
 #endif

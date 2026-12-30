@@ -57,20 +57,12 @@ public static class AplicarVisualIsometrico
         ("AnaoMagoFeminina", Anoes + "AnaoMagoFeminina.prefab", 0.55f),
         ("AnaoBucaneiro", Anoes + "AnaoBucaneiro.prefab", 0.55f),
         ("AnaoBucaneiroFeminina", Anoes + "AnaoBucaneiroFeminina.prefab", 0.55f),
-        ("AnaoMineiro", "Assets/Sprites/Racas/Anoes/AnaoMineiro.prefab", 0.55f),
-        ("AnaoMineiroFeminina", "Assets/Sprites/Racas/Anoes/AnaoMineiroFeminina.prefab", 0.55f),
         ("ElfoMago", "Assets/Prefabs/Characters/Elfos/ElfoMago.prefab", 0.55f),
         ("ElfoMagoFeminina", "Assets/Prefabs/Characters/Elfos/ElfoMagoFeminina.prefab", 0.55f),
-        ("ElfoMineiro", "Assets/Sprites/Racas/Elfos/ElfoMineiro.prefab", 0.55f),
-        ("ElfoMineiroFeminina", "Assets/Sprites/Racas/Elfos/ElfoMineiroFeminina.prefab", 0.55f),
         ("GoblinLanceiro", "Assets/Prefabs/Characters/Goblins/GoblinLanceiro.prefab", 0.55f),
         ("GoblinLanceiroFeminina", "Assets/Prefabs/Characters/Goblins/GoblinLanceiroFeminina.prefab", 0.55f),
-        ("GoblinMineiro", "Assets/Sprites/Racas/Goblins/GoblinMineiro.prefab", 0.55f),
-        ("GoblinMineiroFeminina", "Assets/Sprites/Racas/Goblins/GoblinMineiroFeminina.prefab", 0.55f),
         ("HumanoGuerreiro", "Assets/Prefabs/Characters/Humanos/HumanoGuerreiro.prefab", 0.55f),
         ("HumanoGuerreiroFeminina", "Assets/Prefabs/Characters/Humanos/HumanoGuerreiroFeminina.prefab", 0.55f),
-        ("HumanoMineiro", "Assets/Prefabs/Characters/Humanos/HumanoMineiro.prefab", 0.55f),
-        ("HumanoMineiroFeminina", "Assets/Prefabs/Characters/Humanos/HumanoMineiroFeminina.prefab", 0.55f),
         ("HumanoArqueiro", "Assets/Sprites/Racas/Humanos/HumanoArqueiro.prefab", 0.55f),
         ("HumanoArqueiroFeminina", "Assets/Sprites/Racas/Humanos/HumanoArqueiroFeminina.prefab", 0.55f),
         ("ElfoAssassino", "Assets/Sprites/Racas/Elfos/ElfoAssassinoAliado.prefab", 0.55f),
@@ -177,6 +169,7 @@ public static class AplicarVisualIsometrico
         Editar(Harpia, ArmarHarpia);
         Editar(PrefabCastelo, VestirCastelo);
         AplicarTorres();
+        VestirTrabalhadores();
         OrdenarProjeteisERecursos();
         AplicarNoMapa();
         AbrirSlotsDosGuerreiros();
@@ -281,6 +274,43 @@ public static class AplicarVisualIsometrico
         colisor.offset = new Vector2(0f, 0.25f);
         colisor.size = new Vector2(raio * 1.85f, raio * 1.08f);
         raiz.GetComponent<MovimentoUnidade>().raioUnidade = raio;
+    }
+
+    /// <summary>Raça, trabalho, sexo e cor de cada trabalhador; só humanos e anões têm a versão negra.</summary>
+    public static IEnumerable<(string raca, string folha, bool lenhador)> Trabalhadores =>
+        from raca in new[] { "Humano", "Goblin", "Elfo", "Anao" }
+        from trabalho in new[] { "Mineiro", "Lenhador" }
+        from cor in raca is "Humano" or "Anao" ? new[] { "", "Negro" } : new[] { "" }
+        from sexo in new[] { "", "Feminina" }
+        select (raca, raca + trabalho + cor + sexo, trabalho == "Lenhador");
+
+    public static string PrefabDoTrabalhador(string raca, string folha, bool lenhador) => $"Assets/Resources/Trabalhadores/{raca}{(lenhador ? "Lenhador" : "Mineiro")}/{folha}.prefab";
+
+    /// <summary>Todos nascem de uma cópia do mineiro da raça, com a folha e o trabalho de cada um. Pode rodar de novo.</summary>
+    [MenuItem("TD/Aplicar Trabalhadores")]
+    public static void VestirTrabalhadores()
+    {
+        AssetDatabase.Refresh();
+        foreach (string nome in new[] { "Lenhador", "ElfoLenhador" }) foreach (int lado in new[] { 41, 46 }) AplicarHudPartida.Importar($"Assets/Resources/Hud/{nome}_{lado}.png");
+        foreach (var (raca, folha, lenhador) in Trabalhadores)
+        {
+            ImportadorFolhaBlender.Importar($"{Pasta}/{folha}Isometrico.json");
+            string prefab = PrefabDoTrabalhador(raca, folha, lenhador);
+            Directory.CreateDirectory(Path.GetDirectoryName(prefab));
+            AssetDatabase.Refresh();
+            Copiar(PrefabDoTrabalhador(raca, raca + "Mineiro", false), prefab);
+            Editar(prefab, raiz =>
+            {
+                raiz.name = folha;
+                VestirCriatura(raiz, folha, 0.55f);
+                var so = new SerializedObject(raiz.GetComponent<MineiroAliadoController>());
+                so.FindProperty("trabalho").enumValueIndex = lenhador ? 1 : 0;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            });
+            EditorUtility.UnloadUnusedAssetsImmediate();
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[AplicarVisualIsometrico] trabalhadores prontos");
     }
 
     /// <summary>A Fada nasce de uma cópia do Rato, com magia de longe.</summary>

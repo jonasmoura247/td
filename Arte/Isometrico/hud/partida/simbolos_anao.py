@@ -1,4 +1,4 @@
-"""simbolos dos anoes desenhados pixel a pixel: mago (cajado de runa), bucaneiro (bacamarte) e torre (canhao duplo). simbolos_anao.py pasta"""
+"""simbolos dos anoes e dos lenhadores (machado; o do elfo tem lamina de cristal) desenhados pixel a pixel: mago (cajado de runa), bucaneiro (bacamarte) e torre (canhao duplo). simbolos_anao.py pasta"""
 import sys,os,math,numpy as np
 from PIL import Image
 HX=lambda l:[tuple(int(h[i:i+2],16) for i in(0,2,4)) for h in l.split()]
@@ -59,5 +59,16 @@ def canhao(x,y):
     for cx in(14,31):
         d=math.hypot(x-cx,y-39.5)
         if d<6.2: return OURO[3] if d<1.8 else tom(PAU,(y-39.5)/6) if d<4.3 else tom(ACO,(y-39.5)/6.2)
+CRISTAL=HX("0e4a44 178a74 3cc8a0 9cf4d0 ecfff6")
+def machado(lam,cabo,anel):
+    def cor(x,y):
+        s=math.sqrt(.5); u=(x+47-y)*s+6; v=(x-47+y)*s-4      # u: do pe do cabo para a cabeca; v<0: lado da lamina
+        if 36<=u<66:
+            w=-v; m=51+.02*w; h=3.8+(max(0,w-4)/12)**1.4*10
+            if 3<w<18-((u-m)/13)**2*5 and abs(u-m)<h: g=w>14.2-((u-m)/13)**2*5; return lam[4] if g else tom(lam[:4],(m-u)/h*.9)
+            if -7<w<=-3 and abs(u-51)<4.2: return tom(lam[:4],(51-u)/4.2)
+            if abs(v)<=3 and abs(u-51)<5: return tom(anel,v/3)
+        if 12<=u<61 and abs(v)<2.5: return tom(anel if u<16 or 40<=u<42.5 else cabo,v/2.5)
+    return cor
 if __name__=="__main__":
-    for n in(41,46): [i.save(os.path.join(sys.argv[1],f"{m}_{n}.png")) for m,i in(("AnaoMago",desenha(n,n/47)),("AnaoBucaneiro",tela(n,bacamarte)),("torre_canhao",tela(n,canhao)))]
+    for n in(41,46): [i.save(os.path.join(sys.argv[1],f"{m}_{n}.png")) for m,i in(("AnaoMago",desenha(n,n/47)),("AnaoBucaneiro",tela(n,bacamarte)),("torre_canhao",tela(n,canhao)),("Lenhador",tela(n,machado(ACO,PAU,OURO))),("ElfoLenhador",tela(n,machado(CRISTAL,PAU,OURO))))]

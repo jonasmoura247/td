@@ -61,7 +61,7 @@ public class HudPartidaTests
         int tropas = raca == TipoRaca.Elfo ? 2 : 3;
         for (int i = 0; i < 8; i++)
         {
-            bool existe = i < 3 + tropas || i == 6; // 3 torres, as tropas e o mineiro
+            bool existe = i < 3 + tropas || i >= 6; // 3 torres, as tropas, o mineiro e o lenhador
             Assert.AreEqual(!existe, _hud.Bloqueado(i), "quadrinho " + (i + 1));
         }
         Assert.IsTrue(_hud.GetComponentsInChildren<Image>(true).All(i => i.sprite == null || i.sprite.name.EndsWith("_" + raca.ToString().ToLowerInvariant()) || !i.sprite.name.StartsWith("obra_")), "moldura da raca");
@@ -97,24 +97,29 @@ public class HudPartidaTests
     }
 
     [UnityTest]
-    public IEnumerator Should_ChooseWork_AndUpgradeWorker_OnHisMenu()
+    public IEnumerator Should_BuyLumberjack_AndUpgradeWorkers_OnTheirMenu()
     {
-        yield return Abrir(TipoRaca.Elfo, 150);
+        yield return Abrir(TipoRaca.Elfo, 220);
         Botao("Slot7").onClick.Invoke();
         yield return null;
         var elfo = Object.FindFirstObjectByType<MineiroAliadoController>();
         Assert.AreEqual(elfo, HudPartida.MineiroEm(elfo.transform.position));
         _hud.Escolher(elfo);
-        Assert.IsTrue(Mostra("Ouro"));
-        Assert.IsTrue(Mostra("Traz de 1 a 10 por viagem"));
-        Botao("TrabalhoMineiro").onClick.Invoke();
-        Assert.AreEqual(MineiroAliadoController.Trabalho.Madeira, elfo.Fazendo);
-        Assert.IsTrue(Mostra("Madeira"));
+        Assert.IsTrue(Mostra("Mineiro 1"));
+        Assert.IsTrue(Mostra("Traz de 1 a 10 de ouro"));
+        Botao("Slot8").onClick.Invoke();
+        yield return null;
+        MineiroAliadoController lenhador = Object.FindObjectsByType<MineiroAliadoController>(FindObjectsSortMode.None).Single(m => m != elfo);
+        Assert.AreEqual(MineiroAliadoController.Trabalho.Madeira, lenhador.Fazendo);
+        _hud.Escolher(lenhador);
+        Assert.IsTrue(Mostra("Lenhador 1"));
+        Assert.IsTrue(Mostra("Traz de 1 a 10 de madeira"));
+        _hud.Escolher(elfo);
 
         int antes = Ouro;
         Botao("MelhorarMineiro").onClick.Invoke();
         Assert.AreEqual((2, antes - ColetaRegras.CustoDaMelhoria), (elfo.Nivel, Ouro));
-        Assert.IsTrue(Mostra("Traz de 5 a 15 por viagem"));
+        Assert.IsTrue(Mostra("Traz de 5 a 15 de ouro"));
         Assert.IsTrue(Mostra("Nível máximo"));
         Assert.IsFalse(elfo.Melhorar(), "nao passa do maximo");
         Assert.AreEqual(antes - ColetaRegras.CustoDaMelhoria, Ouro);

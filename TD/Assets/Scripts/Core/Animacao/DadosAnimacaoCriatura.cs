@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
 
-public enum AcaoCriatura { Parado, Andar, Atacar, Morrer }
+/// <summary>As três últimas só existem nos trabalhadores: andar com a carga, largá-la, e a carga sozinha no chão.</summary>
+public enum AcaoCriatura { Parado, Andar, Atacar, Morrer, Carregar, Largar, Carga }
 
 /// <summary>Quadros de uma criatura em 8 direções. Gerado pelo menu TD/Importar Folhas do Blender.</summary>
 public class DadosAnimacaoCriatura : ScriptableObject
@@ -18,21 +19,22 @@ public class DadosAnimacaoCriatura : ScriptableObject
     [Tooltip("Todos os quadros da direção 0, depois da 1, e assim por diante.")]
     public Sprite[] quadros;
     public int quadrosPorDirecao;
-    [Tooltip("Na ordem de AcaoCriatura: parado, andar, atacar, morrer.")]
+    [Tooltip("Na ordem de AcaoCriatura: parado, andar, atacar, morrer; nos trabalhadores, também carregar, largar e carga.")]
     public Acao[] acoes;
     [Tooltip("Quadro do ataque em que a arma acerta.")]
     public int quadroDoGolpe;
     [Tooltip("Velocidade em que o passo desenhado combina com o chão.")]
     public float velocidadeDoPasso = 1f;
 
+    public bool Tem(AcaoCriatura acao) => (int)acao < acoes.Length;
     public Acao Obter(AcaoCriatura acao) => acoes[(int)acao];
 
-    /// <summary>Parado e andar repetem; atacar e morrer seguram o último quadro.</summary>
+    /// <summary>Parado, andar e carregar repetem; as outras seguram o último quadro.</summary>
     public int Indice(AcaoCriatura acao, int direcao, float tempo)
     {
         Acao a = Obter(acao);
         int n = Mathf.Max(0, Mathf.FloorToInt(tempo / a.tempo));
-        bool repete = acao == AcaoCriatura.Parado || acao == AcaoCriatura.Andar;
+        bool repete = acao is AcaoCriatura.Parado or AcaoCriatura.Andar or AcaoCriatura.Carregar;
         n = repete ? n % a.quantidade : Mathf.Min(n, a.quantidade - 1);
         return direcao * quadrosPorDirecao + a.inicio + n;
     }

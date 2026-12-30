@@ -181,7 +181,12 @@ public partial class HudPartida : TelaPixel
         }
 
         BotaoUnidadesMineiroHumanoController mineiro = DaRaca<BotaoUnidadesMineiroHumanoController>(raca);
-        if (mineiro != null) Tropa(p, 6, raca + "Mineiro", mineiro.Custo, mineiro.TentarSpawnarMineiro);
+        if (mineiro != null)
+        {
+            mineiro.Preparar();
+            Tropa(p, 6, raca + "Mineiro", mineiro.Custo, mineiro.TentarSpawnarMineiro);
+            Tropa(p, 7, raca + "Lenhador", mineiro.Custo, mineiro.TentarSpawnarLenhador);
+        }
 
         for (int i = 0; i < _slots.Length; i++)
         {

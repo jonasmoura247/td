@@ -9,6 +9,7 @@ def ajusta(arm,k):
     if "carga" in B and not k.get("cpos"): B["carga"].matrix_basis=Matrix() if k.get("carga") else Matrix.Scale(.001,4)
     _aj(arm,k)
     if "carga" in B and k.get("reta"): absoluto(arm,"carga",k["reta"])
+    if k.get("so"): [setattr(b,"matrix_basis",Matrix.Scale(.001,4)) for b in B if b.parent is None]   # so a carga no chao
     if "carga" in B and k.get("cpos"):
         bpy.context.view_layer.update(); rx,rz=k.get("crot",(0,0)); B["carga"].matrix=Matrix.Translation(V(k["cpos"]))@((Quaternion((0,0,1),math.radians(rz))@Quaternion((1,0,0),math.radians(rx)))@arm.data.bones["carga"].matrix_local.to_quaternion()).to_matrix().to_4x4(); bpy.context.view_layer.update()
 pecas.ajusta=ajusta
@@ -32,7 +33,7 @@ def volta(g,c,tipo,anda):
         m=(ox-.015,-.215,z+.075+b) if tipo=="saco" else (ox-.055,-.27,z+.21+b); it.append(k|dict(solta=1,carga=1,reta=0 if tipo=="saco" else 12,md=m,cr=(.75,-.25,-.8),pi=k.get("pi",0)+(9 if tipo=="saco" else 5)))
     I,C="Idle_Loop","Crouch_Fwd_Loop"; r=.250 if tipo=="saco" else .095; w=.17 if tipo=="saco" else .30; P=lambda a,f,cx,cy,cz,rot,abre=1.,**k: q(a,f,**(dict(solta=1,cpos=(cx,cy,cz),crot=rot,md=(cx-w*abre,cy+.05,cz+.02),me=(cx+w*abre,cy+.05,cz+.02),cr=(.9,.35,-.5),cl=(.9,.35,-.5))|k)); G=90 if tipo=="tora" else 0
     it+=[P(I,0,ox*.55,-.30,z-.12,(0,G*.5),pi=-3,),P(I,4,0,-.42,z-.30,(0,G),pi=6),P(C,0,0,-.47,.62*z,(0,G),pi=12),P(C,7,0,-.52,r+.10,(0,G),pi=26),P(C,7,0,-.54,r,(0,G),abre=1.15,pi=22),P(I,6,0,-.54,r,(0,G),md=(-.30,-.20,z-.42),me=(.30,-.20,z-.42),pi=2)]
-    return it
+    return it+[it[-1]|dict(so=1)]
 def com_carga(r,s,tipo,anda,atras=0): g,T=r; return pronto(g,T+volta(g,g.carga,tipo,anda))
 # a carga e feita antes de fechar a malha: fim() chama fecha()
 import c5 as _c5

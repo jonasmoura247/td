@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 /// <summary>Mina, corte de árvore e entrega, com o trabalhador de verdade.</summary>
 public class ColetaTests
 {
-    private const string Elfo = "Assets/Sprites/Racas/Elfos/ElfoMineiro.prefab";
+    private const string T = "Assets/Resources/Trabalhadores/", Elfo = T + "ElfoMineiro/ElfoMineiro.prefab", Lenhador = T + "AnaoLenhador/AnaoLenhadorNegro.prefab";
     private float _crescer;
 
     [SetUp]
@@ -43,6 +43,24 @@ public class ColetaTests
         Assert.IsTrue(pronto(), oQue);
     }
 
+    // Volta com a carga nas costas, põe no chão do castelo, e só então o valor entra; a carga fica ali e some.
+    private static IEnumerator VerEntrega(MineiroAliadoController m)
+    {
+        var anim = m.GetComponent<AnimadorCriatura>();
+        int antes = OuroManager.Instance.GetOuro() + OuroManager.Instance.Madeira.GetOuro();
+        yield return Ate(() => anim.Acao == AcaoCriatura.Carregar, 2f, "anda carregado");
+        yield return Ate(() => anim.Acao != AcaoCriatura.Carregar, 15f, "chegou");
+        Assert.AreEqual(AcaoCriatura.Largar, anim.Acao, "carrega ate o castelo e larga");
+        Assert.Less(Vector2.Distance(m.transform.position, MineiroAliadoController.PortaDoCastelo), 1.5f);
+        Assert.AreEqual(antes, OuroManager.Instance.GetOuro() + OuroManager.Instance.Madeira.GetOuro(), "so vale depois de largar");
+        yield return Ate(() => m.Carga == 0, 5f, "entregou");
+        var carga = Object.FindFirstObjectByType<CorpoCaindo>();
+        Assert.IsNotNull(carga, "a carga fica no chao");
+        yield return null;
+        yield return Ate(() => anim.Acao != AcaoCriatura.Largar && anim.Acao != AcaoCriatura.Carregar, 1f, "sai de maos vazias");
+        yield return Ate(() => carga == null, 5f, "a carga some");
+    }
+
     [UnityTest]
     public IEnumerator Should_EnterMine_Vanish_AndBringGold()
     {
@@ -63,7 +81,7 @@ public class ColetaTests
         Assert.IsTrue(m.GetComponent<SpriteRenderer>().enabled);
         int carga = m.Carga;
         Assert.That(carga, Is.InRange(1, 10));
-        yield return Ate(() => m.Carga == 0, 15f, "entregou");
+        yield return VerEntrega(m);
         Assert.AreEqual(carga, OuroManager.Instance.GetOuro());
         Assert.AreEqual(ColetaRegras.MadeiraInicial, OuroManager.Instance.Madeira.GetOuro());
         yield return Ate(() => m.DentroDaMina, 15f, "volta para outra viagem");
@@ -75,14 +93,13 @@ public class ColetaTests
         ArvoreDeCorte.TempoParaCrescer = 6f;
         ArvoreDeCorte arvore = Plantar(6f);
         Sprite emPe = arvore.GetComponent<SpriteRenderer>().sprite;
-        MineiroAliadoController m = Criar();
-        m.Mandar(MineiroAliadoController.Trabalho.Madeira);
+        MineiroAliadoController m = Criar(Lenhador);
         Time.timeScale = 4f;
         yield return Ate(() => !arvore.EmPe, 25f, "caiu");
         yield return Ate(() => m.Carga > 0, 10f, "pegou a lenha");
         Assert.AreEqual("toco", arvore.GetComponent<SpriteRenderer>().sprite.name);
         int carga = m.Carga;
-        yield return Ate(() => m.Carga == 0, 15f, "entregou");
+        yield return VerEntrega(m);
         Assert.AreEqual(ColetaRegras.MadeiraInicial + carga, OuroManager.Instance.Madeira.GetOuro());
         Assert.AreEqual(0, OuroManager.Instance.GetOuro());
         yield return Ate(() => arvore.EmPe, 10f, "cresceu de novo");
@@ -93,9 +110,7 @@ public class ColetaTests
     public IEnumerator Should_NotShareTree_AndFreeIt_WhenWorkerDies()
     {
         ArvoreDeCorte perto = Plantar(4f), longe = Plantar(12f);
-        MineiroAliadoController a = Criar(), b = Criar();
-        a.Mandar(MineiroAliadoController.Trabalho.Madeira);
-        b.Mandar(MineiroAliadoController.Trabalho.Madeira);
+        MineiroAliadoController a = Criar(Lenhador), b = Criar(Lenhador);
         yield return null;
         yield return null;
         yield return null;

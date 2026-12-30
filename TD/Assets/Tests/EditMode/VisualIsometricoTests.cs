@@ -77,11 +77,11 @@ public class VisualIsometricoTests
     {
         "Orc", "Ogro", "Tigre", "Minotauro", "Golem", "Formiga", "Espantalho", "Amazona", "Harpia", "Fada",
         "Pirata", "ChefeGoblin", "Lobo", "Esqueleto", "Zumbi", "Rato", "Aranha",
-        "Goblin", "GoblinFeminina", "GoblinFeiticeiro", "GoblinFeiticeiroFeminina", "GoblinLanceiro", "GoblinLanceiroFeminina", "GoblinMineiro", "GoblinMineiroFeminina",
-        "AnaoGuerreiro", "AnaoGuerreiroFeminina", "AnaoMineiro", "AnaoMineiroFeminina",
+        "Goblin", "GoblinFeminina", "GoblinFeiticeiro", "GoblinFeiticeiroFeminina", "GoblinLanceiro", "GoblinLanceiroFeminina",
+        "AnaoGuerreiro", "AnaoGuerreiroFeminina",
         "AnaoMago", "AnaoMagoFeminina", "AnaoBucaneiro", "AnaoBucaneiroFeminina",
-        "ElfoMago", "ElfoMagoFeminina", "ElfoAssassino", "ElfoAssassinoFeminina", "ElfoMineiro", "ElfoMineiroFeminina",
-        "HumanoGuerreiro", "HumanoGuerreiroFeminina", "HumanoMineiro", "HumanoMineiroFeminina",
+        "ElfoMago", "ElfoMagoFeminina", "ElfoAssassino", "ElfoAssassinoFeminina",
+        "HumanoGuerreiro", "HumanoGuerreiroFeminina",
         "HumanoArqueiro", "HumanoArqueiroFeminina", "HumanoFeiticeiro", "HumanoFeiticeiroFeminina"
     };
 
@@ -93,6 +93,39 @@ public class VisualIsometricoTests
         Assert.AreEqual(36, d.quadrosPorDirecao);
         Assert.AreEqual(288, d.quadros.Distinct().Count(q => q != null));
         Assert.AreEqual(4, d.acoes.Length);
+    }
+
+    private static string[] Trabalhadores => (from raca in new[] { "Humano", "Goblin", "Elfo", "Anao" } from trabalho in new[] { "Mineiro", "Lenhador" }
+        from versao in raca is "Humano" or "Anao" ? new[] { "", "Feminina", "Negro", "NegroFeminina" } : new[] { "", "Feminina" } select raca + trabalho + versao).ToArray();
+
+    [Test]
+    public void Should_HaveEveryWorker_WithLoadFrames([ValueSource(nameof(Trabalhadores))] string folha)
+    {
+        bool lenhador = folha.Contains("Lenhador");
+        string trabalho = lenhador ? "Lenhador" : "Mineiro", raca = folha[..folha.IndexOf(trabalho)];
+        var p = Resources.Load<GameObject>($"Trabalhadores/{raca}{trabalho}/{folha}");
+        Assert.IsNotNull(p);
+        var d = (DadosAnimacaoCriatura)new SerializedObject(p.GetComponent<AnimadorCriatura>()).FindProperty("dados").objectReferenceValue;
+        Assert.AreEqual(folha + "Isometrico", d.name);
+        Assert.AreEqual((51, 7), (d.quadrosPorDirecao, d.acoes.Length));
+        Assert.AreEqual(408, d.quadros.Distinct().Count(q => q != null));
+        Assert.AreEqual(d.Indice(AcaoCriatura.Carregar, 2, 0f), d.Indice(AcaoCriatura.Carregar, 2, d.Obter(AcaoCriatura.Carregar).Duracao + 0.001f), "carregar repete");
+        Assert.AreEqual(2 * 51 + 49, d.Indice(AcaoCriatura.Largar, 2, 99f), "largar segura o fim");
+        Assert.AreEqual(2 * 51 + 50, d.Indice(AcaoCriatura.Carga, 2, 99f));
+        Assert.AreEqual(lenhador ? MineiroAliadoController.Trabalho.Madeira : MineiroAliadoController.Trabalho.Ouro, p.GetComponent<MineiroAliadoController>().Fazendo);
+        UnidadeIdentidadeResolver.ObterOuInferir(p.GetComponent<UnidadeController>(), out TipoRaca dona, out UnidadeSubtipo classe);
+        Assert.AreEqual((raca, UnidadeSubtipo.Mineiro), (dona.ToString(), classe));
+        Assert.AreEqual(Vector3.one, p.transform.localScale);
+        Assert.AreEqual(1, p.GetComponents<Collider2D>().Length);
+        foreach (int lado in new[] { 41, 46 }) Assert.IsNotNull(Resources.Load<Sprite>($"Hud/{TelaPixel.SimboloDe(folha)}_{lado}"), "simbolo");
+    }
+
+    /// <summary>A compra sorteia entre estas: homem e mulher, e a versão negra só em humanos e anões.</summary>
+    [Test]
+    public void Should_OfferEveryVersion_OfWorker([Values] TipoRaca raca, [Values("Mineiro", "Lenhador")] string trabalho)
+    {
+        string[] cores = raca is TipoRaca.Humano or TipoRaca.Anao ? new[] { "", "Feminina", "Negro", "NegroFeminina" } : new[] { "", "Feminina" };
+        CollectionAssert.AreEquivalent(cores.Select(c => raca + trabalho + c), BotaoUnidadesMineiroHumanoController.Versoes(raca + trabalho).Select(p => p.name));
     }
 
     private static string[] Novas => ComposicaoDaOnda.Mundos.Keys.SelectMany(ComposicaoDaOnda.Moradores).Except(Folhas).ToArray();
@@ -148,7 +181,7 @@ public class VisualIsometricoTests
     {
         var unidades = AssetDatabase.GetDependencies("Assets/Scenes/Mapas/Mapa_1/Mapa_1.unity", true).Where(c => c.EndsWith(".prefab"))
             .Select(AssetDatabase.LoadAssetAtPath<GameObject>).Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
-        Assert.GreaterOrEqual(unidades.Length, 24);
+        Assert.GreaterOrEqual(unidades.Length, 16);
         foreach (GameObject p in unidades)
         {
             Assert.IsNotNull(p.GetComponent<AnimadorCriatura>(), p.name);

@@ -21,6 +21,8 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
 
     public AcaoCriatura Acao { get; private set; } = AcaoCriatura.Parado;
     public int Direcao { get; private set; }
+    /// <summary>Com a carga nas costas até largar.</summary>
+    public bool Carregando { get; set; }
 
     public void Configurar(DadosAnimacaoCriatura novosDados) => dados = novosDados;
 
@@ -49,6 +51,23 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
         OlharParaAlvo();
     }
 
+    /// <summary>Põe a carga no chão, meio de frente para nós, para ela aparecer. Devolve quanto demora.</summary>
+    public float Largar()
+    {
+        if (dados == null || !dados.Tem(AcaoCriatura.Largar)) return 0f;
+        (Acao, _tempo) = (AcaoCriatura.Largar, 0f);
+        OlharPara((Vector2)transform.position + new Vector2(-2f, -1f));
+        return dados.Obter(AcaoCriatura.Largar).Duracao;
+    }
+
+    /// <summary>A carga fica no chão por um instante, onde o gesto a deixou.</summary>
+    public void DeixarCarga()
+    {
+        Carregando = false;
+        if (dados != null && dados.Tem(AcaoCriatura.Carga)) CorpoCaindo.Criar(dados, Direcao, _sprite, AcaoCriatura.Carga);
+        Trocar(AcaoCriatura.Parado);
+    }
+
     /// <summary>Segura o quadro atual por um instante.</summary>
     public void Travar(float segundos) => _travadoAte = Time.time + segundos;
 
@@ -63,7 +82,8 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
             if (_tempo >= dados.Obter(AcaoCriatura.Atacar).Duracao) Trocar(AcaoCriatura.Parado);
         }
 
-        if (Acao != AcaoCriatura.Atacar)
+        if (Acao == AcaoCriatura.Largar) _tempo += dt; // segura o último quadro até DeixarCarga
+        else if (Acao != AcaoCriatura.Atacar)
         {
             Vector2 v = _rb != null ? _rb.linearVelocity : Vector2.zero;
             if (EmCombate())
@@ -74,10 +94,11 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
             }
             else if (v.magnitude >= velocidadeMinima)
             {
-                Trocar(AcaoCriatura.Andar);
+                Trocar(ComCarga ? AcaoCriatura.Carregar : AcaoCriatura.Andar);
                 Direcao = DirecaoIsometrica.De(v, Direcao);
                 _tempo += dt * Mathf.Clamp(v.magnitude / dados.velocidadeDoPasso, 0.5f, 2f);
             }
+            else if (ComCarga) Trocar(AcaoCriatura.Carregar); // parado com o peso nas costas: segura o passo
             else
             {
                 Trocar(AcaoCriatura.Parado);
@@ -87,6 +108,8 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
 
         _sprite.sprite = dados.Quadro(Acao, Direcao, _tempo);
     }
+
+    private bool ComCarga => Carregando && dados.Tem(AcaoCriatura.Carregar);
 
     private void Trocar(AcaoCriatura nova)
     {

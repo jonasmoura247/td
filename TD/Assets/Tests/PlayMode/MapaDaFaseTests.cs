@@ -157,10 +157,9 @@ public class MapaDaFaseTests
         botao.TentarSpawnarMineiro();
         MineiroAliadoController mineiro = Object.FindFirstObjectByType<MineiroAliadoController>();
         yield return null;
-        botao.TentarSpawnarMineiro();
+        botao.TentarSpawnarLenhador();
         MineiroAliadoController lenhador = Object.FindObjectsByType<MineiroAliadoController>(FindObjectsSortMode.None).Single(m => m != mineiro);
         yield return null;
-        lenhador.Mandar(MineiroAliadoController.Trabalho.Madeira);
         int madeira = OuroManager.Instance.Madeira.GetOuro();
         Assert.AreEqual(0, OuroManager.Instance.GetOuro());
 

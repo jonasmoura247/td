@@ -2,14 +2,14 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Clicar no trabalhador escolhe entre ouro e madeira e melhora quanto ele traz.</summary>
+/// <summary>Clicar no mineiro ou no lenhador mostra e melhora quanto ele traz.</summary>
 public partial class HudPartida
 {
-    private const int AlturaMenuMineiro = 300;
+    private const int AlturaMenuMineiro = 220;
     private static readonly Color CorDaMadeira = new Color32(222, 164, 104, 255);
 
     private RectTransform _menuMineiro;
-    private Text _nomeMineiro, _trabalho, _traz, _precoMineiro, _mineiroNoMaximo;
+    private Text _nomeMineiro, _traz, _precoMineiro, _mineiroNoMaximo;
     private GameObject _melhorarMineiro;
     private int _madeiraMostrada = -1;
 
@@ -18,10 +18,9 @@ public partial class HudPartida
     private void MontarMenuMineiro()
     {
         _menuMineiro = CaixaDeMenu("MenuMineiro", AlturaMenuMineiro, out _nomeMineiro);
-        _trabalho = OpcaoDoMenu(_menuMineiro, "Buscar", "TrabalhoMineiro", 100, TrocarTrabalho);
-        _melhorarMineiro = OpcaoComPreco(_menuMineiro, "Melhorar", "MelhorarMineiro", 180, () => { if (MineiroEscolhido != null && MineiroEscolhido.Melhorar()) Escolher(MineiroEscolhido); }, out _precoMineiro);
-        _mineiroNoMaximo = Escrever(_menuMineiro, "Nível máximo", LarguraDoMenu / 2, 180, 30, _suave, TextAnchor.MiddleCenter);
-        _traz = Escrever(_menuMineiro, "", LarguraDoMenu / 2, 252, 24, _suave, TextAnchor.MiddleCenter);
+        _melhorarMineiro = OpcaoComPreco(_menuMineiro, "Melhorar", "MelhorarMineiro", 100, () => { if (MineiroEscolhido != null && MineiroEscolhido.Melhorar()) Escolher(MineiroEscolhido); }, out _precoMineiro);
+        _mineiroNoMaximo = Escrever(_menuMineiro, "Nível máximo", LarguraDoMenu / 2, 100, 30, _suave, TextAnchor.MiddleCenter);
+        _traz = Escrever(_menuMineiro, "", LarguraDoMenu / 2, 172, 24, _suave, TextAnchor.MiddleCenter);
         Escolher((MineiroAliadoController)null);
     }
 
@@ -39,20 +38,13 @@ public partial class HudPartida
 
         bool noMaximo = mineiro.Nivel >= ColetaRegras.NivelMaximo;
         (int min, int max) = ColetaRegras.Faixa(mineiro.Nivel);
-        _nomeMineiro.text = $"Trabalhador {mineiro.Nivel}";
-        _trabalho.text = mineiro.Fazendo == MineiroAliadoController.Trabalho.Ouro ? "Ouro" : "Madeira";
-        _traz.text = $"Traz de {min} a {max} por viagem";
+        bool ouro = mineiro.Fazendo == MineiroAliadoController.Trabalho.Ouro;
+        _nomeMineiro.text = $"{(ouro ? "Mineiro" : "Lenhador")} {mineiro.Nivel}";
+        _traz.text = $"Traz de {min} a {max} de {(ouro ? "ouro" : "madeira")}";
         _melhorarMineiro.SetActive(!noMaximo);
         _mineiroNoMaximo.gameObject.SetActive(noMaximo);
         _precoMineiro.text = ColetaRegras.CustoDaMelhoria.ToString();
         PosicionarMenu(_menuMineiro, mineiro.GetComponent<SpriteRenderer>().bounds);
-    }
-
-    private void TrocarTrabalho()
-    {
-        if (MineiroEscolhido == null) return;
-        MineiroEscolhido.Mandar(MineiroEscolhido.Fazendo == MineiroAliadoController.Trabalho.Ouro ? MineiroAliadoController.Trabalho.Madeira : MineiroAliadoController.Trabalho.Ouro);
-        Escolher(MineiroEscolhido);
     }
 
     /// <summary>Verdadeiro se o clique deste quadro é do trabalhador.</summary>

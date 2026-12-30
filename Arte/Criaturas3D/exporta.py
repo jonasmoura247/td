@@ -1,11 +1,16 @@
 """Quadros prontos (novos/j6_*) -> folhas de 8 direcoes do jogo. exporta.py <Assets/Sprites/Isometrico> [nomes]"""
 import sys,os,json,glob,numpy as np
 from PIL import Image
-B=6; PPU=32; ACOES=[("parado",0,6,.2),("correr",6,8,.07),("atacar",14,10,.09),("morrer",24,12,.1)]; GOLPE=6
+B=6; PPU=32; ACOES=[("parado",0,6,.2),("correr",6,8,.07),("atacar",14,10,.09),("morrer",24,12,.1)]; GOLPE=6; CARGA=[("carregar",36,8,.07),("largar",44,6,.11),("carga",50,1,1.)]   # so os trabalhadores
 NOME=dict(orc="Orc",ogro="Ogro",minotauro="Minotauro",golem="Golem",espantalho="Espantalho",amazona="Amazona",pirata="Pirata",chefe="ChefeGoblin",esqueleto="Esqueleto",zumbi="Zumbi",tigre="Tigre",rato="Rato",harpia="Harpia",fada="Fada",lobo="Lobo",formiga="Formiga",aranha="Aranha",
     anao_f="AnaoMago",anao_ff="AnaoMagoFeminina",anao_b="AnaoBucaneiro",anao_bf="AnaoBucaneiroFeminina",anao_g="AnaoGuerreiro",anao_gf="AnaoGuerreiroFeminina",anao_m="AnaoMineiro",anao_mf="AnaoMineiroFeminina",elfo_c="ElfoMago",elfo_cf="ElfoMagoFeminina",elfo_a="ElfoAssassino",elfo_af="ElfoAssassinoFeminina",elfo_m="ElfoMineiro",elfo_mf="ElfoMineiroFeminina",gob_l="GoblinLanceiro",gob_lf="GoblinLanceiroFeminina",gob_m="GoblinMineiro",gob_mf="GoblinMineiroFeminina",hum_g="HumanoGuerreiro",hum_gf="HumanoGuerreiroFeminina",hum_m="HumanoMineiro",hum_mf="HumanoMineiroFeminina",hum_a="HumanoArqueiro",hum_af="HumanoArqueiroFeminina",hum_f="HumanoFeiticeiro",hum_ff="HumanoFeiticeiroFeminina",gob_g="Goblin",gob_gf="GoblinFeminina",gob_bm="GoblinFeiticeiro",gob_b="GoblinFeiticeiroFeminina")
 NOME.update({n:n.capitalize() for n in "duende morsa serpente espirito cavaleiro yeti ipupiara capelobo mamute dragao javali vespa sapo centauro ent saci curupira diabrete cao morcego salamandra tartaruga elemental cultista senhor boitata mula escaravelho escorpiao mumia verme naga abutre genio farao fantasma lobisomem bruxa gargula lich cuca matinta".split()},corposeco="CorpoSeco",maedoouro="MaeDoOuro",semcabeca="SemCabeca",lobo_alfa="LoboAlfa",ladrao_mor="LadraoMor",rainha_harpia="RainhaHarpia",serpente_ancia="SerpenteAncia",dama_nevasca="DamaNevasca",morsa_almirante="MorsaAlmirante",ipupiara_rei="IpupiaraRei",capelobo_anciao="CapeloboAnciao",general_congelado="GeneralCongelado",mamute_cerco="MamuteCerco")
-CHAO=dict(harpia=.24,fada=.24,lobo=.32,aranha=.38,formiga=.38); VOA="harpia fada vespa dragao morcego abutre espirito fantasma bruxa lich genio maedoouro naga serpente verme boitata saci sapo rainha_harpia serpente_ancia dama_nevasca".split()
+TRAB={}   # nome do trabalhador -> de onde vem cada parte: os mineiros antigos ja tinham os 36 quadros
+for r,R in(("hum","Humano"),("anao","Anao"),("elfo","Elfo"),("gob","Goblin")):
+    for f,F in(("","" ),("f","Feminina")):
+        TRAB[f"{r}_w{f}"]=f"{R}Lenhador{F}"; m={"elfo":"elfo_x"}.get(r,r+"_m")+f; NOME.pop(m,0); NOME.pop(r+"_m"+f,0); TRAB[m+"c"]=f"{R}Mineiro{F}"
+        if r in("hum","anao"): TRAB[f"{r}_wn{f}"]=f"{R}LenhadorNegro{F}"; TRAB[f"{r}_mn{f}"]=f"{R}MineiroNegro{F}"
+NOME.update(TRAB); CHAO=dict(harpia=.24,fada=.24,lobo=.32,aranha=.38,formiga=.38); VOA="harpia fada vespa dragao morcego abutre espirito fantasma bruxa lich genio maedoouro naga serpente verme boitata saci sapo rainha_harpia serpente_ancia dama_nevasca".split()
 def quadro(n,q,d):
     f=f"q{q:02}_d{d}.png"; m=f"novos/j6_{n}_m/{f}"; a=np.asarray(Image.open(m if os.path.exists(m) else f"novos/j6_{n}/{f}").convert("RGBA")); h0=344 if n in VOA else 312
     assert not(a[0].any() or a[-1].any() or a[:,0].any() or a[:,-1].any()),("cortado",n,f); assert set(np.unique(a[...,3]))<={0,255}
@@ -20,12 +25,12 @@ def passo(n):
         a,px,_=quadro(n,q,2); al=a[...,3]>0; y=np.nonzero(al.any(1))[0][-1]; X=np.nonzero(al[y-3:y+1].any(0))[0]; V.append((X.max()+X.min())/2-px)
     D=[V[i]-V[(i+1)%8] for i in range(8)]; D=[x for x in D if x>1]; return 3. if not D else min(6.,float(np.median(D))/.07/PPU)   # na corrida com voo o pe quase nao apoia e a conta estoura
 def exporta(n,out):
-    T=[]
+    T=[]; Q=51 if n in TRAB else 36; AC=ACOES+(CARGA if n in TRAB else [])
     for g in range(8):
-        for q in range(36): a,px,py=quadro(n,q,(g+1)%8); r,c=np.nonzero(a[...,3]); r,c=(r,c) if len(r) else (np.array([int(py)]),np.array([int(px)])); y0,y1,x0,x1=r.min(),r.max()+1,c.min(),c.max()+1; T.append((f"d{g}_q{q:02}",a[y0:y1,x0:x1],px-x0,py-y0))
+        for q in range(Q): a,px,py=quadro(n,q,(g+1)%8); r,c=np.nonzero(a[...,3]); r,c=(r,c) if len(r) else (np.array([int(py)]),np.array([int(px)])); y0,y1,x0,x1=r.min(),r.max()+1,c.min(),c.max()+1; T.append((f"d{g}_q{q:02}",a[y0:y1,x0:x1],px-x0,py-y0))
     for W in(2048,4096):
-        x=y=1; h=0; P=[None]*288
-        for i in sorted(range(288),key=lambda i:-T[i][1].shape[0]):
+        x=y=1; h=0; P=[None]*(8*Q)
+        for i in sorted(range(8*Q),key=lambda i:-T[i][1].shape[0]):
             a=T[i][1]
             if x+a.shape[1]+1>W: x=1; y+=h+2; h=0
             h=max(h,a.shape[0]); P[i]=(x,y); x+=a.shape[1]+2
@@ -33,8 +38,8 @@ def exporta(n,out):
     F=np.zeros((y+h+1,W,4),np.uint8); assert F.shape[0]<=4096,(n,F.shape); L=[]
     for(m,a,px,py),(x,y) in zip(T,P): F[y:y+a.shape[0],x:x+a.shape[1]]=a; L.append(dict(nome=m,x=x,y=y,w=a.shape[1],h=a.shape[0],pivoX=round(float(px),2),pivoY=round(float(py),2)))
     v=round(passo(n),2); s=f"{out}/{NOME[n]}Isometrico"; Image.fromarray(F).save(s+".png",optimize=True)
-    json.dump(dict(pixelsPorUnidade=PPU,sprites=L,quadrosPorDirecao=36,quadroDoGolpe=GOLPE,velocidadeDoPasso=v,acoes=[dict(inicio=i,quantidade=k,tempo=t) for _,i,k,t in ACOES]),open(s+".json","w"))
-    p=T[36][1:]; return f"{NOME[n]:12} folha {F.shape[1]}x{F.shape[0]} altura {p[0].shape[0]} pe a {p[0].shape[0]-p[2]:.1f}px da base, passo {v}"
+    json.dump(dict(pixelsPorUnidade=PPU,sprites=L,quadrosPorDirecao=Q,quadroDoGolpe=GOLPE,velocidadeDoPasso=v,acoes=[dict(inicio=i,quantidade=k,tempo=t) for _,i,k,t in AC]),open(s+".json","w"))
+    p=T[Q][1:]; return f"{NOME[n]:12} folha {F.shape[1]}x{F.shape[0]} altura {p[0].shape[0]} pe a {p[0].shape[0]-p[2]:.1f}px da base, passo {v}"
 if __name__=="__main__":
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as x:
