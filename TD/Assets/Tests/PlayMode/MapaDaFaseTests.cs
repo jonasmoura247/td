@@ -124,6 +124,52 @@ public class MapaDaFaseTests
         Assert.AreEqual(antes + 1, Aliados());
     }
 
+    // Mina e arvores de corte: dentro do mapa, fora da estrada e da agua, sem uma em cima da outra e bloqueando torre.
+    private static void ConferirColeta(MapaDaFase mapa)
+    {
+        var servico = Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include);
+        MinaDeOuro mina = Object.FindObjectsByType<MinaDeOuro>(FindObjectsSortMode.None).Single();
+        ArvoreDeCorte[] arvores = Object.FindObjectsByType<ArvoreDeCorte>(FindObjectsSortMode.None);
+        Assert.AreEqual(SpawnOuro.Arvores, arvores.Length);
+        Transform[] todos = arvores.Select(a => a.transform).Append(mina.transform).ToArray();
+        foreach (Transform t in todos)
+        {
+            Assert.IsNotNull(t.GetComponent<SpriteRenderer>().sprite, t.name);
+            Assert.Less(Mathf.Abs(t.position.x), mapa.tamanho.x / 2f - 4f);
+            Assert.Less(Mathf.Abs(t.position.y), mapa.tamanho.y / 2f - 3f);
+            Assert.IsFalse(servico.PosicaoValida(t.position), "nao constroi em cima: " + t.name);
+            Assert.IsFalse(SpawnOuro.Escondido(t.position, 0f, mapa.castelo), t.name + " atras do castelo");
+            Assert.Less(Vector2.Distance(t.position, mapa.castelo), 45f, t.name + " longe demais do castelo");
+            foreach (Transform outro in todos) if (outro != t) Assert.Greater(Vector2.Distance(t.position, outro.position), 2.5f);
+            for (int r = 0; r < mapa.rotas.childCount; r++)
+                foreach (Vector2 q in mapa.rotas.GetChild(r).Cast<Transform>().Select(p => (Vector2)p.position)) Assert.Greater(Vector2.Distance(q, t.position), 1.6f, t.name + " na estrada");
+        }
+    }
+
+    // Comprado no botão de verdade: sai do castelo, colhe, dá a volta no que tiver no caminho e entrega.
+    [UnityTest, Timeout(120000)]
+    public IEnumerator Should_BringGoldAndWood_ToCastle([ValueSource(nameof(NomesDasFases))] string fase)
+    {
+        yield return Abrir(fase);
+        Object.FindFirstObjectByType<WaveManager>().enabled = false;
+        OuroManager.Instance.SetOuro(140);
+        var botao = Object.FindFirstObjectByType<BotaoUnidadesMineiroHumanoController>(FindObjectsInactive.Include);
+        botao.TentarSpawnarMineiro();
+        MineiroAliadoController mineiro = Object.FindFirstObjectByType<MineiroAliadoController>();
+        yield return null;
+        botao.TentarSpawnarMineiro();
+        MineiroAliadoController lenhador = Object.FindObjectsByType<MineiroAliadoController>(FindObjectsSortMode.None).Single(m => m != mineiro);
+        yield return null;
+        lenhador.Mandar(MineiroAliadoController.Trabalho.Madeira);
+        int madeira = OuroManager.Instance.Madeira.GetOuro();
+        Assert.AreEqual(0, OuroManager.Instance.GetOuro());
+
+        Time.timeScale = 6f;
+        bool Falta() => OuroManager.Instance.GetOuro() == 0 || OuroManager.Instance.Madeira.GetOuro() == madeira;
+        for (float t = 0f; t < 120f && Falta(); t += Time.deltaTime) yield return null;
+        Assert.IsFalse(Falta(), $"ouro {OuroManager.Instance.GetOuro()} em {mineiro.transform.position}, madeira {OuroManager.Instance.Madeira.GetOuro()} em {lenhador.transform.position}");
+    }
+
     private static int Aliados() => Object.FindObjectsByType<UnidadeController>(FindObjectsSortMode.None).Count(u => u.faccao == Faccao.Jogador);
 
     [UnityTest]
@@ -196,6 +242,8 @@ public class MapaDaFaseTests
         var servico = Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include);
         Assert.IsFalse(servico.PosicaoValida(mapa.castelo), "castelo");
         for (int i = 0; i < 20; i++) Assert.IsTrue(servico.PosicaoValida(new Vector2(Random.Range(mapa.areaDoOuro.xMin, mapa.areaDoOuro.xMax), Random.Range(mapa.areaDoOuro.yMin, mapa.areaDoOuro.yMax))), "ouro em lugar livre");
+
+        ConferirColeta(mapa);
 
         Object.FindFirstObjectByType<WaveManager>().enabled = false; // aqui só a estrada: a onda de verdade derrubaria o castelo antes do último orc
         var orc = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Npc/Orc/MobOrc.prefab");

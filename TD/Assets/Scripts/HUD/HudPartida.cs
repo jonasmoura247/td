@@ -15,9 +15,9 @@ public partial class HudPartida : TelaPixel
 
     private class Slot
     {
-        public int custo;
+        public int custo, madeira;
         public System.Action acao;
-        public Text preco;
+        public Text preco, precoMadeira;
         public GameObject destaque;
     }
 
@@ -26,7 +26,7 @@ public partial class HudPartida : TelaPixel
     private readonly Slot[] _slots = new Slot[8];
     private readonly List<GameObject> _inimigos = new List<GameObject>();
     private RectTransform _barraVida, _barraNivel, _grupoOnda;
-    private Text _vida, _nivel, _ouro, _onda, _aviso;
+    private Text _vida, _nivel, _ouro, _madeira, _onda, _aviso;
     private Button _botaoOnda;
     private GameObject _pausa;
     private WaveManager _ondas;
@@ -47,6 +47,7 @@ public partial class HudPartida : TelaPixel
         MontarReliquias();
         MontarMenuTorre();
         MontarMenuTropa();
+        MontarMenuMineiro();
         MontarPausa();
         MontarAvisos();
 
@@ -97,8 +98,8 @@ public partial class HudPartida : TelaPixel
         }
 
         // Esc primeiro cancela a colocação ou fecha o menu aberto; só pausa se não havia nenhum.
-        bool ocupado = _colocava || TorreEscolhida != null || TropaEscolhida != null;
-        if (!AtualizarMenuTropa(_colocava || escolhido >= 0)) AtualizarMenuTorre(_colocava || escolhido >= 0);
+        bool ocupado = _colocava || TorreEscolhida != null || TropaEscolhida != null || MineiroEscolhido != null;
+        if (!AtualizarMenuMineiro(_colocava || escolhido >= 0) && !AtualizarMenuTropa(_colocava || escolhido >= 0)) AtualizarMenuTorre(_colocava || escolhido >= 0);
         if (Input.GetKeyDown(KeyCode.Escape) && !ocupado && PauseManager.Instance != null) PauseManager.Instance.AlternarPause();
         _colocava = escolhido >= 0;
     }
@@ -125,8 +126,10 @@ public partial class HudPartida : TelaPixel
         _barraNivel = Barra(esquerda, 212, 106, 206, 6, Roxo);
 
         Moldura(esquerda, "ouro", 470, 0);
-        Figura(esquerda, "moeda", 540, 81);
-        _ouro = Escrever(esquerda, "", 572, 82, 42, Dourado);
+        Figura(esquerda, "moeda", 536, 62);
+        _ouro = Escrever(esquerda, "", 568, 63, 36, Dourado);
+        Figura(esquerda, "madeira", 536, 104);
+        _madeira = Escrever(esquerda, "", 568, 105, 32, CorDaMadeira);
 
         Moldura(_grupoOnda, "onda", 690, 0);
         _onda = Escrever(_grupoOnda, "", 740, 63, 36, _texto);
@@ -167,7 +170,7 @@ public partial class HudPartida : TelaPixel
             {
                 DadosSlotConstrucaoUnidade d = unicas[i];
                 int slot = 3 + i;
-                Tropa(p, slot, d.prefabUnidade.name, d.custoOuro, () => { if (ServicoColocacaoUnidade.Instancia != null) ServicoColocacaoUnidade.Instancia.IniciarColocacao(d, slot); });
+                Tropa(p, slot, d.prefabUnidade.name, d.custoOuro, () => { if (ServicoColocacaoUnidade.Instancia != null) ServicoColocacaoUnidade.Instancia.IniciarColocacao(d, slot); }, ColetaRegras.MadeiraPara(d.prefabUnidade));
             }
         }
 
@@ -186,7 +189,7 @@ public partial class HudPartida : TelaPixel
     private static T DaRaca<T>(TipoRaca raca) where T : Component =>
         FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(c => c.name.EndsWith(raca.ToString()));
 
-    private void Tropa(Transform p, int i, string prefab, int custo, System.Action acao)
+    private void Tropa(Transform p, int i, string prefab, int custo, System.Action acao, int madeira = 0)
     {
         string simbolo = SimboloDe(prefab);
         if (simbolo == "torre_besta" && _raca == (int)TipoRaca.Anao) simbolo = "torre_canhao"; // o anão usa canhão duplo
@@ -201,7 +204,13 @@ public partial class HudPartida : TelaPixel
         int x = Mathf.RoundToInt(XObra[i] - (moeda + preco.preferredWidth) / 2f);
         if (custo > 0) Figura(p, "moeda_p", x + 10, 1029);
         preco.rectTransform.anchoredPosition += new Vector2(x + moeda, 0f);
-        _slots[i] = new Slot { custo = custo, acao = acao, preco = preco, destaque = destaque.gameObject };
+        Text precoMadeira = null;
+        if (madeira > 0) // no canto do quadrinho, em cima do símbolo
+        {
+            Figura(p, "madeira_p", XObra[i] + 16, 1000);
+            precoMadeira = Escrever(p, madeira.ToString(), XObra[i] + 28, 1000, 22, CorDaMadeira);
+        }
+        _slots[i] = new Slot { custo = custo, madeira = madeira, acao = acao, preco = preco, precoMadeira = precoMadeira, destaque = destaque.gameObject };
     }
 
     private void MontarHerois()
@@ -275,6 +284,14 @@ public partial class HudPartida : TelaPixel
             int maxima = _castelo != null ? Mathf.Max(1, _castelo.vidaMaxima) : 1;
             _vida.text = _castelo != null ? vida + "/" + maxima : "0";
             Encher(_barraVida, 266f, (float)vida / maxima);
+        }
+
+        int madeira = OuroManager.Instance != null ? OuroManager.Instance.Madeira.GetOuro() : 0;
+        if (madeira != _madeiraMostrada)
+        {
+            _madeiraMostrada = madeira;
+            _madeira.text = madeira.ToString();
+            foreach (Slot s in _slots) if (s?.precoMadeira != null) s.precoMadeira.color = madeira >= s.madeira ? CorDaMadeira : SemOuro;
         }
 
         int ouro = OuroManager.Instance != null ? OuroManager.Instance.GetOuro() : 0;

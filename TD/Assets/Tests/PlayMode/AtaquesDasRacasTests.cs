@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 /// Protege o ataque das unidades das raças, nos prefabs do jogo:
 /// - quem o jogador coloca no mapa ataca o inimigo ao alcance, com a animação
 /// - o tiro só sai no momento do golpe, e fere o alvo ao chegar
-/// - o mineiro bate a picareta enquanto minera
+/// - o trabalhador dá um golpe na porta da mina antes de entrar
 /// </summary>
 public class AtaquesDasRacasTests
 {
@@ -18,6 +18,7 @@ public class AtaquesDasRacasTests
     [TearDown]
     public void Teardown()
     {
+        ElementoDaClasse.Chance = 0.2f;
         foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
             Object.DestroyImmediate(go);
     }
@@ -65,6 +66,7 @@ public class AtaquesDasRacasTests
     [UnityTest]
     public IEnumerator Should_SpreadFire_OnlyWhenDwarfMageHits([Values("AnaoMago", "AnaoBucaneiro")] string anao)
     {
+        ElementoDaClasse.Chance = 0f; // o óleo do bucaneiro em quem já queima explode e também espalha
         UnidadeController alvo = Alvo(new Vector3(-8f, 0f)), vizinho = Alvo(new Vector3(-8.5f, 0.5f));
         Criar(P + "Anoes/" + anao, Vector3.zero, Faccao.Jogador);
         yield return null;
@@ -102,17 +104,15 @@ public class AtaquesDasRacasTests
     }
 
     [UnityTest]
-    public IEnumerator Should_SwingPickaxe_WhileMining([Values(
+    public IEnumerator Should_WorkOnce_AtTheMineDoor([Values(
         S + "Anoes/AnaoMineiro", S + "Anoes/AnaoMineiroFeminina", S + "Elfos/ElfoMineiro", S + "Elfos/ElfoMineiroFeminina",
         S + "Goblins/GoblinMineiro", S + "Goblins/GoblinMineiroFeminina", P + "Humanos/HumanoMineiro", P + "Humanos/HumanoMineiroFeminina")] string prefab)
     {
-        var ouro = new GameObject("Ouro") { tag = "MinerioDeOuro" };
-        ouro.transform.position = new Vector3(2f, 0f);
-        ouro.AddComponent<MinerioDeOuro>();
+        new GameObject("Mina") { transform = { position = new Vector3(2f, 0f) } }.AddComponent<MinaDeOuro>();
         var anim = Criar(prefab, Vector3.zero, Faccao.Jogador).GetComponent<AnimadorCriatura>();
         for (float t = 0f; t < 2f && anim.Acao != AcaoCriatura.Atacar; t += Time.deltaTime) yield return null;
         Assert.AreEqual(AcaoCriatura.Atacar, anim.Acao);
-        Assert.AreEqual(1, anim.Direcao, "virado para o ouro, a direita");
+        Assert.AreEqual(3, anim.Direcao, "de costas para nós, virado para a porta");
     }
 }
 #endif

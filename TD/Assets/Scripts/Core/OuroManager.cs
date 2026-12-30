@@ -15,6 +15,9 @@ public class OuroManager : MonoBehaviour
     /// <summary>Lógica pura de ouro. Acessível para testes de integração.</summary>
     public OuroLogica Logica { get; private set; }
 
+    /// <summary>A madeira segue as mesmas regras do ouro: nunca fica negativa.</summary>
+    public OuroLogica Madeira { get; private set; }
+
     /// <summary>Disparado quando o valor do ouro muda (valor atual).</summary>
     public event Action<int> OnOuroAlterado
     {
@@ -40,6 +43,7 @@ public class OuroManager : MonoBehaviour
         {
             Instance = this;
             Logica = new OuroLogica(ouroInicial);
+            Madeira = new OuroLogica(ColetaRegras.MadeiraInicial);
             Logica.OnOuroAdicionado += (delta, total) => OnOuroAdicionadoStatic?.Invoke(delta, total);
             UnidadeController.OnUnidadeMorreu += PagarPelaMorte;
             Logica.OnOuroGasto      += delta           => OnOuroGastoStatic?.Invoke(delta);

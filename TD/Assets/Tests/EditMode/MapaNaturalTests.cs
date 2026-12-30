@@ -68,14 +68,6 @@ public class MapaNaturalTests
     private static Vector2 NoMapa(float x, float y) => new Vector2((x - 960f) / 32f, (540f - y) / 32f);
 
     [Test]
-    public void Should_KeepGold_InsideField()
-    {
-        var area = Rect.MinMaxRect(12f, -13.5f, 28f, -5.5f);
-        for (int i = 0; i < 300; i++)
-            Assert.IsTrue(area.Contains(SpawnOuro.Sortear(new Vector2(20.6f, 0.5f), 6f, 50f, area)));
-    }
-
-    [Test]
     public void Should_DrawOnlyExistingSides()
     {
         var rotas = new GameObject("Rotas").transform;

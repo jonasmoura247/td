@@ -92,10 +92,59 @@ public class HudPartidaTests
     }
 
     [UnityTest]
-    public IEnumerator Should_HaveGoldOre_ForTheMiner()
+    public IEnumerator Should_ChooseWork_AndUpgradeWorker_OnHisMenu()
     {
-        yield return Abrir(TipoRaca.Goblin);
-        Assert.IsNotNull(Object.FindFirstObjectByType<MinerioDeOuro>());
+        yield return Abrir(TipoRaca.Elfo, 150);
+        Botao("Slot7").onClick.Invoke();
+        yield return null;
+        var elfo = Object.FindFirstObjectByType<MineiroAliadoController>();
+        Assert.AreEqual(elfo, HudPartida.MineiroEm(elfo.transform.position));
+        _hud.Escolher(elfo);
+        Assert.IsTrue(Mostra("Ouro"));
+        Assert.IsTrue(Mostra("Traz de 1 a 10 por viagem"));
+        Botao("TrabalhoMineiro").onClick.Invoke();
+        Assert.AreEqual(MineiroAliadoController.Trabalho.Madeira, elfo.Fazendo);
+        Assert.IsTrue(Mostra("Madeira"));
+
+        int antes = Ouro;
+        Botao("MelhorarMineiro").onClick.Invoke();
+        Assert.AreEqual((2, antes - ColetaRegras.CustoDaMelhoria), (elfo.Nivel, Ouro));
+        Assert.IsTrue(Mostra("Traz de 5 a 15 por viagem"));
+        Assert.IsTrue(Mostra("Nível máximo"));
+        Assert.IsFalse(elfo.Melhorar(), "nao passa do maximo");
+        Assert.AreEqual(antes - ColetaRegras.CustoDaMelhoria, Ouro);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ChargeWood_ForSpearAndBow()
+    {
+        yield return Abrir(TipoRaca.Goblin, 1000);
+        OuroLogica madeira = OuroManager.Instance.Madeira;
+        Assert.AreEqual(ColetaRegras.MadeiraInicial, madeira.GetOuro());
+        var tropas = Object.FindObjectsByType<ControladorHUDColocacaoUnidades>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(c => c.name.EndsWith("Goblin"));
+        GameObject[] tipos = tropas.Definicoes.Where(d => d.prefabUnidade != null).Select(d => d.prefabUnidade).Distinct().Take(3).ToArray();
+        int lanceiro = System.Array.FindIndex(tipos, t => ColetaRegras.MadeiraPara(t) > 0), outro = System.Array.FindIndex(tipos, t => ColetaRegras.MadeiraPara(t) == 0);
+        Assert.GreaterOrEqual(lanceiro, 0, "o lanceiro custa madeira");
+
+        yield return Colocar(4 + outro, Clareira);
+        Assert.AreEqual(20, madeira.GetOuro(), "quem nao usa lanca nem arco so custa ouro");
+        for (int i = 1; i <= 4; i++)
+        {
+            yield return Colocar(4 + lanceiro, Clareira + Vector2.right * i);
+            Assert.AreEqual(20 - 5 * i, madeira.GetOuro());
+        }
+        int ouro = Ouro;
+        yield return Colocar(4 + lanceiro, Clareira + Vector2.up);
+        Assert.AreEqual((ouro, 0), (Ouro, madeira.GetOuro()), "sem madeira nao compra, nao cobra e nao fica negativa");
+    }
+
+    private IEnumerator Colocar(int slot, Vector2 onde)
+    {
+        Botao("Slot" + slot).onClick.Invoke();
+        ServicoColocacaoUnidade.Instancia.TentarConfirmarColocacao(onde);
+        ServicoColocacaoUnidade.Instancia.CancelarColocacao();
+        yield return null;
+        yield return null;
     }
 
     [UnityTest]

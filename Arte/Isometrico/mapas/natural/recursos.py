@@ -81,7 +81,33 @@ def lenha(x,y,z):
     d=A(1,0,0); v=A(0,1,0)
     for l,h in((-.28,.14),(.02,.14),(.32,.14),(-.13,.40),(.17,.40),(.02,.66)): p=A(x,y,z+h)+v*l; o=novo(); torno("tronco",p-d*.55,p+d*.55,[(0,.155),(1,.145)],.5,11,o); [torno("trigo",p+d*k,p+d*(k+.012),[(0,.12),(1,.115)],.74,11) for k in(-.56,.55)]; torno("madeira",p+d*.563,p+d*.57,[(0,.05),(1,.05)],.5,9)
 def lugar(X,Y,k): x,y=mundo(X,Y); return A(x,y,0)+DR*(14*(k%4)-20)
-if __name__=="__main__":
+def do_mundo(m):
+    """cores e plantas do mundo m; devolve a arvore que se corta nele"""
+    g=globals(); g.update(ALT=lambda x,y:(CHAO[0],),drio=lambda x,y:99.,pos=lambda X_,Y_:mundo(X_,Y_),MUNDO=m,Z0=0); exec(_c[_c.index("def pinheiro("):_c.index("def moita(")],g); g["moita"]=None
+    if m=="gelo":
+        q=open(os.path.join(D,"..","gelo","gelo.py"),encoding="utf8").read(); i=q.index("PAL.update("); n=0
+        for f in range(i+10,len(q)):
+            n+=(q[f]=="(")-(q[f]==")")
+            if n==0: break
+        l=q.index("PED=(") ; exec(q[l:q.index("\n",l)],g); exec(q[i:f+1],g); return lambda x,y,e:g["pinheiro"](x,y,e*.86,CHAO[0])
+    if m=="natural": return lambda x,y,e:arvore(x,y,e,"folha",CHAO[0])
+    exec(open(os.path.join(D,"mundos.py"),encoding="utf8").read(),g)
+    return dict(magma=lambda x,y,e:g["seca"](x,y,e*1.1,"tronco","folha3"),deserto=lambda x,y,e:g["palmeira"](x,y,e),sombria=lambda x,y,e:g["_arv"](x,y,e,"folha3",CHAO[0]))[m]
+CHAO=[0]; ANGULOS=(0,3,7,14,25,40,58,75,88,85)
+if __name__=="__main__" and "pecas" in _argv:                # recursos.py -- saida pecas mundo: celulas de 340x300, pe em (120,235); a mina ocupa duas
+    M=_argv[_argv.index("pecas")+1]; planta=do_mundo(M); PE={}
+    def cel(i,j,nome,dx=120,k=0): X,Y=20+340*i+dx,300*j+235; x,y=mundo(X,Y); z=A(x,y,0)+DR*(14*k-20); PE[nome]=[X,Y]; return z
+    for i,gr in enumerate(ANGULOS):
+        x,y,z=cel(i%6,i//6,f"arvore_{i}",k=i%2); CHAO[0]=z; e=1.; globals()["rng"]=kit.rng=np.random.default_rng(5); d=A(1,1,0)/2**.5; a=math.radians(gr); k=np.cross(UP,d); K=np.array([[0,-k[2],k[1]],[k[2],0,-k[0]],[-k[1],k[0],0]])
+        if gr or M in("deserto","gelo"): toco(x,y,z,e)   # estas nao tem raiz propria
+        GIRO[0]=(np.eye(3)+math.sin(a)*K+(1-math.cos(a))*K@K,A(x,y,z+.24*e)+d*.12*(gr>0)); planta(x,y,e); GIRO[0]=None
+    if M=="natural":                                         # simbolo do elfo extrator na barra: a pedra que ele carrega
+        PAL["cristalv"]=("0c3c2c 14704c 28a868 5cd88c b0f4b8 ecffe4",(.34,1,.30,22,.30),LISO); q=cel(5,2,"pedra"); rocha(q+UP*.22,(.40,.36,.30),"rocha",.35,None,9,4)
+        for k,(dx,dy,h,r) in enumerate(((0,0,.62,.12),(-.17,.05,.42,.09),(.16,-.08,.46,.095),(.05,.17,.34,.075),(-.08,-.18,.30,.07))): b=q+A(dx,dy,.36); torno("cristalv",b,b+A(dx*.9,dy*.9,h),[(0,r*.8),(.12,r),(.66,r*.9),(1,.01)],(.42,.80),6,None,False,k*.4)
+    toco(*cel(4,1,"toco")); lenha(*cel(5,1,"lenha"))
+    for i,r in enumerate(RACA): TROCA.clear(); TROCA.update(telha="bronze"); mina(*cel(1.5*i,3,"mina_"+r,170,i%2),r)
+    json.dump(PE,open(SAIDA+"_pe.json","w")); monta(); foto(SAIDA,3)
+elif __name__=="__main__":
     for i,t in enumerate(NOVAS): [torrenova(t,n,*lugar(130+i*500+j*240,330,i*2+j)) for j,n in enumerate((0,3))]
     for i,r in enumerate(RACA): TROCA.clear(); TROCA.update(telha="bronze"); mina(*lugar(280+i*530,720,i),r)
     TROCA.clear()

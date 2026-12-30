@@ -27,6 +27,15 @@ public static class ImportadorFolhaBlender
         public float velocidadeDoPasso;
         public DadosAnimacaoCriatura.Acao[] acoes;
     }
+    /// <summary>Unity -executeMethod ImportadorFolhaBlender.PeloTerminal -folhas ElfoMineiroIsometrico,OrcIsometrico</summary>
+    public static void PeloTerminal()
+    {
+        AssetDatabase.Refresh();
+        string[] args = Environment.GetCommandLineArgs();
+        foreach (string folha in args[Array.IndexOf(args, "-folhas") + 1].Split(',')) Importar($"{Pasta}/{folha}.json");
+        AssetDatabase.SaveAssets();
+    }
+
 
     [MenuItem("TD/Importar Folhas do Blender")]
     public static void ImportarTudo()

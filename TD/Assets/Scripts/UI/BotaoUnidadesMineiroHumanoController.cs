@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// Spawn do mineiro no centro do castelo (mesma logica para todas as racas: prefab com <see cref="MineiroAliadoController"/>).
+/// Spawn do mineiro na porta do castelo (mesma logica para todas as racas: prefab com <see cref="MineiroAliadoController"/>).
 /// </summary>
 public class BotaoUnidadesMineiroHumanoController : MonoBehaviour
 {
@@ -55,17 +55,9 @@ public class BotaoUnidadesMineiroHumanoController : MonoBehaviour
         if (!OuroManager.Instance.GastarOuro(custoOuro))
             return;
 
-        Vector2 posicaoSpawn = ObterCentroCastelo();
+        Vector2 posicaoSpawn = MineiroAliadoController.PortaDoCastelo;
         GameObject mineiro = GameObject.Instantiate(prefabSelecionado, posicaoSpawn, Quaternion.identity);
         if (!string.IsNullOrEmpty(nomeInstancia))
             mineiro.name = SeletorPrefabPorSexo.MontarNomeInstancia(nomeInstancia, feminino);
-    }
-
-    private Vector2 ObterCentroCastelo()
-    {
-        GameObject castelo = GameObject.FindWithTag("Castelo");
-        if (castelo != null)
-            return castelo.transform.position;
-        return Vector2.zero;
     }
 }

@@ -67,12 +67,14 @@ public partial class HudPartida
         _alvoTorre.text = AlvosDaTorre[(int)TorreEscolhida.Prioridade];
     }
 
-    private GameObject OpcaoDaTorre(string nome, int y, UnityEngine.Events.UnityAction acao, out Text preco)
+    private GameObject OpcaoDaTorre(string nome, int y, UnityEngine.Events.UnityAction acao, out Text preco) => OpcaoComPreco(_menuTorre, nome, nome + "Torre", y, acao, out preco);
+
+    private GameObject OpcaoComPreco(Transform menu, string nome, string botao, int y, UnityEngine.Events.UnityAction acao, out Text preco)
     {
         var grupo = new GameObject("Opcao" + nome, typeof(RectTransform)).GetComponent<RectTransform>();
-        Esticar(grupo, _menuTorre);
+        Esticar(grupo, menu);
         Image fundo = Figura(grupo, "botao", LarguraDoMenu / 2, y, true);
-        var area = Clicavel(grupo, nome + "Torre", LarguraDoMenu / 2, y, 300, fundo, acao).GetComponent<RectTransform>();
+        var area = Clicavel(grupo, botao, LarguraDoMenu / 2, y, 300, fundo, acao).GetComponent<RectTransform>();
         (area.sizeDelta, area.anchoredPosition) = (new Vector2(300f, 72f), new Vector2(LarguraDoMenu / 2f - 150f, 36f - y));
         Escrever(grupo, nome, 44, y, 30, _texto);
         Figura(grupo, "moeda_p", 208, y);
@@ -83,7 +85,11 @@ public partial class HudPartida
     /// <summary>Abre o menu desta torre; null fecha.</summary>
     public void Escolher(TorreController torre)
     {
-        if (torre != null) Escolher((PatrulhaUnidade)null);
+        if (torre != null)
+        {
+            Escolher((PatrulhaUnidade)null);
+            Escolher((MineiroAliadoController)null);
+        }
         TorreEscolhida = torre;
         _menuTorre.gameObject.SetActive(torre != null);
         _alcance.gameObject.SetActive(torre != null);

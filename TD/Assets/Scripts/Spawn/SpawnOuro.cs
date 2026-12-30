@@ -1,81 +1,97 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
+/// <summary>Abre a mina e planta as árvores de corte em lugar livre, o mais perto possível do castelo. Mesmo mapa, mesmos lugares.</summary>
 public class SpawnOuro : MonoBehaviour
 {
-    [Header("Configura??o do Spawn de Ouro")]
-    public GameObject prefabMinerio;
-    public int quantidadeParaGerar = 10;
-    public float intervaloSpawn = 5f;
+    public const int Arvores = 5;
+    private const int SemConstrucao = 4;
+    private const float Passo = 1.5f, LongeDoCastelo = 10f, EntreArvores = 4.5f, Folga = 2f, AltoDoMato = 7f, PertoDoCastelo = 30f;
 
-    [Header("Range de Spawn (relativo ? base)")]
-    [Tooltip("Dist?ncia m?nima da base para o min?rio nascer")]
-    [SerializeField] private float distanciaMinimaBase = 10f;
-    [Tooltip("Dist?ncia m?xima da base para o min?rio nascer")]
-    [SerializeField] private float distanciaMaximaBase = 50f;
+    // Largura e altura no chão; a mina ocupa mais para trás do que para a frente da porta.
+    private static readonly Vector2 PeDaMina = new Vector2(8.4f, 4.6f), MeioDaMina = new Vector2(0f, 0.4f), PeDaArvore = new Vector2(3f, 1.8f);
 
-    [Header("Fallback - ?rea fixa (se base n?o existir)")]
-    [SerializeField] private Vector2 areaMin = new Vector2(-50, -25);
-    [SerializeField] private Vector2 areaMax = new Vector2(50, 25);
+    private static readonly Vector2 DesenhoDoCastelo = new Vector2(9f, 17f); // meia largura e altura
 
-    private int quantidadeGerada = 0;
-    private float temporizador = 0f;
-    private Transform baseTransform;
+    private readonly List<Vector2> _ocupados = new List<Vector2>();
+    private Transform[] _enfeites;
+    private Vector2? _mina;
+    private Rect _reservado;
+    private Vector2 _tamanho = new Vector2(60f, 33.75f), _castelo; // o mapa que já vem na cena
 
-    public void UsarArea(Rect area) => (areaMin, areaMax) = (area.min, area.max);
+    /// <summary>Tamanho do mapa da fase e o pedaço que fica livre para construir na frente do castelo.</summary>
+    public void UsarMapa(Vector2 tamanho, Rect reservado) => (_tamanho, _reservado) = (tamanho, reservado);
 
     private void Start()
     {
-        GameObject baseObj = GameObject.FindWithTag("Castelo");
-        if (baseObj != null)
-            baseTransform = baseObj.transform;
+        GameObject castelo = GameObject.FindWithTag("Castelo");
+        if (castelo != null) _castelo = castelo.transform.position;
+        _enfeites = FindObjectsByType<CenarioAnimado>(FindObjectsSortMode.None).SelectMany(c => c.transform.Cast<Transform>()).ToArray();
+        Physics2D.SyncTransforms();
 
-        SpawnarMinerio();
-    }
+        string folha = "Recursos/" + (string.IsNullOrEmpty(FaseIdentificacao.FaseAtualId) ? "natural" : FaseIdentificacao.FaseAtualId.Split('_')[0]);
+        TipoRaca raca = PerfilJogadorAtivo.TemPerfilAtivo ? PerfilJogadorAtivo.Dados.raca : TipoRaca.Goblin;
+        List<Vector2> perto = Candidatos();
 
-    private void Update()
-    {
-        if (quantidadeGerada >= quantidadeParaGerar)
-            return;
-
-        temporizador += Time.deltaTime;
-
-        if (temporizador >= intervaloSpawn)
+        if (Achar(perto, PeDaMina, MeioDaMina, 0f) is Vector2 mina)
         {
-            SpawnarMinerio();
-            temporizador = 0f;
+            Criar<MinaDeOuro>("Mina", mina, FolhaDeSprites.Um(folha, "mina_" + raca.ToString().ToLowerInvariant()), PeDaMina, MeioDaMina);
+            _mina = mina;
+            _ocupados.AddRange(new[] { mina + Vector2.left * 3f, mina, mina + Vector2.right * 3f });
+        }
+        for (int i = 0; i < Arvores && Achar(perto, PeDaArvore, Vector2.zero, EntreArvores) is Vector2 lugar; i++)
+        {
+            Criar<ArvoreDeCorte>("Arvore", lugar, null, PeDaArvore, Vector2.zero).Vestir(folha);
+            _ocupados.Add(lugar);
         }
     }
 
-    /// <summary>Em volta da base, mas sempre dentro da area do mapa.</summary>
-    public static Vector2 Sortear(Vector2 centro, float minimo, float maximo, Rect area)
+    private List<Vector2> Candidatos()
     {
-        for (int i = 0; i < 50; i++)
-        {
-            float angulo = Random.Range(0f, 2f * Mathf.PI);
-            Vector2 p = centro + new Vector2(Mathf.Cos(angulo), Mathf.Sin(angulo)) * Random.Range(minimo, maximo);
-            if (area.Contains(p)) return p;
-        }
-        return new Vector2(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax));
+        var lista = new List<Vector2>();
+        for (float x = -_tamanho.x / 2f + 6f; x <= _tamanho.x / 2f - 6f; x += Passo)
+            for (float y = -_tamanho.y / 2f + 5f; y <= _tamanho.y / 2f - 8f; y += Passo)
+                if (Vector2.Distance(new Vector2(x, y), _castelo) >= LongeDoCastelo) lista.Add(new Vector2(x, y));
+        return lista.OrderBy(p => Vector2.Distance(p, _castelo)).ToList();
     }
 
-    private void SpawnarMinerio()
+    // Num mapa cheio de mato, aceita encostar nos enfeites; na estrada e na água, nunca.
+    private Vector2? Achar(List<Vector2> perto, Vector2 pe, Vector2 meio, float entre)
     {
-        Vector2 posicaoAleatoria;
+        foreach (bool limpo in new[] { true, false })
+            foreach (Vector2 p in perto)
+                if ((!limpo || Vector2.Distance(p, _castelo) <= PertoDoCastelo) && Livre(p, pe, meio, entre, limpo)) return p;
+        return null;
+    }
 
-        if (baseTransform != null)
-        {
-            posicaoAleatoria = Sortear(baseTransform.position, distanciaMinimaBase, distanciaMaximaBase,
-                Rect.MinMaxRect(areaMin.x, areaMin.y, areaMax.x, areaMax.y));
-        }
-        else
-        {
-            posicaoAleatoria = new Vector2(
-                Random.Range(areaMin.x, areaMax.x),
-                Random.Range(areaMin.y, areaMax.y)
-            );
-        }
+    private bool Livre(Vector2 p, Vector2 pe, Vector2 meio, float entre, bool limpo)
+    {
+        Vector2 margem = pe / 2f + Vector2.one * Folga;
+        if (new Rect(_reservado.min - margem, _reservado.size + margem * 2f).Contains(p + meio)) return false;
+        if (Escondido(p, pe.x / 2f, _castelo)) return false;
+        if (_ocupados.Any(o => Vector2.Distance(o, p) < Mathf.Max(entre, pe.x / 2f))) return false;
+        if (limpo && _enfeites.Any(e => Mathf.Abs(e.position.x - p.x - meio.x) < pe.x / 2f && Mathf.Abs(e.position.y - p.y - meio.y) < pe.y / 2f)) return false;
+        if (_mina is Vector2 m && Tampa(p, m, PeDaMina.x) || limpo && _enfeites.Any(e => Tampa(e.position, p, pe.x))) return false;
+        return ServicoColocacaoTorre.TerrenoLivre(p + meio, pe);
+    }
 
-        Instantiate(prefabMinerio, posicaoAleatoria, Quaternion.identity);
-        quantidadeGerada++;
+    // Árvore ou enfeite logo na frente esconde quem está atrás.
+    private static bool Tampa(Vector2 frente, Vector2 atras, float largura) =>
+        Mathf.Abs(frente.x - atras.x) < largura / 2f && frente.y < atras.y && frente.y > atras.y - AltoDoMato;
+
+    /// <summary>Atrás do desenho do castelo, onde ninguém vê.</summary>
+    public static bool Escondido(Vector2 p, float meiaLargura, Vector2 castelo) =>
+        p.y > castelo.y && p.y < castelo.y + DesenhoDoCastelo.y && Mathf.Abs(p.x - castelo.x) < DesenhoDoCastelo.x + meiaLargura;
+
+    private static T Criar<T>(string nome, Vector2 onde, Sprite sprite, Vector2 pe, Vector2 meio) where T : MonoBehaviour
+    {
+        var go = new GameObject(nome) { layer = SemConstrucao };
+        go.transform.position = onde;
+        var desenho = go.AddComponent<SpriteRenderer>();
+        (desenho.sprite, desenho.sortingOrder) = (sprite, OrdemPorProfundidade.Calcular(onde.y));
+        var chao = go.AddComponent<CapsuleCollider2D>(); // torre e tropa não ficam em cima
+        (chao.direction, chao.size, chao.offset, chao.isTrigger) = (CapsuleDirection2D.Horizontal, pe, meio, true);
+        return go.AddComponent<T>();
     }
 }

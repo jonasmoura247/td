@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 813a79cc4d85b734d9f1e046a67abeb9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4735185885467962175
+    second: natural_0
+  - first:
+      213: 8757727968246412924
+    second: natural_1
+  - first:
+      213: -3719057246945933384
+    second: natural_2
+  - first:
+      213: 4272994268186007630
+    second: natural_3
+  - first:
+      213: -8712321641418876066
+    second: natural_4
+  - first:
+      213: 5823520561073212509
+    second: natural_5
+  - first:
+      213: 6119457289963295933
+    second: natural_6
+  - first:
+      213: -709422245497419368
+    second: natural_7
+  - first:
+      213: 8511706897585498516
+    second: natural_8
+  - first:
+      213: 5064085330743539309
+    second: natural_9
+  - first:
+      213: -5066865999856740033
+    second: natural_10
+  - first:
+      213: -4607579676264191091
+    second: natural_11
+  - first:
+      213: 2236101195314688755
+    second: natural_12
+  - first:
+      213: 2152083305138840226
+    second: natural_13
+  - first:
+      213: 8485721031623858707
+    second: natural_14
+  - first:
+      213: -6314831632145370907
+    second: natural_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: -0.25
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arvore_q0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 373
+        width: 185
+        height: 212
+      alignment: 9
+      pivot: {x: 0.43783784, y: 0.094339624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8124093d6771e774ca5b0f945da80f2c
+      internalID: -370510265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 373
+        width: 185
+        height: 212
+      alignment: 9
+      pivot: {x: 0.4108108, y: 0.094339624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05e18ec148e5a774196d27c642cf5de8
+      internalID: 82167733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q2
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 375
+        width: 184
+        height: 210
+      alignment: 9
+      pivot: {x: 0.375, y: 0.09047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 564d9d9e1247b284685cf12734af1977
+      internalID: -704924147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q3
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 380
+        width: 179
+        height: 205
+      alignment: 9
+      pivot: {x: 0.31284916, y: 0.087804876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 825181d4acce36749a55263588c27bbc
+      internalID: -465007393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q4
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 386
+        width: 181
+        height: 199
+      alignment: 9
+      pivot: {x: 0.21546961, y: 0.09045226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7ee366bc13949448b7f64a19678155f
+      internalID: -1900463765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q5
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 183
+        width: 197
+        height: 188
+      alignment: 9
+      pivot: {x: 0.18781726, y: 0.095744684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dd4dd5d22e1921419966542afde08f0
+      internalID: 2129493754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 215
+        height: 179
+      alignment: 9
+      pivot: {x: 0.15813954, y: 0.16201118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6409d9125a51d64a80c3f2c8f7a86e3
+      internalID: -756659991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q7
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 184
+        width: 235
+        height: 187
+      alignment: 9
+      pivot: {x: 0.14468086, y: 0.30481285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe13d1698e6485149bb4ce3ac4c4d319
+      internalID: -1447781582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 181
+        width: 241
+        height: 190
+      alignment: 9
+      pivot: {x: 0.14107884, y: 0.38947368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 007ac48098b9c0f47af0f6b186f5d19b
+      internalID: -332522558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore_q9
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 181
+        width: 240
+        height: 190
+      alignment: 9
+      pivot: {x: 0.14166667, y: 0.3736842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ed3eb3376e08940a5402293769c77c
+      internalID: 1374862821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lenha
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 96
+        width: 96
+        height: 83
+      alignment: 9
+      pivot: {x: 0.48958334, y: 0.25301206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b0db2b2afda11a4f98fde9eaf504301
+      internalID: 819728255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mina_anao
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 598
+        width: 235
+        height: 213
+      alignment: 9
+      pivot: {x: 0.49361703, y: 0.27230048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c23ff4db808d1fa409d32a004f3799b4
+      internalID: -799137456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mina_elfo
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 587
+        width: 245
+        height: 224
+      alignment: 9
+      pivot: {x: 0.4979592, y: 0.25892857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75416452e68dedc47828a1878e46e00d
+      internalID: 135528934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mina_goblin
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 594
+        width: 242
+        height: 217
+      alignment: 9
+      pivot: {x: 0.49173555, y: 0.26728112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0be681af01b1dab46b975c782d23d7b3
+      internalID: 115820044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mina_humano
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 593
+        width: 243
+        height: 218
+      alignment: 9
+      pivot: {x: 0.49382716, y: 0.26605505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3825be316cb05634d8979eb83397cb4f
+      internalID: -1215337773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toco
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 140
+        width: 65
+        height: 39
+      alignment: 9
+      pivot: {x: 0.52307695, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cd189e9bcf5e474bba5280dc7f3c833
+      internalID: 569302469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 53b4c1dcfc9abc9469934ed59b7bff91
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arvore_q0: -370510265
+      arvore_q1: 82167733
+      arvore_q2: -704924147
+      arvore_q3: -465007393
+      arvore_q4: -1900463765
+      arvore_q5: 2129493754
+      arvore_q6: -756659991
+      arvore_q7: -1447781582
+      arvore_q8: -332522558
+      arvore_q9: 1374862821
+      lenha: 819728255
+      mina_anao: -799137456
+      mina_elfo: 135528934
+      mina_goblin: 115820044
+      mina_humano: -1215337773
+      toco: 569302469
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

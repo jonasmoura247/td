@@ -175,8 +175,10 @@ public class ServicoColocacaoUnidade : MonoBehaviour
         if (mgr == null)
             mgr = FindFirstObjectByType<UnidadesManager>(FindObjectsInactive.Exclude);
 
-        if (OuroManager.Instance == null || !OuroManager.Instance.GastarOuro(_dadosAtual.custoOuro))
+        int madeira = ColetaRegras.MadeiraPara(_prefabAtual);
+        if (OuroManager.Instance == null || OuroManager.Instance.Madeira.GetOuro() < madeira || !OuroManager.Instance.GastarOuro(_dadosAtual.custoOuro))
             return;
+        OuroManager.Instance.Madeira.GastarOuro(madeira);
 
         if (mgr != null)
         {

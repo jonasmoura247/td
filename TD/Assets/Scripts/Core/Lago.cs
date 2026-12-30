@@ -24,6 +24,11 @@ public class Lago : MonoBehaviour
     /// <summary>O destino, se o lago não está no meio; senão o próximo ponto da beira, pelo lado mais curto.</summary>
     public Vector2 Desviar(Vector2 de, Vector2 ate)
     {
+        return Volta(de, ate, centro, raios);
+    }
+
+    public static Vector2 Volta(Vector2 de, Vector2 ate, Vector2 centro, Vector2 raios)
+    {
         // Encolhido pelos raios o lago vira um círculo de raio 1.
         Vector2 raio = raios + Vector2.one * Folga, a = (de - centro) / raio, b = (ate - centro) / raio, ab = b - a;
         if (a == Vector2.zero || ab == Vector2.zero) return ate;

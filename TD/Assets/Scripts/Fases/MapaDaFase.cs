@@ -10,6 +10,7 @@ public class MapaDaFase : MonoBehaviour
     public static readonly string[] DaCena = { "SpriteChao", "Enfeites", "Rio", "SemConstrucao" };
 
     public Vector2 tamanho, castelo;
+    [Tooltip("Na frente do castelo, sempre livre para construir")]
     public Rect areaDoOuro;
     [Tooltip("Uma estrada por filho; o nome diz o lado: Rota_Esquerda, Rota_Cima...")]
     public Transform rotas;
@@ -38,7 +39,7 @@ public class MapaDaFase : MonoBehaviour
             visual.Vestir(mapa.castelos, mapa.sombras, mapa.chamas);
         }
         var ouro = FindFirstObjectByType<SpawnOuro>();
-        if (ouro != null) ouro.UsarArea(mapa.areaDoOuro);
+        if (ouro != null) ouro.UsarMapa(mapa.tamanho, mapa.areaDoOuro);
         var camera = FindFirstObjectByType<CameraResponsiva>();
         if (camera != null) camera.DefinirDimensoesMapa(mapa.tamanho.x, mapa.tamanho.y);
         Physics2D.SyncTransforms();

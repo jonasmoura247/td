@@ -202,7 +202,7 @@ public static class AplicarVisualIsometrico
     public static void AplicarTorres()
     {
         AssetDatabase.Refresh();
-        foreach (string pasta in new[] { "Torres", "Efeitos" })
+        foreach (string pasta in new[] { "Torres", "Efeitos", "Recursos" })
             foreach (string json in Directory.GetFiles("Assets/Resources/" + pasta, "*.json")) ImportadorFolhaBlender.Importar(json.Replace('\\', '/'));
         foreach (var t in Torres) Editar(t.prefab, raiz => VestirTorre(raiz, t.tipo));
         AssetDatabase.SaveAssets();
@@ -564,12 +564,6 @@ public static class AplicarVisualIsometrico
         for (int i = rotas.childCount - 1; i >= 0; i--) Object.DestroyImmediate(rotas.GetChild(i).gameObject);
         CriarRota(rotas, "Rota_Esquerda", mapa.rota.Select(Lugar));
         ProibirConstrucao(mapa);
-
-        var ouro = new SerializedObject(Object.FindFirstObjectByType<SpawnOuro>());
-        ouro.FindProperty("distanciaMinimaBase").floatValue = 6f;
-        ouro.FindProperty("areaMin").vector2Value = new Vector2(19f, -8f); // entre o castelo e a lavoura
-        ouro.FindProperty("areaMax").vector2Value = new Vector2(22.5f, -6.3f);
-        ouro.ApplyModifiedPropertiesWithoutUndo();
 
         // O mapa inteiro cabe em qualquer formato de tela; o que sobra fica escuro.
         Camera.main.backgroundColor = new Color32(16, 24, 38, 255);

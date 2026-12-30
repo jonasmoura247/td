@@ -1,26 +1,32 @@
+using System.Linq;
 using UnityEngine;
 
-/// <summary>
-/// Comportamento de mineiro aliado (mina ouro, volta ao castelo). Base comum às raças.
-/// </summary>
+/// <summary>Trabalhador do jogador: entra na mina e volta com ouro, ou derruba árvores e volta com madeira. Base comum às raças.</summary>
 public abstract class MineiroAliadoController : UnidadeController
 {
-    private enum EstadoMineiro { IndoMinerio, Minerando, IndoBase }
+    public enum Trabalho { Ouro, Madeira }
+    private enum Passo { Procurando, Indo, Extraindo, Entrando, Dentro, Voltando }
 
-    [Header("Mineracao")]
-    [SerializeField] private float distanciaMinera = 3f;
-    [SerializeField] private float distanciaBase = 3f;
-    [SerializeField] private int quantidadePorColeta = 5;
-    [SerializeField] private float tempoMineracao = 5f;
-    [SerializeField] private float tempoProcurar = 2f;
+    private const float Perto = 0.5f, PertoDaBase = 1f, TempoNaMina = 4f, TempoDeEntrar = 1.5f, EntreBuscas = 1f, EntreGolpes = 0.8f;
+    private static readonly Vector2 Escada = new Vector2(-6.6f, -3.9f), MeioCastelo = new Vector2(9.1f, 4.55f); // o castelo é um losango fechado
+    private static readonly Color CorDoOuro = new Color32(255, 214, 92, 255), CorDaMadeira = new Color32(222, 164, 104, 255);
 
-    private EstadoMineiro estado = EstadoMineiro.IndoMinerio;
-    private float proximaBusca;
-    private float tempoFimMineracao;
-    private float proximaPicaretada;
-    private int ouroAcumulado;
-    private MinerioDeOuro minerioAtual;
-    private Transform castelo;
+    private Passo _passo;
+    private float _ate, _proximoGolpe;
+    private int _carga;
+    private Trabalho _cargaDe;
+    private MinaDeOuro _mina;
+    private ArvoreDeCorte _arvore;
+    private Transform _castelo, _rota;
+    private Vector2 _destino;
+
+    /// <summary>Pé da escada do castelo: onde o trabalhador nasce e entrega.</summary>
+    public static Vector2 PortaDoCastelo => GameObject.FindWithTag("Castelo") is GameObject c && c != null ? (Vector2)c.transform.position + Escada : Vector2.zero;
+
+    public Trabalho Fazendo { get; private set; }
+    public int Nivel { get; private set; } = 1;
+    public bool DentroDaMina { get; private set; }
+    public int Carga => _carga;
 
     protected virtual void AplicarBonusRacialMineiro() { }
 
@@ -31,126 +37,154 @@ public abstract class MineiroAliadoController : UnidadeController
         faccao = Faccao.Jogador;
         base.Start();
         AplicarBonusRacialMineiro();
-        castelo = GameObject.FindWithTag("Castelo")?.transform;
-        ProcurarMinerio();
+        // Todos usam a mesma trilha: um passa pelo outro, senão quem vai e quem volta se travam.
+        movimento.layerUnidades = 0;
+        GetComponent<Rigidbody2D>().excludeLayers = LayerMask.GetMask("Default", "Jogador"); // o corpo de alguns está na camada padrão
+        _castelo = GameObject.FindWithTag("Castelo")?.transform;
     }
 
-    private void ProcurarMinerio()
+    /// <summary>Troca o trabalho. Quem já está carregado entrega primeiro; quem está dentro da mina termina a viagem.</summary>
+    public void Mandar(Trabalho trabalho)
     {
-        minerioAtual = null;
-        GameObject minerioGO = GameObject.FindWithTag("MinerioDeOuro");
-
-        if (minerioGO == null || movimento == null)
-        {
-            estado = EstadoMineiro.IndoMinerio;
-            proximaBusca = Time.time + tempoProcurar;
-            return;
-        }
-
-        minerioAtual = minerioGO.GetComponent<MinerioDeOuro>();
-        if (minerioAtual == null)
-        {
-            estado = EstadoMineiro.IndoMinerio;
-            proximaBusca = Time.time + tempoProcurar;
-            return;
-        }
-
-        estado = EstadoMineiro.IndoMinerio;
-        CriarRotaAte(minerioGO.transform);
+        if (trabalho == Fazendo) return;
+        Fazendo = trabalho;
+        bool caindo = _arvore != null && !_arvore.EmPe;
+        if (_carga == 0 && !DentroDaMina && !caindo) Recomecar();
     }
 
-    private void IrParaBase()
+    public bool Melhorar()
     {
-        if (castelo == null || movimento == null) return;
-
-        estado = EstadoMineiro.IndoBase;
-        CriarRotaAte(castelo);
+        if (Nivel >= ColetaRegras.NivelMaximo || OuroManager.Instance == null || !OuroManager.Instance.GastarOuro(ColetaRegras.CustoDaMelhoria)) return false;
+        Nivel++;
+        return true;
     }
+
+    // Dentro da mina ninguém alcança.
+    public override bool Defender() => DentroDaMina;
 
     private void Update()
     {
-        if (estado == EstadoMineiro.IndoMinerio)
+        if (!EstaVivo || movimento == null) return;
+        Apontar();
+        switch (_passo)
         {
-            if (minerioAtual == null)
-            {
-                if (Time.time >= proximaBusca)
-                {
-                    proximaBusca = Time.time + tempoProcurar;
-                    ProcurarMinerio();
-                }
-                return;
-            }
-
-            float distMinerio = Vector2.Distance(transform.position, minerioAtual.transform.position);
-
-            if (distMinerio <= distanciaMinera)
-            {
-                estado = EstadoMineiro.Minerando;
-                movimento?.PararMovimento();
-                tempoFimMineracao = Time.time + tempoMineracao;
-            }
-        }
-        else if (estado == EstadoMineiro.Minerando)
-        {
-            if (minerioAtual == null)
-            {
-                IrParaBase();
-                return;
-            }
-
-            if (Time.time >= tempoFimMineracao)
-            {
-                int coletado = minerioAtual.Coletar(quantidadePorColeta);
-                ouroAcumulado += coletado;
-                IrParaBase();
-            }
-            else if (Time.time >= proximaPicaretada)
-            {
-                proximaPicaretada = Time.time + GetIntervaloAtaque();
-                Golpear(minerioAtual.transform, () => { }); // só a animação
-            }
-        }
-        else if (estado == EstadoMineiro.IndoBase)
-        {
-            if (castelo == null)
-            {
-                estado = EstadoMineiro.IndoMinerio;
-                ProcurarMinerio();
-                return;
-            }
-
-            float distBase = Vector2.Distance(transform.position, castelo.position);
-
-            if (distBase <= distanciaBase)
-            {
-                movimento?.PararMovimento();
-
-                if (OuroManager.Instance != null && ouroAcumulado > 0)
-                {
-                    OuroManager.Instance.AdicionarOuro(ouroAcumulado);
-                    ouroAcumulado = 0;
-                }
-
-                ProcurarMinerio();
-            }
+            case Passo.Procurando when Time.time >= _ate:
+                _ate = Time.time + EntreBuscas;
+                Procurar();
+                break;
+            case Passo.Indo when Longe(_mina != null ? _mina.Frente : _arvore.Lugar) <= Perto:
+                movimento.PararMovimento();
+                (_passo, _proximoGolpe) = (Passo.Extraindo, 0f);
+                if (_mina != null) _ate = Time.time + EntreGolpes;
+                break;
+            case Passo.Extraindo:
+                Extrair();
+                break;
+            case Passo.Entrando when Longe(_mina.Porta) <= Perto || Time.time >= _ate:
+                Sumir(true);
+                (_passo, _ate) = (Passo.Dentro, Time.time + TempoNaMina);
+                break;
+            case Passo.Dentro when Time.time >= _ate:
+                Sumir(false);
+                Carregar(Trabalho.Ouro);
+                break;
+            case Passo.Voltando when _castelo != null && Longe((Vector2)_castelo.position + Escada) <= PertoDaBase:
+                Entregar();
+                break;
         }
     }
 
-    private void CriarRotaAte(Transform destino)
+    private float Longe(Vector2 lugar) => Vector2.Distance(transform.position, lugar);
+
+    private void Recomecar()
     {
-        if (destino == null || movimento == null) return;
+        if (_arvore != null) _arvore.Soltar(this);
+        (_arvore, _mina, _passo, _ate) = (null, null, Passo.Procurando, 0f);
+        movimento.PararMovimento();
+    }
 
-        GameObject rotaTemp = new GameObject("RotaTemporaria");
+    private void Procurar()
+    {
+        if (Fazendo == Trabalho.Ouro) _mina = FindFirstObjectByType<MinaDeOuro>();
+        else
+        {
+            _arvore = FindObjectsByType<ArvoreDeCorte>(FindObjectsSortMode.None).Where(a => a.Livre).OrderBy(a => Longe(a.transform.position)).FirstOrDefault();
+            if (_arvore != null) _arvore.Reservar(this);
+        }
+        if (_mina == null && _arvore == null) return;
+        _passo = Passo.Indo;
+        IrAte(_mina != null ? _mina.Frente : _arvore.Lugar);
+    }
 
-        GameObject pontoInicial = new GameObject("PontoInicial");
-        pontoInicial.transform.position = transform.position;
-        pontoInicial.transform.parent = rotaTemp.transform;
+    private void Extrair()
+    {
+        if (_mina != null)
+        {
+            if (_proximoGolpe == 0f)
+            {
+                _proximoGolpe = float.MaxValue;
+                Golpear(_mina.transform, () => { }); // um golpe na porta, e entra
+            }
+            if (Time.time < _ate) return;
+            (_passo, _ate) = (Passo.Entrando, Time.time + TempoDeEntrar);
+            IrAte(_mina.Porta);
+        }
+        else if (_arvore.EmPe && Time.time >= _proximoGolpe)
+        {
+            _proximoGolpe = Time.time + Mathf.Max(EntreGolpes, GetIntervaloAtaque());
+            ArvoreDeCorte arvore = _arvore;
+            Golpear(arvore.transform, () => { if (EstaVivo && _arvore == arvore) arvore.Golpear(() => { if (this != null && EstaVivo) Carregar(Trabalho.Madeira); }); });
+        }
+    }
 
-        GameObject pontoDestino = new GameObject("PontoDestino");
-        pontoDestino.transform.position = destino.position;
-        pontoDestino.transform.parent = rotaTemp.transform;
+    private void Carregar(Trabalho oQue)
+    {
+        (_carga, _cargaDe, _mina, _arvore, _passo) = (ColetaRegras.Sortear(Nivel), oQue, null, null, Passo.Voltando);
+        if (_castelo != null) IrAte((Vector2)_castelo.position + Escada);
+    }
 
-        movimento.DefinirRota(rotaTemp.transform);
+    private void Entregar()
+    {
+        if (OuroManager.Instance != null)
+        {
+            if (_cargaDe == Trabalho.Ouro) OuroManager.Instance.AdicionarOuro(_carga);
+            else OuroManager.Instance.Madeira.AdicionarOuro(_carga);
+            Combinacoes.Avisar(this, _cargaDe == Trabalho.Ouro ? $"+{_carga} ouro" : $"+{_carga} madeira", _cargaDe == Trabalho.Ouro ? CorDoOuro : CorDaMadeira);
+        }
+        _carga = 0;
+        Recomecar();
+    }
+
+    private void Sumir(bool dentro)
+    {
+        DentroDaMina = dentro;
+        movimento.PararMovimento();
+        foreach (Renderer r in GetComponentsInChildren<Renderer>()) r.enabled = !dentro;
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>()) c.enabled = !dentro;
+    }
+
+    private void IrAte(Vector2 destino)
+    {
+        if (_rota == null)
+        {
+            _rota = new GameObject("RotaDoTrabalhador").transform;
+            new GameObject("Destino").transform.SetParent(_rota);
+        }
+        _destino = destino;
+        Apontar();
+        movimento.DefinirRota(_rota);
         movimento.ContinuarMovimento();
+    }
+
+    // O castelo no caminho: dá a volta nele.
+    private void Apontar()
+    {
+        if (_rota != null) _rota.GetChild(0).position = _castelo != null ? Lago.Volta(transform.position, _destino, _castelo.position, MeioCastelo) : _destino;
+    }
+
+    protected override void OnDestroy()
+    {
+        if (_rota != null) Destroy(_rota.gameObject);
+        base.OnDestroy();
     }
 }

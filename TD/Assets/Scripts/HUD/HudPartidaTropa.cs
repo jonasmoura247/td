@@ -65,7 +65,11 @@ public partial class HudPartida
     /// <summary>Abre as ordens desta tropa; null fecha.</summary>
     public void Escolher(PatrulhaUnidade tropa)
     {
-        if (tropa != null) Escolher((TorreController)null);
+        if (tropa != null)
+        {
+            Escolher((TorreController)null);
+            Escolher((MineiroAliadoController)null);
+        }
         TropaEscolhida = tropa;
         Marcar(Marcando.Nada);
         if (tropa == null) return;
