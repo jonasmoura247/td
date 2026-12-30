@@ -621,10 +621,6 @@ public static class AplicarVisualIsometrico
         // A água desenhada começa na cachoeira; a barreira sobe até fora da tela.
         agua = agua.Prepend(new Vector2(agua[0].x, 25f)).ToArray();
         new GameObject("Rio") { layer = area.layer }.AddComponent<Rio>().Configurar(agua, rota[PontaDaPonte], rota[PontaDaPonte + 4]);
-
-        var servico = new SerializedObject(Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include));
-        servico.FindProperty("camadaBloqueiaColocacao").intValue = LayerMask.GetMask("Water");
-        servico.ApplyModifiedPropertiesWithoutUndo();
     }
 
     public static void MontarTerreno(SpriteRenderer chao)

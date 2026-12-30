@@ -72,6 +72,50 @@ public class MapaDaFaseTests
     }
 
     [UnityTest]
+    public IEnumerator Should_KeepRoadFree_ForTowersAndTroops([Values("natural_1", "gelo_1", "magma_5", "deserto_5", "sombria_10")] string fase)
+    {
+        yield return Abrir(fase);
+        var torre = Object.FindFirstObjectByType<ServicoColocacaoTorre>(FindObjectsInactive.Include);
+        var tropa = Object.FindFirstObjectByType<ServicoColocacaoUnidade>(FindObjectsInactive.Include);
+        var mapa = Object.FindFirstObjectByType<MapaDaFase>();
+
+        Physics2D.SyncTransforms();
+        int livres = 0;
+        for (int i = 0; i < 4000; i++)
+        {
+            var onde = new Vector2(Random.Range(-55f, 55f), Random.Range(-30f, 30f));
+            if (!torre.PosicaoValida(onde)) continue;
+            livres++;
+            for (int k = 0; k < 12; k++)
+            {
+                Vector2 beira = onde + new Vector2(Mathf.Cos(k * Mathf.PI / 6f) * 1.25f, Mathf.Sin(k * Mathf.PI / 6f) * 0.7f);
+                Assert.IsNull(Physics2D.OverlapPoint(beira, 1 << 4), "a base da torre invade a estrada em " + onde);
+            }
+        }
+        Assert.Greater(livres, 400, "sobra lugar para construir");
+
+        OuroManager.Instance.AdicionarOuro(1000);
+        yield return null;
+        var slot = Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None).First(b => b.name == "Slot4");
+        for (int r = 0; r < mapa.rotas.childCount; r++)
+            foreach (Vector2 q in Rota(r)) Assert.IsFalse(tropa.PosicaoValida(q), "tropa na estrada " + q);
+
+        slot.onClick.Invoke();
+        int ouro = OuroManager.Instance.GetOuro(), antes = Aliados();
+        Vector2 meio = Rota(0)[Rota(0).Length / 2];
+        tropa.TentarConfirmarColocacao(meio);
+        Assert.AreEqual(ouro, OuroManager.Instance.GetOuro(), "nao cobra");
+        Assert.AreEqual(antes, Aliados(), "nao nasce");
+        Assert.IsTrue(tropa.ModoColocacaoAtivo, "continua na mao");
+
+        tropa.TentarConfirmarColocacao(mapa.areaDoOuro.center);
+        Assert.Less(OuroManager.Instance.GetOuro(), ouro);
+        Assert.AreEqual(antes + 1, Aliados());
+    }
+
+    private static int Aliados() => Object.FindObjectsByType<UnidadeController>(FindObjectsSortMode.None).Count(u => u.faccao == Faccao.Jogador);
+
+    [UnityTest]
     public IEnumerator Should_CrossRiver_OnlyByBridge_OnFirstPhase()
     {
         yield return Abrir("natural_1");

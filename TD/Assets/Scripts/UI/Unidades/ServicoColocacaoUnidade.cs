@@ -13,10 +13,9 @@ public class ServicoColocacaoUnidade : MonoBehaviour
 
     [Header("Visual")]
     [SerializeField] private Color corFantasma = new Color(1f, 1f, 1f, 0.45f);
+    [SerializeField] private Color corProibida = new Color(1f, 0.25f, 0.2f, 0.55f);
 
     [Header("Opcional")]
-    [SerializeField] private LayerMask camadaBloqueiaColocacao;
-    [SerializeField] private float raioVerificacaoBloqueio = 0.35f;
     [SerializeField] private bool bloquearQuandoPonteiroSobreUI = false;
 
     private Transform _raizPreview;
@@ -160,9 +159,11 @@ public class ServicoColocacaoUnidade : MonoBehaviour
         if (_raizPreview == null)
             return;
         _raizPreview.position = posicaoMundo;
+        _spriteFantasma.color = PosicaoValida(posicaoMundo) ? corFantasma : corProibida;
     }
 
-    private void TentarConfirmarColocacao(Vector3 posicaoMundo)
+    /// <summary>Paga e coloca. Sem ouro ou em lugar proibido, continua com a tropa na mão.</summary>
+    public void TentarConfirmarColocacao(Vector3 posicaoMundo)
     {
         if (_prefabAtual == null || _dadosAtual == null)
             return;
@@ -204,14 +205,10 @@ public class ServicoColocacaoUnidade : MonoBehaviour
         CancelarColocacao();
     }
 
-    private bool PosicaoValida(Vector3 posicaoMundo)
-    {
-        if (camadaBloqueiaColocacao.value == 0)
-            return true;
+    private static readonly Vector2 Pes = new Vector2(1f, 0.6f);
 
-        Collider2D bloqueio = Physics2D.OverlapCircle(posicaoMundo, raioVerificacaoBloqueio, camadaBloqueiaColocacao);
-        return bloqueio == null;
-    }
+    /// <summary>Falso na estrada, no rio e no castelo.</summary>
+    public bool PosicaoValida(Vector3 posicaoMundo) => ServicoColocacaoTorre.TerrenoLivre(posicaoMundo, Pes);
 
     /// <summary>Posição na tela usada para preview, UI e conversão mundo (mouse ou toque).</summary>
     private static Vector2 ObterPosicaoPonteiroTela()

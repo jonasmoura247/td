@@ -16,10 +16,6 @@ public class ServicoColocacaoTorre : MonoBehaviour
     [SerializeField] private Color corFantasma = new Color(1f, 1f, 1f, 0.45f);
     [SerializeField] private Color corProibida = new Color(1f, 0.25f, 0.2f, 0.55f);
 
-    [Header("Opcional")]
-    [SerializeField] private LayerMask camadaBloqueiaColocacao;
-    [SerializeField] private float raioVerificacaoBloqueio = 0.35f;
-
     private Transform _raizPreview;
     private SpriteRenderer _spriteFantasma, _armaFantasma;
     private IndicadorAlcanceTorre2D _indicadorAlcance;
@@ -172,6 +168,12 @@ public class ServicoColocacaoTorre : MonoBehaviour
     // Distância mínima entre torres, em losango como o chão.
     private static readonly Vector2 Vaga = new Vector2(2.6f, 1.5f);
 
+    private const int CamadaSemConstrucao = 1 << 4;
+
+    /// <summary>Falso se qualquer parte da base (largura e altura no chão) encosta na estrada, no rio ou no castelo.</summary>
+    public static bool TerrenoLivre(Vector2 onde, Vector2 pegada) =>
+        Physics2D.OverlapCapsule(onde, pegada, CapsuleDirection2D.Horizontal, 0f, CamadaSemConstrucao) == null;
+
     /// <summary>Falso na estrada, no rio, no castelo e em cima de outra torre.</summary>
     public bool PosicaoValida(Vector3 posicaoMundo)
     {
@@ -179,11 +181,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
             foreach (TorreController t in TorresManager.Instancia.TorresRegistadas)
                 if (t != null && Mathf.Abs(t.transform.position.x - posicaoMundo.x) / Vaga.x + Mathf.Abs(t.transform.position.y - posicaoMundo.y) / Vaga.y < 1f) return false;
 
-        if (camadaBloqueiaColocacao.value == 0)
-            return true;
-
-        Collider2D bloqueio = Physics2D.OverlapCircle(posicaoMundo, raioVerificacaoBloqueio, camadaBloqueiaColocacao);
-        return bloqueio == null;
+        return TerrenoLivre(posicaoMundo, Vaga);
     }
 
     private static Vector3 ObterPontoMundoPlanoZZero()
