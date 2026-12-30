@@ -6,6 +6,18 @@ using UnityEngine;
 /// <summary>Protege as contas do visual isométrico e a importação da folha do Orc.</summary>
 public class VisualIsometricoTests
 {
+    [Test]
+    public void Should_FitEveryCreature_InsideBestiaryFrame()
+    {
+        string[][] linhas = System.IO.File.ReadAllLines("Assets/Resources/Menus/cria.txt").Select(l => l.Split(' ')).Where(l => l[0].EndsWith("_0")).ToArray();
+        Assert.Greater(linhas.Length, 70);
+        foreach (string[] l in linhas)
+        {
+            float altura = float.Parse(l[6], System.Globalization.CultureInfo.InvariantCulture);
+            Assert.LessOrEqual(altura * MenuLobby.EscalaNoQuadro(altura), 268f, l[0]);
+        }
+    }
+
     [TestCase(2, -1, 0)] [TestCase(1, 0, 1)] [TestCase(2, 1, 2)] [TestCase(0, 1, 3)]
     [TestCase(-2, 1, 4)] [TestCase(-1, 0, 5)] [TestCase(-2, -1, 6)] [TestCase(0, -1, 7)]
     public void Should_PickDirection_FromScreenVector(float x, float y, int esperada)

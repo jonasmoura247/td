@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NotificacaoToastUI : MonoBehaviour
 {
@@ -15,6 +16,9 @@ public class NotificacaoToastUI : MonoBehaviour
     [Tooltip("Offset vertical em relacao ao topo da tela (valor negativo = abaixo do topo).")]
     [SerializeField] private float offsetVerticalTopo = -60f;
 
+    // Em relação à altura da tela: logo abaixo da barra de cima da HUD.
+    private const float Topo = 0.15f, Letra = 0.034f;
+
     private readonly System.Collections.Generic.Queue<string> fila = new();
     private Coroutine rotina;
     private RectTransform _rt;
@@ -25,6 +29,7 @@ public class NotificacaoToastUI : MonoBehaviour
         {
             Instance = this;
             _rt = GetComponent<RectTransform>();
+            Vestir();
             GarantirAnchorTopo();
             if (canvasGroup != null)
                 canvasGroup.alpha = 0f;
@@ -49,6 +54,18 @@ public class NotificacaoToastUI : MonoBehaviour
         UIResponsividadeManager.OnLayoutAtualizado += GarantirAnchorTopo;
     }
 
+    /// <summary>Mesma letra e mesma placa escura do resto da HUD.</summary>
+    private void Vestir()
+    {
+        if (texto == null) return;
+        texto.font = TMP_FontAsset.CreateFontAsset(Resources.Load<Font>("Hud/Fonte/Jersey10"));
+        (texto.color, texto.alignment, texto.textWrappingMode) = (new Color32(255, 236, 200, 255), TextAlignmentOptions.Center, TextWrappingModes.NoWrap);
+        Image placa = gameObject.AddComponent<Image>();
+        (placa.color, placa.raycastTarget) = (new Color32(28, 20, 24, 235), false);
+        Outline borda = gameObject.AddComponent<Outline>();
+        (borda.effectColor, borda.effectDistance) = (new Color32(214, 160, 84, 255), new Vector2(2f, 2f));
+    }
+
     /// <summary>
     /// Garante que o toast esteja sempre ancorado ao topo central da tela,
     /// independente de como o RectTransform foi configurado no editor.
@@ -59,7 +76,11 @@ public class NotificacaoToastUI : MonoBehaviour
         _rt.anchorMin        = new Vector2(0.5f, 1f);
         _rt.anchorMax        = new Vector2(0.5f, 1f);
         _rt.pivot            = new Vector2(0.5f, 1f);
-        _rt.anchoredPosition = new Vector2(0f, offsetVerticalTopo);
+        float altura = GetComponentInParent<Canvas>() is Canvas c && c != null ? ((RectTransform)c.rootCanvas.transform).rect.height : 0f;
+        _rt.anchoredPosition = new Vector2(0f, Mathf.Min(offsetVerticalTopo, -altura * Topo));
+        if (texto == null || altura <= 0f) return;
+        texto.fontSize = altura * Letra;
+        _rt.sizeDelta = texto.GetPreferredValues(texto.text) + new Vector2(altura * 0.04f, altura * 0.015f);
     }
 
     public void Mostrar(string mensagem)
@@ -77,6 +98,7 @@ public class NotificacaoToastUI : MonoBehaviour
         while (fila.TryDequeue(out string mensagem))
         {
             texto.text = mensagem;
+            GarantirAnchorTopo();
             yield return AnimarToast();
         }
         rotina = null;

@@ -275,7 +275,7 @@ public partial class MenuLobby
         string bicho = Bichos[atual.id].criatura;
         RectTransform d = Caixa(j, 864, 112, 580, 672), palco = Area(d, 0, 0, 580, 310);
         palco.gameObject.AddComponent<RectMask2D>();
-        float escala = Folha.Abrir("cria").Achar(bicho + "_0", out _, out Vector2 pe) && pe.y * 3f > 240f ? 2f : 3f; // as mais altas não cabem no triplo
+        float escala = Folha.Abrir("cria").Achar(bicho + "_0", out _, out Vector2 pe) ? EscalaNoQuadro(pe.y) : 3f;
         Animar(palco, "cria", (g, t) =>
         {
             g.Ret(0, 0, 580, 310, Cor("#2f4a34"));
@@ -325,6 +325,9 @@ public partial class MenuLobby
             : $"Runas: {postas.Count} de {espacos}. Tirar uma custa {custo} de ouro.";
         Paragrafo(d, aviso, rx + 6, 540, 560 - rx - 6, _suave, 26);
     }
+
+    /// <summary>A maior escala em que a criatura cabe inteira no quadro do bestiário, que tem 268 acima do chão.</summary>
+    public static float EscalaNoQuadro(float altura) => new[] { 3f, 2f, 1.5f }.FirstOrDefault(e => altura * e <= 268f) is float f && f > 0f ? f : 1f;
 
     private void Runas(RectTransform j, BestiarioDatabase db)
     {

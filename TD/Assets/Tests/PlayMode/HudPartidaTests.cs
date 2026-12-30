@@ -39,6 +39,22 @@ public class HudPartidaTests
     private static int Ouro => OuroManager.Instance.GetOuro();
 
     [UnityTest]
+    public IEnumerator Should_ShowNotice_BelowTopBar()
+    {
+        yield return Abrir(TipoRaca.Goblin);
+        NotificacaoToastUI.Instance.Mostrar("Você descobriu a criatura: Duende Ladrão-Mor!");
+        yield return new WaitForSecondsRealtime(0.5f);
+        var aviso = new Vector3[4];
+        var barra = new Vector3[4];
+        ((RectTransform)NotificacaoToastUI.Instance.transform).GetWorldCorners(aviso);
+        ((RectTransform)Botao("BotaoPausa").transform).GetWorldCorners(barra);
+        Assert.Less(aviso[1].y, barra[0].y, "nao cobre a barra de cima");
+        Assert.Greater(aviso[0].y, Screen.height * 0.6f, "e fica longe do meio da tela");
+        var texto = NotificacaoToastUI.Instance.GetComponentsInChildren<ILayoutElement>().First(l => l is Component c && c.name != NotificacaoToastUI.Instance.name);
+        Assert.LessOrEqual(texto.preferredWidth, ((RectTransform)NotificacaoToastUI.Instance.transform).rect.width, "a frase cabe na placa");
+    }
+
+    [UnityTest]
     public IEnumerator Should_OfferOnlyTroopsThatExist([Values] TipoRaca raca)
     {
         yield return Abrir(raca);
