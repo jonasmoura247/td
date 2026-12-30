@@ -6,6 +6,7 @@ using UnityEngine;
 public class EstadoDaUnidade : MonoBehaviour
 {
     public const float Descanso = 4f; // depois de um susto ou atordoamento, este tempo livre de outro
+    public const float EntreTravas = 0.5f; // levar muitos golpes seguidos não pode parar ninguém de vez
     private const float VelocidadeDaFuga = 4.5f;
     private const int NaFrente = 40; // a marca aparece mesmo no meio do bolo
 
@@ -13,7 +14,7 @@ public class EstadoDaUnidade : MonoBehaviour
     private SistemaIAUnidade _ia;
     private Rigidbody2D _rb;
     private bool _presa, _iaLigada;
-    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte;
+    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas;
     private Vector2 _fuga;
     private EfeitoVisual _marca;
 
@@ -64,6 +65,14 @@ public class EstadoDaUnidade : MonoBehaviour
         return true;
     }
 
+    /// <summary>O instante parado de quem levou o golpe. Falso se acabou de ter um.</summary>
+    public bool Travar(float segundos)
+    {
+        if (Time.time < _travadaAte + EntreTravas) return false;
+        _travadaAte = Time.time + segundos;
+        return true;
+    }
+
     /// <summary>Acaba antes da hora (o gelo quebrou ou derreteu).</summary>
     public void Soltar()
     {
@@ -107,6 +116,6 @@ public class EstadoDaUnidade : MonoBehaviour
     private void FixedUpdate()
     {
         if (_rb == null || !_unidade.EstaVivo) return;
-        _rb.linearVelocity = _presa ? (Time.time < _voltaEm ? _fuga : -_fuga) : _rb.linearVelocity * (Ritmo * Passo * Pressa);
+        _rb.linearVelocity = _presa ? (Time.time < _voltaEm ? _fuga : -_fuga) : Time.time < _travadaAte ? Vector2.zero : _rb.linearVelocity * (Ritmo * Passo * Pressa);
     }
 }

@@ -3,7 +3,7 @@ corpo = torres sem a arma; arma = so as armas: todas miram em 16 direcoes (cola.
 import sys,os,json; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); ARG=sys.argv[sys.argv.index("--")+1:]
 import kit; MODO=ARG[1] if len(ARG)>1 else ""; kit.W,kit.H=2160,(1260 if MODO=="arma" else 1360)   # torres: 12 colunas de 180 x 4 linhas de 330; armas: 9 x 6 de 240x210
 src=lambda n:open(os.path.join(D,n),encoding="utf8").read()
-nt=src("natural.py"); exec(nt[:nt.index("# ---------------- tracado")]); i=nt.index("def tocha("); exec(nt[i:nt.index("def pilar(")]); exec(src("castelo.py")); exec(src("racas.py"))
+nt=src("natural.py"); exec(nt[:nt.index("# ---------------- tracado")]); cm=src("comum.py"); exec(cm[cm.index("def tocha("):cm.index("def pilar(")]); exec(src("castelo.py")); exec(src("racas.py"))
 PAL.update(dict(
  fxveneno=("3cae34 86e04a d2fa84 f8ffd8",(0,1,0,1,0),LISO), liquido=("0c3428 145c30 2c8c34 5cbc40 98e45c d8fca0 fbfff0",(.46,.95,.42,26,.34),LISO), rolha=("3c2226 74483a b07c50 e0b47c",(.48,.95,0,1,.1),((9,9,9),.1))))
 RACA=("goblin","humano","elfo","anao"); TIPO=("besta","fogo","veneno"); MIRA=-.42; UP=A(0,0,1); Q=0; TIRO=False   # Q = quadro da animacao; TIRO = quadro do disparo

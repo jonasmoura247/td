@@ -362,7 +362,6 @@ public static class AplicarVisualIsometrico
     {
         TrocarScript<AnoesController, T>(raiz);
         Object.DestroyImmediate(raiz.GetComponent<SistemaIAUnidade>());
-        raiz.GetComponent<MovimentoUnidade>().velocidade = 8f; // a do guerreiro (21) é a da arrancada
     }
 
     private static void TrocarScript<TDe, TPara>(GameObject raiz) where TDe : MonoBehaviour where TPara : TDe => TrocarScript<TDe>(raiz, typeof(TPara));

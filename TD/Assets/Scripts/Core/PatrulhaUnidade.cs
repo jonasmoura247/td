@@ -24,7 +24,7 @@ public class PatrulhaUnidade : MonoBehaviour
     private bool _patrulhando, _suspensa, _parada;
     private float _menorDistancia = float.MaxValue, _avancouEm;
 
-    public bool EstaPatrulhando => _patrulhando;
+    public bool EstaPatrulhando => _patrulhando && (_unidade == null || _unidade.EstaVivo);
     /// <summary>Acabou de receber a ordem e ainda não chegou: não para para escolher briga no caminho.</summary>
     public bool Indo { get; private set; }
     public IReadOnlyList<Vector2> Pontos => _pontos;
@@ -48,6 +48,7 @@ public class PatrulhaUnidade : MonoBehaviour
             if (alcance > 0f) // atira parada, sem perseguir nem fugir
                 (ia.ehRanged, ia.perseguirAlvo, ia.distanciaSegurancaKite, ia.alcanceAtaque, ia.alcanceDeteccao) = (true, false, 0f, alcance, alcance - 1.5f);
         }
+        ia.velocidadePerseguicao = 0f; // persegue no mesmo passo em que anda
         if (!go.TryGetComponent(out PatrulhaUnidade ordem)) ordem = go.AddComponent<PatrulhaUnidade>();
         ia.Obedecer(ordem);
         ordem.Ordenar(go.transform.position);
@@ -99,7 +100,8 @@ public class PatrulhaUnidade : MonoBehaviour
         return false;
     }
 
-    private void Update()
+    // No passo da física: a lentidão e a pressa (EstadoDaUnidade) corrigem esta velocidade a cada passo e não podem somar.
+    private void FixedUpdate()
     {
         if (!_patrulhando || _suspensa) return;
         if (_unidade != null && !_unidade.EstaVivo)

@@ -9,7 +9,8 @@ public class CorpoCaindo : MonoBehaviour
     private DadosAnimacaoCriatura _dados;
     private SpriteRenderer _sprite;
     private int _direcao;
-    private float _tempo;
+    private float _tempo = -ImpactoDoGolpe.TravaForte; // segura claro no golpe final antes de cair
+    private Material _normal;
 
     public static CorpoCaindo Criar(DadosAnimacaoCriatura dados, int direcao, SpriteRenderer origem)
     {
@@ -18,7 +19,7 @@ public class CorpoCaindo : MonoBehaviour
         go.transform.localScale = origem.transform.lossyScale;
 
         var sprite = go.AddComponent<SpriteRenderer>();
-        sprite.sharedMaterial = origem.sharedMaterial;
+        sprite.sharedMaterial = ClaraoDeDano.Claro(0);
         sprite.color = origem.color;
         sprite.sortingLayerID = origem.sortingLayerID;
         sprite.sortingOrder = origem.sortingOrder;
@@ -28,12 +29,15 @@ public class CorpoCaindo : MonoBehaviour
         corpo._dados = dados;
         corpo._direcao = direcao;
         corpo._sprite = sprite;
+        corpo._normal = origem.sharedMaterial;
         return corpo;
     }
 
     private void Update()
     {
         _tempo += Time.deltaTime;
+        if (_tempo < 0f) return;
+        _sprite.sharedMaterial = _normal;
         _sprite.sprite = _dados.Quadro(AcaoCriatura.Morrer, _direcao, _tempo);
 
         float sobra = _dados.Obter(AcaoCriatura.Morrer).Duracao + TempoNoChao + TempoDesbotando - _tempo;

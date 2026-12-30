@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1322d417736ce9640a5856107293c60a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovNpcGoblin
-  velocidade: 34
+  velocidade: 7
 --- !u!50 &3400605008139129513
 Rigidbody2D:
   serializedVersion: 5

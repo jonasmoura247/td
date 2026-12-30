@@ -12,6 +12,14 @@ public class MobDragao : MobAtirador
         base.Start();
     }
 
+    // Onde está a boca no quadro do sopro, em cada uma das 8 direções, a partir dos pés.
+    private static readonly Vector2[] Boca = { new(2.5f, 1.1f), new(3.4f, 2.2f), new(2.4f, 3.1f), new(0f, 4.3f), new(-2.4f, 3.1f), new(-3.4f, 2.2f), new(-2.4f, 1.1f), new(0f, 0.7f) };
+
+    public Vector3 LugarDaBoca => transform.position + Vector3.Scale(Boca[TryGetComponent(out AnimadorCriatura a) ? a.Direcao : 7], transform.lossyScale);
+
+    protected override void Arremessar(Transform alvo, float distancia, System.Action<TipoDanoCombate> chegou) =>
+        Sopro.Soltar(this, () => LugarDaBoca, alvo, () => chegou(TipoDanoCombate.Magico));
+
     protected override void AoAcertar(UnidadeController alvo)
     {
         EfeitoVisual.Tocar("onda", alvo.transform.position, 18f, -1)?.Pintar(Gelo, 0.8f);

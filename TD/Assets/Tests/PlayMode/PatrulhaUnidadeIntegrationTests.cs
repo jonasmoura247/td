@@ -84,6 +84,17 @@ public class PatrulhaUnidadeIntegrationTests
             "Unidade deve se mover para direita (em direção ao PontoB).");
     }
 
+    [UnityTest]
+    public IEnumerator Should_KeepItsOwnPace_OnRoute([Values(0.5f, 1f, 1.5f)] float pressa)
+    {
+        var (patrulha, rb) = CriarUnidadePatrulha(Vector3.zero);
+        float normal = patrulha.GetComponent<MovimentoUnidade>().velocidade;
+        EstadoDaUnidade.De(patrulha.GetComponent<UnidadeController>()).Acelerar(pressa, 60f);
+        patrulha.Ordenar(new Vector2(500f, 0f));
+        for (int i = 0; i < 10; i++) yield return new WaitForFixedUpdate();
+        Assert.AreEqual(normal * pressa, rb.linearVelocity.magnitude, 0.01f, "a pressa nao soma de um passo para o outro");
+    }
+
     // ── SUSPENSÃO / RETOMADA ──────────────────────────────────────────────
 
     [UnityTest]

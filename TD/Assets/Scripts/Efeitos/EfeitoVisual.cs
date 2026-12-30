@@ -23,6 +23,7 @@ public class EfeitoVisual : MonoBehaviour
         Sprite[] quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Efeitos, nome);
         if (quadros.Length == 0) quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Estados, nome);
         if (quadros.Length == 0) quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Elementos, nome);
+        if (quadros.Length == 0) quadros = FolhaDeSprites.Quadros(FolhaDeSprites.Impacto, nome);
         if (quadros.Length == 0) return null;
         var e = new GameObject("Efeito_" + nome).AddComponent<EfeitoVisual>();
         (e._quadros, e._fps, e._frente, e._tempo, e._seguir, e._segue) = (quadros, fps, frente, -espera, seguir, seguir != null);

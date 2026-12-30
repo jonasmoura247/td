@@ -14,6 +14,7 @@ public class CasteloFaccaoProtecaoTests
     [TearDown]
     public void Teardown()
     {
+        FaseIdentificacao.Limpar();
         foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
             Object.DestroyImmediate(go);
     }

@@ -347,17 +347,47 @@ public class ElementosTests
         var id = autor.gameObject.AddComponent<UnidadeIdentidade>();
         (id.raca, id.subtipo) = (raca, classe);
         yield return new WaitForFixedUpdate();
-        float antes = ElementoDaClasse.ChanceDoAssassino;
+        float antes = ElementoDaClasse.Chance;
         try
         {
-            ElementoDaClasse.ChanceDoAssassino = 0f;
+            ElementoDaClasse.Chance = 0f;
             autor.GolpePegou(alvo);
             Assert.IsFalse(Tem(alvo, Elemento.Sangramento), "e chance, nao certeza");
-            ElementoDaClasse.ChanceDoAssassino = 1f;
+            ElementoDaClasse.Chance = 1f;
             autor.GolpePegou(alvo);
         }
-        finally { ElementoDaClasse.ChanceDoAssassino = antes; }
+        finally { ElementoDaClasse.Chance = antes; }
         Assert.AreEqual(classe == UnidadeSubtipo.Assassino, Tem(alvo, Elemento.Sangramento), "so o assassino, de qualquer raca");
+    }
+
+    private static readonly object[] ElementoPorClasse =
+    {
+        new object[] { TipoRaca.Goblin, UnidadeSubtipo.Mago, null, Veneno }, new object[] { TipoRaca.Goblin, UnidadeSubtipo.Feiticeira, null, Veneno },
+        new object[] { TipoRaca.Humano, UnidadeSubtipo.Feiticeira, Elemento.Choque, null }, new object[] { TipoRaca.Elfo, UnidadeSubtipo.Mago, Elemento.Frio, null },
+        new object[] { TipoRaca.Anao, UnidadeSubtipo.Mago, null, TipoEfeitoStatusDot.Queimadura }, new object[] { TipoRaca.Goblin, UnidadeSubtipo.Lanceiro, null, Veneno },
+        new object[] { TipoRaca.Humano, UnidadeSubtipo.Arqueiro, null, TipoEfeitoStatusDot.Queimadura }, new object[] { TipoRaca.Anao, UnidadeSubtipo.Bucaneiro, Elemento.Oleo, null },
+        new object[] { TipoRaca.Humano, UnidadeSubtipo.Guerreiro, null, null }, new object[] { TipoRaca.Elfo, UnidadeSubtipo.Mineiro, null, null }
+    };
+
+    [Test]
+    public void Should_GiveOnlyTheElementOfTheClass([ValueSource(nameof(ElementoPorClasse))] object[] caso)
+    {
+        UnidadeController autor = Inimigo(-20f), alvo = Inimigo(0f);
+        var id = autor.gameObject.AddComponent<UnidadeIdentidade>();
+        (id.raca, id.subtipo) = ((TipoRaca)caso[0], (UnidadeSubtipo)caso[1]);
+        float antes = ElementoDaClasse.Chance;
+        try
+        {
+            ElementoDaClasse.Chance = 0f;
+            autor.GolpePegou(alvo);
+            ElementoDaClasse.Chance = 1f;
+            UnidadeController limpo = Inimigo(5f);
+            foreach (Elemento e in System.Enum.GetValues(typeof(Elemento))) Assert.IsFalse(Tem(alvo, e), "sem sorte, nada");
+            autor.GolpePegou(limpo);
+            foreach (Elemento e in System.Enum.GetValues(typeof(Elemento))) Assert.AreEqual(e.Equals(caso[2]), Tem(limpo, e), $"{e}");
+            foreach (TipoEfeitoStatusDot t in new[] { Veneno, TipoEfeitoStatusDot.Queimadura }) Assert.AreEqual(t.Equals(caso[3]), Tem(limpo, t), $"{t}");
+        }
+        finally { ElementoDaClasse.Chance = antes; }
     }
 
     [Test]

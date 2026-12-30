@@ -17,6 +17,7 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
     private SistemaIAUnidade _ia;
     private float _tempo;
     private float _ritmoAtaque = 1f;
+    private float _travadoAte;
 
     public AcaoCriatura Acao { get; private set; } = AcaoCriatura.Parado;
     public int Direcao { get; private set; }
@@ -48,9 +49,12 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
         OlharParaAlvo();
     }
 
+    /// <summary>Segura o quadro atual por um instante.</summary>
+    public void Travar(float segundos) => _travadoAte = Time.time + segundos;
+
     private void LateUpdate()
     {
-        if (dados == null) return;
+        if (dados == null || Time.time < _travadoAte) return;
 
         float dt = Time.deltaTime;
         if (Acao == AcaoCriatura.Atacar)

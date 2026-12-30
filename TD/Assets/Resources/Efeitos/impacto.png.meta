@@ -1,0 +1,6022 @@
+fileFormatVersion: 2
+guid: 82469fdf5c71f0d45a3983328da13b91
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8919961308986877872
+    second: impacto_0
+  - first:
+      213: 4368747383361494248
+    second: impacto_1
+  - first:
+      213: 2020776142719658628
+    second: impacto_2
+  - first:
+      213: -7122220754182293278
+    second: impacto_3
+  - first:
+      213: -2526859170582877529
+    second: impacto_4
+  - first:
+      213: -5190033850263309003
+    second: impacto_5
+  - first:
+      213: -5310470319707796680
+    second: impacto_6
+  - first:
+      213: 2535968297623264838
+    second: impacto_7
+  - first:
+      213: -7115359074611850477
+    second: impacto_8
+  - first:
+      213: 135021990230199576
+    second: impacto_9
+  - first:
+      213: -6599084734146559060
+    second: impacto_10
+  - first:
+      213: 7444142791314759748
+    second: impacto_11
+  - first:
+      213: -8002922289252047482
+    second: impacto_12
+  - first:
+      213: 8804352434213343777
+    second: impacto_13
+  - first:
+      213: -8866111388099195866
+    second: impacto_14
+  - first:
+      213: 3039982844769171123
+    second: impacto_15
+  - first:
+      213: -4028408427731326560
+    second: impacto_16
+  - first:
+      213: 6558076776407789255
+    second: impacto_17
+  - first:
+      213: -1708886125857909385
+    second: impacto_18
+  - first:
+      213: 647523472692969745
+    second: impacto_19
+  - first:
+      213: -6801732316152190627
+    second: impacto_20
+  - first:
+      213: -1612029425835160700
+    second: impacto_21
+  - first:
+      213: 5973268488088405686
+    second: impacto_22
+  - first:
+      213: -2677249406968155908
+    second: impacto_23
+  - first:
+      213: -682996482967800733
+    second: impacto_24
+  - first:
+      213: 6452309852427996956
+    second: impacto_25
+  - first:
+      213: -1338946051131924329
+    second: impacto_26
+  - first:
+      213: -2688610080690027989
+    second: impacto_27
+  - first:
+      213: -5938986125237289292
+    second: impacto_28
+  - first:
+      213: 7644468644597204252
+    second: impacto_29
+  - first:
+      213: -8311647235049344206
+    second: impacto_30
+  - first:
+      213: 3816469688763347732
+    second: impacto_31
+  - first:
+      213: -4188157810824464861
+    second: impacto_32
+  - first:
+      213: 2893733922481280694
+    second: impacto_33
+  - first:
+      213: -5701342248770842986
+    second: impacto_34
+  - first:
+      213: 8600880079496104224
+    second: impacto_35
+  - first:
+      213: 108178313524275005
+    second: impacto_36
+  - first:
+      213: 9195488929403534500
+    second: impacto_37
+  - first:
+      213: -9078677144836568876
+    second: impacto_38
+  - first:
+      213: -4511190238915756733
+    second: impacto_39
+  - first:
+      213: -6849341589730659685
+    second: impacto_40
+  - first:
+      213: 6694108075664234514
+    second: impacto_41
+  - first:
+      213: 2050958567705904893
+    second: impacto_42
+  - first:
+      213: 4667444617466995898
+    second: impacto_43
+  - first:
+      213: -6662386035002140621
+    second: impacto_44
+  - first:
+      213: 357213003626591799
+    second: impacto_45
+  - first:
+      213: -6587850409497279772
+    second: impacto_46
+  - first:
+      213: 4348902233510280902
+    second: impacto_47
+  - first:
+      213: 3534384434987171823
+    second: impacto_48
+  - first:
+      213: -5776287325222888185
+    second: impacto_49
+  - first:
+      213: -1532826334634405846
+    second: impacto_50
+  - first:
+      213: 1042626038770918066
+    second: impacto_51
+  - first:
+      213: -1018669399697784057
+    second: impacto_52
+  - first:
+      213: 4024226708708951791
+    second: impacto_53
+  - first:
+      213: 3581947579348062446
+    second: impacto_54
+  - first:
+      213: 644173421786923640
+    second: impacto_55
+  - first:
+      213: -6755497485053722656
+    second: impacto_56
+  - first:
+      213: -8406135399833171984
+    second: impacto_57
+  - first:
+      213: 7058909688706836693
+    second: impacto_58
+  - first:
+      213: -8260137326936438401
+    second: impacto_59
+  - first:
+      213: -5333618751883046076
+    second: impacto_60
+  - first:
+      213: 444762242847448781
+    second: impacto_61
+  - first:
+      213: 3392348492226365900
+    second: impacto_62
+  - first:
+      213: -4285134406234811574
+    second: impacto_63
+  - first:
+      213: 1704677901334350055
+    second: impacto_64
+  - first:
+      213: 3459086333547089392
+    second: impacto_65
+  - first:
+      213: -266899752813397980
+    second: impacto_66
+  - first:
+      213: -4781056314944633397
+    second: impacto_67
+  - first:
+      213: -8946799506675081049
+    second: impacto_68
+  - first:
+      213: -1877783180880169577
+    second: impacto_69
+  - first:
+      213: 7115493874157058327
+    second: impacto_70
+  - first:
+      213: -3129232198009210544
+    second: impacto_71
+  - first:
+      213: 7098205937296451364
+    second: impacto_72
+  - first:
+      213: 6968744451046052007
+    second: impacto_73
+  - first:
+      213: 4917384275182281642
+    second: impacto_74
+  - first:
+      213: -6159533485864313743
+    second: impacto_75
+  - first:
+      213: 2371777432969546629
+    second: impacto_76
+  - first:
+      213: 7106506040600243358
+    second: impacto_77
+  - first:
+      213: -5367026738307684728
+    second: impacto_78
+  - first:
+      213: -6266087282018477418
+    second: impacto_79
+  - first:
+      213: -6815785550960817380
+    second: impacto_80
+  - first:
+      213: -6895456265010423752
+    second: impacto_81
+  - first:
+      213: 8962573840411287256
+    second: impacto_82
+  - first:
+      213: -2906408902621117637
+    second: impacto_83
+  - first:
+      213: 7365018550080926528
+    second: impacto_84
+  - first:
+      213: -4725078024361237088
+    second: impacto_85
+  - first:
+      213: 1398920017678793425
+    second: impacto_86
+  - first:
+      213: -6092268893528664683
+    second: impacto_87
+  - first:
+      213: 5707932166043428350
+    second: impacto_88
+  - first:
+      213: -1436970224185045902
+    second: impacto_89
+  - first:
+      213: -3794843811816958372
+    second: impacto_90
+  - first:
+      213: 7941987752357905742
+    second: impacto_91
+  - first:
+      213: -6800564541021540468
+    second: impacto_92
+  - first:
+      213: -9090903112871644893
+    second: impacto_93
+  - first:
+      213: -557426713514003981
+    second: impacto_94
+  - first:
+      213: 706001787217327863
+    second: impacto_95
+  - first:
+      213: -2777106411787501952
+    second: impacto_96
+  - first:
+      213: 5769262688968015179
+    second: impacto_97
+  - first:
+      213: 7692179133946876086
+    second: impacto_98
+  - first:
+      213: -3541047002861378401
+    second: impacto_99
+  - first:
+      213: -1381139129431614216
+    second: impacto_100
+  - first:
+      213: -816867560093535273
+    second: impacto_101
+  - first:
+      213: -4437501905735915301
+    second: impacto_102
+  - first:
+      213: 3856475418747513485
+    second: impacto_103
+  - first:
+      213: -1298389490181825407
+    second: impacto_104
+  - first:
+      213: 7577494974213809485
+    second: impacto_105
+  - first:
+      213: 1157413437829144240
+    second: impacto_106
+  - first:
+      213: 5693951764438667165
+    second: impacto_107
+  - first:
+      213: -697458429879566106
+    second: impacto_108
+  - first:
+      213: 4393588239106309812
+    second: impacto_109
+  - first:
+      213: -4378590544018131587
+    second: impacto_110
+  - first:
+      213: 6101683866973392215
+    second: impacto_111
+  - first:
+      213: 1743902915932206984
+    second: impacto_112
+  - first:
+      213: 7887331169909008274
+    second: impacto_113
+  - first:
+      213: 369382206354158670
+    second: impacto_114
+  - first:
+      213: 5671103836883177085
+    second: impacto_115
+  - first:
+      213: -6765434717341632683
+    second: impacto_116
+  - first:
+      213: 8613374293953075396
+    second: impacto_117
+  - first:
+      213: 7177349176731898340
+    second: impacto_118
+  - first:
+      213: 812442254735208808
+    second: impacto_119
+  - first:
+      213: -6512022120036933081
+    second: impacto_120
+  - first:
+      213: 3668271312095038072
+    second: impacto_121
+  - first:
+      213: -1706460026858178051
+    second: impacto_122
+  - first:
+      213: 7078170471925656291
+    second: impacto_123
+  - first:
+      213: -2422796945372882268
+    second: impacto_124
+  - first:
+      213: 3421356980757773826
+    second: impacto_125
+  - first:
+      213: -6353154783357672745
+    second: impacto_126
+  - first:
+      213: 2833216732522055272
+    second: impacto_127
+  - first:
+      213: -4682193068534225345
+    second: impacto_128
+  - first:
+      213: -3530303135925993892
+    second: impacto_129
+  - first:
+      213: -7711759196479140214
+    second: impacto_130
+  - first:
+      213: 3181680148253771234
+    second: impacto_131
+  - first:
+      213: -1937022627164818500
+    second: impacto_132
+  - first:
+      213: 2776593752663480571
+    second: impacto_133
+  - first:
+      213: -882928910157690106
+    second: impacto_134
+  - first:
+      213: -1094704257461264385
+    second: impacto_135
+  - first:
+      213: -7475466634691318553
+    second: impacto_136
+  - first:
+      213: 5224630325284641970
+    second: impacto_137
+  - first:
+      213: -3164699400897042918
+    second: impacto_138
+  - first:
+      213: -7398797165168571782
+    second: impacto_139
+  - first:
+      213: -7072701907125301976
+    second: impacto_140
+  - first:
+      213: 1150633502754419889
+    second: impacto_141
+  - first:
+      213: -2236982102635838014
+    second: impacto_142
+  - first:
+      213: -4909368658121403883
+    second: impacto_143
+  - first:
+      213: -5300408889578592729
+    second: impacto_144
+  - first:
+      213: 8304893917623671382
+    second: impacto_145
+  - first:
+      213: 6698251278352117119
+    second: impacto_146
+  - first:
+      213: 1947750904951083882
+    second: impacto_147
+  - first:
+      213: 9188083088229745852
+    second: impacto_148
+  - first:
+      213: -5819177907049344607
+    second: impacto_149
+  - first:
+      213: 7899828130720233885
+    second: impacto_150
+  - first:
+      213: 713088285037884945
+    second: impacto_151
+  - first:
+      213: -641667395412232526
+    second: impacto_152
+  - first:
+      213: 3905370148987826804
+    second: impacto_153
+  - first:
+      213: 368298660923873873
+    second: impacto_154
+  - first:
+      213: -6974352938484030487
+    second: impacto_155
+  - first:
+      213: 8351048542079639871
+    second: impacto_156
+  - first:
+      213: -6170158343157914502
+    second: impacto_157
+  - first:
+      213: 8572004607411701475
+    second: impacto_158
+  - first:
+      213: 1245944871897469661
+    second: impacto_159
+  - first:
+      213: -5459372371338110985
+    second: impacto_160
+  - first:
+      213: -1916157681256432394
+    second: impacto_161
+  - first:
+      213: -2674846688077549495
+    second: impacto_162
+  - first:
+      213: -8448681053049677756
+    second: impacto_163
+  - first:
+      213: -4684004125622916757
+    second: impacto_164
+  - first:
+      213: -4773129275274771504
+    second: impacto_165
+  - first:
+      213: 6500351842467545948
+    second: impacto_166
+  - first:
+      213: -403789670464490039
+    second: impacto_167
+  - first:
+      213: 4931035321135443222
+    second: impacto_168
+  - first:
+      213: 703500723077649656
+    second: impacto_169
+  - first:
+      213: 8606775946533436857
+    second: impacto_170
+  - first:
+      213: 6643015706221347941
+    second: impacto_171
+  - first:
+      213: -3523860328602950504
+    second: impacto_172
+  - first:
+      213: 5427911355068020938
+    second: impacto_173
+  - first:
+      213: -9045706511323526306
+    second: impacto_174
+  - first:
+      213: 255036730035613005
+    second: impacto_175
+  - first:
+      213: 1311203406786664062
+    second: impacto_176
+  - first:
+      213: 8819065204925225386
+    second: impacto_177
+  - first:
+      213: 773531337056840566
+    second: impacto_178
+  - first:
+      213: -2866070258188100258
+    second: impacto_179
+  - first:
+      213: 7293968903892254638
+    second: impacto_180
+  - first:
+      213: -3911718044901229560
+    second: impacto_181
+  - first:
+      213: -9072424061685925714
+    second: impacto_182
+  - first:
+      213: 1771283994697519466
+    second: impacto_183
+  - first:
+      213: 4117118728393663126
+    second: impacto_184
+  - first:
+      213: 7991356598768300584
+    second: impacto_185
+  - first:
+      213: 5527143688738579786
+    second: impacto_186
+  - first:
+      213: -1732783057894669706
+    second: impacto_187
+  - first:
+      213: -8212840836091573585
+    second: impacto_188
+  - first:
+      213: 7868605254682420185
+    second: impacto_189
+  - first:
+      213: -2385512650975962964
+    second: impacto_190
+  - first:
+      213: -8763622382064289179
+    second: impacto_191
+  - first:
+      213: 6853032866477043517
+    second: impacto_192
+  - first:
+      213: -8472690095193084101
+    second: impacto_193
+  - first:
+      213: -7903105547667996013
+    second: impacto_194
+  - first:
+      213: -4762173220940522545
+    second: impacto_195
+  - first:
+      213: -7693113154273183422
+    second: impacto_196
+  - first:
+      213: -2220907753129624498
+    second: impacto_197
+  - first:
+      213: 998702281807687648
+    second: impacto_198
+  - first:
+      213: -7046485538590651646
+    second: impacto_199
+  - first:
+      213: -5251158877800629323
+    second: impacto_200
+  - first:
+      213: 961868247985276416
+    second: impacto_201
+  - first:
+      213: 5437922370530286463
+    second: impacto_202
+  - first:
+      213: -1354367534889611683
+    second: impacto_203
+  - first:
+      213: 3102859846405900623
+    second: impacto_204
+  - first:
+      213: 2235344834142738168
+    second: impacto_205
+  - first:
+      213: 1369784593070819196
+    second: impacto_206
+  - first:
+      213: -6234959439546563565
+    second: impacto_207
+  - first:
+      213: -290583355816637686
+    second: impacto_208
+  - first:
+      213: -1296111847924194223
+    second: impacto_209
+  - first:
+      213: 6058744759181714719
+    second: impacto_210
+  - first:
+      213: -795073388018404925
+    second: impacto_211
+  - first:
+      213: -6633042075987442484
+    second: impacto_212
+  - first:
+      213: 7288595055500631260
+    second: impacto_213
+  - first:
+      213: -8708050668368922480
+    second: impacto_214
+  - first:
+      213: 7958611268713280109
+    second: impacto_215
+  - first:
+      213: 8704105401516573482
+    second: impacto_216
+  - first:
+      213: 3195303357747654301
+    second: impacto_217
+  - first:
+      213: -954780740183427192
+    second: impacto_218
+  - first:
+      213: 2082896511334110705
+    second: impacto_219
+  - first:
+      213: 2828279658064997754
+    second: impacto_220
+  - first:
+      213: 2203092848349155094
+    second: impacto_221
+  - first:
+      213: 1405853476998353201
+    second: impacto_222
+  - first:
+      213: -2066467917408707207
+    second: impacto_223
+  - first:
+      213: -3034380215910490001
+    second: impacto_224
+  - first:
+      213: -8287146324020635588
+    second: impacto_225
+  - first:
+      213: 9064898182151132189
+    second: impacto_226
+  - first:
+      213: 5507795056075987775
+    second: impacto_227
+  - first:
+      213: -6188436891736275481
+    second: impacto_228
+  - first:
+      213: 7909967123425989338
+    second: impacto_229
+  - first:
+      213: 4544643881928431936
+    second: impacto_230
+  - first:
+      213: -7479025489072978743
+    second: impacto_231
+  - first:
+      213: 8918142820711149652
+    second: impacto_232
+  - first:
+      213: -3240997595455019990
+    second: impacto_233
+  - first:
+      213: -2391153106641444146
+    second: impacto_234
+  - first:
+      213: 4956563518089688563
+    second: impacto_235
+  - first:
+      213: -2893869402651540651
+    second: impacto_236
+  - first:
+      213: -5559785022470161764
+    second: impacto_237
+  - first:
+      213: 6700515700883719984
+    second: impacto_238
+  - first:
+      213: -4259122650669552200
+    second: impacto_239
+  - first:
+      213: 3042232286577255159
+    second: impacto_240
+  - first:
+      213: -1573658713574590788
+    second: impacto_241
+  - first:
+      213: 4493014483417569397
+    second: impacto_242
+  - first:
+      213: 7494453746654569119
+    second: impacto_243
+  - first:
+      213: 3168444917643495526
+    second: impacto_244
+  - first:
+      213: -3918712801793815399
+    second: impacto_245
+  - first:
+      213: -5327935975002182002
+    second: impacto_246
+  - first:
+      213: 1183270562853921191
+    second: impacto_247
+  - first:
+      213: -5885914679226377327
+    second: impacto_248
+  - first:
+      213: 5516743177502189408
+    second: impacto_249
+  - first:
+      213: 8803649330947410982
+    second: impacto_250
+  - first:
+      213: -8127137772525601514
+    second: impacto_251
+  - first:
+      213: -8765966546706179813
+    second: impacto_252
+  - first:
+      213: 3155856410804231194
+    second: impacto_253
+  - first:
+      213: -8715787872147919963
+    second: impacto_254
+  - first:
+      213: -5587380064427618052
+    second: impacto_255
+  - first:
+      213: -3142947330123841960
+    second: impacto_256
+  - first:
+      213: 7793626685448720348
+    second: impacto_257
+  - first:
+      213: -2896406850017352439
+    second: impacto_258
+  - first:
+      213: -897336059470986322
+    second: impacto_259
+  - first:
+      213: 4362487341767696467
+    second: impacto_260
+  - first:
+      213: 8684496249200478066
+    second: impacto_261
+  - first:
+      213: -1192531561738148122
+    second: impacto_262
+  - first:
+      213: -7868037417947919454
+    second: impacto_263
+  - first:
+      213: -6245529700721639073
+    second: impacto_264
+  - first:
+      213: 3396300304908776164
+    second: impacto_265
+  - first:
+      213: -3300056972335494761
+    second: impacto_266
+  - first:
+      213: -371667687248245256
+    second: impacto_267
+  - first:
+      213: -1316317357014906864
+    second: impacto_268
+  - first:
+      213: -2656205480589009024
+    second: impacto_269
+  - first:
+      213: -1266730028870929153
+    second: impacto_270
+  - first:
+      213: -3288338164952635607
+    second: impacto_271
+  - first:
+      213: -5969004964530777508
+    second: impacto_272
+  - first:
+      213: -5382247237037992637
+    second: impacto_273
+  - first:
+      213: -6988516118102167822
+    second: impacto_274
+  - first:
+      213: -8899258377249253182
+    second: impacto_275
+  - first:
+      213: -5374226774884837005
+    second: impacto_276
+  - first:
+      213: -3651353974652355778
+    second: impacto_277
+  - first:
+      213: 4446445710078517587
+    second: impacto_278
+  - first:
+      213: -5257664069234892384
+    second: impacto_279
+  - first:
+      213: 517014545289073617
+    second: impacto_280
+  - first:
+      213: -4986864991198837927
+    second: impacto_281
+  - first:
+      213: 2235547722677957911
+    second: impacto_282
+  - first:
+      213: -8776611701171203094
+    second: impacto_283
+  - first:
+      213: -3532692198370653455
+    second: impacto_284
+  - first:
+      213: -1730425334105242859
+    second: impacto_285
+  - first:
+      213: 6955771155300027115
+    second: impacto_286
+  - first:
+      213: 8202305654948489934
+    second: impacto_287
+  - first:
+      213: 6005851228376433961
+    second: impacto_288
+  - first:
+      213: 118748807178446881
+    second: impacto_289
+  - first:
+      213: 6116149016100759486
+    second: impacto_290
+  - first:
+      213: -1832719394717149024
+    second: impacto_291
+  - first:
+      213: 6920219305252502550
+    second: impacto_292
+  - first:
+      213: -5827752534931665990
+    second: impacto_293
+  - first:
+      213: -4238423778272423967
+    second: impacto_294
+  - first:
+      213: 1040324402321154353
+    second: impacto_295
+  - first:
+      213: -1298815820590509970
+    second: impacto_296
+  - first:
+      213: -6690085868866438465
+    second: impacto_297
+  - first:
+      213: -4109437137698776085
+    second: impacto_298
+  - first:
+      213: 2721775077016466853
+    second: impacto_299
+  - first:
+      213: -446199900704167216
+    second: impacto_300
+  - first:
+      213: 7334610842153595984
+    second: impacto_301
+  - first:
+      213: 8901467426764708912
+    second: impacto_302
+  - first:
+      213: -3963677629583171509
+    second: impacto_303
+  - first:
+      213: -3534617431324620021
+    second: impacto_304
+  - first:
+      213: -1640623510836475806
+    second: impacto_305
+  - first:
+      213: 8501935379284656726
+    second: impacto_306
+  - first:
+      213: 2570274081344571221
+    second: impacto_307
+  - first:
+      213: -3158235628744954651
+    second: impacto_308
+  - first:
+      213: 2988856397929916358
+    second: impacto_309
+  - first:
+      213: 1572113379182770039
+    second: impacto_310
+  - first:
+      213: 1553524054680287357
+    second: impacto_311
+  - first:
+      213: -1274300141663446238
+    second: impacto_312
+  - first:
+      213: -7988408793241389220
+    second: impacto_313
+  - first:
+      213: -5197158973611551860
+    second: impacto_314
+  - first:
+      213: -4075851136731850734
+    second: impacto_315
+  - first:
+      213: 2052740141147016548
+    second: impacto_316
+  - first:
+      213: 1806167203218358630
+    second: impacto_317
+  - first:
+      213: 4766319875845626318
+    second: impacto_318
+  - first:
+      213: 7577342427650534733
+    second: impacto_319
+  - first:
+      213: -3475421881484595471
+    second: impacto_320
+  - first:
+      213: -346296179474489016
+    second: impacto_321
+  - first:
+      213: -2146526121968967209
+    second: impacto_322
+  - first:
+      213: -2066030311387138921
+    second: impacto_323
+  - first:
+      213: -3014121431822762516
+    second: impacto_324
+  - first:
+      213: 4518076705975258883
+    second: impacto_325
+  - first:
+      213: -4649466852191211166
+    second: impacto_326
+  - first:
+      213: 4052911418623954898
+    second: impacto_327
+  - first:
+      213: 3952554464468126127
+    second: impacto_328
+  - first:
+      213: -1224677908928587822
+    second: impacto_329
+  - first:
+      213: -6883253568150872283
+    second: impacto_330
+  - first:
+      213: 7462085804142872150
+    second: impacto_331
+  - first:
+      213: -6155531562862492246
+    second: impacto_332
+  - first:
+      213: 7829389832207987788
+    second: impacto_333
+  - first:
+      213: 495474475690484661
+    second: impacto_334
+  - first:
+      213: -1215487319884052074
+    second: impacto_335
+  - first:
+      213: -3154401806396641299
+    second: impacto_336
+  - first:
+      213: -2287817579847943306
+    second: impacto_337
+  - first:
+      213: 5863455818744204178
+    second: impacto_338
+  - first:
+      213: -8834443808706086944
+    second: impacto_339
+  - first:
+      213: 2807015712109779606
+    second: impacto_340
+  - first:
+      213: -4545581482870875178
+    second: impacto_341
+  - first:
+      213: -7143763798590632042
+    second: impacto_342
+  - first:
+      213: 4860939889228011475
+    second: impacto_343
+  - first:
+      213: 8811390449403121464
+    second: impacto_344
+  - first:
+      213: 4948416833613676064
+    second: impacto_345
+  - first:
+      213: 6087594123956809591
+    second: impacto_346
+  - first:
+      213: -644147971248216717
+    second: impacto_347
+  - first:
+      213: -9119522694018493323
+    second: impacto_348
+  - first:
+      213: 3762597329364094957
+    second: impacto_349
+  - first:
+      213: 9197232721889566335
+    second: impacto_350
+  - first:
+      213: 3207626675222411805
+    second: impacto_351
+  - first:
+      213: -3456553675915857277
+    second: impacto_352
+  - first:
+      213: 8063237307735235374
+    second: impacto_353
+  - first:
+      213: 3226433327011672725
+    second: impacto_354
+  - first:
+      213: -2868589754920527098
+    second: impacto_355
+  - first:
+      213: -3370889517393122343
+    second: impacto_356
+  - first:
+      213: -7813249941966975380
+    second: impacto_357
+  - first:
+      213: -4919364852663366087
+    second: impacto_358
+  - first:
+      213: 3027433794746202963
+    second: impacto_359
+  - first:
+      213: 8988788459352177583
+    second: impacto_360
+  - first:
+      213: -1373997939896683151
+    second: impacto_361
+  - first:
+      213: 8994647647202848997
+    second: impacto_362
+  - first:
+      213: -8469207269798983302
+    second: impacto_363
+  - first:
+      213: 5203926135874880586
+    second: impacto_364
+  - first:
+      213: 7347358677994607336
+    second: impacto_365
+  - first:
+      213: 5032102926965046599
+    second: impacto_366
+  - first:
+      213: 9002455677431831655
+    second: impacto_367
+  - first:
+      213: -2656991171918541689
+    second: impacto_368
+  - first:
+      213: -5499017577077290521
+    second: impacto_369
+  - first:
+      213: -4505168766869451277
+    second: impacto_370
+  - first:
+      213: 6153775203867290326
+    second: impacto_371
+  - first:
+      213: 5731776279911951916
+    second: impacto_372
+  - first:
+      213: -5658549009552900515
+    second: impacto_373
+  - first:
+      213: 3675728980895049970
+    second: impacto_374
+  - first:
+      213: -5799374929984634125
+    second: impacto_375
+  - first:
+      213: 3648293230708532573
+    second: impacto_376
+  - first:
+      213: 7733920650276196409
+    second: impacto_377
+  - first:
+      213: 7866370187973181018
+    second: impacto_378
+  - first:
+      213: 2797959159098794335
+    second: impacto_379
+  - first:
+      213: -72786588269233601
+    second: impacto_380
+  - first:
+      213: 1793033714609127479
+    second: impacto_381
+  - first:
+      213: -6080979318306236896
+    second: impacto_382
+  - first:
+      213: 5097700632140882983
+    second: impacto_383
+  - first:
+      213: -1891519652969159241
+    second: impacto_384
+  - first:
+      213: -2135914742068302889
+    second: impacto_385
+  - first:
+      213: 8638491753798503411
+    second: impacto_386
+  - first:
+      213: -5668210289349143002
+    second: impacto_387
+  - first:
+      213: -8311554576506548629
+    second: impacto_388
+  - first:
+      213: -1649404577035269320
+    second: impacto_389
+  - first:
+      213: 1941902999438261192
+    second: impacto_390
+  - first:
+      213: -1837182093756631869
+    second: impacto_391
+  - first:
+      213: 7467593918192013830
+    second: impacto_392
+  - first:
+      213: 4466077718558297166
+    second: impacto_393
+  - first:
+      213: 8996285973184425835
+    second: impacto_394
+  - first:
+      213: 8600207795472128133
+    second: impacto_395
+  - first:
+      213: -9206615043505248847
+    second: impacto_396
+  - first:
+      213: 2292418529594975809
+    second: impacto_397
+  - first:
+      213: -9018977083333893555
+    second: impacto_398
+  - first:
+      213: -8172501067900171948
+    second: impacto_399
+  - first:
+      213: 4655304798497229949
+    second: impacto_400
+  - first:
+      213: -8211797166084149838
+    second: impacto_401
+  - first:
+      213: -1455406604494397387
+    second: impacto_402
+  - first:
+      213: 2908035131492571482
+    second: impacto_403
+  - first:
+      213: 6980773514652110436
+    second: impacto_404
+  - first:
+      213: -5349691345710977347
+    second: impacto_405
+  - first:
+      213: 7799733417358455730
+    second: impacto_406
+  - first:
+      213: 3575622403286120083
+    second: impacto_407
+  - first:
+      213: -2454661350281465192
+    second: impacto_408
+  - first:
+      213: 1239036773294805133
+    second: impacto_409
+  - first:
+      213: -5008496002074177810
+    second: impacto_410
+  - first:
+      213: 3168207474999764204
+    second: impacto_411
+  - first:
+      213: -3687076457346156075
+    second: impacto_412
+  - first:
+      213: -6129069090234198378
+    second: impacto_413
+  - first:
+      213: -6343962899614890216
+    second: impacto_414
+  - first:
+      213: 946945608262744798
+    second: impacto_415
+  - first:
+      213: 6405892825930905340
+    second: impacto_416
+  - first:
+      213: 5318847401434673308
+    second: impacto_417
+  - first:
+      213: -6633607779728293593
+    second: impacto_418
+  - first:
+      213: -7588432722671208150
+    second: impacto_419
+  - first:
+      213: -1711757237907094851
+    second: impacto_420
+  - first:
+      213: 4994712388933150797
+    second: impacto_421
+  - first:
+      213: -474962755941491817
+    second: impacto_422
+  - first:
+      213: 8741081548630237719
+    second: impacto_423
+  - first:
+      213: -5071465408080840278
+    second: impacto_424
+  - first:
+      213: -718158582723188130
+    second: impacto_425
+  - first:
+      213: 8967764404958760918
+    second: impacto_426
+  - first:
+      213: 7432913813486881323
+    second: impacto_427
+  - first:
+      213: 1016292385735782600
+    second: impacto_428
+  - first:
+      213: -3703513589235714792
+    second: impacto_429
+  - first:
+      213: -5575366119682288005
+    second: impacto_430
+  - first:
+      213: -6112936190192993592
+    second: impacto_431
+  - first:
+      213: 3900509907478592576
+    second: impacto_432
+  - first:
+      213: -5624803867681018519
+    second: impacto_433
+  - first:
+      213: -4280472031813506323
+    second: impacto_434
+  - first:
+      213: 8990616683589669008
+    second: impacto_435
+  - first:
+      213: -5050386446884226335
+    second: impacto_436
+  - first:
+      213: 4961229486178051898
+    second: impacto_437
+  - first:
+      213: 722017166396210365
+    second: impacto_438
+  - first:
+      213: 858861251415445093
+    second: impacto_439
+  - first:
+      213: -5003600196434078189
+    second: impacto_440
+  - first:
+      213: -4709526162216908089
+    second: impacto_441
+  - first:
+      213: 7300862367526571420
+    second: impacto_442
+  - first:
+      213: 1793885474039338771
+    second: impacto_443
+  - first:
+      213: 940417041082065681
+    second: impacto_444
+  - first:
+      213: 1731371789488998361
+    second: impacto_445
+  - first:
+      213: 4364461889887012385
+    second: impacto_446
+  - first:
+      213: -6743858259089149282
+    second: impacto_447
+  - first:
+      213: -3201653264717499044
+    second: impacto_448
+  - first:
+      213: -7962596784548511313
+    second: impacto_449
+  - first:
+      213: -520342670028818217
+    second: impacto_450
+  - first:
+      213: -5643168856000312743
+    second: impacto_451
+  - first:
+      213: 8945307920964049915
+    second: impacto_452
+  - first:
+      213: 2705442265430514520
+    second: impacto_453
+  - first:
+      213: 3291661984828930791
+    second: impacto_454
+  - first:
+      213: 2906167102677490471
+    second: impacto_455
+  - first:
+      213: -8997975953574797391
+    second: impacto_456
+  - first:
+      213: 1201657028040156583
+    second: impacto_457
+  - first:
+      213: -7647728686888427377
+    second: impacto_458
+  - first:
+      213: -4848987819406530757
+    second: impacto_459
+  - first:
+      213: 2309299933733688202
+    second: impacto_460
+  - first:
+      213: 4392968224579651721
+    second: impacto_461
+  - first:
+      213: 5123535933483777622
+    second: impacto_462
+  - first:
+      213: -2439535915277684815
+    second: impacto_463
+  - first:
+      213: 7401852985009689392
+    second: impacto_464
+  - first:
+      213: 9182107096502983241
+    second: impacto_465
+  - first:
+      213: -4736062692525958325
+    second: impacto_466
+  - first:
+      213: 8216654076228272938
+    second: impacto_467
+  - first:
+      213: -1924962908050030656
+    second: impacto_468
+  - first:
+      213: 5803194074428260773
+    second: impacto_469
+  - first:
+      213: -3237985736233111270
+    second: impacto_470
+  - first:
+      213: -925104249350435058
+    second: impacto_471
+  - first:
+      213: 738384898733805386
+    second: impacto_472
+  - first:
+      213: -9202668939418906007
+    second: impacto_473
+  - first:
+      213: -739068154160457238
+    second: impacto_474
+  - first:
+      213: -3514350163178347798
+    second: impacto_475
+  - first:
+      213: -7924508086483955165
+    second: impacto_476
+  - first:
+      213: -330525682993301550
+    second: impacto_477
+  - first:
+      213: 2944233873481066570
+    second: impacto_478
+  - first:
+      213: 776124586096015838
+    second: impacto_479
+  - first:
+      213: 6724130455175190287
+    second: impacto_480
+  - first:
+      213: 157091756261611254
+    second: impacto_481
+  - first:
+      213: 284044064433546312
+    second: impacto_482
+  - first:
+      213: 8057295171127354724
+    second: impacto_483
+  - first:
+      213: -767151616881852733
+    second: impacto_484
+  - first:
+      213: -5220103851122711277
+    second: impacto_485
+  - first:
+      213: -5299300998125120382
+    second: impacto_486
+  - first:
+      213: -7710655917291852468
+    second: impacto_487
+  - first:
+      213: -4403386270755814099
+    second: impacto_488
+  - first:
+      213: 8072989616607022805
+    second: impacto_489
+  - first:
+      213: -4137187440580632593
+    second: impacto_490
+  - first:
+      213: 7966222867628105324
+    second: impacto_491
+  - first:
+      213: 6468410333407020407
+    second: impacto_492
+  - first:
+      213: 5185435586274663604
+    second: impacto_493
+  - first:
+      213: 3050799189555175835
+    second: impacto_494
+  - first:
+      213: 5664177609931997105
+    second: impacto_495
+  - first:
+      213: 4187673538664026049
+    second: impacto_496
+  - first:
+      213: -3244396725500212482
+    second: impacto_497
+  - first:
+      213: -4990323804599304507
+    second: impacto_498
+  - first:
+      213: 5952276112481798588
+    second: impacto_499
+  - first:
+      213: -5737221487031400755
+    second: impacto_500
+  - first:
+      213: 3475096540528337434
+    second: impacto_501
+  - first:
+      213: -278725521781358401
+    second: impacto_502
+  - first:
+      213: 8811498797674872424
+    second: impacto_503
+  - first:
+      213: 9066361718382844034
+    second: impacto_504
+  - first:
+      213: 129048178658555442
+    second: impacto_505
+  - first:
+      213: -1051849105254146399
+    second: impacto_506
+  - first:
+      213: 6771637561072176814
+    second: impacto_507
+  - first:
+      213: 1721652332697810020
+    second: impacto_508
+  - first:
+      213: -328186160957598146
+    second: impacto_509
+  - first:
+      213: -2034890418789893925
+    second: impacto_510
+  - first:
+      213: 8082989185363921611
+    second: impacto_511
+  - first:
+      213: -909629485718438381
+    second: impacto_512
+  - first:
+      213: -2291529207877791373
+    second: impacto_513
+  - first:
+      213: -3148346038513775405
+    second: impacto_514
+  - first:
+      213: 7044025659029886107
+    second: impacto_515
+  - first:
+      213: -1825861682398658017
+    second: impacto_516
+  - first:
+      213: -7907088361598669942
+    second: impacto_517
+  - first:
+      213: -199601416863267896
+    second: impacto_518
+  - first:
+      213: 2795112877608384346
+    second: impacto_519
+  - first:
+      213: 1278958830591450090
+    second: impacto_520
+  - first:
+      213: 287120468981880328
+    second: impacto_521
+  - first:
+      213: 1447571025637878262
+    second: impacto_522
+  - first:
+      213: 7638358646766366068
+    second: impacto_523
+  - first:
+      213: 1756186391553376070
+    second: impacto_524
+  - first:
+      213: 2044768083312445061
+    second: impacto_525
+  - first:
+      213: 6070872949744893435
+    second: impacto_526
+  - first:
+      213: 5072304219205572623
+    second: impacto_527
+  - first:
+      213: -688450215693987140
+    second: impacto_528
+  - first:
+      213: 4200579677563071614
+    second: impacto_529
+  - first:
+      213: 4926934211989018272
+    second: impacto_530
+  - first:
+      213: -4811882326476181790
+    second: impacto_531
+  - first:
+      213: 2361065586919432259
+    second: impacto_532
+  - first:
+      213: -8389762662273148893
+    second: impacto_533
+  - first:
+      213: 4398413297012378925
+    second: impacto_534
+  - first:
+      213: -4637090328902727260
+    second: impacto_535
+  - first:
+      213: 7563607586671674701
+    second: impacto_536
+  - first:
+      213: -965210046284102011
+    second: impacto_537
+  - first:
+      213: 7670238588663292253
+    second: impacto_538
+  - first:
+      213: -2555873229717165612
+    second: impacto_539
+  - first:
+      213: 1368872527104346200
+    second: impacto_540
+  - first:
+      213: -4102785233284378216
+    second: impacto_541
+  - first:
+      213: 5443776838350591384
+    second: impacto_542
+  - first:
+      213: 8979576410496728111
+    second: impacto_543
+  - first:
+      213: -1170649215903049359
+    second: impacto_544
+  - first:
+      213: -3168791393784522419
+    second: impacto_545
+  - first:
+      213: -4728235176358028809
+    second: impacto_546
+  - first:
+      213: 2702374494029014368
+    second: impacto_547
+  - first:
+      213: -2976228051278433310
+    second: impacto_548
+  - first:
+      213: -1017705325479256305
+    second: impacto_549
+  - first:
+      213: 2687526511887798975
+    second: impacto_550
+  - first:
+      213: -1930070594209293279
+    second: impacto_551
+  - first:
+      213: 3200807826434229729
+    second: impacto_552
+  - first:
+      213: -1515204238461922602
+    second: impacto_553
+  - first:
+      213: 7900253222242567173
+    second: impacto_554
+  - first:
+      213: 2221973262793865048
+    second: impacto_555
+  - first:
+      213: 6070304399575340147
+    second: impacto_556
+  - first:
+      213: -6145844161325788286
+    second: impacto_557
+  - first:
+      213: -4696012536502217069
+    second: impacto_558
+  - first:
+      213: 8213756585967835489
+    second: impacto_559
+  - first:
+      213: 2650465491245228713
+    second: impacto_560
+  - first:
+      213: 1134702119990719728
+    second: impacto_561
+  - first:
+      213: -935902950049685219
+    second: impacto_562
+  - first:
+      213: -5969077501612892617
+    second: impacto_563
+  - first:
+      213: -2341200094405044315
+    second: impacto_564
+  - first:
+      213: -5271944498802325690
+    second: impacto_565
+  - first:
+      213: -1895506645123970288
+    second: impacto_566
+  - first:
+      213: -7400282162699090772
+    second: impacto_567
+  - first:
+      213: 5155763321382950886
+    second: impacto_568
+  - first:
+      213: -7040051514884063775
+    second: impacto_569
+  - first:
+      213: 4904383294625791971
+    second: impacto_570
+  - first:
+      213: 3027095691776521424
+    second: impacto_571
+  - first:
+      213: -1225174760537176997
+    second: impacto_572
+  - first:
+      213: 6080563958373931843
+    second: impacto_573
+  - first:
+      213: 8726898621560488041
+    second: impacto_574
+  - first:
+      213: 4623710607472432693
+    second: impacto_575
+  - first:
+      213: 2355117525147153023
+    second: impacto_576
+  - first:
+      213: 4152848337094749297
+    second: impacto_577
+  - first:
+      213: -907502655562303649
+    second: impacto_578
+  - first:
+      213: 525485665281700759
+    second: impacto_579
+  - first:
+      213: 6919089050938535550
+    second: impacto_580
+  - first:
+      213: 6587076483990065566
+    second: impacto_581
+  - first:
+      213: 6847770020538090105
+    second: impacto_582
+  - first:
+      213: 834160488023653915
+    second: impacto_583
+  - first:
+      213: 2908145508762696165
+    second: impacto_584
+  - first:
+      213: -5082051495971422692
+    second: impacto_585
+  - first:
+      213: 2086730878112652794
+    second: impacto_586
+  - first:
+      213: 2028135421054693880
+    second: impacto_587
+  - first:
+      213: -2749513858483218325
+    second: impacto_588
+  - first:
+      213: -2009005622938924606
+    second: impacto_589
+  - first:
+      213: 3583166300591857513
+    second: impacto_590
+  - first:
+      213: -4391440532429655464
+    second: impacto_591
+  - first:
+      213: -7501064649009031829
+    second: impacto_592
+  - first:
+      213: -1129160277033114543
+    second: impacto_593
+  - first:
+      213: -8982908801522168353
+    second: impacto_594
+  - first:
+      213: -3260487505720858528
+    second: impacto_595
+  - first:
+      213: -924450231592771832
+    second: impacto_596
+  - first:
+      213: -6409009235045109687
+    second: impacto_597
+  - first:
+      213: 199160978546543007
+    second: impacto_598
+  - first:
+      213: 5275407207930804660
+    second: impacto_599
+  - first:
+      213: -5318475044023993529
+    second: impacto_600
+  - first:
+      213: 7479085935893762748
+    second: impacto_601
+  - first:
+      213: 1957046459604117879
+    second: impacto_602
+  - first:
+      213: 329011377525486034
+    second: impacto_603
+  - first:
+      213: 7474321136952533729
+    second: impacto_604
+  - first:
+      213: 3580360352532582599
+    second: impacto_605
+  - first:
+      213: -3981759734087551732
+    second: impacto_606
+  - first:
+      213: -1280497385277225634
+    second: impacto_607
+  - first:
+      213: -7120220053367366091
+    second: impacto_608
+  - first:
+      213: 3861639478066150138
+    second: impacto_609
+  - first:
+      213: 6375141872089362390
+    second: impacto_610
+  - first:
+      213: -5124590997906897622
+    second: impacto_611
+  - first:
+      213: 2231820035273160971
+    second: impacto_612
+  - first:
+      213: 299577056472546707
+    second: impacto_613
+  - first:
+      213: 7885618883743453562
+    second: impacto_614
+  - first:
+      213: -3981414355374399966
+    second: impacto_615
+  - first:
+      213: 5267388849945531513
+    second: impacto_616
+  - first:
+      213: 2406625092892956085
+    second: impacto_617
+  - first:
+      213: 4680289418185873427
+    second: impacto_618
+  - first:
+      213: -6209185224289566491
+    second: impacto_619
+  - first:
+      213: 3633818283417014278
+    second: impacto_620
+  - first:
+      213: -3914758610333935304
+    second: impacto_621
+  - first:
+      213: -1134155890855531333
+    second: impacto_622
+  - first:
+      213: 5479939699272199421
+    second: impacto_623
+  - first:
+      213: 5286014751226136269
+    second: impacto_624
+  - first:
+      213: -8148518963210909598
+    second: impacto_625
+  - first:
+      213: -8259793304284884447
+    second: impacto_626
+  - first:
+      213: -5311534908086933884
+    second: impacto_627
+  - first:
+      213: -2169399357581778140
+    second: impacto_628
+  - first:
+      213: 2058221812998416146
+    second: impacto_629
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: -0.25
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jorra_sangue_q00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 276
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f6868ec78353e4eb1968b8b20e0d3f
+      internalID: -443017726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q01
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 283
+        width: 42
+        height: 45
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecbf6c854c8cf2d47a746704095be9a2
+      internalID: -1660737319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q02
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 262
+        width: 42
+        height: 66
+      alignment: 9
+      pivot: {x: 0.11904762, y: 0.56060606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68c74763a92427d4e8e7cb08e1f3581e
+      internalID: 322789724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q03
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 244
+        width: 52
+        height: 84
+      alignment: 9
+      pivot: {x: 0.09615385, y: 0.5952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7466846ff19831469bf8f9ff06285a4
+      internalID: -1163021060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q04
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 241
+        width: 59
+        height: 87
+      alignment: 9
+      pivot: {x: 0.050847456, y: 0.57471263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fabae3a91bc32914786be2fd408579c0
+      internalID: 1622065869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q05
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 242
+        width: 58
+        height: 86
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e32e0956a6eb0e245ab268b52d5d7a62
+      internalID: 83959927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q06
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 235
+        width: 61
+        height: 93
+      alignment: 9
+      pivot: {x: -0.13114753, y: 0.53763443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f94e78aa55cd89f4a8a3b9d6468f9f49
+      internalID: -2035547184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q07
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 239
+        width: 64
+        height: 89
+      alignment: 9
+      pivot: {x: -0.140625, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 789e2d06ecfc48745b17676f078169ed
+      internalID: 608337700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q08
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 248
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: -0.171875, y: 0.625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b32a4351e4c65764bb335c26678951a1
+      internalID: 771804152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sangue_q09
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 258
+        width: 57
+        height: 70
+      alignment: 9
+      pivot: {x: -0.21052632, y: 0.71428573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 877cebd31ebde224f89218159b1978aa
+      internalID: 1021539611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q00
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 276
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96138dfcc8bd7a3459ee12911688ce91
+      internalID: -933615823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q01
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 283
+        width: 42
+        height: 45
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 851121c9f8111c54c9520a68e5ce34cd
+      internalID: 1419514997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q02
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 262
+        width: 42
+        height: 66
+      alignment: 9
+      pivot: {x: 0.11904762, y: 0.56060606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6ad2d4c7d23ca341a3a43521495bb3e
+      internalID: 2109366929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q03
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 244
+        width: 52
+        height: 84
+      alignment: 9
+      pivot: {x: 0.09615385, y: 0.5952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2279c90aa1ee0a448abf65e236da3e3a
+      internalID: -451172981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q04
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 241
+        width: 59
+        height: 87
+      alignment: 9
+      pivot: {x: 0.050847456, y: 0.57471263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8298abf37798d134db5c3f0b20769be7
+      internalID: 1074637044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q05
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 242
+        width: 58
+        height: 86
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fb3bba7c96f33549bc614bc24d79a87
+      internalID: 1158440953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q06
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 235
+        width: 61
+        height: 93
+      alignment: 9
+      pivot: {x: -0.13114753, y: 0.53763443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9078168900e19414884b0c640aacac18
+      internalID: -525373947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q07
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 239
+        width: 64
+        height: 89
+      alignment: 9
+      pivot: {x: -0.140625, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed46539331fb9184e9ec3f7ed71535c2
+      internalID: 1059000318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q08
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 248
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: -0.171875, y: 0.625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e6bffe20f777794784fdc8167b59a66
+      internalID: -67774021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gosma_q09
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 258
+        width: 57
+        height: 70
+      alignment: 9
+      pivot: {x: -0.21052632, y: 0.71428573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53aae85926bfa494bb8dee6f63ae1871
+      internalID: 1619270570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q00
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 276
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 767a21b74e369ad4eb4fa2dedcbc7610
+      internalID: 2009366596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q01
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 284
+        width: 39
+        height: 44
+      alignment: 9
+      pivot: {x: 0.43589744, y: 0.47727272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a5d9a50b4122874ab07992061dee65b
+      internalID: 2002227064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q02
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 266
+        width: 34
+        height: 62
+      alignment: 9
+      pivot: {x: 0.0882353, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebbeacbc0f000064b89184017c914ddc
+      internalID: -416476010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q03
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 248
+        width: 43
+        height: 80
+      alignment: 9
+      pivot: {x: 0.023255814, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bce127201d1ee49448593e7a3b6fbd03
+      internalID: 2145619881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q04
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 239
+        width: 48
+        height: 89
+      alignment: 9
+      pivot: {x: -0.041666668, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ac52d81da7f264b8ebb56e0bedc35c
+      internalID: -1765967535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q05
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 248
+        width: 51
+        height: 80
+      alignment: 9
+      pivot: {x: -0.078431375, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f4855ba91762e45b4ceeb2d9d72cf5
+      internalID: 587211444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q06
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 242
+        width: 54
+        height: 86
+      alignment: 9
+      pivot: {x: -0.09259259, y: 0.55813956}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99b85eb584eb53b4eb070b2c9d5d070c
+      internalID: 129836530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q07
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 247
+        width: 58
+        height: 81
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5925926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88db0ca0e5f0d3a4880f12da8e3ed115
+      internalID: 659293142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q08
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 256
+        width: 57
+        height: 72
+      alignment: 9
+      pivot: {x: -0.14035088, y: 0.6527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ece3d8cfb0b494597f5dcf138fe815
+      internalID: -149264809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_osso_q09
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 263
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: -0.3809524, y: 0.7692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25047bec8a16b9946bd365325e37f420
+      internalID: 1656143321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q00
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 276
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fa4a80490f9ea8479d9c9ae0203bcfb
+      internalID: -1393125662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q01
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 284
+        width: 39
+        height: 44
+      alignment: 9
+      pivot: {x: 0.43589744, y: 0.47727272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c990e327281f05d42aae8938698853b6
+      internalID: 561842994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q02
+      rect:
+        serializedVersion: 2
+        x: 1700
+        y: 266
+        width: 34
+        height: 62
+      alignment: 9
+      pivot: {x: 0.0882353, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb5adee17444ae44096386596b401377
+      internalID: -1026410897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q03
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 248
+        width: 43
+        height: 80
+      alignment: 9
+      pivot: {x: 0.023255814, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8bde2588deeb0c448e740e258bc21d3
+      internalID: -1904843281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q04
+      rect:
+        serializedVersion: 2
+        x: 1781
+        y: 239
+        width: 48
+        height: 89
+      alignment: 9
+      pivot: {x: -0.041666668, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f631133a040904a4c86942a0339a2ab1
+      internalID: 2080167484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q05
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 248
+        width: 51
+        height: 80
+      alignment: 9
+      pivot: {x: -0.078431375, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f560ada94ef6c364787ed2bd0aba73a2
+      internalID: -1732503428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q06
+      rect:
+        serializedVersion: 2
+        x: 1884
+        y: 242
+        width: 54
+        height: 86
+      alignment: 9
+      pivot: {x: -0.09259259, y: 0.55813956}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b741190d1a008914abefda875a0d5678
+      internalID: -618918999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q07
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 247
+        width: 58
+        height: 81
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5925926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 792083e9098e94e43b7e7f2acc16df23
+      internalID: 1492272656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q08
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 161
+        width: 57
+        height: 72
+      alignment: 9
+      pivot: {x: -0.14035088, y: 0.6527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2d00dd1c9f59694aa681ccd0c0c8bd6
+      internalID: 1367537928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_pedra_q09
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 168
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: -0.3809524, y: 0.7692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 521c6482e3a0ebe40bd74a79b89e4578
+      internalID: -1807490164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q00
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 181
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2e4d44c8293a3f46a0b761252763caa
+      internalID: 366268401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q01
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 189
+        width: 39
+        height: 44
+      alignment: 9
+      pivot: {x: 0.43589744, y: 0.47727272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3551624dfeda18b49a69d2dd22d5d969
+      internalID: 1942520639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q02
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 171
+        width: 34
+        height: 62
+      alignment: 9
+      pivot: {x: 0.0882353, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02a2a99ce5dec294ab9aba75b3a15600
+      internalID: 988104343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q03
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 153
+        width: 43
+        height: 80
+      alignment: 9
+      pivot: {x: 0.023255814, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68606ec9aca1a7e45aedd629627accc8
+      internalID: -132434693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q04
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 144
+        width: 48
+        height: 89
+      alignment: 9
+      pivot: {x: -0.041666668, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50b14e7fd65d4884db904ecbae60f72f
+      internalID: 1067716455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q05
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 153
+        width: 51
+        height: 80
+      alignment: 9
+      pivot: {x: -0.078431375, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f19187a828e816042b69037ec0b829f9
+      internalID: 274344495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q06
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 147
+        width: 54
+        height: 86
+      alignment: 9
+      pivot: {x: -0.09259259, y: 0.55813956}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cd3e52e65980d84a9af0e17a5fbdc62
+      internalID: 163167757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q07
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 152
+        width: 58
+        height: 81
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5925926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cddd700196a8ef84387f071ae1fa631f
+      internalID: 1245724292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q08
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 161
+        width: 57
+        height: 72
+      alignment: 9
+      pivot: {x: -0.14035088, y: 0.6527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bae33483c84731469335a6b6964b0f9
+      internalID: -1055434461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_madeira_q09
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 168
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: -0.3809524, y: 0.7692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf67507198c6b9340885d65a34f90dfe
+      internalID: 104126693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q00
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 181
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbc495a073a17b341aebea55d09d27ee
+      internalID: 1429737080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q01
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 189
+        width: 39
+        height: 44
+      alignment: 9
+      pivot: {x: 0.43589744, y: 0.47727272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c33aa12d4ceb434ba030b5819d9dcc2
+      internalID: 1551081444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q02
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 171
+        width: 34
+        height: 62
+      alignment: 9
+      pivot: {x: 0.0882353, y: 0.5322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47dc2260bb4f15a45836585842b1a081
+      internalID: 1849669882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q03
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 153
+        width: 43
+        height: 80
+      alignment: 9
+      pivot: {x: 0.023255814, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 886513b9c6cc01e438639d23dccec32b
+      internalID: 439732102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q04
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 144
+        width: 48
+        height: 89
+      alignment: 9
+      pivot: {x: -0.041666668, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a95c4f4487e20194e9a19f2f41e88de2
+      internalID: -1202103016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q05
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 153
+        width: 51
+        height: 80
+      alignment: 9
+      pivot: {x: -0.078431375, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1d4431fc16876b45a03a96df337d430
+      internalID: 380798088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q06
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 147
+        width: 54
+        height: 86
+      alignment: 9
+      pivot: {x: -0.09259259, y: 0.55813956}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8d8b1a7578e084fb1a966967aaacda
+      internalID: 1816384428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q07
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 152
+        width: 58
+        height: 81
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5925926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ad36e13f7d5e4d4e92f61d48de575f9
+      internalID: 2116163365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q08
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 161
+        width: 57
+        height: 72
+      alignment: 9
+      pivot: {x: -0.14035088, y: 0.6527778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91f15a255541ac644b178c95f795df7a
+      internalID: 1122484203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_gelo_q09
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 168
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: -0.3809524, y: 0.7692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17f5bb9815950c24a90a06c14f26d2a8
+      internalID: 610201690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q00
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 181
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a4f686505b7f704b915105660610fcf
+      internalID: 669054821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q01
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 188
+        width: 42
+        height: 45
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 181e389cadfc7524a9fe98319349bc06
+      internalID: -1159245436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q02
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 167
+        width: 42
+        height: 66
+      alignment: 9
+      pivot: {x: 0.11904762, y: 0.56060606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acc924eaf4598dc41ae65ea5091f5e52
+      internalID: 228967800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q03
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 149
+        width: 52
+        height: 84
+      alignment: 9
+      pivot: {x: 0.09615385, y: 0.5952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 521be6516e9256243a317cd66c1f8dfe
+      internalID: 502135390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q04
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 146
+        width: 59
+        height: 87
+      alignment: 9
+      pivot: {x: 0.050847456, y: 0.57471263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45678855859605540be1a64894bf2e09
+      internalID: -1448697755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q05
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 147
+        width: 58
+        height: 86
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a871131b52f80d04a899182ef522845e
+      internalID: 202786530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q06
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 140
+        width: 61
+        height: 93
+      alignment: 9
+      pivot: {x: -0.13114753, y: 0.53763443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2727e9e6bc818048b848a1f54521f71
+      internalID: 374445468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q07
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 144
+        width: 64
+        height: 89
+      alignment: 9
+      pivot: {x: -0.140625, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1204310058915b24f86a2f07acf6240e
+      internalID: -27679471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q08
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 153
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: -0.171875, y: 0.625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3ba6fe476755f842896713425a2323e
+      internalID: -1943305775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_brasa_q09
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 163
+        width: 57
+        height: 70
+      alignment: 9
+      pivot: {x: -0.21052632, y: 0.71428573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d60ee326894f0945a4bb3d36f333ab9
+      internalID: -1955350912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q00
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 181
+        width: 43
+        height: 52
+      alignment: 9
+      pivot: {x: 0.627907, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd95fdabaec9e104d92b62a551d89184
+      internalID: -544161303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q01
+      rect:
+        serializedVersion: 2
+        x: 1689
+        y: 188
+        width: 42
+        height: 45
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6817ce7105921e44083ca4d9df51794e
+      internalID: -676596429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q02
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 167
+        width: 42
+        height: 66
+      alignment: 9
+      pivot: {x: 0.11904762, y: 0.56060606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fd5b67ebf8e7274aa7512555fd900fa
+      internalID: 2012098448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q03
+      rect:
+        serializedVersion: 2
+        x: 1777
+        y: 149
+        width: 52
+        height: 84
+      alignment: 9
+      pivot: {x: 0.09615385, y: 0.5952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eab38e3b049f32f458a8b417408d4616
+      internalID: 876460251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q04
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 146
+        width: 59
+        height: 87
+      alignment: 9
+      pivot: {x: 0.050847456, y: 0.57471263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a97f4ee4f4ca7a478d4587d99cc90b4
+      internalID: -1896895997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q05
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 147
+        width: 58
+        height: 86
+      alignment: 9
+      pivot: {x: -0.0862069, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dbc3a0bbcf49084c82e4eaf104fb208
+      internalID: -1452763914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q06
+      rect:
+        serializedVersion: 2
+        x: 1952
+        y: 140
+        width: 61
+        height: 93
+      alignment: 9
+      pivot: {x: -0.13114753, y: 0.53763443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d5b3eb8d67f65c43b26930ce8c0c5e4
+      internalID: 545147872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q07
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 49
+        width: 64
+        height: 89
+      alignment: 9
+      pivot: {x: -0.140625, y: 0.56179774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fa7a2e6c14cb7d4daeae2f86caa7ee7
+      internalID: 1527348855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q08
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 58
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: -0.171875, y: 0.625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af7f8b69c0353714888a0bbe3f27404c
+      internalID: -126705499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jorra_sombra_q09
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 68
+        width: 57
+        height: 70
+      alignment: 9
+      pivot: {x: -0.21052632, y: 0.71428573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f904597abc6a68479a38f8f36f82841
+      internalID: 153362021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q00
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f48f2a9c04edb664488752479f1f82d1
+      internalID: 1181244414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q01
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 115
+        width: 25
+        height: 23
+      alignment: 9
+      pivot: {x: 0.4, y: 0.4347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa3a1e555efc69441b596fd7d510a3dd
+      internalID: -59158354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q02
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 111
+        width: 23
+        height: 27
+      alignment: 9
+      pivot: {x: 0.08695652, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e962a1c65bb3a78479826a5fdefe086e
+      internalID: 454201069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q03
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 105
+        width: 28
+        height: 33
+      alignment: 9
+      pivot: {x: 0.035714287, y: 0.3939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dbc05203f78db8409e0e704fa2921e0
+      internalID: 1245846020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q04
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 98
+        width: 32
+        height: 40
+      alignment: 9
+      pivot: {x: 0.03125, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3ba18fd8d322c04d8750fcc8b4ec75b
+      internalID: -1816894910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q05
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 93
+        width: 34
+        height: 45
+      alignment: 9
+      pivot: {x: 0, y: 0.51111114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5edea1f5a9ce95e4284761337cb445b4
+      internalID: -1479091938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q06
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 92
+        width: 33
+        height: 46
+      alignment: 9
+      pivot: {x: -0.030303031, y: 0.6304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cc2ad5ccc9df9c4f8c338375e5c91f9
+      internalID: -1769366965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sangue_q07
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 127
+        width: 15
+        height: 11
+      alignment: 9
+      pivot: {x: -1.3333334, y: 2.909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 016aa6fbfb4d52548a5a16ed3d025a20
+      internalID: -2104881572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q00
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db9b7bb66857f64bbbd8a341895b966
+      internalID: -1565373939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q01
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 115
+        width: 25
+        height: 23
+      alignment: 9
+      pivot: {x: 0.4, y: 0.4347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0237d2813b931842bceb17445439c3f
+      internalID: 1646953548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q02
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 111
+        width: 23
+        height: 27
+      alignment: 9
+      pivot: {x: 0.08695652, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f49a119386ae27448b2ed3c00bbf6c7
+      internalID: 1177380281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q03
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 105
+        width: 28
+        height: 33
+      alignment: 9
+      pivot: {x: 0.035714287, y: 0.3939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bdea5b0fca12da4d862c029c61e6039
+      internalID: 631290383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q04
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 98
+        width: 32
+        height: 40
+      alignment: 9
+      pivot: {x: 0.03125, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01635c1beea3dfb459dfec281b0bd5c0
+      internalID: -1833012698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q05
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 93
+        width: 34
+        height: 45
+      alignment: 9
+      pivot: {x: 0, y: 0.51111114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39cf2d99a97e5244d93adfb6f723d5f3
+      internalID: 783293947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q06
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 92
+        width: 33
+        height: 46
+      alignment: 9
+      pivot: {x: -0.030303031, y: 0.6304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47d1e16342b222d469dbebed4f125ae9
+      internalID: -1273967702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gosma_q07
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 127
+        width: 15
+        height: 11
+      alignment: 9
+      pivot: {x: -1.3333334, y: 2.909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1ee45e3122d894468307a12f1a117a8
+      internalID: -1403166276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q00
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c2573207c9f6b24c953ce0aaa3911f5
+      internalID: -1385600999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q01
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 113
+        width: 24
+        height: 25
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c5d122ae2e94d14e8e7268c57b31468
+      internalID: -1273521373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q02
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 108
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61eb519971f954941a9e18f8edef5530
+      internalID: -840818278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q03
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 103
+        width: 34
+        height: 35
+      alignment: 9
+      pivot: {x: 0.23529412, y: 0.37142858}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d919041ae828d54c84a54ecb8a804b7
+      internalID: 1702736848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q04
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 98
+        width: 37
+        height: 40
+      alignment: 9
+      pivot: {x: 0.21621622, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81ae0f4ac2a269443b5c9bb7d9404892
+      internalID: 1916133462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q05
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 93
+        width: 40
+        height: 45
+      alignment: 9
+      pivot: {x: 0.25, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 444f8eda6bbd86842b8f696cc06a3294
+      internalID: 812125508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q06
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 93
+        width: 39
+        height: 45
+      alignment: 9
+      pivot: {x: 0.20512821, y: 0.6666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e11d9ababbd0eb46829ef5819d564da
+      internalID: -1828643810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_osso_q07
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 137
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 26, y: -43}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfe9b77edec722848b24634986475e03
+      internalID: 1135370361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q00
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 768325c66eaa96041bcca275f15e4315
+      internalID: 1463088887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q01
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 113
+        width: 24
+        height: 25
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 605e61fac720ed442bfebd682bb12d88
+      internalID: 1781584746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q02
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 108
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68cdfe94f5a5c7c4c870b36a8ed371f1
+      internalID: -1645198731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q03
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 103
+        width: 34
+        height: 35
+      alignment: 9
+      pivot: {x: 0.23529412, y: 0.37142858}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba294ac80e95d834496c9ee49e43bf31
+      internalID: 2093154242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q04
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 98
+        width: 37
+        height: 40
+      alignment: 9
+      pivot: {x: 0.21621622, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12d4590a5211fda41bca0f52dd5820ea
+      internalID: 224104536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q05
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 93
+        width: 40
+        height: 45
+      alignment: 9
+      pivot: {x: 0.25, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11a9f9ebc0939194d9be0f7a09918056
+      internalID: -259295088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q06
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 93
+        width: 39
+        height: 45
+      alignment: 9
+      pivot: {x: 0.20512821, y: 0.6666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d2cf917bfd661f4188d1f9356af97a0
+      internalID: 447768307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_pedra_q07
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 137
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 26, y: -43}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4326810588594a047951554593008aa0
+      internalID: 1700471574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q00
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca355e14492fa0e4f8b629669a7c23f2
+      internalID: 676540658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q01
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 113
+        width: 24
+        height: 25
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23ce6ea72d62e9442ab26d6fe78189b4
+      internalID: -1416639892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q02
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 108
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40fa66129c9d0c048b97b14012e34984
+      internalID: 304535500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q03
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 103
+        width: 34
+        height: 35
+      alignment: 9
+      pivot: {x: 0.23529412, y: 0.37142858}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b38d3b4804f9bc44bb2352396855dd6d
+      internalID: -1633641746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q04
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 98
+        width: 37
+        height: 40
+      alignment: 9
+      pivot: {x: 0.21621622, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f04a9365868341444a4fdd4878ea52a5
+      internalID: 366449800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q05
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 93
+        width: 40
+        height: 45
+      alignment: 9
+      pivot: {x: 0.25, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5377549cc743be043b362f0ac5b23df4
+      internalID: 414096974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q06
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 93
+        width: 39
+        height: 45
+      alignment: 9
+      pivot: {x: 0.20512821, y: 0.6666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4c4fea5e04755044aef77a397ce56e6
+      internalID: 1242910581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_madeira_q07
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 137
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 26, y: -43}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b23b0055bd40764e8e2b01297e0cd07
+      internalID: 14576736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q00
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 579e14120bf01a84089ae313d1b2a25b
+      internalID: -1626466828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q01
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 113
+        width: 24
+        height: 25
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cd8831cb3e60424ebaaea97ce39014c
+      internalID: -1918194085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q02
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 108
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f3df59324158d34f8491bdca40ed25c
+      internalID: -1996933775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q03
+      rect:
+        serializedVersion: 2
+        x: 1471
+        y: 103
+        width: 34
+        height: 35
+      alignment: 9
+      pivot: {x: 0.23529412, y: 0.37142858}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d3592f54271f0e43a6802a2349b284b
+      internalID: -1489690123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q04
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 98
+        width: 37
+        height: 40
+      alignment: 9
+      pivot: {x: 0.21621622, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b2dcea9f131e484c9857fd5905aeec6
+      internalID: 946901434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q05
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 93
+        width: 40
+        height: 45
+      alignment: 9
+      pivot: {x: 0.25, y: 0.53333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd7945b3ceb70554e97742b07570ee94
+      internalID: 720622548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q06
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 93
+        width: 39
+        height: 45
+      alignment: 9
+      pivot: {x: 0.20512821, y: 0.6666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ff2ec72c52c1f148aaa8fd453a636e6
+      internalID: 1123160142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_gelo_q07
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 137
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 26, y: -43}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0804ad2424893ef4fb18489e9a85f1f7
+      internalID: 1696754440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q00
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8369fd01985f5a24f826d43558b03d9f
+      internalID: 1794205807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q01
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 115
+        width: 25
+        height: 23
+      alignment: 9
+      pivot: {x: 0.4, y: 0.4347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c135b54c695e72a4eb29a3f466d4ded3
+      internalID: 1743725562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q02
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 111
+        width: 23
+        height: 27
+      alignment: 9
+      pivot: {x: 0.08695652, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05f865e11d6c6ae448d5f201839041a7
+      internalID: 894658957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q03
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 105
+        width: 28
+        height: 33
+      alignment: 9
+      pivot: {x: 0.035714287, y: 0.3939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adc7e0a1397f85c4087a29198dc04a6e
+      internalID: -570769295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q04
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 98
+        width: 32
+        height: 40
+      alignment: 9
+      pivot: {x: 0.03125, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bab50cb680ee864e8fe329dcc74e0f1
+      internalID: -197568591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q05
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 93
+        width: 34
+        height: 45
+      alignment: 9
+      pivot: {x: 0, y: 0.51111114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f53e34c4dae0634db41cc4810a4c409
+      internalID: -1461967468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q06
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 92
+        width: 33
+        height: 46
+      alignment: 9
+      pivot: {x: -0.030303031, y: 0.6304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87e311292f7f4c74ca6e0ddfc5a0e90c
+      internalID: 1012221354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_brasa_q07
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 127
+        width: 15
+        height: 11
+      alignment: 9
+      pivot: {x: -1.3333334, y: 2.909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3acf2da1c315a7a40903c8ce49a6e307
+      internalID: 608152567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q00
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 107
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.48387095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 032e56cf5b83680449277387b3d32425
+      internalID: 520019626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q01
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 115
+        width: 25
+        height: 23
+      alignment: 9
+      pivot: {x: 0.4, y: 0.4347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8720bd0f4fc56154bbcc513aedf00b6a
+      internalID: -1731806011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q02
+      rect:
+        serializedVersion: 2
+        x: 1919
+        y: 111
+        width: 23
+        height: 27
+      alignment: 9
+      pivot: {x: 0.08695652, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e741b8378e51ff84da7bde1c8ce71588
+      internalID: -1756130409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q03
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 105
+        width: 28
+        height: 33
+      alignment: 9
+      pivot: {x: 0.035714287, y: 0.3939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b1e8776c80051741ab2fd57f8fdff08
+      internalID: -23419139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q04
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 98
+        width: 32
+        height: 40
+      alignment: 9
+      pivot: {x: 0.03125, y: 0.425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43e41aeaf0c27c245a14f5389b3619e1
+      internalID: -1396991045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q05
+      rect:
+        serializedVersion: 2
+        x: 2008
+        y: 93
+        width: 34
+        height: 45
+      alignment: 9
+      pivot: {x: 0, y: 0.51111114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 897d5a1b23817d240b0e755fad831244
+      internalID: -1057855280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q06
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 33
+        height: 46
+      alignment: 9
+      pivot: {x: -0.030303031, y: 0.6304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d9c7ba2e5817544b9b00b1408a5a30b
+      internalID: 1909148108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bate_sombra_q07
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 36
+        width: 15
+        height: 11
+      alignment: 9
+      pivot: {x: -1.3333334, y: 2.909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d0ebe7d46b21b14990a8e187c18d0bf
+      internalID: -166557026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q00
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 39
+        width: 8
+        height: 8
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbb161bcf58f29741b5b27cabf140e84
+      internalID: 2046028341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q01
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 34
+        width: 13
+        height: 13
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.53846157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc6a2ad03ea7e5e48a9ee7c84b475e90
+      internalID: -1786709525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q02
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 30
+        width: 16
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.5294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a036b698190e75e46a58ce2b8530cfc4
+      internalID: -1462220475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q03
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 27
+        width: 20
+        height: 20
+      alignment: 9
+      pivot: {x: 0.55, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e7209b0e70d05e4aa64f8a2414936c8
+      internalID: -1682331817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q04
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 24
+        width: 22
+        height: 23
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.5217391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38e221368af34864dbc380ed582c9e92
+      internalID: -1747135261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q05
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 21
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad1d21c5f2b3db54ba6c0cea01fd941c
+      internalID: -1784758630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q06
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 19
+        width: 26
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7460c8a135886b489febeca7c2e4cb5
+      internalID: 997821085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q07
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 19
+        width: 25
+        height: 28
+      alignment: 9
+      pivot: {x: 0.48, y: 0.4642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51ab0e92ec1e02e41842ffc2765472b7
+      internalID: 1496252109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q08
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 21
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42307693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bd392a1fabae9e4dab0525dec6c74f4
+      internalID: -398408171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sopro_q09
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 24
+        width: 23
+        height: 23
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0.39130434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99623352d36a37448a9496f20fc45764
+      internalID: 1867804160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q00
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 28
+        width: 44
+        height: 19
+      alignment: 9
+      pivot: {x: 0.52272725, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76b2373cb9b080940a8fb387a2059e20
+      internalID: 1990595114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q01
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f271ad2d2af772e45b965cc0474bc705
+      internalID: 2093267820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q02
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aacbbbaac7a03054ea7a51cb5c3036e5
+      internalID: -119973363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q03
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c821c0faaee2b04c8ca80954a40a6fd
+      internalID: -2126649545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q04
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76291d25587085a44b4bf31d0195bb1e
+      internalID: 180503930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b92b859db9f3734fbe418213ac764e3
+      internalID: -1631377337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q06
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 28
+        width: 44
+        height: 19
+      alignment: 9
+      pivot: {x: 0.52272725, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d94c60e7ea8a2a488ed8ddf7e03a175
+      internalID: 203936813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_sangue_q07
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 37
+        width: 43
+        height: 10
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6784a23911fff40bf2a96403d9a71c
+      internalID: -1709127938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q00
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 28
+        width: 44
+        height: 19
+      alignment: 9
+      pivot: {x: 0.52272725, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69a7fd93e06a8e8438ec3c40bd7e75f2
+      internalID: 1490341868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q01
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0025aeb28410341849d202d1dcd366
+      internalID: 1255128990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q02
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0aa48a06f6655b641bb9de480b5e3d99
+      internalID: -600362182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q03
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c0a38c27bf99a34984cbe7bbc63b5c8
+      internalID: 154580346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q04
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 461c8588504a27543912ef937fc2bcfc
+      internalID: 167872129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q05
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 28
+        width: 46
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44215a1c343dfc2449af5648f20a35c9
+      internalID: 1311284476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q06
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 28
+        width: 44
+        height: 19
+      alignment: 9
+      pivot: {x: 0.52272725, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 226d67cbd0408fc49b786f896dd90287
+      internalID: -1863922916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mancha_gosma_q07
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 37
+        width: 43
+        height: 10
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f9532ad6417f8d4585b906a79ee2ea7
+      internalID: -66476370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lascagelo_q00
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 38
+        width: 19
+        height: 9
+      alignment: 9
+      pivot: {x: 0.47368422, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e8f684e9a5906b4ab8e66ca93ab56b5
+      internalID: 741956436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lascagelo_q01
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 38
+        width: 25
+        height: 9
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edfe369f7d0387e4c86f69cb031e7381
+      internalID: -12164179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lascagelo_q02
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 38
+        width: 27
+        height: 9
+      alignment: 9
+      pivot: {x: 0.4814815, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f37a0233adcf2f44afa296e843bd323
+      internalID: -99684856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lascagelo_q03
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 38
+        width: 21
+        height: 9
+      alignment: 9
+      pivot: {x: 0.47619048, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1be06f40705c6743a37232d4de28ded
+      internalID: 1532211988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 72b03303d42dcbd45b8e3ea2d445789e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bate_brasa_q00: 1794205807
+      bate_brasa_q01: 1743725562
+      bate_brasa_q02: 894658957
+      bate_brasa_q03: -570769295
+      bate_brasa_q04: -197568591
+      bate_brasa_q05: -1461967468
+      bate_brasa_q06: 1012221354
+      bate_brasa_q07: 608152567
+      bate_gelo_q00: -1626466828
+      bate_gelo_q01: -1918194085
+      bate_gelo_q02: -1996933775
+      bate_gelo_q03: -1489690123
+      bate_gelo_q04: 946901434
+      bate_gelo_q05: 720622548
+      bate_gelo_q06: 1123160142
+      bate_gelo_q07: 1696754440
+      bate_gosma_q00: -1565373939
+      bate_gosma_q01: 1646953548
+      bate_gosma_q02: 1177380281
+      bate_gosma_q03: 631290383
+      bate_gosma_q04: -1833012698
+      bate_gosma_q05: 783293947
+      bate_gosma_q06: -1273967702
+      bate_gosma_q07: -1403166276
+      bate_madeira_q00: 676540658
+      bate_madeira_q01: -1416639892
+      bate_madeira_q02: 304535500
+      bate_madeira_q03: -1633641746
+      bate_madeira_q04: 366449800
+      bate_madeira_q05: 414096974
+      bate_madeira_q06: 1242910581
+      bate_madeira_q07: 14576736
+      bate_osso_q00: -1385600999
+      bate_osso_q01: -1273521373
+      bate_osso_q02: -840818278
+      bate_osso_q03: 1702736848
+      bate_osso_q04: 1916133462
+      bate_osso_q05: 812125508
+      bate_osso_q06: -1828643810
+      bate_osso_q07: 1135370361
+      bate_pedra_q00: 1463088887
+      bate_pedra_q01: 1781584746
+      bate_pedra_q02: -1645198731
+      bate_pedra_q03: 2093154242
+      bate_pedra_q04: 224104536
+      bate_pedra_q05: -259295088
+      bate_pedra_q06: 447768307
+      bate_pedra_q07: 1700471574
+      bate_sangue_q00: 1181244414
+      bate_sangue_q01: -59158354
+      bate_sangue_q02: 454201069
+      bate_sangue_q03: 1245846020
+      bate_sangue_q04: -1816894910
+      bate_sangue_q05: -1479091938
+      bate_sangue_q06: -1769366965
+      bate_sangue_q07: -2104881572
+      bate_sombra_q00: 520019626
+      bate_sombra_q01: -1731806011
+      bate_sombra_q02: -1756130409
+      bate_sombra_q03: -23419139
+      bate_sombra_q04: -1396991045
+      bate_sombra_q05: -1057855280
+      bate_sombra_q06: 1909148108
+      bate_sombra_q07: -166557026
+      jorra_brasa_q00: 669054821
+      jorra_brasa_q01: -1159245436
+      jorra_brasa_q02: 228967800
+      jorra_brasa_q03: 502135390
+      jorra_brasa_q04: -1448697755
+      jorra_brasa_q05: 202786530
+      jorra_brasa_q06: 374445468
+      jorra_brasa_q07: -27679471
+      jorra_brasa_q08: -1943305775
+      jorra_brasa_q09: -1955350912
+      jorra_gelo_q00: 1429737080
+      jorra_gelo_q01: 1551081444
+      jorra_gelo_q02: 1849669882
+      jorra_gelo_q03: 439732102
+      jorra_gelo_q04: -1202103016
+      jorra_gelo_q05: 380798088
+      jorra_gelo_q06: 1816384428
+      jorra_gelo_q07: 2116163365
+      jorra_gelo_q08: 1122484203
+      jorra_gelo_q09: 610201690
+      jorra_gosma_q00: -933615823
+      jorra_gosma_q01: 1419514997
+      jorra_gosma_q02: 2109366929
+      jorra_gosma_q03: -451172981
+      jorra_gosma_q04: 1074637044
+      jorra_gosma_q05: 1158440953
+      jorra_gosma_q06: -525373947
+      jorra_gosma_q07: 1059000318
+      jorra_gosma_q08: -67774021
+      jorra_gosma_q09: 1619270570
+      jorra_madeira_q00: 366268401
+      jorra_madeira_q01: 1942520639
+      jorra_madeira_q02: 988104343
+      jorra_madeira_q03: -132434693
+      jorra_madeira_q04: 1067716455
+      jorra_madeira_q05: 274344495
+      jorra_madeira_q06: 163167757
+      jorra_madeira_q07: 1245724292
+      jorra_madeira_q08: -1055434461
+      jorra_madeira_q09: 104126693
+      jorra_osso_q00: 2009366596
+      jorra_osso_q01: 2002227064
+      jorra_osso_q02: -416476010
+      jorra_osso_q03: 2145619881
+      jorra_osso_q04: -1765967535
+      jorra_osso_q05: 587211444
+      jorra_osso_q06: 129836530
+      jorra_osso_q07: 659293142
+      jorra_osso_q08: -149264809
+      jorra_osso_q09: 1656143321
+      jorra_pedra_q00: -1393125662
+      jorra_pedra_q01: 561842994
+      jorra_pedra_q02: -1026410897
+      jorra_pedra_q03: -1904843281
+      jorra_pedra_q04: 2080167484
+      jorra_pedra_q05: -1732503428
+      jorra_pedra_q06: -618918999
+      jorra_pedra_q07: 1492272656
+      jorra_pedra_q08: 1367537928
+      jorra_pedra_q09: -1807490164
+      jorra_sangue_q00: -443017726
+      jorra_sangue_q01: -1660737319
+      jorra_sangue_q02: 322789724
+      jorra_sangue_q03: -1163021060
+      jorra_sangue_q04: 1622065869
+      jorra_sangue_q05: 83959927
+      jorra_sangue_q06: -2035547184
+      jorra_sangue_q07: 608337700
+      jorra_sangue_q08: 771804152
+      jorra_sangue_q09: 1021539611
+      jorra_sombra_q00: -544161303
+      jorra_sombra_q01: -676596429
+      jorra_sombra_q02: 2012098448
+      jorra_sombra_q03: 876460251
+      jorra_sombra_q04: -1896895997
+      jorra_sombra_q05: -1452763914
+      jorra_sombra_q06: 545147872
+      jorra_sombra_q07: 1527348855
+      jorra_sombra_q08: -126705499
+      jorra_sombra_q09: 153362021
+      lascagelo_q00: 741956436
+      lascagelo_q01: -12164179
+      lascagelo_q02: -99684856
+      lascagelo_q03: 1532211988
+      mancha_gosma_q00: 1490341868
+      mancha_gosma_q01: 1255128990
+      mancha_gosma_q02: -600362182
+      mancha_gosma_q03: 154580346
+      mancha_gosma_q04: 167872129
+      mancha_gosma_q05: 1311284476
+      mancha_gosma_q06: -1863922916
+      mancha_gosma_q07: -66476370
+      mancha_sangue_q00: 1990595114
+      mancha_sangue_q01: 2093267820
+      mancha_sangue_q02: -119973363
+      mancha_sangue_q03: -2126649545
+      mancha_sangue_q04: 180503930
+      mancha_sangue_q05: -1631377337
+      mancha_sangue_q06: 203936813
+      mancha_sangue_q07: -1709127938
+      sopro_q00: 2046028341
+      sopro_q01: -1786709525
+      sopro_q02: -1462220475
+      sopro_q03: -1682331817
+      sopro_q04: -1747135261
+      sopro_q05: -1784758630
+      sopro_q06: 997821085
+      sopro_q07: 1496252109
+      sopro_q08: -398408171
+      sopro_q09: 1867804160
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

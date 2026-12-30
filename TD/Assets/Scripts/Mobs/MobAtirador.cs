@@ -47,7 +47,7 @@ public abstract class MobAtirador : MobController
     }
 
     /// <summary>O golpe só vale quando o tiro chega, e só se quem atirou ainda está de pé.</summary>
-    private void Arremessar(Transform alvo, float distancia, System.Action<TipoDanoCombate> chegou)
+    protected virtual void Arremessar(Transform alvo, float distancia, System.Action<TipoDanoCombate> chegou)
     {
         GameObject tiro = Instantiate(tiroPrefab, transform.position + Vector3.up * AlturaDaMao, Quaternion.identity);
         tiro.transform.localScale *= Escala;

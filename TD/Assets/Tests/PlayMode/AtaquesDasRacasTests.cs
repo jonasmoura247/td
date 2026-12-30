@@ -78,14 +78,14 @@ public class AtaquesDasRacasTests
     [UnityTest]
     public IEnumerator Should_Bleed_WhenArrowOfRealAssassinHits([Values("ElfoAssassinoAliado", "ElfoAssassinoFemininaAliado")] string elfo)
     {
-        float antes = ElementoDaClasse.ChanceDoAssassino;
-        ElementoDaClasse.ChanceDoAssassino = 1f;
+        float antes = ElementoDaClasse.Chance;
+        ElementoDaClasse.Chance = 1f;
         UnidadeController alvo = Alvo(new Vector3(-8f, 0f));
         alvo.vidaMaxima = 1000;
         alvo.SincronizarVidaAposSpawn();
         Criar(S + "Elfos/" + elfo, Vector3.zero, Faccao.Jogador);
         try { for (float t = 0f; t < 4f && !ElementosDaUnidade.Tem(alvo, Elemento.Sangramento); t += Time.deltaTime) yield return null; }
-        finally { ElementoDaClasse.ChanceDoAssassino = antes; }
+        finally { ElementoDaClasse.Chance = antes; }
         Assert.IsTrue(ElementosDaUnidade.Tem(alvo, Elemento.Sangramento));
     }
 

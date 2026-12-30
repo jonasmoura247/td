@@ -42,7 +42,11 @@ public static class ServicoAplicacaoDano
         {
             case UnidadeController unidade:
                 unidade.PerderVida(quantidade, dispararProcsRunaBestiario);
-                if (golpe) Combinacoes.AoLevarGolpe(unidade, pedido.Tipo, cheio);
+                if (golpe)
+                {
+                    ImpactoDoGolpe.No(unidade, quantidade, pedido.Critico);
+                    Combinacoes.AoLevarGolpe(unidade, pedido.Tipo, cheio);
+                }
                 break;
             case TorreController torre:
                 torre.AplicarDanoSomenteVida(quantidade);
