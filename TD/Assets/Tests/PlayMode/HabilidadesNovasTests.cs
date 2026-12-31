@@ -353,7 +353,7 @@ public class HabilidadesNovasTests
         morto.ReceberDanoSemProcs(99999);
         yield return null;
         MobMorsa voltou = Vivos<MobMorsa>().Single();
-        Assert.Less(voltou.vidaMaxima, 190, "volta mais fraca");
+        Assert.Less(voltou.vidaMaxima, Mathf.RoundToInt(190 * ComposicaoDaOnda.ForcaDaFase("deserto_10")), "volta mais fraca");
         voltou.ReceberDanoSemProcs(99999);
         yield return null;
         Assert.IsEmpty(Vivos<MobMorsa>(), "quem ja voltou nao volta de novo");

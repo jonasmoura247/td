@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Câmera da partida. De perto mostra sempre a mesma altura do mapa e a largura que a tela tiver; de longe mostra o mapa inteiro.
@@ -44,6 +46,22 @@ public class CameraResponsiva : MonoBehaviour
     }
 
     private void Awake() => _camera = GetComponent<Camera>();
+
+    private const float PixelsPorUnidade = 32f;
+
+    /// <summary>
+    /// De longe (ou em janela pequena) cabe mais de um pixel da arte em cada pixel da tela, e a tela pulava linhas inteiras do desenho.
+    /// Aí a partida é desenhada no dobro do tamanho e reduzida com suavização. De perto em Full HD fica 1 para 1, sem custo.
+    /// </summary>
+    public static float Nitidez(float metadeDaAltura, float alturaDaTela) =>
+        2f * metadeDaAltura * PixelsPorUnidade > alturaDaTela * 1.01f ? 2f : 1f;
+
+    private static void Desenhar(float escala)
+    {
+        if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset urp && urp.renderScale != escala) urp.renderScale = escala;
+    }
+
+    private void OnDisable() => Desenhar(1f);
 
     private void Start() => IrAoCastelo();
 
@@ -128,6 +146,7 @@ public class CameraResponsiva : MonoBehaviour
         float pixel = 2f * tamanho / Mathf.Max(1, _camera.pixelHeight);
         var parado = new Vector2(Mathf.Round(_centro.x / pixel), Mathf.Round(_centro.y / pixel)) * pixel;
         _camera.orthographicSize = tamanho;
+        Desenhar(Nitidez(tamanho, _camera.pixelHeight));
         transform.position = new Vector3(parado.x, parado.y, transform.position.z) + TremorDaCamera.Desvio;
     }
 

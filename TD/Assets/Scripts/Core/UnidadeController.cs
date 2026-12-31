@@ -46,6 +46,8 @@ public class UnidadeController : MonoBehaviour, IDanificavel
 
     /// <summary>Multiplica vida e dano no Start, quando a criatura já definiu os próprios números.</summary>
     public float ForcaDaOnda { get; set; } = 1f;
+    /// <summary>Onda em que veio como inimiga; 0 = não veio em onda. Decide o passo.</summary>
+    public int OndaDeOrigem { get; set; }
 
     /// <summary>De onde esta unidade nasceu, para poder nascer outra igual.</summary>
     public GameObject Prefab { get; set; }
@@ -182,6 +184,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             vidaMaxima = Mathf.RoundToInt(vidaMaxima * ForcaDaOnda);
             danoBase = Mathf.RoundToInt(danoBase * ForcaDaOnda);
         }
+        if (OndaDeOrigem > 0 && movimento != null) movimento.velocidade = ComposicaoDaOnda.Passo(movimento.velocidade, FaseIdentificacao.FaseAtualId, OndaDeOrigem);
         vidaAtual = vidaMaxima;
         TabelaDeArmaduras.Vestir(this);
 
@@ -191,6 +194,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             if (mgr == null)
                 mgr = FindFirstObjectByType<UnidadesManager>(FindObjectsInactive.Exclude);
             mgr?.Registar(this);
+            if (FindFirstObjectByType<WaveManager>() is { Venceu: true }) Festejar(); // chegou com a festa começada
         }
     }
 
@@ -208,6 +212,21 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (!estaVivo)
             return;
         vidaAtual = vidaMaxima;
+    }
+
+    /// <summary>A partida acabou: para tudo e dança.</summary>
+    public virtual void Festejar()
+    {
+        if (!estaVivo) return;
+        if (TryGetComponent(out PatrulhaUnidade patrulha)) patrulha.enabled = false;
+        if (TryGetComponent(out SistemaIAUnidade ia))
+        {
+            ia.LimparAlvo();
+            ia.enabled = false;
+        }
+        if (movimento != null) movimento.PararMovimento();
+        if (TryGetComponent(out AnimadorCriatura anim)) anim.Dancar();
+        enabled = false;
     }
 
     public void CurarVida(int quantidade)

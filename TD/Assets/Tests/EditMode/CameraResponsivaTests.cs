@@ -16,6 +16,16 @@ public class CameraResponsivaTests
     }
 
     [Test]
+    public void Should_DrawDouble_OnlyWhenArtShrinks()
+    {
+        (float perto, float longe) = CameraResponsiva.Tamanhos(Grande, 16f / 9f);
+        Assert.AreEqual(1f, CameraResponsiva.Nitidez(perto, 1080f), "de perto e 1 para 1");
+        Assert.AreEqual(2f, CameraResponsiva.Nitidez(longe, 1080f), "de longe reduz com suavizacao");
+        Assert.AreEqual(2f, CameraResponsiva.Nitidez(perto, 600f), "janela pequena tambem encolhe a arte");
+        Assert.AreEqual(1f, CameraResponsiva.Nitidez(perto, 2160f));
+    }
+
+    [Test]
     public void Should_ShowWholeMap_WhenFar([ValueSource(nameof(Formatos))] float aspecto)
     {
         foreach (Vector2 mapa in new[] { Grande, Natural })

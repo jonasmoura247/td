@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>As três últimas só existem nos trabalhadores: andar com a carga, largá-la, e a carga sozinha no chão.</summary>
-public enum AcaoCriatura { Parado, Andar, Atacar, Morrer, Carregar, Largar, Carga }
+public enum AcaoCriatura { Parado, Andar, Atacar, Morrer, Carregar, Largar, Carga, Dancar }
 
 /// <summary>Quadros de uma criatura em 8 direções. Gerado pelo menu TD/Importar Folhas do Blender.</summary>
 public class DadosAnimacaoCriatura : ScriptableObject
@@ -25,6 +25,9 @@ public class DadosAnimacaoCriatura : ScriptableObject
     public int quadroDoGolpe;
     [Tooltip("Velocidade em que o passo desenhado combina com o chão.")]
     public float velocidadeDoPasso = 1f;
+    [Tooltip("Dança da vitória, só de frente. Vem de uma folha à parte.")]
+    public Sprite[] danca = new Sprite[0];
+    public float tempoDaDanca = 0.1f;
 
     public bool Tem(AcaoCriatura acao) => (int)acao < acoes.Length;
     public Acao Obter(AcaoCriatura acao) => acoes[(int)acao];
@@ -38,6 +41,9 @@ public class DadosAnimacaoCriatura : ScriptableObject
         n = repete ? n % a.quantidade : Mathf.Min(n, a.quantidade - 1);
         return direcao * quadrosPorDirecao + a.inicio + n;
     }
+
+    /// <summary>Quem ainda não tem dança fica parado, de frente.</summary>
+    public Sprite Danca(float tempo) => danca.Length > 0 ? danca[Mathf.FloorToInt(tempo / tempoDaDanca) % danca.Length] : Quadro(AcaoCriatura.Parado, DirecaoIsometrica.De(Vector2.down, 0), tempo);
 
     public Sprite Quadro(AcaoCriatura acao, int direcao, float tempo) => quadros[Indice(acao, direcao, tempo)];
 }

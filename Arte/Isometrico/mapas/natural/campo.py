@@ -77,6 +77,10 @@ def zr(R):
 vs=np.linspace(-42,42,43); vl=linha(vs); np.savez(ARG[0]+"_rota.npz",**(dict(rio=np.c_[RIO,0*RIO[:,0]-.42],ponte=[(*(c+q*(A(0,1) if e=="y" else A(1,0))),0) for c,e in PONTES for q in(-2.5,2.5)]) if TEM else {}),**(dict(lago=[(LAGO[0]+RL*math.cos(a),LAGO[1]+RL*math.sin(a),-.42) for a in np.linspace(0,2*math.pi,33)[:-1]]) if "lago" in F else {}),penhasco=np.c_[(vs+vl)/2,(vs-vl)/2,0*vs],fundo=-vl.max(),**{k:zr(r) for k,r in zip("ABCDEF",ROTAS)})
 print("comprimento",[round(len(r)*.12,1) for r in ROTAS],flush=True)
 def some(): [bpy.data.meshes.remove(o.data) for o in [o for o in bpy.data.objects if o.type=="MESH"]]
+if ARG[2]=="moinho":                                                              # o pedaco do mapa em volta dele sem as pas, e as pas sozinhas em 12 quadros (um quarto de volta)
+    X_,Y_=map(round,tela(*MOINHO["pe"])); ar=[X_-190,Y_-370,X_+190,Y_+90]; monta(ar); limpa(); foto(f"{ARG[0]}_moinho",3,ar); some(); q=MOINHO["c"]-A(0,.16,0); json.dump(dict(area=ar,pe=[X_,Y_],eixo=[float(v) for v in tela(*q)]),open(ARG[0]+"_moinho_onde.json","w"))
+    for i in range(12 if len(ARG)>3 else 0): L.clear(); pas(.42+i*math.pi/24); monta(ar); limpa(); foto(f"{ARG[0]}_pas{i}",3,ar); some()
+    print("moinho pronto",flush=True); sys.exit()
 SO_AGUA=ARG[2]=="agua"
 for i,(x0,y0) in enumerate(() if SO_AGUA else ((0,0),(1920,0),(0,1080),(1920,1080))): ar=[max(x0-32,0),max(y0-32,0),min(x0+1952,W),min(y0+1112,H)]; monta(ar); limpa(); foto(f"{ARG[0]}_p{i}",3,ar); some()
 if SO_AGUA or len(ARG)>3 and "agua" in F:                                                                   # "jogo": a agua em 8 quadros, em dois pedacos (acima e abaixo da ponte)

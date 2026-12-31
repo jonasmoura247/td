@@ -226,7 +226,7 @@ public class HabilidadesTests
         yield return null;
         UnidadeController[] menores = Vivos<MobGolemPedra>();
         Assert.AreEqual(2, menores.Length);
-        Assert.AreEqual(150, menores[0].GetVidaAtual());
+        Assert.AreEqual(Mathf.RoundToInt(150 * ComposicaoDaOnda.ForcaDaFase("magma_1")), menores[0].GetVidaAtual());
         Assert.AreEqual(0, OuroManager.Recompensa(menores[0]), "so o grande paga");
         Assert.IsTrue(menores.All(m => ondas.InimigosVivos.Contains(m.gameObject)), "a onda espera por eles");
         foreach (UnidadeController m in menores) m.ReceberDanoSemProcs(99999);

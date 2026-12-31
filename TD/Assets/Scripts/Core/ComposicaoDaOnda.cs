@@ -60,6 +60,31 @@ public static class ComposicaoDaOnda
     /// <summary>10% mais vida e dano por onda.</summary>
     public static float Forca(int onda) => 1f + 0.1f * (Mathf.Max(1, onda) - 1);
 
+    // Quanto o jogador já avançou: mundo (0 a 4), fase (0 a 9) e onda (0 a 7).
+    private static (int mundo, int fase) Avanco(string fase)
+    {
+        string[] partes = (fase ?? "").Split('_');
+        int mundo = Mathf.Max(0, System.Array.IndexOf(Mundos.Keys.ToArray(), partes[0]));
+        return (mundo, partes.Length > 1 && int.TryParse(partes[1], out int n) ? Mathf.Clamp(n, 1, FaseDoChefe) - 1 : 0);
+    }
+
+    /// <summary>Vida e dano a mais por fase (5%) e por mundo (25%).</summary>
+    public static float ForcaDaFase(string fase)
+    {
+        (int mundo, int n) = Avanco(fase);
+        return (1f + 0.05f * n) * (1f + 0.25f * mundo);
+    }
+
+    /// <summary>
+    /// O passo de quem vem na onda. No começo todos andam devagar e a diferença entre o lento e o rápido é menor (3 vira 2,4 e 14 vira 6,5);
+    /// depois cresce 2% por fase, 6% por mundo e 1,5% por onda.
+    /// </summary>
+    public static float Passo(float velocidade, string fase, int onda)
+    {
+        (int mundo, int n) = Avanco(fase);
+        return Mathf.Min(velocidade, 1.3f + 0.37f * velocidade) * (1f + 0.02f * n) * (1f + 0.06f * mundo) * (1f + 0.015f * (Mathf.Max(1, onda) - 1));
+    }
+
     /// <summary>Primeiro e último monstro (da lista do mais fraco ao mais forte) que podem vir nesta onda.</summary>
     public static (int primeiro, int ultimo) Janela(int onda, int monstros)
     {

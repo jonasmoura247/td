@@ -21,6 +21,8 @@ public class Lago : MonoBehaviour
         return ate;
     }
 
+    public static bool Molhado(Vector2 p) => Todos.Exists(l => ((p - l.centro) / (l.raios + Vector2.one * (Folga + 0.3f))).sqrMagnitude < 1f);
+
     /// <summary>O destino, se o lago não está no meio; senão o próximo ponto da beira, pelo lado mais curto.</summary>
     public Vector2 Desviar(Vector2 de, Vector2 ate)
     {

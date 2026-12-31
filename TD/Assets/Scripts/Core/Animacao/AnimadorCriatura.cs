@@ -39,7 +39,7 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
 
     private void AoAtacar()
     {
-        if (dados == null) return;
+        if (dados == null || Acao == AcaoCriatura.Dancar) return;
 
         // Quem ataca rápido acelera a animação; quem ataca devagar não a arrasta.
         DadosAnimacaoCriatura.Acao ataque = dados.Obter(AcaoCriatura.Atacar);
@@ -68,6 +68,13 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
         Trocar(AcaoCriatura.Parado);
     }
 
+    /// <summary>A comemoração, até sair do mapa. Continua com o jogo parado no fim da partida.</summary>
+    public void Dancar()
+    {
+        (Carregando, _travadoAte) = (false, 0f);
+        Trocar(AcaoCriatura.Dancar);
+    }
+
     /// <summary>Segura o quadro atual por um instante.</summary>
     public void Travar(float segundos) => _travadoAte = Time.time + segundos;
 
@@ -76,6 +83,11 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
         if (dados == null || Time.time < _travadoAte) return;
 
         float dt = Time.deltaTime;
+        if (Acao == AcaoCriatura.Dancar)
+        {
+            _sprite.sprite = dados.Danca(_tempo += Time.unscaledDeltaTime);
+            return;
+        }
         if (Acao == AcaoCriatura.Atacar)
         {
             _tempo += dt * _ritmoAtaque;

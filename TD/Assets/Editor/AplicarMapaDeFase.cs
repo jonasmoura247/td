@@ -100,6 +100,14 @@ public static class AplicarMapaDeFase
                 enfeites.gameObject.AddComponent<CenarioAnimado>().Configurar(AplicarVisualIsometrico.Quadros(quadros, trecho.nome + "_"), AplicarVisualIsometrico.Lugar(trecho), null, new Vector3[0]);
         }
 
+        // As pás ficam fora do desenho do mapa e giram por cima dele.
+        var moinho = File.Exists(Pasta + "/Moinho.json") ? ImportadorFolhaBlender.Ler(Pasta + "/Moinho.json").posicoes.FirstOrDefault(p => p.nome == fase) : null;
+        if (moinho != null)
+        {
+            ImportadorFolhaBlender.Importar(Pasta + "/Moinho.json");
+            enfeites.gameObject.AddComponent<CenarioAnimado>().ConfigurarMoinho(AplicarVisualIsometrico.Sprites("Moinho").OrderBy(s => s.Key).Select(s => s.Value).ToArray(), new Vector3(moinho.x, moinho.y, moinho.pe));
+        }
+
         mapa.tamanho = chao.sprite.bounds.size;
         mapa.castelo = AplicarVisualIsometrico.Lugar(ImportadorFolhaBlender.Ler($"{Pasta}/{folhaSombra}.json").posicoes[0]);
         mapa.areaDoOuro = new Rect(mapa.castelo + new Vector2(-1.6f, -8.8f), new Vector2(3.5f, 1.7f)); // na frente do castelo, fora da estrada

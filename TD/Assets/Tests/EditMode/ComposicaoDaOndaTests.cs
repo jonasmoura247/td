@@ -36,6 +36,30 @@ public class ComposicaoDaOndaTests
     }
 
     [Test]
+    public void Should_StartSlow_AndGetFasterAndStronger_AsGameAdvances()
+    {
+        foreach (float v in new[] { 3f, 5f, 8f, 11f, 14f })
+        {
+            float comeco = ComposicaoDaOnda.Passo(v, "natural_1", 1);
+            Assert.Less(comeco, v, "ninguem fica mais rapido no comeco");
+            Assert.LessOrEqual(comeco, 6.6f);
+            Assert.AreEqual(comeco, ComposicaoDaOnda.Passo(v, null, 0), 1e-4f, "sem fase vale a primeira");
+            float antes = 0f;
+            foreach (var (fase, onda) in new[] { ("natural_1", 1), ("natural_1", 8), ("natural_5", 8), ("natural_10", 8), ("sombria_10", 8) })
+            {
+                float agora = ComposicaoDaOnda.Passo(v, fase, onda);
+                Assert.Greater(agora, antes);
+                antes = agora;
+            }
+        }
+        Assert.Less(ComposicaoDaOnda.Passo(3f, "natural_1", 1), ComposicaoDaOnda.Passo(14f, "natural_1", 1), "o rapido continua mais rapido");
+        Assert.AreEqual(1f, ComposicaoDaOnda.ForcaDaFase("natural_1"));
+        Assert.AreEqual(1f, ComposicaoDaOnda.ForcaDaFase(null));
+        Assert.Greater(ComposicaoDaOnda.ForcaDaFase("natural_10"), ComposicaoDaOnda.ForcaDaFase("natural_2"));
+        Assert.Greater(ComposicaoDaOnda.ForcaDaFase("gelo_1"), 1f);
+    }
+
+    [Test]
     public void Should_KnowWorld_FromPhase()
     {
         Assert.AreEqual("Lobo", ComposicaoDaOnda.DaFase("gelo_10").monstros[0]);

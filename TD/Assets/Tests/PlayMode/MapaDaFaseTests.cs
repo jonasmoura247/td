@@ -169,6 +169,49 @@ public class MapaDaFaseTests
         Assert.IsFalse(Falta(), $"ouro {OuroManager.Instance.GetOuro()} em {mineiro.transform.position}, madeira {OuroManager.Instance.Madeira.GetOuro()} em {lenhador.transform.position}");
     }
 
+    [UnityTest]
+    public IEnumerator Should_TurnWindmill([Values("natural_1", "natural_3", "natural_6", "natural_7", "natural_8")] string fase)
+    {
+        yield return Abrir(fase);
+        SpriteRenderer pas = Object.FindObjectsByType<FogoAnimado>(FindObjectsSortMode.None).Select(f => f.GetComponent<SpriteRenderer>()).Single(s => s.sprite.name.StartsWith("pas_"));
+        var vistos = new System.Collections.Generic.HashSet<string>();
+        for (float t = 0f; t < 1.5f; t += Time.deltaTime)
+        {
+            vistos.Add(pas.sprite.name);
+            yield return null;
+        }
+        Assert.AreEqual(12, vistos.Count, "as pas passam por todos os quadros");
+    }
+
+    // Acabou a partida: quem é do jogador para onde está e comemora; ninguém mais traz ouro.
+    [UnityTest]
+    public IEnumerator Should_StopWork_AndDance_WhenPlayerWins()
+    {
+        yield return Abrir("natural_1");
+        var ondas = Object.FindFirstObjectByType<WaveManager>();
+        OuroManager.Instance.SetOuro(140);
+        var botao = Object.FindFirstObjectByType<BotaoUnidadesMineiroHumanoController>(FindObjectsInactive.Include);
+        botao.TentarSpawnarMineiro();
+        yield return null;
+        botao.TentarSpawnarLenhador();
+        yield return new WaitForSeconds(1f);
+        ondas.Vencer();
+        yield return null;
+        var trabalhadores = Object.FindObjectsByType<MineiroAliadoController>(FindObjectsSortMode.None);
+        Assert.AreEqual(2, trabalhadores.Length);
+        int ouro = OuroManager.Instance.GetOuro(), madeira = OuroManager.Instance.Madeira.GetOuro();
+        Vector3[] onde = trabalhadores.Select(t => t.transform.position).ToArray();
+        Time.timeScale = 6f;
+        yield return new WaitForSeconds(20f);
+        for (int i = 0; i < onde.Length; i++)
+        {
+            Assert.AreEqual(AcaoCriatura.Dancar, trabalhadores[i].GetComponent<AnimadorCriatura>().Acao);
+            Assert.Less(Vector2.Distance(onde[i], trabalhadores[i].transform.position), 0.1f);
+        }
+        Assert.AreEqual(ouro, OuroManager.Instance.GetOuro());
+        Assert.AreEqual(madeira, OuroManager.Instance.Madeira.GetOuro());
+    }
+
     private static int Aliados() => Object.FindObjectsByType<UnidadeController>(FindObjectsSortMode.None).Count(u => u.faccao == Faccao.Jogador);
 
     [UnityTest]
@@ -179,7 +222,7 @@ public class MapaDaFaseTests
         Assert.AreEqual(new Vector2(120f, 67.5f), _olho.Mapa);
         Assert.AreEqual(1, mapa.rotas.childCount, "uma entrada so");
         Assert.AreEqual(1, Object.FindObjectsByType<Rio>(FindObjectsSortMode.None).Length, "o rio do mapa pequeno saiu");
-        Assert.AreEqual(3, Object.FindObjectsByType<CenarioAnimado>(FindObjectsSortMode.None).Length, "tochas e dois trechos de agua");
+        Assert.AreEqual(4, Object.FindObjectsByType<CenarioAnimado>(FindObjectsSortMode.None).Length, "tochas, dois trechos de agua e o moinho");
 
         Vector2[] p = Rota(0);
         Assert.That(Vector2.Distance(p[^1], mapa.castelo), Is.InRange(4f, 8f), "chega na escada");

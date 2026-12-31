@@ -56,6 +56,7 @@ def casa(X_,Y_,e=1.):
     blocos("madeira",[x+lx/2,y+ly/2,z+h/2],(.16,.16,h+.1),.5,0,.02); [blocos("madeira",[x-.55*e+k*.145,y-ly/2-.16,z+.42*e],(.135,.08,.86*e),.42+rng.uniform(-.08,.08),0,.015) for k in(-1.5,-.5,.5,1.5)]
     janela(x+.55*e,y-ly/2-.10,z+.62*e,-math.pi/2,.34,.5); janela(x+lx/2+.10,y,z+.62*e,0,.34,.5); duas_aguas(x,y,z+h,lx,ly,1.05*e)
     pilar(x-.65*e,y+.30,z+h+.45*e,.36*e,1.1*e); OCUP.append((x,y,2.0*e))
+MOINHO={}
 def moinho(X_,Y_,e=1.):
     x,y=pos(X_,Y_); z=ALT(x,y)[0]; h=2.9*e; nf=11
     for i in range(nf):
@@ -63,11 +64,13 @@ def moinho(X_,Y_,e=1.):
     torno("escuro",(x,y,z),(x,y,z+h),[(0,1.02*e),(1,.62*e)],.3,16); TROCA.update(telha="madeira",ouro="madeira"); telhado(x,y,z+h,.98*e,1.15*e,tl=.22,fl=.21); TROCA.clear()
     janela(x+.10,y-.92*e,z+1.75*e,-math.pi/2,.30,.46); [blocos("madeira",[x+k*.14,y-1.13*e,z+.45*e],(.13,.10,.92*e),.42+rng.uniform(-.08,.08),0,.015) for k in(-1.5,-.5,.5,1.5)]
     c=A(x,y-1.02*e,z+h+.12*e); torno("tronco",(x,y,c[2]),(c[0],c[1]-.18,c[2]),[(0,.12*e),(1,.12*e)],.5,8); torno("ferro",(c[0],c[1]-.12,c[2]),(c[0],c[1]-.26,c[2]),[(0,.17*e),(1,.12*e)],.6,10)
+    MOINHO.update(c=c,e=e,pe=(x,y,z),panos=rng.uniform(-.08,.08,20)); OCUP.append((x,y,1.9*e))   # as pas giram no jogo: folha propria (campo.py ... moinho)
+def pas(giro):
+    c,e,panos=MOINHO["c"],MOINHO["e"],iter(MOINHO["panos"])
     for k in range(4):
-        a=k*math.pi/2+.42; u=A(math.cos(a),0,math.sin(a)); w=A(-math.sin(a),0,math.cos(a)); R=np.stack([u,A(0,1,0),w],-1); q=c-A(0,.16,0); blocos("madeira",[q+u*1.05*e],(2.0*e,.08,.09),.50,R=R,b=.015)
+        a=k*math.pi/2+giro; u=A(math.cos(a),0,math.sin(a)); w=A(-math.sin(a),0,math.cos(a)); R=np.stack([u,A(0,1,0),w],-1); q=c-A(0,.16,0); blocos("madeira",[q+u*1.05*e],(2.0*e,.08,.09),.50,R=R,b=.015)
         for v in np.arange(.50,2.05,.22): blocos("madeira",[q+(u*v+w*.24)*e],(.05,.05,.50*e),.44,R=R,b=.01)
-        for v in np.arange(.55,2.0,.30): blocos("florb",[q+(u*(v+.02)+w*.27)*e+A(0,.03,0)],(.29*e,.03,.40*e),.50+rng.uniform(-.08,.08),R=R,b=.01)
-    OCUP.append((x,y,1.9*e))
+        for v in np.arange(.55,2.0,.30): blocos("florb",[q+(u*(v+.02)+w*.27)*e+A(0,.03,0)],(.29*e,.03,.40*e),.50+next(panos),R=R,b=.01)
 def fardo(X_,Y_): x,y=pos(X_,Y_); z=ALT(x,y)[0]; torno("trigo",(x-.25,y,z+.28),(x+.25,y,z+.28),[(0,.27),(.05,.30),(.95,.30),(1,.27)],.6,14,suave=False); OCUP.append((x,y,.4))
 def lavoura(X_,Y_,ax=2.6,ay=1.85):
     fx,fy=pos(X_,Y_)

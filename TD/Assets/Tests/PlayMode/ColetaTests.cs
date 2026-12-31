@@ -88,6 +88,47 @@ public class ColetaTests
     }
 
     [UnityTest]
+    public IEnumerator Should_WalkAroundMine_AndEnterFromFront([Values(0f, 5f, -5f)] float lado)
+    {
+        // Ele nasce atrás do morro: o caminho reto passaria por cima da pedra.
+        var mina = new GameObject("Mina") { transform = { position = new Vector3(lado, -8f) } }.AddComponent<MinaDeOuro>();
+        MineiroAliadoController m = Criar();
+        m.transform.position = new Vector3(0f, -1f);
+        Time.timeScale = 4f;
+        for (float t = 0f; t < 25f && !m.DentroDaMina; t += Time.deltaTime)
+        {
+            Assert.IsFalse(mina.Pedra.Contains(m.transform.position), "pisou na pedra em " + m.transform.position);
+            yield return null;
+        }
+        Assert.IsTrue(m.DentroDaMina, "entrou");
+        Assert.LessOrEqual(m.transform.position.y, mina.Porta.y + 0.3f, "entrou pela frente");
+        yield return Ate(() => !m.DentroDaMina, 10f, "saiu");
+        while (m.Carga > 0 && Vector2.Distance(m.transform.position, MineiroAliadoController.PortaDoCastelo) > 1.5f)
+        {
+            Assert.IsFalse(mina.Pedra.Contains(m.transform.position), "na volta pisou na pedra em " + m.transform.position);
+            yield return null;
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator Should_LeaveMine_Drop_AndDance_WhenMatchEnds()
+    {
+        new GameObject("Mina") { transform = { position = new Vector3(3f, 0f) } }.AddComponent<MinaDeOuro>();
+        MineiroAliadoController m = Criar();
+        Time.timeScale = 4f;
+        yield return Ate(() => m.DentroDaMina, 15f, "entrou");
+        m.Festejar();
+        yield return null;
+        Assert.IsFalse(m.DentroDaMina);
+        Assert.IsTrue(m.GetComponent<SpriteRenderer>().enabled, "aparece para a festa");
+        Vector3 onde = m.transform.position;
+        yield return new WaitForSeconds(12f);
+        Assert.AreEqual(AcaoCriatura.Dancar, m.GetComponent<AnimadorCriatura>().Acao);
+        Assert.Less(Vector2.Distance(onde, m.transform.position), 0.1f, "nao volta a trabalhar");
+        Assert.AreEqual(0, OuroManager.Instance.GetOuro());
+    }
+
+    [UnityTest]
     public IEnumerator Should_FellTree_BringWood_AndGrowAgain()
     {
         ArvoreDeCorte.TempoParaCrescer = 6f;

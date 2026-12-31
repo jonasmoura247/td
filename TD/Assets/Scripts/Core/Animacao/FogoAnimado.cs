@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Repete uma lista de sprites. Usado nas tochas e na lava do castelo.</summary>
+/// <summary>Repete uma lista de sprites. Usado nas tochas, na lava do castelo, na água e no moinho.</summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class FogoAnimado : MonoBehaviour
 {

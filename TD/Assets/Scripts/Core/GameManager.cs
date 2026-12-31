@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
 
         jogoFinalizado = true;
         Time.timeScale = 0f;
+        WaveManager.Festa(Faccao.Inimigo);
 
         if (RunExpPartida.Instance != null)
             RunExpPartida.Instance.ConcluirComDerrota();

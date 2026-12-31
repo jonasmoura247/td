@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ public abstract class MineiroAliadoController : UnidadeController
     private enum Passo { Procurando, Indo, Extraindo, Entrando, Dentro, Voltando, Largando }
 
     private const float Perto = 0.5f, PertoDaBase = 1f, TempoNaMina = 4f, TempoDeEntrar = 1.5f, EntreBuscas = 1f, EntreGolpes = 0.8f;
-    private static readonly Vector2 Escada = new Vector2(-6.6f, -3.9f), MeioCastelo = new Vector2(9.1f, 4.55f); // o castelo é um losango fechado
+    private static readonly Vector2 Escada = new Vector2(-6.6f, -3.9f);
     private static readonly Color CorDoOuro = new Color32(255, 214, 92, 255), CorDaMadeira = new Color32(222, 164, 104, 255);
 
     [SerializeField] private Trabalho trabalho;
@@ -20,7 +21,6 @@ public abstract class MineiroAliadoController : UnidadeController
     private MinaDeOuro _mina;
     private ArvoreDeCorte _arvore;
     private Transform _castelo, _rota;
-    private Vector2 _destino;
 
     /// <summary>Pé da escada do castelo: onde o trabalhador nasce e entrega.</summary>
     public static Vector2 PortaDoCastelo => GameObject.FindWithTag("Castelo") is GameObject c && c != null ? (Vector2)c.transform.position + Escada : Vector2.zero;
@@ -59,18 +59,17 @@ public abstract class MineiroAliadoController : UnidadeController
     private void Update()
     {
         if (!EstaVivo || movimento == null) return;
-        Apontar();
         switch (_passo)
         {
             case Passo.Procurando when Time.time >= _ate:
                 _ate = Time.time + EntreBuscas;
                 Procurar();
                 break;
-            case Passo.Indo when Longe(_mina != null ? _mina.Frente : _arvore.Lugar) <= Perto:
+            case Passo.Indo when Chegou(_mina != null ? _mina.Frente : _arvore.Lugar, Perto):
                 if (_mina != null) // entra direto, sem golpe na porta
                 {
                     (_passo, _ate) = (Passo.Entrando, Time.time + TempoDeEntrar);
-                    IrAte(_mina.Porta);
+                    Andar(_mina.Porta);
                     break;
                 }
                 movimento.PararMovimento();
@@ -85,9 +84,10 @@ public abstract class MineiroAliadoController : UnidadeController
                 break;
             case Passo.Dentro when Time.time >= _ate:
                 Sumir(false);
-                Carregar();
+                transform.position = _mina.Porta;
+                Carregar(_mina.Frente);
                 break;
-            case Passo.Voltando when _castelo != null && Longe((Vector2)_castelo.position + Escada) <= PertoDaBase:
+            case Passo.Voltando when _castelo != null && Chegou((Vector2)_castelo.position + Escada, PertoDaBase):
                 movimento.PararMovimento();
                 (_passo, _ate) = (Passo.Largando, Time.time + (_anim != null ? _anim.Largar() : 0f));
                 break;
@@ -99,6 +99,7 @@ public abstract class MineiroAliadoController : UnidadeController
     }
 
     private float Longe(Vector2 lugar) => Vector2.Distance(transform.position, lugar);
+    private bool Chegou(Vector2 lugar, float perto) => Longe(lugar) <= perto || movimento.ChegouAoFim;
 
     private void Recomecar()
     {
@@ -130,11 +131,23 @@ public abstract class MineiroAliadoController : UnidadeController
         }
     }
 
-    private void Carregar()
+    /// <summary>A partida acabou: larga o serviço e, se está na mina, sai para a festa.</summary>
+    public override void Festejar()
+    {
+        if (_arvore != null) _arvore.Soltar(this);
+        if (DentroDaMina)
+        {
+            Sumir(false);
+            transform.position = _mina.Frente;
+        }
+        base.Festejar();
+    }
+
+    private void Carregar(Vector2? saida = null)
     {
         (_carga, _mina, _arvore, _passo) = (ColetaRegras.Sortear(Nivel), null, null, Passo.Voltando);
         if (_anim != null) _anim.Carregando = true;
-        if (_castelo != null) IrAte((Vector2)_castelo.position + Escada);
+        if (_castelo != null) IrAte((Vector2)_castelo.position + Escada, saida);
     }
 
     private void Entregar()
@@ -162,23 +175,21 @@ public abstract class MineiroAliadoController : UnidadeController
         foreach (Collider2D c in GetComponentsInChildren<Collider2D>()) c.enabled = !dentro;
     }
 
-    private void IrAte(Vector2 destino)
+    // Saindo da mina, primeiro passa pela frente dela.
+    private void IrAte(Vector2 destino, Vector2? antes = null)
     {
-        if (_rota == null)
-        {
-            _rota = new GameObject("RotaDoTrabalhador").transform;
-            new GameObject("Destino").transform.SetParent(_rota);
-        }
-        _destino = destino;
-        Apontar();
-        movimento.DefinirRota(_rota);
-        movimento.ContinuarMovimento();
+        List<Vector2> pontos = Trilha.Achar(antes ?? transform.position, destino);
+        if (antes is Vector2 a) pontos.Insert(0, a);
+        Andar(pontos.ToArray());
     }
 
-    // O castelo no caminho: dá a volta nele.
-    private void Apontar()
+    private void Andar(params Vector2[] pontos)
     {
-        if (_rota != null) _rota.GetChild(0).position = _castelo != null ? Lago.Volta(transform.position, _destino, _castelo.position, MeioCastelo) : _destino;
+        if (_rota != null) Destroy(_rota.gameObject);
+        _rota = new GameObject("RotaDoTrabalhador").transform;
+        foreach (Vector2 p in pontos) new GameObject("Ponto") { transform = { parent = _rota, position = p } };
+        movimento.DefinirRota(_rota);
+        movimento.ContinuarMovimento();
     }
 
     protected override void OnDestroy()

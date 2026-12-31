@@ -1,0 +1,478 @@
+fileFormatVersion: 2
+guid: f4ff9d2dc5c118e43947945da440b314
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1365157389196798331
+    second: Moinho_0
+  - first:
+      213: -3837177548397556167
+    second: Moinho_1
+  - first:
+      213: -1183346541695137746
+    second: Moinho_2
+  - first:
+      213: -2739791675889136130
+    second: Moinho_3
+  - first:
+      213: 174433332760911942
+    second: Moinho_4
+  - first:
+      213: -2185513794131268289
+    second: Moinho_5
+  - first:
+      213: -8367119041343115773
+    second: Moinho_6
+  - first:
+      213: -8698019607940796698
+    second: Moinho_7
+  - first:
+      213: 5862053544306133771
+    second: Moinho_8
+  - first:
+      213: -8557688264942638371
+    second: Moinho_9
+  - first:
+      213: -3882531527106570586
+    second: Moinho_10
+  - first:
+      213: -9028967367281478595
+    second: Moinho_11
+  - first:
+      213: -8218174368969308102
+    second: Moinho_12
+  - first:
+      213: -2527967543187072801
+    second: Moinho_13
+  - first:
+      213: -1117179924097090780
+    second: Moinho_14
+  - first:
+      213: 58207734746088751
+    second: Moinho_15
+  - first:
+      213: -4159608503413653485
+    second: Moinho_16
+  - first:
+      213: -647921376535699851
+    second: Moinho_17
+  - first:
+      213: -3214682578572570925
+    second: Moinho_18
+  - first:
+      213: 8611644841432981368
+    second: Moinho_19
+  - first:
+      213: -6625394354816980060
+    second: Moinho_20
+  - first:
+      213: -8333936019020342049
+    second: Moinho_21
+  - first:
+      213: 8423234040578909910
+    second: Moinho_22
+  - first:
+      213: -4231250979342010971
+    second: Moinho_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: -0.25
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pas_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 626
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 698944285add1d14e9c8477d5678a75b
+      internalID: 1763128200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_01
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 626
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 583428b55f6f7e141a66a9b4c8f0ec7c
+      internalID: -106067507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_02
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 626
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3132491047552c24988aaaee7c13dceb
+      internalID: -1968083567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_03
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 626
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5d9c9b175cb8ea42810cf2020aefb4d
+      internalID: -1618982112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 313
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c7187e9ec5c9744a123c14fcc85135
+      internalID: -276428293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_05
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 313
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42ca3019621c603479fb8d0ed4736662
+      internalID: -446182412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_06
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 313
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a8382ea047cb1446ac33870228f205c
+      internalID: -1081097448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_07
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 313
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bde30a2002832545848ba4a629cf14d
+      internalID: -960214657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b9a650fc734e3242949e6db791440a5
+      internalID: 2139651204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_09
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 0
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c120b6f3c0d442343a28b495c45d9d62
+      internalID: 2007570603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_10
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 0
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ed2987697757c44bb2f50d36771c1c3
+      internalID: 1791281169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pas_11
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 0
+        width: 236
+        height: 311
+      alignment: 9
+      pivot: {x: 0.49961865, y: 0.4999357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4da181760c4bd44ea2f0322b23c3947
+      internalID: 1285939060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0e2ae7f64a35705459d0b92df93cf50a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pas_00: 1763128200
+      pas_01: -106067507
+      pas_02: -1968083567
+      pas_03: -1618982112
+      pas_04: -276428293
+      pas_05: -446182412
+      pas_06: -1081097448
+      pas_07: -960214657
+      pas_08: 2139651204
+      pas_09: 2007570603
+      pas_10: 1791281169
+      pas_11: 1285939060
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -589,7 +589,8 @@ public class WaveManager : MonoBehaviour
             {
                 (uc.vidaMaxima, uc.danoBase, mov.velocidade) = ComposicaoDaOnda.Numeros(raca, uc is BossGoblinNivel3);
             }
-            uc.ForcaDaOnda = ComposicaoDaOnda.Forca(numeroWave) * forca;
+            uc.ForcaDaOnda = ComposicaoDaOnda.Forca(numeroWave) * ComposicaoDaOnda.ForcaDaFase(FaseIdentificacao.FaseAtualId) * forca;
+            uc.OndaDeOrigem = Mathf.Max(1, numeroWave);
             uc.Prefab = prefab;
         }
 
@@ -624,13 +625,7 @@ public class WaveManager : MonoBehaviour
 
         if (numeroWave >= TotalOndas)
         {
-            partidaFinalizada = true;
-            tempoAtual = tempoEntreWaves;
-            botaoPlay.interactable = false;
-            if (RunExpPartida.Instance != null)
-                RunExpPartida.Instance.ConcluirComVitoria();
-            if (textoIndicadorOnda != null)
-                textoIndicadorOnda.text = "Vitoria";
+            Vencer();
             return;
         }
 
@@ -638,6 +633,25 @@ public class WaveManager : MonoBehaviour
         botaoPlay.interactable = true;
 
         DefinirProximaWave();
+    }
+
+    public void Vencer()
+    {
+        partidaFinalizada = true;
+        tempoAtual = tempoEntreWaves;
+        botaoPlay.interactable = false;
+        if (RunExpPartida.Instance != null)
+            RunExpPartida.Instance.ConcluirComVitoria();
+        if (textoIndicadorOnda != null)
+            textoIndicadorOnda.text = "Vitoria";
+        Festa(Faccao.Jogador);
+    }
+
+    /// <summary>Quem ganhou comemora: a tropa do jogador na vitória, os inimigos quando o castelo cai.</summary>
+    public static void Festa(Faccao vencedora)
+    {
+        foreach (UnidadeController u in FindObjectsByType<UnidadeController>(FindObjectsSortMode.None))
+            if (u.faccao == vencedora) u.Festejar();
     }
 
     public void ReiniciarPartida()

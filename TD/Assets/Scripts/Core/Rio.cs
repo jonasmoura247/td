@@ -22,6 +22,16 @@ public class Rio : MonoBehaviour
     /// <summary>Próximo lugar para onde andar: o próprio destino, a ponte se ele está na outra margem, ou a beira do lago que está no caminho.</summary>
     public static Vector2 Caminho(Vector2 de, Vector2 ate) => Lago.Contornar(de, _atual != null ? _atual.Desviar(de, ate) : ate);
 
+    /// <summary>Dentro da água, fora das pontes.</summary>
+    public static bool Molhado(Vector2 p)
+    {
+        if (_atual == null || _atual.linha == null) return false;
+        Vector2[] l = _atual.linha, b = _atual.pontas;
+        for (int k = 0; k < b.Length; k += 2) if (Distancia(p, b[k], b[k + 1]) < 1f) return false;
+        for (int i = 0; i < l.Length - 1; i++) if (Distancia(p, l[i], l[i + 1]) < MeiaLargura + 0.6f) return true;
+        return false;
+    }
+
     public void Configurar(Vector2[] linhaDoRio, params Vector2[] pontasDasPontes)
     {
         linha = linhaDoRio;

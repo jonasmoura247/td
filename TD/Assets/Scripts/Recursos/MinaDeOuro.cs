@@ -8,4 +8,6 @@ public class MinaDeOuro : MonoBehaviour
     /// <summary>Onde ele para antes de entrar, ao lado do carrinho.</summary>
     public Vector2 Frente => (Vector2)transform.position + Lado;
     public Vector2 Porta => (Vector2)transform.position + Boca;
+    /// <summary>O morro, no chão: vai da porta para trás. Quem vem por trás dá a volta.</summary>
+    public Rect Pedra => new Rect((Vector2)transform.position + new Vector2(-4.4f, 0f), new Vector2(8.8f, 4f));
 }
