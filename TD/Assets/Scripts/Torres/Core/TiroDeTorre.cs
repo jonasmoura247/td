@@ -94,6 +94,12 @@ public class TiroDeTorre : MonoBehaviour
                 if (PerfilJogadorAtivo.Raca == TipoRaca.Anao) Combinacoes.Estilhacar(u, true);
                 if (Ferir(u, TipoDanoCombate.Fisico)) GetComponent<FlechaNoMapa>().Levar(u);
             }
+            if (HabilidadeDoJogador.CargaDoCanhao > 0f)
+            {
+                if (EfeitoVisual.Tocar("fogo", _fim, 18f, 24) is EfeitoVisual fogoDoCanhao) fogoDoCanhao.Pintar(Color.white, .8f);
+                foreach (UnidadeController v in Combinacoes.Vizinhos(_fim, RaioDoFogo, Faccao.Inimigo))
+                    if (_alvo == null || v.transform != _alvo) Ferir(v, TipoDanoCombate.Fisico, Mathf.Max(1, Mathf.RoundToInt(_dano * HabilidadeDoJogador.CargaDoCanhao)));
+            }
             return;
         }
 
@@ -153,6 +159,7 @@ public class TiroDeTorre : MonoBehaviour
     {
         if (!ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, tipo), dispararProcsRunaBestiario: true, tiro: true)) return false;
         ModificadoresPartidaTalentos.NoTiroDeTorre(u);
+        HabilidadeDoJogador.NoTiroDeTorre(u);
         return true;
     }
 

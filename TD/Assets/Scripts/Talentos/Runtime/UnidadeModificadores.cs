@@ -64,7 +64,7 @@ public class UnidadeModificadores : MonoBehaviour
             case StatTalento.ChanceOleo: Por(Elemento.Oleo); break;
             case StatTalento.ChanceSangrar: Por(Elemento.Sangramento); break;
             case StatTalento.ChanceMolhar: Por(Elemento.Molhado); break;
-            case StatTalento.ChancePrender: if (EstadoDaUnidade.De(alvo).Atordoar(TempoPreso, "teia")) Combinacoes.Avisar(alvo, "Preso!", new Color32(236, 236, 220, 255)); break;
+            case StatTalento.ChancePrender: if (EstadoDaUnidade.De(alvo).Atordoar(TempoPreso, PerfilJogadorAtivo.Raca == TipoRaca.Elfo ? "raiz" : "teia")) Combinacoes.Avisar(alvo, "Preso!", new Color32(236, 236, 220, 255)); break;
             case StatTalento.ChanceTornado: AreaDeEfeito.Criar(TipoArea.Tornado, alvo.transform.position, 1.6f, 6f); break;
             case StatTalento.ChanceSangrarEmVolta:
                 foreach (UnidadeController u in Combinacoes.Vizinhos(alvo.transform.position, 2.5f, alvo.faccao)) ElementosDaUnidade.De(u).Aplicar(Elemento.Sangramento);

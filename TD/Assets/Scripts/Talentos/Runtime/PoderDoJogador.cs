@@ -13,6 +13,10 @@ public class PoderDoJogador : MonoBehaviour
     public const int QuantosReforcos = 3, Rajadas = 5, FlechasPorRajada = 6, DanoDaRajada = 10;
     public const float TempoDosReforcos = 20f, RaioDasFlechas = 3.2f, EntreRajadas = .35f, QuedaDaFlecha = .35f;
     public const float RaioDaCura = 4.5f, ParteDaCura = .50f, TempoDoMuro = 8f;
+    public const float TempoDoTornado = 10f, TempoDasRaizes = 6f, RaioDasRaizes = 3f, TempoPreso = 3f, RaioDoOrvalho = 4.5f, CuraPorGota = .06f, TempoDoLobo = 25f, ForcaDoLobo = 3f;
+    public const int GotasDeOrvalho = 5, BalasDeCanhao = 8, DanoDaBala = 50, DanoDoTerremoto = 25;
+    public const float TempoDaTorre = 20f, TempoDoTremor = 2.5f, RaioDoBarril = 2.65f, TempoDoOleo = 8f, TempoDoBarril = 20f;
+    private const float EntreBalas = .18f, PassoDasBalas = 1.7f, EncostaNoBarril = 1.5f;
     private const float LongeDaEstrada = 2.5f, MeiaLarguraDoMuro = 2.4f, BeiraDoMuro = 1.4f, FrenteDoMuro = 1.8f, FilaDoMuro = 6f;
     private const int PorCimaDeTudo = 4000;
 
@@ -41,7 +45,17 @@ public class PoderDoJogador : MonoBehaviour
         ["hum_p_reforcos"] = new Regra { espera = 45f, raio = 2f, pede = new[] { "Toque onde os guerreiros devem chegar" }, recusa = p => PatrulhaUnidade.PodeFicar(p[0]) ? null : "A tropa não consegue ficar aí", usar = p => Novo().StartCoroutineDe(x => x.Reforcar(p[0])) },
         ["hum_p_flechas"] = new Regra { espera = 40f, raio = RaioDasFlechas, pede = new[] { "Toque onde as flechas devem cair" }, usar = p => Novo().StartCoroutineDe(x => x.Flechar(p[0])) },
         ["hum_p_cura"] = new Regra { espera = 45f, raio = RaioDaCura, pede = new[] { "Toque nas tropas que devem se curar" }, recusa = p => Feridas(p[0]).Any() ? null : "Não tem tropa ferida aí", usar = p => Curar(p[0]) },
-        ["hum_p_muro"] = new Regra { espera = 50f, raio = MeiaLarguraDoMuro, pede = new[] { "Toque na estrada onde o muro deve ficar" }, recusa = p => Estrada(p[0], out _, out _) ? null : "O muro só fica na estrada", usar = p => Novo().StartCoroutineDe(x => x.Barrar(p[0])) }
+        ["hum_p_muro"] = new Regra { espera = 50f, raio = MeiaLarguraDoMuro, pede = new[] { "Toque na estrada onde o muro deve ficar" }, recusa = p => Estrada(p[0], out _, out _) ? null : "O muro só fica na estrada", usar = p => Novo().StartCoroutineDe(x => x.Barrar(p[0])) },
+
+        ["elf_p_tornado"] = new Regra { espera = 40f, raio = 1.6f, pede = new[] { "Toque onde o tornado deve nascer" }, usar = p => AreaDeEfeito.Criar(TipoArea.Tornado, p[0], 1.6f, TempoDoTornado) },
+        ["elf_p_raizes"] = new Regra { espera = 45f, raio = RaioDasRaizes, pede = new[] { "Toque na estrada onde as raízes devem nascer" }, recusa = p => Estrada(p[0], out _, out _) ? null : "As raízes só nascem na estrada", usar = p => Novo().StartCoroutineDe(x => x.Enraizar(p[0])) },
+        ["elf_p_orvalho"] = new Regra { espera = 40f, raio = RaioDoOrvalho, pede = new[] { "Toque onde o orvalho deve cair" }, usar = p => Novo().StartCoroutineDe(x => x.Orvalhar(p[0])) },
+        ["elf_p_lobo"] = new Regra { espera = 50f, raio = 2f, pede = new[] { "Toque onde o lobo deve aparecer" }, recusa = p => PatrulhaUnidade.PodeFicar(p[0]) ? null : "O lobo não consegue ficar aí", usar = p => Novo().StartCoroutineDe(x => x.Uivar(p[0])) },
+
+        ["ana_p_bombardeio"] = new Regra { espera = 45f, raio = RaioDaBomba, pede = new[] { "Toque na estrada onde o bombardeio começa" }, recusa = p => Estrada(p[0], out _, out _) ? null : "O bombardeio segue a estrada", usar = p => Novo().StartCoroutineDe(x => x.Bombardear(p[0])) },
+        ["ana_p_torre"] = new Regra { espera = 45f, raio = 8f, pede = new[] { "Toque onde a torre deve ficar" }, recusa = p => ServicoColocacaoTorre.Instancia != null && ServicoColocacaoTorre.Instancia.PosicaoValida(p[0]) ? null : "A torre não cabe aí", usar = p => Novo().StartCoroutineDe(x => x.Armar(p[0])) },
+        ["ana_p_terremoto"] = new Regra { espera = 50f, pede = new string[0], recusa = _ => NoChao().Any() ? null : "Não tem inimigo no chão", usar = _ => Novo().StartCoroutineDe(x => x.Tremer()) },
+        ["ana_p_barril"] = new Regra { espera = 35f, raio = RaioDoBarril, pede = new[] { "Toque na estrada onde o barril deve ficar" }, recusa = p => Estrada(p[0], out _, out _) ? null : "O barril só fica na estrada", usar = p => Novo().StartCoroutineDe(x => x.Largar(p[0])) }
     };
 
     public static Regra De(string id) => Todos.TryGetValue(id, out Regra r) ? r : null;
@@ -75,10 +89,10 @@ public class PoderDoJogador : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private IEnumerator Cair(Vector2 onde)
+    private IEnumerator Cair(Vector2 onde, string desenho = "bomba", int dano = DanoDaBomba)
     {
         if (EfeitoVisual.Tocar("luzdentro", onde, 1f, -1, Queda) is EfeitoVisual sombra) sombra.Pintar(new Color(0f, 0f, 0f, .4f), .35f);
-        EfeitoVisual bomba = EfeitoVisual.Tocar("bomba", onde + Vector2.up * AlturaDaQueda, 9f, PorCimaDeTudo, Queda + 1f);
+        EfeitoVisual bomba = EfeitoVisual.Tocar(desenho, onde + Vector2.up * AlturaDaQueda, 9f, PorCimaDeTudo, Queda + 1f);
         for (float t = 0f; t < Queda; t += Time.deltaTime)
         {
             if (bomba != null) bomba.transform.position = onde + Vector2.up * (AlturaDaQueda * (1f - t / Queda * (t / Queda)));
@@ -89,7 +103,7 @@ public class PoderDoJogador : MonoBehaviour
         TiroDeTorre.MarcarChao(onde, new Color(1f, .7f, .2f), 1f, .8f);
         TremorDaCamera.Tremer();
         foreach (UnidadeController u in Combinacoes.Vizinhos(onde, RaioDaBomba, Faccao.Inimigo))
-            ServicoAplicacaoDano.Aplicar(u, u.transform.position, DanoDaBomba, PedidoDanoFlutuante.Criar(DanoDaBomba, TipoDanoCombate.Fisico), false);
+            ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico), false);
     }
 
     private static void Gritar()
@@ -170,17 +184,17 @@ public class PoderDoJogador : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private IEnumerator CairFlecha(Vector2 onde, float espera)
+    private IEnumerator CairFlecha(Vector2 onde, float espera, string desenho = "flecha")
     {
         yield return new WaitForSeconds(espera);
-        EfeitoVisual flecha = EfeitoVisual.Tocar("flecha", onde + Vector2.up * AlturaDaQueda, 1f, PorCimaDeTudo, QuedaDaFlecha + .1f);
+        EfeitoVisual flecha = EfeitoVisual.Tocar(desenho, onde + Vector2.up * AlturaDaQueda, 1f, PorCimaDeTudo, QuedaDaFlecha + .1f);
         for (float t = 0f; t < QuedaDaFlecha; t += Time.deltaTime)
         {
             if (flecha != null) flecha.transform.position = onde + Vector2.up * (AlturaDaQueda * (1f - t / QuedaDaFlecha));
             yield return null;
         }
         if (flecha != null) Destroy(flecha.gameObject);
-        EfeitoVisual.Tocar("flecha", onde, 1f, 1, 1.2f); // fica cravada
+        if (desenho == "flecha") EfeitoVisual.Tocar(desenho, onde, 1f, 1, 1.2f); // fica cravada
     }
 
     private static IEnumerable<UnidadeController> Feridas(Vector2 onde) => Combinacoes.Vizinhos(onde, RaioDaCura, Faccao.Jogador).Where(u => u.GetVidaAtual() < u.vidaMaxima);
@@ -196,6 +210,126 @@ public class PoderDoJogador : MonoBehaviour
             TextoDanoFlutuante.Criar(u.transform.position + Vector3.up * 2.6f, "+" + cura, verde, 40, 1.2f);
             if (EfeitoVisual.Tocar("cura", u.transform.position, 1f, 140, 1.1f, 0f, u.transform) is EfeitoVisual cruz) cruz.Desvio = Vector3.up * 2.2f;
         }
+    }
+
+    // ─── Elfo ───
+
+    private IEnumerator Enraizar(Vector2 onde)
+    {
+        Estrada(onde, out Vector2 centro, out _);
+        for (int i = 0; i < 9; i++) EfeitoVisual.Tocar("raiz", Espalhado(centro, RaioDasRaizes, i, 9), 1f, 1, TempoDasRaizes, i * .04f);
+        var presos = new HashSet<UnidadeController>();
+        for (float t = 0f; t < TempoDasRaizes; t += Time.deltaTime)
+        {
+            foreach (UnidadeController u in Combinacoes.Vizinhos(centro, RaioDasRaizes, Faccao.Inimigo))
+                if (!u.Voa && presos.Add(u)) EstadoDaUnidade.De(u).Enraizar(u.Chefe ? TempoPreso / 2f : TempoPreso);
+            yield return null;
+        }
+        Destroy(gameObject);
+    }
+
+    private IEnumerator Orvalhar(Vector2 meio)
+    {
+        var azul = new Color32(150, 220, 255, 255);
+        for (int r = 0; r < GotasDeOrvalho; r++)
+        {
+            for (int i = 0; i < 12; i++) StartCoroutine(CairFlecha(Espalhado(meio, RaioDoOrvalho, Random.Range(0, 40), 40), Random.value * .5f, "gota"));
+            yield return new WaitForSeconds(.5f);
+            foreach (UnidadeController u in Combinacoes.Vizinhos(meio, RaioDoOrvalho, Faccao.Inimigo)) ElementosDaUnidade.De(u).Aplicar(Elemento.Molhado);
+            foreach (UnidadeController u in Combinacoes.Vizinhos(meio, RaioDoOrvalho, Faccao.Jogador).Where(u => u.GetVidaAtual() < u.vidaMaxima))
+            {
+                int cura = Mathf.Min(u.vidaMaxima - u.GetVidaAtual(), Mathf.Max(1, Mathf.RoundToInt(u.vidaMaxima * CuraPorGota)));
+                u.CurarVida(cura);
+                TextoDanoFlutuante.Criar(u.transform.position + Vector3.up * 2.6f, "+" + cura, azul, 36, 1f);
+            }
+        }
+        yield return new WaitForSeconds(1f);
+        Destroy(gameObject);
+    }
+
+    private IEnumerator Uivar(Vector2 onde)
+    {
+        EfeitoVisual.Tocar("onda", onde, 10f, -1)?.Pintar(new Color(.55f, .9f, 1f), 1f);
+        UnidadeController lobo = ServicoColocacaoUnidade.Nascer(UnidadesManager.Instancia, Resources.Load<GameObject>("Poderes/LoboEspiritual"), "MobLobo", onde);
+        lobo.ForcaDaOnda = ForcaDoLobo;
+        yield return new WaitForSeconds(TempoDoLobo);
+        if (lobo != null && lobo.EstaVivo)
+        {
+            EfeitoVisual.Tocar("poeira", lobo.transform.position, 12f, 20);
+            Destroy(lobo.gameObject);
+        }
+        Destroy(gameObject);
+    }
+
+    // ─── Anão ───
+
+    /// <summary>As balas caem uma atrás da outra, subindo a estrada na direção de onde os inimigos vêm.</summary>
+    private IEnumerator Bombardear(Vector2 onde)
+    {
+        Estrada(onde, out Vector2 aqui, out Vector2 rumo);
+        for (int i = 0; i < BalasDeCanhao; i++)
+        {
+            StartCoroutine(Cair(aqui, "balaca", DanoDaBala));
+            yield return new WaitForSeconds(EntreBalas);
+            if (!Estrada(aqui - rumo * PassoDasBalas, out Vector2 seguinte, out rumo) || Vector2.Distance(aqui, seguinte) < .3f) break; // acabou a estrada
+            aqui = seguinte;
+        }
+        yield return new WaitForSeconds(Queda + .5f);
+        Destroy(gameObject);
+    }
+
+    private IEnumerator Armar(Vector2 onde)
+    {
+        GameObject canhao = FindObjectsByType<ControladorHUDConstrucaoTorres>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            .SelectMany(c => c.Definicoes).FirstOrDefault(d => d.prefabTorre != null && d.dados != null && d.dados.tipo == TipoTorre.Besta)?.prefabTorre;
+        TorreController torre = canhao != null ? TorresManager.Instancia.InstanciarTorre(canhao, onde, Quaternion.identity) : null;
+        if (torre != null)
+        {
+            torre.Provisoria = true;
+            for (int i = 0; i < 2; i++) torre.SubirNivel();
+            EfeitoVisual.Tocar("poeira", onde, 10f, 60);
+            yield return new WaitForSeconds(TempoDaTorre);
+            if (torre != null)
+            {
+                EfeitoVisual.Tocar("poeira", onde, 10f, 60);
+                Destroy(torre.gameObject);
+            }
+        }
+        Destroy(gameObject);
+    }
+
+    private static IEnumerable<UnidadeController> NoChao() => FindObjectsByType<UnidadeController>(FindObjectsSortMode.None).Where(u => u.EstaVivo && u.faccao == Faccao.Inimigo && !u.Voa);
+
+    private IEnumerator Tremer()
+    {
+        foreach (UnidadeController u in NoChao())
+        {
+            EfeitoVisual.Tocar("racha", u.transform.position, 10f, -1);
+            EfeitoVisual.Tocar("rachada", u.transform.position, 1f, -1, TempoDoTremor, .2f);
+            EfeitoVisual.Tocar("poeira", u.transform.position, 10f, 20);
+            EstadoDaUnidade.De(u).Atordoar(u.Chefe ? TempoDoTremor / 2f : TempoDoTremor);
+            ServicoAplicacaoDano.Aplicar(u, u.transform.position, DanoDoTerremoto, PedidoDanoFlutuante.Criar(DanoDoTerremoto, TipoDanoCombate.Fisico), false);
+        }
+        for (int i = 0; i < 5; i++)
+        {
+            TremorDaCamera.Tremer();
+            yield return new WaitForSeconds(.2f);
+        }
+        Destroy(gameObject);
+    }
+
+    /// <summary>O barril espera na estrada e quebra quando o primeiro inimigo encosta.</summary>
+    private IEnumerator Largar(Vector2 onde)
+    {
+        Estrada(onde, out Vector2 centro, out _);
+        EfeitoVisual.Tocar("poeira", centro, 12f, 20);
+        EfeitoVisual barril = EfeitoVisual.Tocar("barril", centro, 1f, 2, TempoDoBarril + 1f);
+        for (float t = 0f; t < TempoDoBarril && !Combinacoes.Vizinhos(centro, EncostaNoBarril, Faccao.Inimigo).Any(u => !u.Voa); t += Time.deltaTime) yield return null;
+        if (barril != null) Destroy(barril.gameObject);
+        EfeitoVisual.Tocar("splash", centro, 14f, 12);
+        EfeitoVisual.Tocar("jorra_madeira", centro, 18f, 14);
+        AreaDeEfeito.Criar(TipoArea.Oleo, centro, RaioDoBarril, TempoDoOleo);
+        Destroy(gameObject);
     }
 
     /// <summary>O ponto da estrada mais perto dali e para onde ela vai.</summary>

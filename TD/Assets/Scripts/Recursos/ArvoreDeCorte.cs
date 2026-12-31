@@ -17,6 +17,32 @@ public class ArvoreDeCorte : MonoBehaviour
     private Sprite _toco, _lenha;
     private MonoBehaviour _dono;
     private int _golpes;
+    private float _proximoGalho;
+    private static readonly System.Collections.Generic.List<ArvoreDeCorte> Todas = new();
+
+    // Floresta desperta
+    public const float RaioDoGalho = 6f, EntreGalhos = 1.5f;
+    public const int DanoDoGalho = 15;
+
+    private void OnEnable() => Todas.Add(this);
+    private void OnDisable() => Todas.Remove(this);
+
+    /// <summary>Há uma árvore de pé perto dali?</summary>
+    public static bool TemPerto(Vector2 onde, float raio) => Todas.Exists(a => a.EmPe && Vector2.Distance(a.transform.position, onde) <= raio);
+
+    private void Update()
+    {
+        if (!EmPe || Time.time < _proximoGalho) return;
+        _proximoGalho = Time.time + EntreGalhos;
+        if (!HabilidadeDoJogador.Tem("elf_desperta")) return;
+        UnidadeController perto = null;
+        foreach (UnidadeController u in Combinacoes.Vizinhos(transform.position, RaioDoGalho, Faccao.Inimigo))
+            if (!u.Voa && (perto == null || Vector2.Distance(u.transform.position, transform.position) < Vector2.Distance(perto.transform.position, transform.position))) perto = u;
+        if (perto == null) return;
+        StartCoroutine(Tremer());
+        EfeitoVisual.Tocar("raiz", perto.transform.position, 1f, 3, .5f);
+        Combinacoes.Ferir(perto, DanoDoGalho, new Color32(150, 226, 110, 255));
+    }
 
     public bool EmPe { get; private set; } = true;
     public bool Livre => EmPe && _dono == null;

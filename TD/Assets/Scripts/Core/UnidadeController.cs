@@ -121,6 +121,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         {
             Soltar(prefab, alvo, dano, escala);
             if (HabilidadeDoJogador.RepeteOTiro(this)) StartCoroutine(SoltarOutro(prefab, alvo, dano, escala));
+            if (HabilidadeDoJogador.OutroAlvo(this, alvo) is { } outro) StartCoroutine(SoltarOutro(prefab, outro, dano, escala));
         });
     }
 
@@ -324,7 +325,8 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         return alvo != null &&
                alvo != this &&
                alvo.EstaVivo &&
-               alvo.faccao != faccao;
+               alvo.faccao != faccao &&
+               !EstadoDaUnidade.Invisivel(alvo);
     }
 
     // Buffer reutilizável por instância para EncontrarInimigoMaisProximo
@@ -393,6 +395,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (pegou) GolpePegou(alvo);
         if (!alvo.EstaVivo) AoMatar(alvo);
         else if (pegou) AoAcertar(alvo);
+        if (pegou) HabilidadeDoJogador.Espinhar(alvo, this, dano);
         if (pegou && HabilidadeDoJogador.Revida(alvo, this))
         {
             Combinacoes.Avisar(alvo, "Revidou!", Color.white);
@@ -403,6 +406,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>O golpe desta unidade pegou, de perto ou de longe: hora das habilidades com chance.</summary>
     public void GolpePegou(UnidadeController alvo)
     {
+        HabilidadeDoJogador.AoPegar(this, alvo);
         if (!alvo.EstaVivo) return;
         ElementoDaClasse.NoGolpe(this, alvo);
         if (alvo.EstaVivo && TryGetComponent(out UnidadeModificadores m)) m.NoGolpe(alvo);

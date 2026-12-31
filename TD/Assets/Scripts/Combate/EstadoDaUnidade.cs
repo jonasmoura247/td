@@ -15,7 +15,11 @@ public class EstadoDaUnidade : MonoBehaviour
     private Rigidbody2D _rb;
     private bool _presa, _iaLigada;
     private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _golpe = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas, _barradaAte;
-    private Vector2 _muro, _beira;
+    private Vector2 _muro, _beira, _empurrao;
+    private float _empurraoAte, _sumidaAte, _vistaAte, _marcadaAte;
+    private bool _fantasma, _apagada;
+    private const float TempoDoEmpurrao = .25f, VistaAoAtacar = .5f;
+    private static readonly Color Apagada = new(.62f, .8f, 1f, .4f);
     private Vector2 _fuga;
     private EfeitoVisual _marca;
 
@@ -76,6 +80,45 @@ public class EstadoDaUnidade : MonoBehaviour
         return true;
     }
 
+    /// <summary>Presa no chão, mas ainda luta.</summary>
+    public void Enraizar(float segundos)
+    {
+        _travadaAte = Mathf.Max(_travadaAte, Time.time + segundos);
+        EfeitoVisual.Tocar("raiz", transform.position, 1f, NaFrente, segundos, 0f, transform);
+    }
+
+    /// <summary>Joga para trás: contra o próprio passo ou, parada, para longe de quem bateu.</summary>
+    public void Empurrar(Vector2 longe, float distancia)
+    {
+        if (_presa || Time.time < _empurraoAte + EntreTravas || _rb == null) return;
+        Vector2 passo = _rb.linearVelocity, para = passo.sqrMagnitude > .1f ? -passo : longe;
+        if (para.sqrMagnitude < .0001f) para = Vector2.right;
+        (_empurrao, _empurraoAte) = (para.normalized * (distancia / TempoDoEmpurrao), Time.time + TempoDoEmpurrao);
+        EfeitoVisual.Tocar("poeira", transform.position, 14f, 2);
+    }
+
+    /// <summary>Marcada, leva mais dano de tudo.</summary>
+    public void Marcar(float segundos)
+    {
+        if (Time.time >= _marcadaAte && EfeitoVisual.Tocar("marca", transform.position, 1f, NaFrente, segundos, 0f, transform) is EfeitoVisual m) m.Desvio = Vector3.up * 3.2f;
+        _marcadaAte = Time.time + segundos;
+    }
+    public static bool Marcada(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._marcadaAte;
+
+    /// <summary>Ninguém consegue mirar nela por um tempo.</summary>
+    public void Sumir(float segundos) => _sumidaAte = Time.time + segundos;
+
+    /// <summary>Só aparece na hora em que ataca.</summary>
+    public void VirarFantasma()
+    {
+        if (_fantasma) return;
+        _fantasma = true;
+        _unidade.OnAtaqueExecutado += () => _vistaAte = Time.time + VistaAoAtacar;
+    }
+
+    private bool Sumida => Time.time < _sumidaAte || _fantasma && Time.time >= _vistaAte;
+    public static bool Invisivel(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && e.Sumida;
+
     /// <summary>Tem um muro na frente (e a beira dele ao lado): não avança, mas luta e abre espaço para quem está junto.</summary>
     public void Barrar(Vector2 frente, Vector2 beira, float segundos) => (_muro, _beira, _barradaAte) = (frente, beira, Time.time + segundos);
 
@@ -115,6 +158,11 @@ public class EstadoDaUnidade : MonoBehaviour
 
     private void Update()
     {
+        if (_apagada != Sumida)
+        {
+            _apagada = !_apagada;
+            ControladorEfeitosStatusUnidade.De(_unidade).Tingir(_apagada ? Apagada : Color.white);
+        }
         if (!_presa || Time.time < _presaAte) return;
         _presa = false;
         _unidade.enabled = true;
@@ -124,6 +172,7 @@ public class EstadoDaUnidade : MonoBehaviour
     private void FixedUpdate()
     {
         if (_rb == null || !_unidade.EstaVivo) return;
+        if (Time.time < _empurraoAte) { _rb.linearVelocity = _empurrao; return; }
         _rb.linearVelocity = _presa ? (Time.time < _voltaEm ? _fuga : -_fuga) : Time.time < _travadaAte ? Vector2.zero : _rb.linearVelocity * (Ritmo * Passo * Pressa);
         if (Time.time >= _barradaAte) return;
         foreach (Vector2 lado in new[] { _muro, _beira }) _rb.linearVelocity -= lado * Mathf.Max(0f, Vector2.Dot(_rb.linearVelocity, lado));

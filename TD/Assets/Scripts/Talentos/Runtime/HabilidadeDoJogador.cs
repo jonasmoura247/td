@@ -18,7 +18,22 @@ public static class HabilidadeDoJogador
     public const int MaximoDeIrmaos = 3;
     private const float RaioDosIrmaos = 4f, RaioDaCoragem = 6f, QuaseParado = .5f;
 
-    private static readonly Color Dourado = new Color32(255, 214, 110, 255), Claro = new Color32(236, 236, 220, 255);
+    // Elfo
+    public const float PressaDaLeveza = .15f, ChanceDeCurva = .20f, ChanceDeBrisa = .15f, DanoDeLonge = .40f, DanoPerdidoNaTempestade = .30f;
+    public const float SeivaPorSegundo = .02f, ParteDoEspinho = .30f, TorreMaisCara = .20f;
+    public const float ChanceDeEsquiva = .15f, DanoPelasCostas = .50f, ChanceDeMarca = .20f, DanoNoMarcado = .25f, TempoDaMarca = 5f, ChanceDeSumir = .30f, TempoSumido = 4f, VidaPerdidaNoFantasma = .50f;
+    public const float Longe = 10f, RaioDaSeiva = 6f;
+    private const float RaioDaCurva = 6f, ForcaDaBrisa = 1.8f;
+
+    // Anão
+    public const float ParteDaCarga = .50f, DanoDePerto = .40f, PressaDaRecarga = .20f, ParteDoTiroPesado = .50f, AlcancePerdidoNoPesado = .25f;
+    public const float MenosComAco = .15f, FeiticoMaisCurto = .50f, DescontoDaMelhoria = .20f, ChanceDeResistir = .25f, ChanceDeMartelada = .20f, TempoDaMartelada = 1.2f;
+    public const float OuroDaPicareta = .25f, PressaDoCarrinho = .25f, ChanceDeVeio = .15f, ChanceDeGole = .10f, CuraDoGole = .10f, DanoDoGole = .25f, TempoDoGole = 5f, DanoPorCem = .05f, MaximoDaFebre = .50f, TudoMaisCaro = .20f;
+    public const float Perto = 5f;
+    public const int TirosComOleo = 5;
+    private const float RaioDoTiro = 2.4f;
+
+    private static readonly Color Dourado = new Color32(255, 214, 110, 255), Claro = new Color32(236, 236, 220, 255), Folha = new Color32(150, 226, 110, 255);
 
     /// <summary>Os testes fixam a sorte aqui; null = sorteio de verdade.</summary>
     public static float? SorteFixa;
@@ -29,7 +44,13 @@ public static class HabilidadeDoJogador
 
     // ─── Compra ───
 
-    public static int CustoDaTropa(int custo) => Tem("gob_bando") ? Mathf.RoundToInt(custo * (1f - Desconto)) : custo;
+    public static int CustoDaTropa(int custo) => Mathf.RoundToInt(custo * (Tem("gob_bando") ? 1f - Desconto : 1f) * Febre);
+
+    public static int CustoDaTorre(int custo) => Mathf.RoundToInt(custo * (Tem("elf_desperta") ? 1f + TorreMaisCara : 1f) * Febre);
+
+    public static int CustoDeMelhorar(int custo) => Mathf.RoundToInt(custo * (Tem("ana_desconto") ? 1f - DescontoDaMelhoria : 1f) * Febre);
+
+    private static float Febre => Tem("ana_febre") ? 1f + TudoMaisCaro : 1f;
 
     /// <summary>Quantas tropas vêm em uma compra.</summary>
     public static int PorCompra() => (Tem("gob_horda") ? 2 : 1) + (Tem("gob_mais_um") && Sorte(ChanceMaisUm) ? 1 : 0);
@@ -43,17 +64,34 @@ public static class HabilidadeDoJogador
         if (Tem("gob_correria")) EstadoDaUnidade.De(u).Passo = 1f + Correria;
         if (Tem("gob_horda") && u is not MineiroAliadoController) u.vidaMaxima = Mathf.Max(1, Mathf.RoundToInt(u.vidaMaxima * (1f - VidaPerdidaNaHorda)));
         if (Tem("hum_parede") && u is HumanoGuerreiro) EstadoDaUnidade.De(u).Passo = 1f - PassoPerdidoNaParede;
+        if (Tem("elf_fantasma") && u is ElfoAssassino)
+        {
+            u.vidaMaxima = Mathf.Max(1, Mathf.RoundToInt(u.vidaMaxima * (1f - VidaPerdidaNoFantasma)));
+            EstadoDaUnidade.De(u).VirarFantasma();
+        }
+        if (Tem("ana_carrinho") && u is MineiroAliadoController { Fazendo: MineiroAliadoController.Trabalho.Ouro }) EstadoDaUnidade.De(u).Passo = 1f + PressaDoCarrinho;
+        if (Tem("elf_seiva") && !u.TryGetComponent(out RegeneracaoVida _))
+        {
+            var seiva = u.gameObject.AddComponent<RegeneracaoVida>();
+            (seiva.vidaPorSegundo, seiva.soPertoDeArvore) = (u.vidaMaxima * SeivaPorSegundo, true);
+        }
         if (Tem("hum_bencao") && !u.TryGetComponent(out RegeneracaoVida _)) u.gameObject.AddComponent<RegeneracaoVida>().vidaPorSegundo = u.vidaMaxima * CuraPorSegundo * ForcaDaCura;
     }
 
-    public static float Dano(UnidadeController u) =>
-        u.faccao == Faccao.Jogador && Tem("gob_empurra") ? 1f + DanoPorPerto * Mathf.Min(MaximoPerto, Combinacoes.Vizinhos(u.transform.position, RaioDoBando, Faccao.Jogador).Count(v => v != u)) : 1f;
+    public static float Dano(UnidadeController u)
+    {
+        if (u.faccao != Faccao.Jogador) return 1f;
+        if (Tem("gob_empurra")) return 1f + DanoPorPerto * Mathf.Min(MaximoPerto, Combinacoes.Vizinhos(u.transform.position, RaioDoBando, Faccao.Jogador).Count(v => v != u));
+        return Tem("ana_febre") && OuroManager.Instance != null ? 1f + Mathf.Min(MaximoDaFebre, OuroManager.Instance.GetOuro() / 100 * DanoPorCem) : 1f;
+    }
 
     /// <summary>Verdadeiro se a tropa escapou deste golpe.</summary>
     public static bool Escapou(UnidadeController u)
     {
-        if (u.faccao != Faccao.Jogador || !Tem("gob_fuga") || !Fraco(u) || !Sorte(ChanceDeFugir)) return false;
-        Combinacoes.Avisar(u, "Escapou!", Claro);
+        if (u.faccao != Faccao.Jogador) return false;
+        bool fugiu = Tem("gob_fuga") && Fraco(u) && Sorte(ChanceDeFugir), esquivou = Tem("elf_passo") && Sorte(ChanceDeEsquiva);
+        if (!fugiu && !esquivou) return false;
+        Combinacoes.Avisar(u, fugiu ? "Escapou!" : "Esquivou!", Claro);
         return true;
     }
 
@@ -64,7 +102,7 @@ public static class HabilidadeDoJogador
     {
         critico = false;
         if (autor == null || alvo == null || autor.faccao == alvo.faccao) return dano;
-        float vezes = 1f;
+        float vezes = 1f, distancia = Vector2.Distance(autor.transform.position, alvo.transform.position);
         if (autor.faccao == Faccao.Jogador)
         {
             if (Tem("hum_luz") && MortoVivo(alvo)) vezes += DanoDaLuz;
@@ -75,7 +113,15 @@ public static class HabilidadeDoJogador
                 if (critico) vezes *= Tem("hum_elite") ? CriticoDaElite : autor.multiplicadorCritico;
                 if (Tem("hum_ponta")) vezes *= Furar(alvo);
             }
+            if (autor is ElfoAssassino)
+            {
+                if (Tem("elf_emboscada") && !DeFrente(alvo, autor)) vezes += DanoPelasCostas;
+                if (Tem("elf_aguia") && distancia >= Longe) vezes += DanoDeLonge;
+                if (Tem("elf_tempestade")) vezes *= 1f - DanoPerdidoNaTempestade;
+            }
+            if (autor is AnaoBucaneiro && Tem("ana_chumbo") && distancia <= Perto) vezes += DanoDePerto;
         }
+        else if (Tem("ana_aco")) vezes = 1f - MenosComAco;
         else if (alvo is HumanoGuerreiro)
         {
             if (Tem("hum_escudo") && DeFrente(alvo, autor)) vezes *= 1f - MenosDeFrente;
@@ -113,9 +159,63 @@ public static class HabilidadeDoJogador
     public static bool RepeteOTiro(UnidadeController u) => u.faccao == Faccao.Jogador &&
         (u is HumanoArqueiroController && Tem("hum_dupla") && Sorte(ChanceDeDupla) || u is HumanoFeiticeiraController && Tem("hum_eco") && Sorte(ChanceDeEco));
 
+    /// <summary>O inimigo que leva a flecha curva, ou null.</summary>
+    public static Transform OutroAlvo(UnidadeController u, Transform alvo)
+    {
+        if (u.faccao != Faccao.Jogador || u is not ElfoAssassino || !Tem("elf_curva") || !Sorte(ChanceDeCurva)) return null;
+        UnidadeController outro = Combinacoes.Vizinhos(alvo.position, RaioDaCurva, Faccao.Inimigo).Where(v => v.transform != alvo).OrderBy(v => Vector2.Distance(v.transform.position, alvo.position)).FirstOrDefault();
+        return outro != null ? outro.transform : null;
+    }
+
+    /// <summary>Depois que o golpe ou tiro de uma tropa pega, tenha ou não matado.</summary>
+    public static void AoPegar(UnidadeController autor, UnidadeController alvo)
+    {
+        if (autor.faccao != Faccao.Jogador || alvo.faccao == Faccao.Jogador) return;
+        if (Tem("ana_pesado") && autor is AnaoBucaneiro) Estourar(alvo, Mathf.Max(1, Mathf.RoundToInt(autor.GetDanoAtaque() * ParteDoTiroPesado)));
+        if (Tem("ana_cerveja") && autor.EstaVivo && Sorte(ChanceDeGole))
+        {
+            autor.CurarVida(Mathf.Max(1, Mathf.RoundToInt(autor.vidaMaxima * CuraDoGole)));
+            EstadoDaUnidade.De(autor).Enfurecer(1f + DanoDoGole, TempoDoGole);
+            Combinacoes.Avisar(autor, "Um gole!", Dourado);
+        }
+        if (!alvo.EstaVivo)
+        {
+            if (!Tem("elf_sumico") || !autor.EstaVivo || !Sorte(ChanceDeSumir)) return;
+            EstadoDaUnidade.De(autor).Sumir(TempoSumido);
+            Combinacoes.Avisar(autor, "Sumiu!", Claro);
+            return;
+        }
+        if (Tem("elf_marca") && Sorte(ChanceDeMarca)) EstadoDaUnidade.De(alvo).Marcar(TempoDaMarca);
+        if (Tem("elf_brisa") && !alvo.Chefe && Sorte(ChanceDeBrisa)) EstadoDaUnidade.De(alvo).Empurrar(alvo.transform.position - autor.transform.position, ForcaDaBrisa);
+        if (Tem("ana_martelada") && autor is AnaoGuerreiro && Sorte(ChanceDeMartelada) && EstadoDaUnidade.De(alvo).Atordoar(TempoDaMartelada)) Combinacoes.Avisar(alvo, "Atordoou!", Dourado);
+    }
+
+    /// <summary>Uma explosão pequena: fere quem está em volta do alvo.</summary>
+    private static void Estourar(UnidadeController alvo, int dano)
+    {
+        if (EfeitoVisual.Tocar("fogo", alvo.transform.position, 18f, 24) is EfeitoVisual fogo) fogo.Pintar(Color.white, .7f);
+        foreach (UnidadeController v in Combinacoes.Vizinhos(alvo.transform.position, RaioDoTiro, Faccao.Inimigo))
+            if (v != alvo) Combinacoes.Ferir(v, dano, ElementosDaUnidade.Fogo);
+    }
+
+    /// <summary>Quem bate de perto em uma tropa com espinhos se fere.</summary>
+    public static void Espinhar(UnidadeController alvo, UnidadeController autor, int dano)
+    {
+        if (alvo.faccao != Faccao.Jogador || !Tem("elf_espinhos") || !autor.EstaVivo || autor.AtacaDeLonge || Vector2.Distance(alvo.transform.position, autor.transform.position) > RaioDosIrmaos) return;
+        Combinacoes.Ferir(autor, Mathf.Max(1, Mathf.RoundToInt(dano * ParteDoEspinho)), Folha);
+    }
+
+    public static float AlcanceDoAnao(UnidadeController u) => u is AnaoBucaneiro && u.faccao == Faccao.Jogador && Tem("ana_pesado") ? 1f - AlcancePerdidoNoPesado : 1f;
+
     public static float AlcanceDoArqueiro => Tem("hum_corda") ? 1f + CordaMaior : 1f;
 
-    public static float Ritmo(UnidadeController u) => u is HumanoArqueiroController && u.faccao == Faccao.Jogador && Tem("hum_elite") ? 1f - RitmoPerdidoNaElite : 1f;
+    public static float Ritmo(UnidadeController u)
+    {
+        if (u.faccao != Faccao.Jogador) return 1f;
+        if (Tem("elf_leveza")) return 1f + PressaDaLeveza;
+        if (u is AnaoBucaneiro && Tem("ana_recarga")) return 1f + PressaDaRecarga;
+        return u is HumanoArqueiroController && Tem("hum_elite") ? 1f - RitmoPerdidoNaElite : 1f;
+    }
 
     /// <summary>Quanto mais perto o guerreiro parece para o inimigo que escolhe em quem bater.</summary>
     public static float Atracao(UnidadeController alvo) => alvo.faccao == Faccao.Jogador && alvo is HumanoGuerreiro && Tem("hum_segura") ? Chamado : 0f;
@@ -135,6 +235,34 @@ public static class HabilidadeDoJogador
         if (EfeitoVisual.Tocar("onda", u.transform.position, 10f, -1) is EfeitoVisual onda) onda.Pintar(Dourado, .8f);
         return true;
     }
+
+    // ─── Torres ───
+
+    /// <summary>Até que nível esta torre sobe. Com a Obra-prima, uma passa do limite e as outras param antes.</summary>
+    public static int NivelMaximo(TorreController torre)
+    {
+        if (!Tem("ana_obra")) return TorreEconomia.NivelMaximo;
+        bool jaTem = TorresManager.Instancia != null && TorresManager.Instancia.TorresRegistadas.Any(t => t != null && t != torre && !t.Provisoria && t.Nivel >= TorreEconomia.NivelMaximo);
+        return jaTem ? TorreEconomia.NivelMaximo - 1 : TorreEconomia.NivelObraPrima;
+    }
+
+    public static float TempoDoFeitico => Tem("ana_reparo") ? 1f - FeiticoMaisCurto : 1f;
+
+    public static bool TorreResistiu() => Tem("ana_reforco") && Sorte(ChanceDeResistir);
+
+    /// <summary>O canhão com carga extra fere quem está em volta com esta parte do dano.</summary>
+    public static float CargaDoCanhao => Tem("ana_carga") ? ParteDaCarga : 0f;
+
+    /// <summary>O óleo que veio da mina sai nos próximos tiros.</summary>
+    public static void NoTiroDeTorre(UnidadeController alvo)
+    {
+        TorresManager torres = TorresManager.Instancia;
+        if (torres == null || torres.TirosComOleo <= 0 || !alvo.EstaVivo) return;
+        torres.TirosComOleo--;
+        ElementosDaUnidade.De(alvo).Aplicar(Elemento.Oleo);
+    }
+
+    public static int CopiasNoTornado(int normal) => Tem("elf_tempestade") ? normal * 2 : normal;
 
     // ─── Inimigos ───
 
@@ -173,7 +301,16 @@ public static class HabilidadeDoJogador
     }
 
     /// <summary>O Saqueador não ganha ouro da mina entre uma onda e outra.</summary>
-    public static int OuroDaMina(int ouro) => Tem("gob_saqueador") && Object.FindFirstObjectByType<WaveManager>() is { OndaAtiva: false } ? 0 : ouro;
+    public static int OuroDaMina(int ouro)
+    {
+        if (Tem("gob_saqueador") && Object.FindFirstObjectByType<WaveManager>() is { OndaAtiva: false }) return 0;
+        return Mathf.RoundToInt(ouro * (Tem("ana_picareta") ? 1f + OuroDaPicareta : 1f)) * (Tem("ana_veio") && Sorte(ChanceDeVeio) ? 2 : 1);
+    }
+
+    public static void AoEntregarOuro()
+    {
+        if (Tem("ana_oleo") && TorresManager.Instancia != null) TorresManager.Instancia.TirosComOleo += TirosComOleo;
+    }
 }
 
 /// <summary>Inimigo que aceitou o suborno: larga a luta e volta por onde veio.</summary>

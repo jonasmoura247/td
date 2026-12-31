@@ -9,7 +9,7 @@ public abstract class AnaoAtirador : AnoesController
 
     private float _proximoAtaque;
 
-    public override float AlcanceDeTiro => distanciaAtaque;
+    public override float AlcanceDeTiro => distanciaAtaque * HabilidadeDoJogador.AlcanceDoAnao(this);
 
     public override void ExecutarAtaqueIA(UnidadeController alvo) => Atirar(tiroPrefab, alvo.transform, GetDanoAtaque());
 
@@ -17,7 +17,7 @@ public abstract class AnaoAtirador : AnoesController
     {
         if (!estaVivo || IAManda) return;
 
-        UnidadeController alvo = EncontrarInimigoMaisProximo(distanciaAtaque);
+        UnidadeController alvo = EncontrarInimigoMaisProximo(AlcanceDeTiro);
         if (alvo == null)
         {
             movimento?.ContinuarMovimento();

@@ -10,6 +10,8 @@ public class RegeneracaoVida : MonoBehaviour
     [Tooltip("Pontos de vida regenerados por segundo.")]
     public float vidaPorSegundo = 5f;
 
+    public bool soPertoDeArvore;
+
     private UnidadeController _unidade;
     private float _acumulador;
 
@@ -22,6 +24,8 @@ public class RegeneracaoVida : MonoBehaviour
     {
         if (_unidade == null || !_unidade.EstaVivo) return;
         if (_unidade.GetVidaAtual() >= _unidade.vidaMaxima) return;
+
+        if (soPertoDeArvore && !ArvoreDeCorte.TemPerto(transform.position, HabilidadeDoJogador.RaioDaSeiva)) return;
 
         _acumulador += Time.deltaTime;
         if (vidaPorSegundo * _acumulador < 1f) return; // a cura é de 1 em 1: por quadro, curaria muito mais que o número

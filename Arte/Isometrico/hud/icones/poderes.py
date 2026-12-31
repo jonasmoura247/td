@@ -1,5 +1,5 @@
 """Desenhos dos poderes no mapa: bomba caindo, boca do túnel e poça de gosma (a poça de óleo em verde)."""
-import json,os
+import json,math,os
 from PIL import Image
 from icones import X,sc,luzp,R as P,D
 from corta import reduz as red
@@ -15,6 +15,21 @@ def alto(n,h,r=0):
 i=alto('flecha',40,180); L.append(('flecha_q00',i,i.width//2,i.height-3))
 i=alto('escudo',62); L.append(('muro_q00',i,i.width//2,i.height-6))
 i=alto('mais',22); L.append(('cura_q00',i,i.width//2,i.height//2))
+for n,d,h in(('raiz','raiz',58),('gota','gota_agua',20),('marca','alvo_r',30),('barril','barril',50),('obra','estrela',34)): i=alto(d,h); L.append((n+'_q00',i,i.width//2,i.height-(4 if h>40 else h//2)))
+def racha(k,W=200,H=108):
+    import random; from PIL import ImageDraw; r=random.Random(7); i=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(i); T=[]
+    for b in range(7):
+        a=b*math.tau/7+r.uniform(-.25,.25); x,y=W/2,H/2; p=[(x,y)]
+        for s in range(6): a+=(-1)**(s+b)*r.uniform(.4,1.1); x+=math.cos(a)*17; y+=math.sin(a)*9; p.append((x,y))
+        p=p[:3+2*k]; T.append(p)
+        if k: q=p[2]; T.append([q,(q[0]+math.cos(a+1)*18,q[1]+math.sin(a+1)*9)])
+    for cor,dy,g in (((214,176,120,255),2,1),((74,44,30,255),0,1),((30,16,16,255),0,0)):
+        for p in T:
+            for s in range(len(p)-1): w=max(1,(6 if g else 4)-s); d.line([(p[s][0],p[s][1]+dy),(p[s+1][0],p[s+1][1]+dy)],fill=cor,width=w)
+    return i
+for k in range(3): i=racha(k); L.append((f'racha_q{k:02}' if k<2 else 'rachada_q00',i,100,54))
+b=corta('bala',26)
+for k in range(4): i=b.rotate(-90*k,expand=True); L.append((f'balaca_q{k:02}',i,i.width//2,i.height//2))
 for s in j['sprites']:
     if s['nome'].startswith('poca_q'): L.append((s['nome'].replace('poca','gosma'),luzp(tiros.crop((s['x'],s['y'],s['x']+s['w'],s['y']+s['h'])),GOSMA),s['pivoX'],s['pivoY']))
 W=4*180; f=Image.new('RGBA',(W,400)); x=y=1; alto=0; R=[]

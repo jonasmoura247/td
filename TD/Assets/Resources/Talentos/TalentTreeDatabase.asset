@@ -650,78 +650,72 @@ MonoBehaviour:
       efeitos: []
   - raca: 2
     nos:
-    - id: elf_orvalho
-      nomeExibicao: Orvalho
-      descricaoTooltip: "Suas tropas t\xEAm 15% de chance de molhar o alvo. Molhado,
-        ele congela na hora com frio."
+    - id: elf_leveza
+      nomeExibicao: Leveza
+      descricaoTooltip: "Suas tropas atacam 15% mais r\xE1pido."
       coluna: 0
       linha: 0
-      icone: {fileID: -642431266, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      icone: {fileID: 806652271, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
       custoPontos: 1
       nivelMinimoRaca: 2
       grupoEscolhaId: 
-      caminho: 
+      caminho: Vento e flecha
       anteriorId: 
       requisitosItemIds: []
-      efeitos:
-      - alvo: 0
-        subtipoFiltro: 0
-        racaAlvoInimigo: 0
-        stat: 11
-        valorFlat: 0
-        valorPercentual: 15
-    - id: elf_lamina
-      nomeExibicao: "L\xE2mina fina"
-      descricaoTooltip: "Todo assassino j\xE1 pode fazer sangrar. Com esta, cada
-        golpe ganha mais uma chance, de 25%."
-      coluna: 1
-      linha: 0
-      icone: {fileID: -568653289, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
-      custoPontos: 1
-      nivelMinimoRaca: 2
-      grupoEscolhaId: 
-      caminho: 
-      anteriorId: 
-      requisitosItemIds: []
-      efeitos:
-      - alvo: 0
-        subtipoFiltro: 4
-        racaAlvoInimigo: 0
-        stat: 10
-        valorFlat: 0
-        valorPercentual: 25
-    - id: elf_geada
-      nomeExibicao: Geada
-      descricaoTooltip: A magia tem 35% de chance de dar frio. O frio deixa lento,
-        e na terceira vez congela.
+      efeitos: []
+    - id: elf_curva
+      nomeExibicao: Flecha curva
+      descricaoTooltip: 20% de chance de o assassino mandar outra flecha em um segundo
+        inimigo.
       coluna: 0
       linha: 1
-      icone: {fileID: -818764560, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      icone: {fileID: 365069998, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
       custoPontos: 1
       nivelMinimoRaca: 4
       grupoEscolhaId: 
-      caminho: 
-      anteriorId: 
+      caminho: Vento e flecha
+      anteriorId: elf_leveza
       requisitosItemIds: []
-      efeitos:
-      - alvo: 0
-        subtipoFiltro: 3
-        racaAlvoInimigo: 0
-        stat: 7
-        valorFlat: 0
-        valorPercentual: 35
+      efeitos: []
+    - id: elf_brisa
+      nomeExibicao: Brisa
+      descricaoTooltip: "Golpes t\xEAm 15% de chance de empurrar o alvo para tr\xE1s.
+        Chefes n\xE3o s\xE3o empurrados."
+      coluna: 0
+      linha: 2
+      icone: {fileID: -1891388546, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Vento e flecha
+      anteriorId: elf_curva
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_aguia
+      nomeExibicao: "Olho de \xE1guia"
+      descricaoTooltip: "Flechas ferem 40% mais quem est\xE1 longe."
+      coluna: 0
+      linha: 3
+      icone: {fileID: 1473286519, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: Vento e flecha
+      anteriorId: elf_brisa
+      requisitosItemIds: []
+      efeitos: []
     - id: elf_redemoinho
       nomeExibicao: Redemoinho
       descricaoTooltip: A magia tem 10% de chance de criar um tornado. Flechas que
         passam por ele se espalham.
-      coluna: 1
-      linha: 1
-      icone: {fileID: -1102641139, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      coluna: 0
+      linha: 4
+      icone: {fileID: -1248445005, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
       custoPontos: 1
-      nivelMinimoRaca: 4
+      nivelMinimoRaca: 10
       grupoEscolhaId: 
-      caminho: 
-      anteriorId: 
+      caminho: Vento e flecha
+      anteriorId: elf_aguia
       requisitosItemIds: []
       efeitos:
       - alvo: 0
@@ -730,21 +724,306 @@ MonoBehaviour:
         stat: 12
         valorFlat: 0
         valorPercentual: 10
-    poderes: []
+    - id: elf_tempestade
+      nomeExibicao: Tempestade
+      descricaoTooltip: Tornados espalham o dobro de flechas, mas as flechas das
+        tropas ferem 30% menos.
+      coluna: 0
+      linha: 5
+      icone: {fileID: -1047626040, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Vento e flecha
+      anteriorId: elf_redemoinho
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_raizes
+      nomeExibicao: "Ra\xEDzes"
+      descricaoTooltip: "Golpes das tropas t\xEAm 10% de chance de prender o alvo
+        no lugar."
+      coluna: 1
+      linha: 0
+      icone: {fileID: -957865130, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      caminho: Natureza
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 0
+        racaAlvoInimigo: 0
+        stat: 14
+        valorFlat: 0
+        valorPercentual: 10
+    - id: elf_seiva
+      nomeExibicao: Seiva
+      descricaoTooltip: "Perto de \xE1rvores, suas tropas recuperam 2% da vida por
+        segundo."
+      coluna: 1
+      linha: 1
+      icone: {fileID: -1560884778, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      caminho: Natureza
+      anteriorId: elf_raizes
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_espinhos
+      nomeExibicao: Espinhos
+      descricaoTooltip: Quem bate de perto nas suas tropas leva 30% do dano de volta.
+      coluna: 1
+      linha: 2
+      icone: {fileID: -762467282, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Natureza
+      anteriorId: elf_seiva
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_orvalho
+      nomeExibicao: Orvalho
+      descricaoTooltip: "Suas tropas t\xEAm 15% de chance de molhar o alvo. Molhado,
+        ele congela na hora com frio."
+      coluna: 1
+      linha: 3
+      icone: {fileID: 734006711, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: Natureza
+      anteriorId: elf_espinhos
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 0
+        racaAlvoInimigo: 0
+        stat: 11
+        valorFlat: 0
+        valorPercentual: 15
+    - id: elf_geada
+      nomeExibicao: Geada
+      descricaoTooltip: Magos ganham mais 35% de chance de dar frio. O frio deixa
+        lento, e na terceira vez congela.
+      coluna: 1
+      linha: 4
+      icone: {fileID: 1664134536, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 10
+      grupoEscolhaId: 
+      caminho: Natureza
+      anteriorId: elf_orvalho
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 3
+        racaAlvoInimigo: 0
+        stat: 7
+        valorFlat: 0
+        valorPercentual: 35
+    - id: elf_desperta
+      nomeExibicao: Floresta desperta
+      descricaoTooltip: "As \xE1rvores do mapa atacam quem passa perto, mas torres
+        custam 20% mais ouro."
+      coluna: 1
+      linha: 5
+      icone: {fileID: -1936924173, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Natureza
+      anteriorId: elf_geada
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_passo
+      nomeExibicao: Passo leve
+      descricaoTooltip: "Suas tropas t\xEAm 15% de chance de esquivar do golpe."
+      coluna: 2
+      linha: 0
+      icone: {fileID: -1430680573, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      caminho: Sombra
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_lamina
+      nomeExibicao: "L\xE2mina fina"
+      descricaoTooltip: Assassinos ganham mais 25% de chance de fazer sangrar.
+      coluna: 2
+      linha: 1
+      icone: {fileID: 1640308910, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      caminho: Sombra
+      anteriorId: elf_passo
+      requisitosItemIds: []
+      efeitos:
+      - alvo: 0
+        subtipoFiltro: 4
+        racaAlvoInimigo: 0
+        stat: 10
+        valorFlat: 0
+        valorPercentual: 25
+    - id: elf_emboscada
+      nomeExibicao: Emboscada
+      descricaoTooltip: "Assassinos ferem 50% mais quem est\xE1 de costas para eles."
+      coluna: 2
+      linha: 2
+      icone: {fileID: -471523455, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Sombra
+      anteriorId: elf_lamina
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_marca
+      nomeExibicao: Marca
+      descricaoTooltip: "Golpes t\xEAm 20% de chance de marcar o alvo. Marcado, ele
+        leva 25% mais dano de tudo por 5 segundos."
+      coluna: 2
+      linha: 3
+      icone: {fileID: 658780977, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: Sombra
+      anteriorId: elf_emboscada
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_sumico
+      nomeExibicao: "Sumi\xE7o"
+      descricaoTooltip: "Ao matar, a tropa tem 30% de chance de ficar invis\xEDvel
+        por 4 segundos."
+      coluna: 2
+      linha: 4
+      icone: {fileID: 874230105, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 10
+      grupoEscolhaId: 
+      caminho: Sombra
+      anteriorId: elf_marca
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_fantasma
+      nomeExibicao: Fantasma
+      descricaoTooltip: "Assassinos ficam invis\xEDveis entre um ataque e outro,
+        mas t\xEAm 50% menos vida."
+      coluna: 2
+      linha: 5
+      icone: {fileID: -1235117940, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Sombra
+      anteriorId: elf_sumico
+      requisitosItemIds: []
+      efeitos: []
+    poderes:
+    - id: elf_p_tornado
+      nomeExibicao: Tornado
+      descricaoTooltip: Um tornado persegue os inimigos por 10 segundos. Espalha
+        flechas e pega fogo ou veneno. Espera 40 segundos.
+      coluna: 0
+      linha: 0
+      icone: {fileID: 899998752, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 3
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_p_raizes
+      nomeExibicao: "Ra\xEDzes na estrada"
+      descricaoTooltip: Por 6 segundos, quem pisa fica preso por 3. Voadores passam
+        e chefes se soltam antes. Espera 45 segundos.
+      coluna: 0
+      linha: 1
+      icone: {fileID: -772773943, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_p_orvalho
+      nomeExibicao: Chuva de orvalho
+      descricaoTooltip: "Molha os inimigos e devolve at\xE9 30% da vida das suas
+        tropas no c\xEDrculo. Espera 40 segundos."
+      coluna: 0
+      linha: 2
+      icone: {fileID: 1465587213, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 9
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: elf_p_lobo
+      nomeExibicao: Lobo espiritual
+      descricaoTooltip: "Um lobo forte luta por voc\xEA durante 25 segundos. Espera
+        50 segundos."
+      coluna: 0
+      linha: 3
+      icone: {fileID: -1613951030, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
   - raca: 3
     nos:
+    - id: ana_carga
+      nomeExibicao: Carga extra
+      descricaoTooltip: "O Canh\xE3o duplo tamb\xE9m fere quem est\xE1 em volta do
+        alvo, com 50% do dano."
+      coluna: 0
+      linha: 0
+      icone: {fileID: 1957060697, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      caminho: "P\xF3lvora"
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_chumbo
+      nomeExibicao: Chumbo grosso
+      descricaoTooltip: "Bucaneiros ferem 40% mais quem est\xE1 perto."
+      coluna: 0
+      linha: 1
+      icone: {fileID: 40309174, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      caminho: "P\xF3lvora"
+      anteriorId: ana_carga
+      requisitosItemIds: []
+      efeitos: []
     - id: ana_estilhaco
       nomeExibicao: "Estilha\xE7o"
       descricaoTooltip: "Bucaneiros t\xEAm 20% de chance de fazer sangrar quem est\xE1
         em volta do alvo."
       coluna: 0
-      linha: 0
-      icone: {fileID: -568653289, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      linha: 2
+      icone: {fileID: 1419325274, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
       custoPontos: 1
-      nivelMinimoRaca: 2
+      nivelMinimoRaca: 6
       grupoEscolhaId: 
-      caminho: 
-      anteriorId: 
+      caminho: "P\xF3lvora"
+      anteriorId: ana_chumbo
       requisitosItemIds: []
       efeitos:
       - alvo: 0
@@ -753,17 +1032,30 @@ MonoBehaviour:
         stat: 13
         valorFlat: 0
         valorPercentual: 20
+    - id: ana_recarga
+      nomeExibicao: Recarga
+      descricaoTooltip: "Bucaneiros atiram 20% mais r\xE1pido."
+      coluna: 0
+      linha: 3
+      icone: {fileID: 1155149546, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: "P\xF3lvora"
+      anteriorId: ana_estilhaco
+      requisitosItemIds: []
+      efeitos: []
     - id: ana_brasa
       nomeExibicao: Balas de brasa
       descricaoTooltip: "Bucaneiros t\xEAm 20% de chance de queimar o alvo."
       coluna: 0
-      linha: 1
-      icone: {fileID: -1839257450, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      linha: 4
+      icone: {fileID: 154078725, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
       custoPontos: 1
-      nivelMinimoRaca: 4
+      nivelMinimoRaca: 10
       grupoEscolhaId: 
-      caminho: 
-      anteriorId: 
+      caminho: "P\xF3lvora"
+      anteriorId: ana_recarga
       requisitosItemIds: []
       efeitos:
       - alvo: 0
@@ -772,4 +1064,234 @@ MonoBehaviour:
         stat: 5
         valorFlat: 0
         valorPercentual: 20
-    poderes: []
+    - id: ana_pesado
+      nomeExibicao: Fogo pesado
+      descricaoTooltip: "Todo tiro de bucaneiro explode e fere em volta com 50% do
+        dano, mas alcan\xE7a 25% menos."
+      coluna: 0
+      linha: 5
+      icone: {fileID: 2048988867, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: "P\xF3lvora"
+      anteriorId: ana_brasa
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_aco
+      nomeExibicao: "A\xE7o bom"
+      descricaoTooltip: Suas tropas levam 15% menos dano.
+      coluna: 1
+      linha: 0
+      icone: {fileID: -1922189220, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      caminho: Forja
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_reparo
+      nomeExibicao: Reparo
+      descricaoTooltip: "Os feiti\xE7os dos inimigos nas suas torres duram 50% menos."
+      coluna: 1
+      linha: 1
+      icone: {fileID: 2101921701, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      caminho: Forja
+      anteriorId: ana_aco
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_desconto
+      nomeExibicao: Desconto
+      descricaoTooltip: Melhorar torre custa 20% menos.
+      coluna: 1
+      linha: 2
+      icone: {fileID: -742448443, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Forja
+      anteriorId: ana_reparo
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_reforco
+      nomeExibicao: "Refor\xE7o"
+      descricaoTooltip: "Torres t\xEAm 25% de chance de resistir ao feiti\xE7o."
+      coluna: 1
+      linha: 3
+      icone: {fileID: 1342106922, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: Forja
+      anteriorId: ana_desconto
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_martelada
+      nomeExibicao: Martelada
+      descricaoTooltip: "Guerreiros t\xEAm 20% de chance de atordoar o alvo."
+      coluna: 1
+      linha: 4
+      icone: {fileID: 806791915, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 10
+      grupoEscolhaId: 
+      caminho: Forja
+      anteriorId: ana_reforco
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_obra
+      nomeExibicao: Obra-prima
+      descricaoTooltip: "Uma torre pode ter um n\xEDvel a mais, mas as outras param
+        um n\xEDvel antes."
+      coluna: 1
+      linha: 5
+      icone: {fileID: -1037288565, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Forja
+      anteriorId: ana_martelada
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_picareta
+      nomeExibicao: Picareta nova
+      descricaoTooltip: Mineiros trazem 25% mais ouro por viagem.
+      coluna: 2
+      linha: 0
+      icone: {fileID: 1950454917, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      caminho: Mina
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_carrinho
+      nomeExibicao: Carrinho
+      descricaoTooltip: "Mineiros andam 25% mais r\xE1pido."
+      coluna: 2
+      linha: 1
+      icone: {fileID: -171643423, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      caminho: Mina
+      anteriorId: ana_picareta
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_veio
+      nomeExibicao: Veio rico
+      descricaoTooltip: 15% de chance de a viagem render o dobro de ouro.
+      coluna: 2
+      linha: 2
+      icone: {fileID: -305907547, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Mina
+      anteriorId: ana_carrinho
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_oleo
+      nomeExibicao: "\xD3leo da terra"
+      descricaoTooltip: "Cada viagem \xE0 mina d\xE1 \xF3leo para 5 tiros das suas
+        torres. Com fogo, o \xF3leo vira inc\xEAndio."
+      coluna: 2
+      linha: 3
+      icone: {fileID: -1701595771, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: Mina
+      anteriorId: ana_veio
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_cerveja
+      nomeExibicao: Cerveja
+      descricaoTooltip: "Golpes t\xEAm 10% de chance de a tropa tomar um gole: recupera
+        10% da vida e bate 25% mais forte por 5 segundos."
+      coluna: 2
+      linha: 4
+      icone: {fileID: -1072613760, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 10
+      grupoEscolhaId: 
+      caminho: Mina
+      anteriorId: ana_oleo
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_febre
+      nomeExibicao: Febre do ouro
+      descricaoTooltip: "Cada 100 de ouro guardado d\xE1 5% mais dano \xE0s tropas,
+        at\xE9 50%. Tropas e torres custam 20% mais."
+      coluna: 2
+      linha: 5
+      icone: {fileID: -135511127, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Mina
+      anteriorId: ana_cerveja
+      requisitosItemIds: []
+      efeitos: []
+    poderes:
+    - id: ana_p_bombardeio
+      nomeExibicao: Bombardeio
+      descricaoTooltip: "8 balas de canh\xE3o sobem a estrada, uma atr\xE1s da outra.
+        Cada uma d\xE1 50 de dano. Espera 45 segundos."
+      coluna: 0
+      linha: 0
+      icone: {fileID: 1653821245, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 3
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_p_torre
+      nomeExibicao: "Torre provis\xF3ria"
+      descricaoTooltip: "Um Canh\xE3o duplo de n\xEDvel 3, de gra\xE7a, por 20 segundos.
+        Espera 45 segundos."
+      coluna: 0
+      linha: 1
+      icone: {fileID: -1915088800, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_p_terremoto
+      nomeExibicao: Terremoto
+      descricaoTooltip: "Todos os inimigos no ch\xE3o levam 25 de dano e ficam tontos.
+        Voadores n\xE3o sentem. Espera 50 segundos."
+      coluna: 0
+      linha: 2
+      icone: {fileID: -922479546, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 9
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: ana_p_barril
+      nomeExibicao: "Barril de \xF3leo"
+      descricaoTooltip: "Um barril espera na estrada e quebra no primeiro inimigo.
+        O \xF3leo deixa lento, e com fogo vira inc\xEAndio. Espera 35 segundos."
+      coluna: 0
+      linha: 3
+      icone: {fileID: -439591859, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []

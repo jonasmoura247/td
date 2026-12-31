@@ -41,9 +41,10 @@ public class FlechaNoMapa : MonoBehaviour
 
     private void Espalhar(Vector3 centro)
     {
-        for (int i = 0; i < Copias; i++)
+        int copias = HabilidadeDoJogador.CopiasNoTornado(Copias);
+        for (int i = 0; i < copias; i++)
         {
-            float volta = (i + 0.5f) * 2f * Mathf.PI / Copias;
+            float volta = (i + 0.5f) * 2f * Mathf.PI / copias;
             var reta = new Vector2(Mathf.Cos(volta), Mathf.Sin(volta) / 2f);
             var go = new GameObject("CopiaDeFlecha");
             go.transform.position = centro;

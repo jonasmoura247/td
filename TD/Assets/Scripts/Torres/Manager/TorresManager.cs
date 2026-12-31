@@ -17,6 +17,9 @@ public class TorresManager : MonoBehaviour
 
     public IReadOnlyList<TorreController> TorresRegistadas => _torres;
 
+    /// <summary>Quantos dos próximos tiros saem com o óleo que veio da mina.</summary>
+    public int TirosComOleo { get; set; }
+
     private void Awake()
     {
         if (Instancia != null && Instancia != this)

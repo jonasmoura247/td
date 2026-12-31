@@ -153,7 +153,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 234
+        y: 366
         width: 30
         height: 29
       alignment: 9
@@ -175,7 +175,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 33
-        y: 233
+        y: 365
         width: 29
         height: 30
       alignment: 9
@@ -197,7 +197,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 234
+        y: 366
         width: 30
         height: 29
       alignment: 9
@@ -219,7 +219,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 96
-        y: 233
+        y: 365
         width: 29
         height: 30
       alignment: 9
@@ -241,7 +241,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 127
-        y: 179
+        y: 311
         width: 84
         height: 84
       alignment: 9
@@ -262,8 +262,8 @@ TextureImporter:
       name: gosma_q00
       rect:
         serializedVersion: 2
-        x: 308
-        y: 177
+        x: 517
+        y: 199
         width: 167
         height: 86
       alignment: 9
@@ -284,8 +284,8 @@ TextureImporter:
       name: gosma_q01
       rect:
         serializedVersion: 2
-        x: 477
-        y: 177
+        x: 1
+        y: 89
         width: 167
         height: 86
       alignment: 9
@@ -306,7 +306,7 @@ TextureImporter:
       name: gosma_q02
       rect:
         serializedVersion: 2
-        x: 1
+        x: 170
         y: 89
         width: 167
         height: 86
@@ -328,7 +328,7 @@ TextureImporter:
       name: gosma_q03
       rect:
         serializedVersion: 2
-        x: 170
+        x: 339
         y: 89
         width: 167
         height: 86
@@ -350,7 +350,7 @@ TextureImporter:
       name: gosma_q04
       rect:
         serializedVersion: 2
-        x: 339
+        x: 508
         y: 89
         width: 167
         height: 86
@@ -372,8 +372,8 @@ TextureImporter:
       name: gosma_q05
       rect:
         serializedVersion: 2
-        x: 508
-        y: 89
+        x: 1
+        y: 1
         width: 167
         height: 86
       alignment: 9
@@ -394,7 +394,7 @@ TextureImporter:
       name: gosma_q06
       rect:
         serializedVersion: 2
-        x: 1
+        x: 170
         y: 1
         width: 167
         height: 86
@@ -416,7 +416,7 @@ TextureImporter:
       name: gosma_q07
       rect:
         serializedVersion: 2
-        x: 170
+        x: 339
         y: 1
         width: 167
         height: 86
@@ -439,7 +439,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 213
-        y: 223
+        y: 355
         width: 12
         height: 40
       alignment: 9
@@ -461,7 +461,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 227
-        y: 201
+        y: 333
         width: 55
         height: 62
       alignment: 9
@@ -483,7 +483,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 284
-        y: 241
+        y: 373
         width: 22
         height: 22
       alignment: 9
@@ -496,6 +496,270 @@ TextureImporter:
       bones: []
       spriteID: b0ebb2c95bbd9d0459da3160612a8a60
       internalID: -242171603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: raiz_q00
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 337
+        width: 56
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.06896552}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c434526edc2944a90a4d427d16e01f
+      internalID: -898698480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gota_q00
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 375
+        width: 13
+        height: 20
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abf2e54f53572394f8bd2529ea773e2f
+      internalID: 461424426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marca_q00
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 365
+        width: 30
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce62f59c0dd1bfb4bab2161644c2fbc3
+      internalID: 54469487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barril_q00
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 345
+        width: 44
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fde048c6e5dc464c9ea3a520da04ade
+      internalID: -195602172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obra_q00
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 361
+        width: 34
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb38caf459dbc784e836d2c7bf295315
+      internalID: 1639976116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: balaca_q00
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 259
+        width: 26
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 187e9e1c55380ec4d9740b289831bb44
+      internalID: 1314518440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: balaca_q01
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 259
+        width: 26
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e2998d383166674d8c4d5eca18c900c
+      internalID: 1351844406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: balaca_q02
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 259
+        width: 26
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5579daefe529c2448534b0d3f83f19f
+      internalID: -1869376159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: balaca_q03
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 259
+        width: 26
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e017b4c217260cc45950eb85cb2c2e97
+      internalID: 1545469962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: racha_q00
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 287
+        width: 200
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5360a3f963a2d094f8fe1533466d05c4
+      internalID: -915316960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: racha_q01
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 177
+        width: 200
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbf78600e906194489b2184eff4028e6
+      internalID: 2064752866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rachada_q00
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 177
+        width: 200
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 890da657f7adf0f47b20b44d2795f2ae
+      internalID: 971248206
       vertices: []
       indices: 
       edges: []
@@ -514,6 +778,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      balaca_q00: 1314518440
+      balaca_q01: 1351844406
+      balaca_q02: -1869376159
+      balaca_q03: 1545469962
+      barril_q00: -195602172
       bomba_q00: 218412835
       bomba_q01: -924254748
       bomba_q02: 1523204127
@@ -528,7 +797,14 @@ TextureImporter:
       gosma_q05: 1365701164
       gosma_q06: -1197943157
       gosma_q07: -527675832
+      gota_q00: 461424426
+      marca_q00: 54469487
       muro_q00: -1744317203
+      obra_q00: 1639976116
+      racha_q00: -915316960
+      racha_q01: 2064752866
+      rachada_q00: 971248206
+      raiz_q00: -898698480
       tunel_q00: 793161768
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

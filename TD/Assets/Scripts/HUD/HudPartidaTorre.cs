@@ -86,7 +86,7 @@ public partial class HudPartida
         _alcance.gameObject.SetActive(torre != null);
         if (torre == null) return;
 
-        bool noMaximo = torre.Nivel >= TorreEconomia.NivelMaximo;
+        bool noMaximo = torre.Nivel >= torre.NivelMaximo;
         _nomeTorre.text = $"{TorresDaRaca.Nome((TipoRaca)_raca, torre.Dados.tipo)} {torre.Nivel + 1}";
         _opcaoMelhorar.SetActive(!noMaximo);
         _noMaximo.gameObject.SetActive(noMaximo);
@@ -117,7 +117,7 @@ public partial class HudPartida
     public static TorreController TorreEm(Vector2 ponto)
     {
         if (TorresManager.Instancia == null) return null;
-        return TorresManager.Instancia.TorresRegistadas.Where(t => t != null && Dentro(t.GetComponent<SpriteRenderer>().bounds, ponto)).OrderBy(t => t.transform.position.y).FirstOrDefault();
+        return TorresManager.Instancia.TorresRegistadas.Where(t => t != null && !t.Provisoria && Dentro(t.GetComponent<SpriteRenderer>().bounds, ponto)).OrderBy(t => t.transform.position.y).FirstOrDefault();
     }
 
     private static bool Dentro(Bounds b, Vector2 p) => p.x >= b.min.x && p.x <= b.max.x && p.y >= b.min.y && p.y <= b.max.y;

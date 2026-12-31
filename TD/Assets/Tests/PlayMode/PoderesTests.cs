@@ -233,6 +233,152 @@ public class PoderesTests
         Assert.Greater(Vector2.Dot((Vector2)atras.transform.position - muro, rumo), 1f, "sem muro, passa");
     }
 
+    // ─── Elfo e anão ───
+
+    private static Transform[] Estrada() => Object.FindFirstObjectByType<WaveManager>(FindObjectsInactive.Include).Rotas.Cast<Transform>().First().Cast<Transform>().ToArray();
+
+    [UnityTest]
+    public IEnumerator Should_SummonTornado_ThatHurtsAndEnds()
+    {
+        yield return Abrir(12, TipoRaca.Elfo);
+        UnidadeController alvo = Unidade(Clareira, Faccao.Inimigo), amigo = Unidade(Clareira, Faccao.Jogador);
+        Clicar(1);
+        Assert.IsTrue(_hud.MarcarPoder(Clareira));
+        yield return new WaitForSeconds(2f);
+        Assert.Less(alvo.GetVidaAtual(), 1000);
+        Assert.AreEqual(1000, amigo.GetVidaAtual());
+        yield return new WaitForSeconds(PoderDoJogador.TempoDoTornado);
+        Assert.IsFalse(AreaDeEfeito.Ativas.Any(a => a.EhTornado));
+    }
+
+    [UnityTest]
+    public IEnumerator Should_RootWalkersOnRoad_ThenFree()
+    {
+        yield return Abrir(12, TipoRaca.Elfo);
+        Transform[] rota = Estrada();
+        int k = rota.Length / 2;
+        Vector2 meio = rota[k].position, rumo = (rota[k + 1].position - rota[k].position).normalized;
+        Clicar(2);
+        Assert.IsFalse(_hud.MarcarPoder(meio + new Vector2(-rumo.y, rumo.x) * 6f), "so na estrada");
+        UnidadeController preso = Andante(meio);
+        Assert.IsTrue(_hud.MarcarPoder(meio));
+        for (float t = 0f; t < 2f; t += Time.deltaTime) { Empurrar(preso, rumo); yield return null; }
+        Assert.Less(Vector2.Distance(preso.transform.position, meio), .8f, "nao sai do lugar");
+        Assert.IsFalse(EstadoDaUnidade.De(preso).Presa, "mas ainda luta");
+        for (float t = 0f; t < 3f; t += Time.deltaTime) { Empurrar(preso, rumo); yield return null; }
+        Assert.Greater(Vector2.Distance(preso.transform.position, meio), 2f, "depois se solta");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_WetEnemies_AndHealTroops()
+    {
+        yield return Abrir(12, TipoRaca.Elfo);
+        UnidadeController alvo = Unidade(Clareira, Faccao.Inimigo), amigo = Unidade(Clareira, Faccao.Jogador), longe = Unidade(Clareira + Vector2.right * 9f, Faccao.Jogador);
+        yield return null; // o Start enche a vida
+        amigo.PerderVida(800, false);
+        longe.PerderVida(800, false);
+        Clicar(3);
+        Assert.IsTrue(_hud.MarcarPoder(Clareira));
+        yield return new WaitForSeconds(3f);
+        Assert.IsTrue(ElementosDaUnidade.Tem(alvo, Elemento.Molhado));
+        Assert.AreEqual(1000, alvo.GetVidaAtual());
+        Assert.AreEqual(500, amigo.GetVidaAtual());
+        Assert.AreEqual(200, longe.GetVidaAtual());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_CallWolf_ThatFightsForYou_AndLeaves()
+    {
+        yield return Abrir(12, TipoRaca.Elfo);
+        MobLobo Lobo() => Object.FindObjectsByType<MobLobo>(FindObjectsSortMode.None).FirstOrDefault(l => l.faccao == Faccao.Jogador);
+        Clicar(4);
+        Assert.IsTrue(_hud.MarcarPoder(Clareira));
+        yield return null;
+        yield return null;
+        Assert.IsNotNull(Lobo());
+        Assert.AreEqual(180, Lobo().GetVidaAtual());
+        Assert.IsTrue(Lobo().TryGetComponent(out PatrulhaUnidade _), "aceita ordem");
+        UnidadeController alvo = Unidade(Clareira + Vector2.right * 2f, Faccao.Inimigo);
+        alvo.GetComponent<CircleCollider2D>().isTrigger = false; // a mira só vê corpo sólido
+        yield return new WaitForSeconds(5f);
+        Assert.Less(alvo.GetVidaAtual(), 1000);
+        yield return new WaitForSeconds(PoderDoJogador.TempoDoLobo);
+        Assert.IsNull(Lobo());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_BombardUpTheRoad()
+    {
+        yield return Abrir(12, TipoRaca.Anao);
+        Transform[] rota = Estrada();
+        int k = rota.Length / 2;
+        Vector2 meio = rota[k].position, rumo = (rota[k].position - rota[k - 1].position).normalized;
+        UnidadeController aqui = Unidade(meio, Faccao.Inimigo), vindo = Unidade(meio - rumo * 3.4f, Faccao.Inimigo), amigo = Unidade(meio, Faccao.Jogador);
+        Clicar(1);
+        Assert.IsTrue(_hud.MarcarPoder(meio));
+        yield return new WaitForSeconds(4f);
+        Assert.LessOrEqual(aqui.GetVidaAtual(), 1000 - PoderDoJogador.DanoDaBala);
+        Assert.LessOrEqual(vindo.GetVidaAtual(), 1000 - PoderDoJogador.DanoDaBala, "sobe a estrada");
+        Assert.AreEqual(1000, amigo.GetVidaAtual());
+        Assert.IsNull(Object.FindFirstObjectByType<PoderDoJogador>());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_LendTower_ForFree_ThenTakeBack()
+    {
+        yield return Abrir(12, TipoRaca.Anao);
+        int ouro = OuroManager.Instance.GetOuro();
+        Clicar(2);
+        Assert.IsFalse(_hud.MarcarPoder(Estrada()[Estrada().Length / 2].position), "na estrada nao cabe");
+        Assert.IsTrue(_hud.MarcarPoder(Clareira));
+        yield return null;
+        yield return null;
+        TorreController torre = Object.FindFirstObjectByType<TorreController>();
+        Assert.IsTrue(torre.Provisoria && torre.Nivel == 2);
+        Assert.AreEqual(ouro, OuroManager.Instance.GetOuro());
+        UnidadeController alvo = Unidade(Clareira + Vector2.right * 3f, Faccao.Inimigo);
+        alvo.GetComponent<CircleCollider2D>().isTrigger = false; // a mira só vê corpo sólido
+        yield return new WaitForSeconds(4f);
+        Assert.Less(alvo.GetVidaAtual(), 1000);
+        yield return new WaitForSeconds(PoderDoJogador.TempoDaTorre);
+        Assert.IsTrue(torre == null);
+        Assert.AreEqual(ouro, OuroManager.Instance.GetOuro());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ShakeEveryWalker()
+    {
+        yield return Abrir(12, TipoRaca.Anao);
+        foreach (UnidadeController u in Object.FindObjectsByType<UnidadeController>(FindObjectsSortMode.None)) if (u.faccao == Faccao.Inimigo) Object.Destroy(u.gameObject);
+        yield return null;
+        Clicar(3);
+        Assert.IsNull(Object.FindFirstObjectByType<PoderDoJogador>(), "sem inimigo nao gasta");
+        UnidadeController a = Unidade(Clareira, Faccao.Inimigo), b = Unidade(Clareira + Vector2.right * 15f, Faccao.Inimigo), amigo = Unidade(Clareira, Faccao.Jogador);
+        Clicar(3);
+        yield return new WaitForSeconds(.5f);
+        foreach (UnidadeController u in new[] { a, b })
+        {
+            Assert.AreEqual(1000 - PoderDoJogador.DanoDoTerremoto, u.GetVidaAtual());
+            Assert.IsTrue(EstadoDaUnidade.De(u).Presa);
+        }
+        Assert.AreEqual(1000, amigo.GetVidaAtual());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_BreakBarrelOnFirstEnemy()
+    {
+        yield return Abrir(12, TipoRaca.Anao);
+        Vector2 meio = Estrada()[Estrada().Length / 2].position;
+        Clicar(4);
+        Assert.IsTrue(_hud.MarcarPoder(meio));
+        yield return new WaitForSeconds(2f);
+        Assert.IsFalse(AreaDeEfeito.Ativas.Any(a => a.Tipo == TipoArea.Oleo), "espera alguem");
+        UnidadeController alvo = Unidade(meio, Faccao.Inimigo);
+        yield return new WaitForSeconds(1f);
+        Assert.IsTrue(AreaDeEfeito.Ativas.Any(a => a.Tipo == TipoArea.Oleo));
+        Assert.IsTrue(ElementosDaUnidade.Tem(alvo, Elemento.Oleo));
+    }
+
     private static UnidadeController Andante(Vector2 onde)
     {
         UnidadeController u = Unidade(onde, Faccao.Inimigo);

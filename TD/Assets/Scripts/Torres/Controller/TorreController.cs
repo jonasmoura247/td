@@ -33,24 +33,35 @@ public class TorreController : MonoBehaviour, IDanificavel
     public int Nivel { get; private set; }
     public PrioridadeAlvoTorre Prioridade { get; private set; }
     public float Alcance => _atributos.ObterAlcanceEfetivo();
-    public int CustoDaMelhoria => TorreEconomia.CustoDaMelhoria(dados.custoConstrucao, Nivel);
+    public int CustoDaMelhoria => HabilidadeDoJogador.CustoDeMelhorar(TorreEconomia.CustoDaMelhoria(dados.custoConstrucao, Nivel, NivelMaximo));
+    public int NivelMaximo => HabilidadeDoJogador.NivelMaximo(this);
+    /// <summary>Emprestada por um poder: não se vende nem melhora.</summary>
+    public bool Provisoria { get; set; }
     public int ValorDeVenda => TorreEconomia.ValorDeVenda(dados.custoConstrucao, Nivel, HabilidadeDoJogador.ParteDaVenda(TorreEconomia.ParteDaVenda));
 
     /// <summary>Paga e sobe um nível. Falso se já está no máximo ou falta ouro.</summary>
     public bool Melhorar()
     {
-        if (Nivel >= TorreEconomia.NivelMaximo || !OuroManager.Instance.GastarOuro(CustoDaMelhoria)) return false;
+        if (Provisoria || Nivel >= NivelMaximo || !OuroManager.Instance.GastarOuro(CustoDaMelhoria)) return false;
+        SubirNivel();
+        return true;
+    }
+
+    public void SubirNivel()
+    {
         Nivel++;
         SomarNivel(TipoStatTorre.Dano, TorreEconomia.Forca(Nivel) / TorreEconomia.Forca(Nivel - 1));
         SomarNivel(TipoStatTorre.Alcance, TorreEconomia.Alcance(Nivel) / TorreEconomia.Alcance(Nivel - 1));
-        _visual.Nivel = Nivel;
-        return true;
+        _visual.Nivel = Mathf.Min(Nivel, TorreEconomia.NivelMaximo);
+        if (Nivel > TorreEconomia.NivelMaximo && EfeitoVisual.Tocar("obra", transform.position, 1f, 60, float.MaxValue, 0f, transform) is EfeitoVisual estrela) estrela.Desvio = Vector3.up * AlturaDaMarca;
     }
 
     /// <summary>Atira neste ritmo por um tempo; 0 = não atira.</summary>
     public bool Enfeiticar(float ritmo, float segundos, string marca)
     {
         if (!PodeEnfeiticar) return false;
+        if (Resistiu()) { _feiticoAte = Time.time; return false; } // e fica livre pelo mesmo descanso
+        segundos *= HabilidadeDoJogador.TempoDoFeitico;
         (_ritmo, _feiticoAte) = (ritmo, Time.time + segundos);
         EfeitoVisual.Tocar(marca, transform.position + Vector3.up * AlturaDaMarca, 8f, 140, segundos);
         return true;
@@ -59,6 +70,8 @@ public class TorreController : MonoBehaviour, IDanificavel
     /// <summary>Enxerga menos por um tempo. Duas nevascas não somam: a segunda só estica o tempo.</summary>
     public void EncurtarAlcance(float sobra, float segundos)
     {
+        if (Resistiu()) return;
+        segundos *= HabilidadeDoJogador.TempoDoFeitico;
         bool ja = _curtaAte > 0f;
         _curtaAte = Mathf.Max(_curtaAte, Time.time + segundos);
         if (!ja) StartCoroutine(FicarCurta(sobra));
@@ -74,11 +87,18 @@ public class TorreController : MonoBehaviour, IDanificavel
         _curtaAte = 0f;
     }
 
+    private bool Resistiu()
+    {
+        if (!HabilidadeDoJogador.TorreResistiu()) return false;
+        TextoDanoFlutuante.Criar(transform.position + Vector3.up * AlturaDaMarca, "Resistiu!", new Color32(255, 214, 110, 255), 40, 1.2f);
+        return true;
+    }
+
     private void SomarNivel(TipoStatTorre stat, float vezes) => _mods.Adicionar(new ModificadorTorreEntrada { tipo = stat, multiplicador = vezes });
 
     public void Vender()
     {
-        if (!EstaViva) return;
+        if (!EstaViva || Provisoria) return;
         OuroManager.Instance.AdicionarOuro(ValorDeVenda);
         _vida.ReceberDano(int.MaxValue); // só rende uma vez
     }

@@ -196,7 +196,7 @@ public class SistemaIAUnidade : MonoBehaviour
         }
 
         // Retarget imediato se alvo morreu
-        if (AlvoAtual != null && !AlvoAtual.EstaVivo)
+        if (AlvoAtual != null && (!AlvoAtual.EstaVivo || EstadoDaUnidade.Invisivel(AlvoAtual)))
             LimparAlvo();
 
         AtualizarMaquinaEstados();
@@ -250,7 +250,7 @@ public class SistemaIAUnidade : MonoBehaviour
 
         // GetComponentInParent garante detecção mesmo quando o controller está no pai
         UnidadeController alvo = col.gameObject.GetComponentInParent<UnidadeController>();
-        if (alvo == null || !alvo.EstaVivo || alvo.faccao == _eu.faccao) return;
+        if (alvo == null || !alvo.EstaVivo || alvo.faccao == _eu.faccao || EstadoDaUnidade.Invisivel(alvo)) return;
 
         AlvoAtual = alvo;
         MudarEstado(EstadoIA.Combate);
@@ -386,7 +386,7 @@ public class SistemaIAUnidade : MonoBehaviour
 
             // Torres e estruturas não têm UnidadeController → ignoradas automaticamente
             UnidadeController u = col.GetComponentInParent<UnidadeController>();
-            if (u == null || u == _eu || !u.EstaVivo || u.faccao == _eu.faccao || !Alcanca(u))
+            if (u == null || u == _eu || !u.EstaVivo || u.faccao == _eu.faccao || !Alcanca(u) || EstadoDaUnidade.Invisivel(u))
                 continue;
 
             float score = CalcularScore(u);

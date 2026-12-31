@@ -46,66 +46,7 @@ public partial class MenuLobby
             return;
         }
         arvore.RecalcularPontosDisponiveis(Dados);
-        if (nos.All(n => !string.IsNullOrEmpty(n.caminho)))
-        {
-            Caminhos(arvore, nos);
-            Focar(foco);
-            return;
-        }
-        RectTransform j = Janela("Talentos", 1560, 880);
-        Ficha(j, "Pontos: " + Colorir(Dados.talentos.pontosDisponiveis.ToString(), Dourado), 1330, 4, 36, true);
-
-        // Uma linha por nível; os talentos ficam centrados nela.
-        List<TalentNodeEntry[]> linhas = nos.Where(n => n != null).GroupBy(n => n.nivelMinimoRaca).OrderBy(g => g.Key).Select(g => g.OrderBy(n => n.coluna).ToArray()).ToList();
-        Vector2 Centro(int linha, int i) => new Vector2(430 + (i - (linhas[linha].Length - 1) / 2f) * 280f, 230 + linha * 230);
-        bool Tem(TalentNodeEntry n) => Dados.talentos.nosDesbloqueados.Contains(n.id);
-        for (int passo = 0; passo < 2; passo++) // contorno e, por cima, a linha
-            for (int l = 1; l < linhas.Count; l++)
-                for (int i = 0; i < linhas[l - 1].Length; i++)
-                foreach (int k in Enumerable.Range(0, linhas[l].Length))
-                {
-                    Vector2 a = Centro(l - 1, i), b = Centro(l, k);
-                    Color cor = passo == 0 ? _contorno : Tem(linhas[l - 1][i]) ? Dourado : _placa;
-                    float g = passo == 0 ? 8f : 4f, meio = (a.y + b.y) / 2f;
-                    Retangulo(j, a.x - g, a.y, 2 * g, meio - a.y + g, cor);
-                    Retangulo(j, Mathf.Min(a.x, b.x) - g, meio - g, Mathf.Abs(a.x - b.x) + 2 * g, 2 * g, cor);
-                    Retangulo(j, b.x - g, meio - g, 2 * g, b.y - meio, cor);
-                }
-        TalentNodeEntry no = nos.FirstOrDefault(n => n != null && n.id == _no) ?? linhas[0][0];
-        _no = no.id;
-        for (int l = 0; l < linhas.Count; l++)
-        {
-            bool umSo = linhas[l].Length > 1 && linhas[l].All(n => !string.IsNullOrEmpty(n.grupoEscolhaId) && n.grupoEscolhaId == linhas[l][0].grupoEscolhaId);
-            Escrever(j, $"Nível {linhas[l][0].nivelMinimoRaca}" + (umSo ? ": escolha um" : ""), 0, l == 0 ? 116 : 230 + l * 230, 30, _suave);
-            for (int i = 0; i < linhas[l].Length; i++)
-            {
-                TalentNodeEntry n = linhas[l][i];
-                Vector2 c = Centro(l, i);
-                bool tem = Tem(n), pode = TalentosRegras.MotivoBloqueio(n, arvore, Dados) == null;
-                Image casa = Casa(j, c.x - 74, c.y - 74, 148, n.icone, 104, null, () => { _no = n.id; Talentos(); }, "Talento_" + n.id, n == no);
-                if (!tem && !pode) foreach (Image im in casa.GetComponentsInChildren<Image>().Where(x => x.sprite == n.icone)) im.color = new Color(.38f, .36f, .4f);
-                if (tem) Ficha(casa.transform, Colorir("Aprendido", Bom), 18, 126, 24);
-            }
-        }
-
-        RectTransform d = Caixa(j, 948, 104, 500, 660);
-        Icone(d, no.icone, 34, 34, 128, 128);
-        Paragrafo(d, no.ObterNomeCurto(), 182, 40, 300, _texto, 44);
-        Paragrafo(d, Descricao(no), 34, 192, 432, _texto);
-        float fx = Ficha(d, "Nível " + no.nivelMinimoRaca, 37, 386);
-        Ficha(d, "Custa " + Colorir(no.custoPontos + (no.custoPontos > 1 ? " pontos" : " ponto"), Dourado), fx, 386);
-        string motivo = TalentosRegras.MotivoBloqueio(no, arvore, Dados);
-        if (Tem(no))
-        {
-            Escrever(d, "Aprendido", 250, 520, 36, Bom, TextAnchor.MiddleCenter);
-            Botao(d, "Desfazer", 34, 552, 432, () => { Salvar(x => TalentosRegras.TentarReverter(no.id, arvore, x)); Talentos(); });
-        }
-        else
-        {
-            bool troca = !string.IsNullOrEmpty(no.grupoEscolhaId) && nos.Any(n => n != null && n.grupoEscolhaId == no.grupoEscolhaId && Tem(n));
-            if (motivo != null || troca) Paragrafo(d, motivo ?? "Troca o talento que você já escolheu nesta linha.", 34, 454, 432, motivo != null ? Ruim : _suave, 28);
-            Botao(d, "Aprender", 34, 536, 432, () => { Salvar(x => TalentosRegras.TentarDesbloquear(no.id, arvore, x)); Talentos(); }, h: 92, tamanho: 42, ligado: motivo == null);
-        }
+        Caminhos(arvore, nos);
         Focar(foco);
     }
 
@@ -152,7 +93,7 @@ public partial class MenuLobby
                     Retangulo(j, x + 70, y + 98, 8, 28, tem ? Tem(c[k + 1]) ? Dourado : _suave : _placa);
                 }
                 Quadro(n, x + 22, y, tem || pode);
-                Paragrafo(j, n.nomeExibicao.Replace("-", "-\n"), x + 142, y + 14, 176, tem || pode ? _texto : fraca, 30);
+                Paragrafo(j, n.nomeExibicao.Length > 11 ? n.nomeExibicao.Replace("-", "-\n") : n.nomeExibicao, x + 142, y + 14, 176, tem || pode ? _texto : fraca, 30);
                 string estado = tem ? "Aprendida" : pode ? "Pode aprender" : nivel < n.nivelMinimoRaca ? $"Nível {n.nivelMinimoRaca}" : Falta(n) ? "Falta a anterior" : "Faltam pontos";
                 Escrever(j, estado, x + 142, y + 86, 24, tem ? Bom : pode ? Dourado : fraca);
             }

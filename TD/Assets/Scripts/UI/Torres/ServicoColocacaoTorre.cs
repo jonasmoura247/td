@@ -157,7 +157,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
         if (mgr == null)
             mgr = FindFirstObjectByType<TorresManager>(FindObjectsInactive.Exclude);
 
-        if (mgr == null || (_dadosAtual.custoConstrucao > 0 && !OuroManager.Instance.GastarOuro(_dadosAtual.custoConstrucao)))
+        if (mgr == null || (_dadosAtual.custoConstrucao > 0 && !OuroManager.Instance.GastarOuro(HabilidadeDoJogador.CustoDaTorre(_dadosAtual.custoConstrucao))))
             return;
 
         mgr.InstanciarTorre(_prefabAtual, posicaoMundo, Quaternion.identity);
