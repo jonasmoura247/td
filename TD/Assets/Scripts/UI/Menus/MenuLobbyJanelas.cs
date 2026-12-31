@@ -143,34 +143,96 @@ public partial class MenuLobby
         return string.Join("\n", t.Split('\n').Where(l => !l.Contains("Nível mínimo da raça"))).Trim(); // o nível já está na plaquinha
     }
 
-    // ─── Heróis ───
+    // ─── Mercenários ───
 
-    private void Herois()
+    private string _itemDoHeroi;
+    private int _paginaDaMochila, _viradoPara = DeFrente;
+    private const int DeFrente = 7, PorPagina = 8;
+
+    private static Sprite IconeDoItem(string id) => Resources.LoadAll<Sprite>("Herois/itens").FirstOrDefault(s => s.name == id);
+
+    private void Mercenarios()
     {
-        RectTransform j = Janela("Heróis", 1360, 860);
+        string foco = EmFoco;
+        RectTransform j = Janela("Mercenários", 1560, 880);
         IReadOnlyList<ContratoHeroi> contratos = HeroisManager.Instance != null ? HeroisManager.Instance.GetContratosAtivos() : new List<ContratoHeroi>();
-        HeroiDef h = herois.entradas.First(e => e != null); // ponytail: só existe o Pirata; com mais heróis, entra uma lista para escolher qual ver
-        RectTransform palco = Caixa(j, 4, 96, 520, 640);
-        Animar(palco, "cria", (g, t) =>
+        HeroiDef h = herois.entradas.First(e => e != null); // ponytail: só existe o Pirata; com mais mercenários, entra uma aba para cada um
+        ContratoHeroi contrato = contratos.FirstOrDefault(c => c.idHeroi == h.idHeroi);
+        FichaDoMercenario ficha = ItensDeHeroi.Fichas[h.idHeroi];
+        List<ItemGuardado> meus = Dados.itensDeHeroi ??= new List<ItemGuardado>();
+        string[] set = ItensDeHeroi.Set(Dados, h.idHeroi);
+        Ficha(j, "Contratados: " + Colorir($"{contratos.Count} de 3", Dourado), 1330, 4, 36, true);
+
+        // ── Ele, com tudo o que está usando ──
+        const float W = 400f, H = 540f, Meio = 218f; // um pouco à direita: a arma vai para a esquerda
+        RectTransform palco = Caixa(j, 4, 90, W, H);
+        palco.gameObject.AddComponent<RectMask2D>();
+        DadosAnimacaoCriatura visual = VisualDoHeroi.Montar(h.nomeExibicao, set);
+        Animar(palco, "cria", (g, _) =>
         {
-            g.Ret(0, 0, 520, 640, Cor("#5a4668"));
-            for (int i = 0; i < 7; i++) g.Ret(60 - i * 10, 500 + i * 14, 400 + i * 20, 14, Cor("#6c5680"));
-            g.Sombra(260, 540, 120);
-            g.Criatura(SimboloDe(h.nomeExibicao), 260, 540, 4f, t, true);
-        });
-        Escrever(j, h.nomeExibicao, 568, 124, 64, _texto);
-        float y = 168 + Paragrafo(j, h.descricao, 568, 168, 680, _texto) + 26;
-        Paragrafo(j, "Contrate heróis nas tendas do mapa, entre uma fase e outra. O contrato vale por algumas fases e pode ser renovado.", 568, y, 680, _suave);
-        Escrever(j, $"Contratados: {contratos.Count} de 3", 568, 530, 36, _texto);
-        for (int i = 0; i < 3; i++)
+            g.Ret(0, 0, W, H, Cor("#5a4668"));
+            for (int i = 0; i < 7; i++) g.Ret(50 - i * 10, 420 + i * 14, W - 100 + i * 20, 14, Cor("#6c5680"));
+            g.Sombra(Meio, 466, 120);
+        }, W, H);
+        Image boneco = Icone(palco, visual.quadros[0], 0, 0, 10, 10);
+        boneco.StartCoroutine(Mexer(boneco, visual, Meio, 466f, _viradoPara));
+        Escrever(j, h.nomeExibicao, 4, 662, 48, _texto);
+        Botao(j, "Girar", 244, 640, 160, () => { _viradoPara = (_viradoPara + 1) % DirecaoIsometrica.Total; Mercenarios(); }, h: 60f, tamanho: 30);
+        Escrever(j, "Veste " + string.Join(" e ", ficha.veste.Select(v => v.ToString().ToLowerInvariant())) + ".", 6, 716, 28, _suave);
+        Escrever(j, contrato == null ? "Contrate nas tendas do mapa." : contrato.fasesRestantes == 1 ? "Falta 1 fase de contrato." : $"Faltam {contrato.fasesRestantes} fases de contrato.", 6, 750, 28, contrato == null || contrato.NaPenultimaFase ? Ruim : _suave);
+
+        // ── Os seis lugares ──
+        Vector2[] onde = { new(572, 90), new(572, 244), new(572, 398), new(572, 552), new(422, 244), new(722, 244) };
+        for (int i = 0; i < set.Length; i++)
         {
-            ContratoHeroi c = i < contratos.Count ? contratos[i] : null;
-            string simbolo = c == null ? null : SimboloDe(HeroisManager.Instance.ObterNomeExibicao(c.idHeroi));
-            Casa(j, 568 + i * 218, 566, 128, simbolo == null ? null : Desenho(simbolo + "_46"), 82, simbolo == null ? (Color?)null : Cor("#5a4668"));
-            if (c == null) Escrever(j, "+", 632 + i * 218, 626, 60, _suave, TextAnchor.MiddleCenter);
-            else Escrever(j, c.fasesRestantes == 1 ? "falta 1 fase" : $"faltam {c.fasesRestantes} fases", 632 + i * 218, 714, 27, c.NaPenultimaFase ? Ruim : _suave, TextAnchor.MiddleCenter);
+            string id = set[i], lugar = ItensDeHeroi.Nome((LugarDoItem)i);
+            if (id != null) Casa(j, onde[i].x, onde[i].y, 146, IconeDoItem(id), 104, FundoReliquia, () => { _itemDoHeroi = id; Mercenarios(); }, "Leva_" + lugar, id == _itemDoHeroi);
+            else
+            {
+                Casa(j, onde[i].x, onde[i].y, 146, null, 104, FundoReliquia);
+                Escrever(j, lugar, (int)onde[i].x + 73, (int)onde[i].y + 71, 26, _suave, TextAnchor.MiddleCenter);
+            }
         }
-        Focar(null);
+
+        // ── Maestrias ──
+        Escrever(j, "Maestrias", 900, 96, 34, _suave);
+        int m = 0;
+        foreach (KeyValuePair<Maestria, int> par in ficha.maestrias)
+        {
+            int x = 900 + m % 2 * 290, y = 136 + m++ / 2 * 40;
+            Escrever(j, ItensDeHeroi.Nome(par.Key), x, y, 26, _texto);
+            for (int k = 0; k < 10; k++) Retangulo(j, x + 132 + k * 12, y - 8, 9, 18, k < par.Value ? Dourado : _fundoBarra);
+            Escrever(j, par.Value.ToString(), x + 272, y, 26, par.Value > 0 ? Dourado : Ruim, TextAnchor.MiddleRight);
+        }
+
+        // ── Mochila: o que ninguém está usando ──
+        Escrever(j, "Mochila", 900, 268, 34, _suave);
+        string[] mochila = meus.Where(i => i.heroi == "").Select(i => i.id).ToArray();
+        int paginas = Mathf.Max(1, (mochila.Length + PorPagina - 1) / PorPagina);
+        _paginaDaMochila %= paginas;
+        if (paginas > 1) Botao(j, $"Página {_paginaDaMochila + 1} de {paginas}", 1230, 244, 226, () => { _paginaDaMochila++; Mercenarios(); }, h: 50f, tamanho: 26);
+        for (int i = 0; i < PorPagina; i++)
+        {
+            float x = 896 + i % 4 * 142, y = 300 + i / 4 * 142;
+            string id = _paginaDaMochila * PorPagina + i < mochila.Length ? mochila[_paginaDaMochila * PorPagina + i] : null;
+            if (id == null) Casa(j, x, y, 140, null, 104, FundoReliquia);
+            else Casa(j, x, y, 140, IconeDoItem(id), 104, ItensDeHeroi.PodeUsar(h.idHeroi, id) ? FundoReliquia : Cor("#782c2c"), () => { _itemDoHeroi = id; Mercenarios(); }, "Item_" + id, id == _itemDoHeroi);
+        }
+
+        // ── O item escolhido ──
+        if (meus.All(i => i.id != _itemDoHeroi)) Paragrafo(j, meus.Count == 0 ? "Os itens caem dos chefes: cada um tem a sua peça, com 20% de chance. Se o contrato acabar, eles voltam para a mochila." : "Escolha um item para ver o que ele faz.", 900, 606, 560, _suave, 28);
+        else
+        {
+            ItemDeHeroi item = ItensDeHeroi.Do(_itemDoHeroi);
+            bool usando = set[(int)item.lugar] == item.id, pode = ItensDeHeroi.PodeUsar(h.idHeroi, item.id);
+            Escrever(j, item.nome, 900, 612, 38, _texto);
+            float y = 634 + Paragrafo(j, item.Texto, 900, 634, 560, _texto, 27) + 4;
+            Paragrafo(j, ItensDeHeroi.Exigencia(item), 900, y, 560, pode ? _suave : Ruim, 25);
+            if (usando) Botao(j, "Tirar", 900, 714, 560, () => { Salvar(s => ItensDeHeroi.Guardar(s, h.idHeroi, item.lugar)); Mercenarios(); }, h: 64f);
+            else if (!pode) Escrever(j, $"O {h.nomeExibicao} não consegue usar isto.", 900, 746, 32, Ruim);
+            else Botao(j, contrato == null ? "Contrate para usar" : "Usar", 900, 714, 560, () => { Salvar(s => ItensDeHeroi.Equipar(s, item.id, h.idHeroi)); Mercenarios(); }, h: 64f, ligado: contrato != null);
+        }
+        Focar(foco);
     }
 
     // ─── Relíquias ───
@@ -182,10 +244,24 @@ public partial class MenuLobby
 
     private static Sprite DesenhoDaReliquia(ReliquiaDef def, bool tem) => !tem ? def.iconeApagado : SimboloDaReliquia(def.idReliquia) is string s ? Desenho(s + "_46") : def.icone;
 
+    /// <summary>Parado a maior parte do tempo; de vez em quando, um golpe. Para sozinho quando a janela se refaz.</summary>
+    private static System.Collections.IEnumerator Mexer(Image boneco, DadosAnimacaoCriatura visual, float x, float chao, int direcao)
+    {
+        for (; ; )
+        {
+            float u = Time.unscaledTime % 4f, golpe = visual.Obter(AcaoCriatura.Atacar).Duracao;
+            Sprite q = u > 4f - golpe ? visual.Quadro(AcaoCriatura.Atacar, direcao, u - 4f + golpe) : visual.Quadro(AcaoCriatura.Parado, direcao, Time.unscaledTime);
+            boneco.sprite = q;
+            boneco.rectTransform.sizeDelta = q.rect.size * 3f;
+            boneco.rectTransform.anchoredPosition = new Vector2(x - q.pivot.x * 3f, -chao + (q.rect.height - q.pivot.y) * 3f);
+            yield return null;
+        }
+    }
+
     /// <summary>De onde esta relíquia vem, para quem ainda não a tem.</summary>
     private static string Origem(ReliquiaDef def)
     {
-        if (def.chefe == "") return def.guardada ? "Vai ser vendida nas tendas quando os heróis chegarem." : "Vendida nas tendas do caminho.";
+        if (def.chefe == "") return def.guardada ? "Vai ser vendida nas tendas quando os mercenários chegarem." : "Vendida nas tendas do caminho.";
         bool existe = BestiarioCatalogoUtil.CarregarOuNull(null).ObterCriatura(def.chefe) != null;
         return $"Cai de um chefe do mundo {def.mundo}: {def.nomeDoChefe}." + (existe ? "" : " Ele ainda não chegou ao jogo.");
     }

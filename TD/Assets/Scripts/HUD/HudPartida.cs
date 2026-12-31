@@ -76,7 +76,10 @@ public partial class HudPartida : TelaPixel
         ReliquiaDef dele = reliquias != null ? reliquias.entradas.FirstOrDefault(r => r != null && r.chefe == chefe) : null;
         (string runa, string reliquia) = (null, null);
         SaveSlotManager.Instance.AtualizarSlotAtivo(d => (runa, reliquia) = RecompensaDoChefe.Vencer(d, chefe, banco.ObterRunasOrdenadas().Select(r => r.id).ToArray(), dele != null ? dele.idReliquia : null, Random.value, Random.value, Random.value));
+        var itens = new List<ItemDeHeroi>();
+        SaveSlotManager.Instance.AtualizarSlotAtivo(d => itens = RecompensaDoChefe.SoltarItens(d, SimboloDe(u.Prefab != null ? u.Prefab.name : u.name), () => Random.value));
         if (NotificacaoToastUI.Instance == null) return;
+        foreach (ItemDeHeroi i in itens) NotificacaoToastUI.Instance.Mostrar($"O chefe deixou cair um item de mercenário: {i.nome}!");
         if (runa != null) NotificacaoToastUI.Instance.Mostrar($"O chefe deixou cair uma runa: {banco.ObterRuna(runa).nomeExibicao}!");
         if (reliquia != null) NotificacaoToastUI.Instance.Mostrar($"O chefe deixou cair uma relíquia: {dele.nomeExibicao}!");
     }

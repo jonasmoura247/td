@@ -178,14 +178,14 @@ class Gente:
             if not morto and "Head" not in ext: poe("Head",dq(arm.pose.bones["Head"]).slerp(Quaternion((1,0,0),math.radians(k.get("nuca",s.nuca))),k.get("firme",.88)))   # olhar firme para a frente
             for n in("capa1","cab1","rabo1"):                      # pendem pela gravidade, nao pelo tronco
                 if n in arm.pose.bones and not morto: bpy.context.view_layer.update(); pb=arm.pose.bones[n]; poe(n,Quaternion((1,0,0),math.radians(ve*(1 if n!="rabo1" else .3)+5*bal*math.sin(fa*2-1)))@dq(pb.parent).slerp(ID,.8)@Quaternion((0,0,1),math.radians((10 if n=="rabo1" else 5)*bal*math.sin(fa-.8))))
-            if "escudo" in arm.pose.bones and any("escudo" in o.vertex_groups for o in vivos_(arm)):      # em pe, na frente e do lado de fora do braco, seja qual for a pose do antebraco
+            if "escudo" in arm.pose.bones and (k.get("guarda") or any("escudo" in o.vertex_groups for o in vivos_(arm))):      # em pe, na frente e do lado de fora do braco, seja qual for a pose do antebraco
                 guarda(arm,k,i,mor,dq,poe)
             if "mira" in k: poe("arma",Quaternion((1,0,0),math.radians(k["mira"])))      # lanca apontada para o alvo, nao para onde a mao vira
             if k.get("solta"): arm.pose.bones["arma"].matrix_basis=Matrix.Scale(.001,4)
             al=k.get("al",0); esc=k.get("esc",1)
             if mor:
                 g.scale=(1,1,1); bpy.context.view_layer.update(); efeitos(s,g,arm,i-24)
-                al=assenta(g,k.get("pi",0),k.get("rola",0),k["chao"]) if vivos(g) and esc>.01 else k["chao"]; inteiro=not vivos(g); al=0 if inteiro else al
+                al=k["assento"] if "assento" in k else assenta(g,k.get("pi",0),k.get("rola",0),k["chao"]) if vivos(g) and esc>.01 else k["chao"]; print("ASSENTO",i,al); inteiro=not vivos(g); al=0 if inteiro else al
             for d in dirs:
                 r=math.radians(45*d); av=k.get("av",0); g.location=(av*math.sin(r),-av*math.cos(r),al); g.scale=(esc,)*3; Mg=None
                 if mor and s.sol:                                # soltos vivem no chao da criatura, sem girar com o corpo

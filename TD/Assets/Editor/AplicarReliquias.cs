@@ -18,7 +18,7 @@ public static class AplicarReliquias
         ("sino", "Sino rachado", "Chamar a onda antes da hora dá 3 de ouro por segundo que faltava.", Incomum),
         ("cantil", "Cantil", "Entre as ondas, suas tropas recuperam 5% da vida por segundo.", Comum),
         ("ampulheta", "Ampulheta", "Seus poderes recarregam 15% mais rápido.", Raro),
-        ("contrato", "Contrato assinado", "Os heróis ficam 1 fase a mais com você.", Lendario)
+        ("contrato", "Contrato assinado", "Os mercenários ficam 1 fase a mais com você.", Lendario)
     };
 
     private static readonly (string mundo, (string id, string nome, string texto, string chefe, string nomeDoChefe)[] lista)[] DosChefes =

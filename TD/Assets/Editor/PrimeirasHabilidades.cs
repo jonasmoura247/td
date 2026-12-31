@@ -75,7 +75,7 @@ public static class PrimeirasHabilidades
             ("hum_faisca", "Faísca", "Magos ganham mais 25% de chance de dar choque. Com choque, o alvo leva 25% mais dano de tudo.", Tropas, UnidadeSubtipo.Feiticeira, StatTalento.ChanceChoque, 25f),
             Regra("hum_luz", "Luz", $"Suas tropas ferem {P(HabilidadeDoJogador.DanoDaLuz)} mais os mortos-vivos."),
             Regra("hum_eco", "Eco", $"{P(HabilidadeDoJogador.ChanceDeEco)} de chance de o mago repetir a magia."),
-            Regra("hum_coragem", "Coragem", $"Tropas perto do herói batem {P(HabilidadeDoJogador.DanoDaCoragem)} mais forte."),
+            Regra("hum_coragem", "Coragem", $"Tropas perto do mercenário batem {P(HabilidadeDoJogador.DanoDaCoragem)} mais forte."),
             Regra("hum_milagre", "Milagre", $"Quando uma tropa vai cair, tem {P(HabilidadeDoJogador.ChanceDeMilagre)} de chance de voltar com metade da vida. As outras curas ficam {P(HabilidadeDoJogador.CuraPerdidaNoMilagre)} mais fracas.")
         })
     };

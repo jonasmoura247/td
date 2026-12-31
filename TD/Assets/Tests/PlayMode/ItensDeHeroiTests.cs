@@ -59,7 +59,7 @@ public class ItensDeHeroiTests
         UnidadeController alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo), perto = Unidade<UnidadeController>(2f, Faccao.Inimigo), terceiro = Unidade<UnidadeController>(3f, Faccao.Inimigo);
         Physics2D.SyncTransforms();
         p.ExecutarAtaqueIA(alvo);
-        Assert.AreEqual(900, alvo.GetVidaAtual());
+        Assert.AreEqual(sim ? 885 : 900, alvo.GetVidaAtual(), "a maestria que sobra soma 15%");
         Assert.AreEqual(sim ? 900 : 1000, perto.GetVidaAtual());
         Assert.AreEqual(1000, terceiro.GetVidaAtual(), "so 2 inimigos");
     }
@@ -69,9 +69,9 @@ public class ItensDeHeroiTests
     {
         Levar(sim, I.Machado);
         var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
-        Assert.AreEqual(sim ? 150 : 100, Golpe(p, Unidade<MobLobo>(1f, Faccao.Inimigo)));
-        Assert.AreEqual(sim ? 150 : 100, Golpe(p, Unidade<MobEnt>(1f, Faccao.Inimigo)));
-        Assert.AreEqual(100, Golpe(p, Unidade<MobEsqueleto>(1f, Faccao.Inimigo)));
+        Assert.AreEqual(sim ? 160 : 100, Golpe(p, Unidade<MobLobo>(1f, Faccao.Inimigo)));
+        Assert.AreEqual(sim ? 160 : 100, Golpe(p, Unidade<MobEnt>(1f, Faccao.Inimigo)));
+        Assert.AreEqual(sim ? 110 : 100, Golpe(p, Unidade<MobEsqueleto>(1f, Faccao.Inimigo)));
         Assert.AreEqual(100, Golpe(Unidade<HumanoGuerreiro>(0f, Faccao.Jogador), Unidade<MobLobo>(1f, Faccao.Inimigo)), "so o heroi que leva o item");
     }
 
@@ -104,13 +104,70 @@ public class ItensDeHeroiTests
     }
 
     [Test]
-    public void Should_ComposeHero_WithEveryWeaponAndHead([Values(null, I.Elmo, I.Mascara)] string cabeca, [Values(null, I.Espada, I.Machado)] string arma)
+    public void Should_ShowEveryPiece_OnThePirate([ValueSource(nameof(DoPirata))] string id)
     {
-        DadosAnimacaoCriatura d = VisualDoHeroi.Montar("Pirata", cabeca, arma);
+        string[] set = new string[6];
+        DadosAnimacaoCriatura sem = VisualDoHeroi.Montar("Pirata", set);
+        set[(int)I.Do(id).lugar] = id;
+        DadosAnimacaoCriatura d = VisualDoHeroi.Montar("Pirata", set);
         Assert.AreEqual((288, 36, 12), (d.quadros.Length, d.quadrosPorDirecao, d.danca.Length));
-        Assert.AreSame(d, VisualDoHeroi.Montar("Pirata", cabeca, arma), "nao monta duas vezes");
+        Assert.AreSame(d, VisualDoHeroi.Montar("Pirata", set), "nao monta duas vezes");
         Assert.AreEqual(1, d.quadros.Concat(d.danca).Select(q => q.texture).Distinct().Count());
-        Assert.AreNotSame(VisualDoHeroi.Montar("Pirata", I.Elmo, null).quadros[0].texture, VisualDoHeroi.Montar("Pirata", I.Mascara, null).quadros[0].texture);
+        Assert.AreNotSame(sem.quadros[0].texture, d.quadros[0].texture);
+        Color32[] corpo = Resources.Load<DadosAnimacaoCriatura>("Herois/Pirata/corpo").quadros[0].texture.GetPixels32(), peca = Resources.Load<Texture2D>("Herois/Pirata/" + id).GetPixels32();
+        Assert.AreEqual(corpo.Length, peca.Length, "a camada tem o recorte do corpo");
+        int largura = d.quadros[0].texture.width;
+        foreach (Sprite q in d.quadros.Where((_, i) => i % 36 < 24).Concat(d.danca)) // parado, andando, batendo e dançando
+        {
+            int vistos = 0;
+            for (int y = (int)q.rect.yMin; y < q.rect.yMax; y++) for (int x = (int)q.rect.xMin; x < q.rect.xMax; x++) if (peca[y * largura + x].a > 0) vistos++;
+            if (I.Do(id).lugar is not (LugarDoItem.Escudo or LugarDoItem.Arma)) Assert.Greater(vistos, 10, $"{id} some em {q.name}"); // de costas, o corpo pode tapar arma e escudo
+        }
+    }
+
+    private static string[] DoPirata => I.Todos.Where(t => I.PodeUsar(HeroiIds.Pirata, t.id)).Select(t => t.id).ToArray();
+
+    [Test]
+    public void Should_HaveIcon_ForEveryItem()
+    {
+        var icones = Resources.LoadAll<Sprite>("Herois/itens").ToDictionary(s => s.name, s => s.rect.size);
+        CollectionAssert.AreEquivalent(I.Todos.Select(t => t.id), icones.Keys);
+        Assert.IsTrue(icones.Values.All(t => t.x <= 54f && t.y <= 54f), "cabe na casa em dobro");
+    }
+
+    [Test]
+    public void Should_HitHarder_WithSpareMastery()
+    {
+        Levar(true, I.Espada);
+        Assert.AreEqual(115, Golpe(Unidade<HeroiPirataController>(0f, Faccao.Jogador), Unidade<MobEsqueleto>(1f, Faccao.Inimigo)), "Espada 8 e o item pede 5: 3 pontos a mais");
+        Levar(true, "tricornio_capitao");
+        Assert.AreEqual(125, Golpe(Unidade<HeroiPirataController>(0f, Faccao.Jogador), Unidade<MobEsqueleto>(1f, Faccao.Inimigo)));
+    }
+
+    [Test]
+    public void Should_BlockHit_OnlyWithShield_AndLuck([Values] bool escudo, [Values(.26f, .27f)] float sorte)
+    {
+        Levar(escudo, "escudo_ferro");
+        H.SorteFixa = sorte;
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        ServicoAplicacaoDano.Aplicar(p, Vector3.zero, 100, PedidoDanoFlutuante.Criar(100, TipoDanoCombate.Fisico, false), false);
+        Assert.AreEqual(escudo && sorte < .2625f ? 1000 : 900, p.GetVidaAtual(), "25% e 5% a mais pelo ponto que sobra");
+    }
+
+    [Test]
+    public void Should_AddLifeAndStep_WhenDressed()
+    {
+        Levar(true, "peitoral_ferro");
+        Levar(true, "bota_conves");
+        Levar(true, "calca_listrada");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        p.GetComponent<MovimentoUnidade>().velocidade = 8f;
+        I.Vestir(p);
+        Assert.AreEqual(1250, p.vidaMaxima);
+        Assert.AreEqual(10f, p.GetComponent<MovimentoUnidade>().velocidade, .01f);
+        var g = Unidade<HumanoGuerreiro>(5f, Faccao.Jogador);
+        I.Vestir(g);
+        Assert.AreEqual(1000, g.vidaMaxima, "so o mercenario que leva");
     }
 
     [UnityTest]
@@ -141,6 +198,6 @@ public class ItensDeHeroiTests
         Assert.IsTrue(p.GetComponent<PatrulhaUnidade>().EstaPatrulhando, "aceita ordens como as outras tropas");
         yield return null;
         yield return null;
-        Assert.AreEqual("Pirata|elmo_ferro|machado_lenha", p.GetComponent<SpriteRenderer>().sprite.texture.name);
+        Assert.AreEqual("Pirata|elmo_ferro||||machado_lenha|", p.GetComponent<SpriteRenderer>().sprite.texture.name);
     }
 }

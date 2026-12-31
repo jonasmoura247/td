@@ -15,4 +15,11 @@ public class HeroiPirataController : UnidadeController
         base.Awake();
         faccao = Faccao.Jogador;
     }
+
+    public override bool Defender()
+    {
+        if (!HabilidadeDoJogador.Sorte(ItensDeHeroi.ChanceDeBloquear(this))) return false;
+        Combinacoes.Avisar(this, "Bloqueou!", Color.white);
+        return true;
+    }
 }

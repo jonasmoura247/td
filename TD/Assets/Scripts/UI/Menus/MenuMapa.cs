@@ -184,9 +184,9 @@ public class MenuMapa : MenuBase
         }
         if (tipo == TipoTenda.Herois || tipo == TipoTenda.Mista)
         {
-            Escrever(j, e.heroiResgatado ? "Herói: contrato fechado" : "Herói: contrate um", 0, (int)y + 14, 36, _suave);
+            Escrever(j, e.heroiResgatado ? "Mercenário: contrato fechado" : "Mercenário: contrate um", 0, (int)y + 14, 36, _suave);
             y += 50;
-            if (e.opcoesHerois.Count == 0) Escrever(j, "Nenhum herói por aqui.", 0, (int)y + 24, 31, _texto);
+            if (e.opcoesHerois.Count == 0) Escrever(j, "Nenhum mercenário por aqui.", 0, (int)y + 24, 31, _texto);
             foreach (string id in e.opcoesHerois)
             {
                 HeroiDef h = herois.ObterPorId(id);

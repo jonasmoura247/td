@@ -73,7 +73,7 @@ public partial class MenuLobby : MenuBase
         foreach (Transform filho in _menu) { filho.gameObject.SetActive(false); Destroy(filho.gameObject); }
         (string nome, string icone, System.Action abrir)[] itens =
         {
-            ("Talentos", "torre_fogo_46", Talentos), ("Heróis", "Pirata_46", Herois), ("Relíquias", "reliq_olho_46", Reliquias),
+            ("Talentos", "torre_fogo_46", Talentos), ("Mercenários", "Pirata_46", Mercenarios), ("Relíquias", "reliq_olho_46", Reliquias),
             ("Inventário", "moeda", Inventario), ("Bestiário", "Minotauro_46", () => { _abaBestiario = 0; Bestiario(); }), ("Estatísticas", "livro", Estatisticas)
         };
         for (int i = 0; i < itens.Length; i++)

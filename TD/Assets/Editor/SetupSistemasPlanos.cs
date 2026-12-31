@@ -84,7 +84,7 @@ public static class SetupSistemasPlanos
         def.idHeroi      = HeroiIds.Pirata;
         def.nomeExibicao = "Pirata";
         def.raridade     = HeroiRaridade.Azul;
-        def.descricao    = "O primeiro herói do jogo. Combatente versátil nos mares e em terra.";
+        def.descricao    = "O primeiro mercenário do jogo. Combatente versátil nos mares e em terra.";
 
         // Tenta carregar sprite do Pirata automaticamente
         def.icone = CarregarSpritePirata();

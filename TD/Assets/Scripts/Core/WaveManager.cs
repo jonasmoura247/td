@@ -538,7 +538,7 @@ public class WaveManager : MonoBehaviour
 
     private void Spawnar(GameObject prefabMasculino, GameObject prefabFeminino, Transform rota, bool chefe)
     {
-        bool gigante = chefe && monstros.Contains(prefabMasculino);
+        bool gigante = chefe && prefabMasculino != null && ComposicaoDaOnda.Comum(TelaPixel.SimboloDe(prefabMasculino.name));
         GameObject prefab = SeletorPrefabPorSexo.Selecionar(prefabMasculino, prefabFeminino, out _);
 
         if (prefab == null)

@@ -116,7 +116,7 @@ public class MenusTests
         Assert.IsFalse(Saves.SlotVazio(2));
         Assert.AreEqual(raca, Dados.raca);
 
-        foreach (string janela in new[] { "Talentos", "Heróis", "Relíquias", "Inventário", "Bestiário", "Estatísticas" })
+        foreach (string janela in new[] { "Talentos", "Mercenários", "Relíquias", "Inventário", "Bestiário", "Estatísticas" })
         {
             yield return Clicar(janela);
             Assert.IsTrue(Object.FindFirstObjectByType<MenuLobby>().JanelaAberta, janela);
@@ -337,7 +337,7 @@ public class MenusTests
         var ondas = Object.FindFirstObjectByType<WaveManager>();
         string[] Simbolos(string campo) => ((GameObject[])typeof(WaveManager).GetField(campo, Privado).GetValue(ondas)).Select(p => TelaPixel.SimboloDe(p.name)).ToArray();
         CollectionAssert.AreEqual(new[] { "Rato", "Formiga", "Vespa", "Javali" }, Simbolos("monstros"), "so quem mora no mundo natural");
-        CollectionAssert.AreEqual(new[] { "Javali" }, Simbolos("chefesMonstros"), "ate a fase 5 a mais nova vem gigante");
+        CollectionAssert.AreEqual(new[] { "Formiga", "Javali", "Vespa" }, Simbolos("chefesMonstros"), "tres por fase, com um novo em cada uma");
     }
 
     [UnityTest]
@@ -389,8 +389,19 @@ public class MenusTests
         yield return null;
         Assert.IsNull(Botao("Tenda"), "tenda resolvida some");
         yield return Clicar("Voltar ao lobby");
-        yield return Clicar("Heróis");
-        Assert.IsTrue(Mostra("Contratados: 1 de 3"));
+        Dados.itensDeHeroi = new[] { ItensDeHeroi.Espada, ItensDeHeroi.Chapeu, ItensDeHeroi.Elmo }.Select(i => new ItemGuardado { id = i }).ToList();
+        yield return Clicar("Mercenários");
+        Assert.IsTrue(Mostra(">1 de 3<"));
+        yield return Clicar("Item_" + ItensDeHeroi.Espada);
+        yield return Clicar("Usar");
+        Assert.AreEqual(ItensDeHeroi.Espada, ItensDeHeroi.De(Dados, HeroiIds.Pirata, LugarDoItem.Arma));
+        Assert.IsNull(Botao("Item_" + ItensDeHeroi.Espada), "saiu da mochila");
+        yield return Clicar("Item_" + ItensDeHeroi.Chapeu);
+        Assert.IsNull(Botao("Usar"), "o Pirata nao usa chapeu de mago");
+        Assert.IsTrue(Mostra("O Pirata não consegue usar isto."));
+        yield return Clicar("Leva_Arma");
+        yield return Clicar("Tirar");
+        Assert.IsNotNull(Botao("Item_" + ItensDeHeroi.Espada), "voltou para a mochila");
     }
 
     [UnityTest]

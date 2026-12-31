@@ -122,4 +122,15 @@ public class RecompensaDoChefeTests
             Assert.Greater(r.parametroChance, 0f, r.id);
         }
     }
+
+    [Test]
+    public void Should_DropOnlyThisChiefsItems_AndNeverTwice()
+    {
+        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "Rato", () => .2f), "20% de chance");
+        Assert.AreEqual("bota_conves", RecompensaDoChefe.SoltarItens(_d, "Rato", () => .19f)[0].id);
+        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "Rato", () => 0f), "ja tem");
+        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "Yeti", () => 0f), "ainda sem peca");
+        Assert.AreEqual(2, RecompensaDoChefe.SoltarItens(_d, "Ent", () => 0f).Count);
+        Assert.AreEqual(3, _d.itensDeHeroi.Count);
+    }
 }

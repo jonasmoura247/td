@@ -101,8 +101,8 @@ public class PainelTendaController : MonoBehaviour
         textoDescricao.text = SistemaTendasManager.ObterTipoTenda(evento) switch
         {
             TipoTenda.Mercador => "Escolha 1 relíquia entre as opções abaixo.",
-            TipoTenda.Herois => "Contrate ou renove 1 herói nesta parada.",
-            TipoTenda.Mista => "Você pode pegar 1 relíquia e 1 herói nesta tenda.",
+            TipoTenda.Herois => "Contrate ou renove 1 mercenário nesta parada.",
+            TipoTenda.Mista => "Você pode pegar 1 relíquia e 1 mercenário nesta tenda.",
             TipoTenda.EventoEspecial => "Evento especial de teste. Clique para marcar como visitado.",
             _ => "Evento desconhecido."
         };
@@ -172,7 +172,7 @@ public class PainelTendaController : MonoBehaviour
 
         if (_eventoAtual.heroiResgatado)
         {
-            CriarBotao(containerHerois, "Herói já definido", null, false);
+            CriarBotao(containerHerois, "Mercenário já definido", null, false);
             return;
         }
 
@@ -187,7 +187,7 @@ public class PainelTendaController : MonoBehaviour
         }
 
         if (_eventoAtual.opcoesHerois.Count == 0)
-            CriarBotao(containerHerois, "Sem heróis disponíveis", null, false);
+            CriarBotao(containerHerois, "Sem mercenários disponíveis", null, false);
     }
 
     private void OnReliquiaEscolhida(string idReliquia)

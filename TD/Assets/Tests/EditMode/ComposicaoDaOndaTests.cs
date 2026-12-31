@@ -71,7 +71,7 @@ public class ComposicaoDaOndaTests
     }
 
     [Test]
-    public void Should_BringThreeBosses_AndOneNewBoss_EachPhase([Values("gelo")] string mundo)
+    public void Should_BringThreeBosses_AndOneNewBoss_EachPhase([Values("natural", "gelo")] string mundo)
     {
         string[] doze = ComposicaoDaOnda.Chefes[mundo];
         Assert.AreEqual(12, doze.Distinct().Count());

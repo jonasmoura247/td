@@ -41,7 +41,7 @@ def bandana(s,C,W):
     X_,Y_,Z_=C.xyz(); b_=C.v.copia(np.maximum(C.v.f-.018-.005*np.sin(Z_*70+Y_*40),(.066-.10*np.clip(Y_,-.2,.2)*.6-Z_)*C.K)); s.vol("bandana",b_,"Head",lambda P,N:.10*np.sin(P[:,2]*110+P[:,1]*60)+.05*ruido(P,(30,30,30),1)); s.bola(C.p(0,.180,.075),(.030,.028,.026),"bandana","Head"); [s.tubo([C.p(*p) for p in L_],[.018,.026,.012],"bandana",W,lambda P,N:.12*np.sin(P[:,0]*200)) for L_ in(((0,.18,.07),(.05,.25,.0),(.07,.27,-.10)),((0,.18,.07),(-.04,.26,-.02),(-.03,.29,-.14)))]
 def glaive(s):
     s.cabo([(0,-.62,0),(.004,-.1,0),(0,.62,0)],[.020,.020,.020]); s.lamina([(-.035,-.60),(-.060,-.70),(-.040,-.86),(.010,-1.02),(.060,-1.13),(.075,-.98),(.060,-.84),(.045,-.74),(.110,-.80),(.085,-.70),(.040,-.62)],(4,5,6),"aco"); H,o=s.H(); [s.bola(H+A_(0,b,0),(.032,.026,.032),"ouro",o,h=.006) for b in(-.60,-.52,.60)]; s.espinho(H+A_(0,.60,0),(0,1,0),.14,.024,"aco",o)
-def pirata(arma=None,cabeca=None):
+def pirata(arma=None,cabeca=None,roupa=None):
     CB=[("cab1","Head",(0,.10,1.47)),("cab2","cab1",(0,.17,1.32)),("cab3","cab2",(0,.22,1.14))]; g=ossatura("pirata",ombro=.080,quadril=.040,perna=.90,ossos=[(a,b,(p[0],p[1],p[2]+.093)) for a,b,p in CB]+CAPA(.74+.093,.16)); g.ppu=80; g.H=(400,312,.29); s=Bicho(g); s.corpo(tw=.96,td=1.0,cint=.90,br=.92,pn=.98,musc=1,mao=1.02,pe=1.05); dz=g.dz; x,y,z=s.b.xyz()
     s.vol("p_hum",s.b.copia(s.b.f+0),s.PB,lambda P,N:PELE(P,N,dz))
     C=Cab(g,1.12,(0,-.095,1.530)); E,L=C.E,C.L; E((0,.020,.050),(.132,.155,.125)); E((0,-.045,-.070),(.112,.115,.095),.05); E((0,-.120,-.130),(.060,.045,.040),.03); L([(0,-.150,.034),(.055,-.142,.044),(.110,-.090,.050)],[.022,.024,.016],.014); E((.056,-.150,.012),(.036,.028,.020),.008,(0,-10,0),True); L([(0,-.158,.030),(0,-.196,-.022)],[.014,.021],.014); E((.018,-.176,-.030),(.016,.018,.013),.008); E((.082,-.100,-.022),(.036,.034,.026),.02); E((.135,.020,.0),(.018,.028,.036),.01)
@@ -55,11 +55,13 @@ def pirata(arma=None,cabeca=None):
     BA=[]                                                       # barba e bigode
     for i in range(11): a=i/10*2-1; BA.append(([C.p(a*.112,-.085-.075*(1-a*a),-.055-.030*(1-abs(a))),C.p(a*.100,-.110-.090*(1-a*a),-.140),C.p(a*.070,-.110-.085*(1-a*a),-.235-.03*(1-abs(a))),C.p(a*.020,-.105-.070*(1-a*a),-.300-.12*(1-abs(a)))],[.030,.036,.030,.006]))
     [BA.append(([C.p(sg*.008,-.186,-.048),C.p(sg*.050,-.182,-.062),C.p(sg*.092,-.150,-.105)],[.017,.020,.006])) for sg in(-1,1)]; mechas(s,BA,"cab_b","Head",.06); s.bola(C.p(0,-.195,-.335),(.024,.024,.020),"ouro","Head")
-    # calca larga, botas, cinto, bracadeiras
-    m=np.maximum(z-.80-dz,s.Zp(.20)-z); s.pele_m("calca",m,.020+.020*np.exp(-((z-s.Zp(.34))/.10)**2)+.007*np.sin(z*46+x*34+y*12),None,lambda P,N:.10*np.sin(P[:,2]*46+np.abs(P[:,0])*34+P[:,1]*12)+.05*ruido(P,(30,30,30),2)); s.botas(.24,"bota_p",None,True,.026,.005); Z=np.abs(z-s.Zp(.235))-.030; s.pele_m("bota_p",np.maximum(Z,.02-x),.044,lado_osso("calf")); s.bracad(.640,.845,"bota_p","ouro",e=.020)
-    # casaco vinho so da cintura para baixo, aberto na frente, com barra dourada
-    s.saiote("casaco",.830,lambda f:.60,15,.05,.10,.030,arco=(322,-38),barra=("ouro",.055),NR=34,seg=.55); s.saiote("casaco",.812,lambda f:.30*(1-abs(f)*.55),3,.0,.02,.046,arco=(13,13),barra=("ouro",.10),NA=26)
-    s.cinto(.850,"bota_p",.046,"ouro","ouro",.034,1.25)
+    if roupa: roupa(s)
+    else:
+        # calca larga, botas, cinto, bracadeiras
+        m=np.maximum(z-.80-dz,s.Zp(.20)-z); s.pele_m("calca",m,.020+.020*np.exp(-((z-s.Zp(.34))/.10)**2)+.007*np.sin(z*46+x*34+y*12),None,lambda P,N:.10*np.sin(P[:,2]*46+np.abs(P[:,0])*34+P[:,1]*12)+.05*ruido(P,(30,30,30),2)); s.botas(.24,"bota_p",None,True,.026,.005); Z=np.abs(z-s.Zp(.235))-.030; s.pele_m("bota_p",np.maximum(Z,.02-x),.044,lado_osso("calf")); s.bracad(.640,.845,"bota_p","ouro",e=.020)
+        # casaco vinho so da cintura para baixo, aberto na frente, com barra dourada
+        s.saiote("casaco",.830,lambda f:.60,15,.05,.10,.030,arco=(322,-38),barra=("ouro",.055),NR=34,seg=.55); s.saiote("casaco",.812,lambda f:.30*(1-abs(f)*.55),3,.0,.02,.046,arco=(13,13),barra=("ouro",.10),NA=26)
+        s.cinto(.850,"bota_p",.046,"ouro","ouro",.034,1.25)
     # glaive
     (arma or glaive)(s)
     A,B_,D="Sword_Regular_A","Sword_Regular_B","Sword_Regular_B_Rec"; s.fecha(); g.fio=((.06,-1.12,0),(.0,-.66,0))

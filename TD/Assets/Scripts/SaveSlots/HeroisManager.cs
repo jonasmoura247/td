@@ -210,8 +210,8 @@ public class HeroisManager : MonoBehaviour
         var heroi = go.GetComponent<UnidadeController>();
         heroi.DefinirFaccaoParaSpawn(Faccao.Jogador);
         PatrulhaUnidade.Preparar(heroi);
-        DadosSlotSave dados = PerfilJogadorAtivo.Dados;
-        if (VisualDoHeroi.Montar(def.nomeExibicao, ItensDeHeroi.De(dados, idHeroi, LugarDoItem.Cabeca), ItensDeHeroi.De(dados, idHeroi, LugarDoItem.Arma)) is { } visual) go.GetComponent<AnimadorCriatura>().Configurar(visual);
+        ItensDeHeroi.Vestir(heroi);
+        if (VisualDoHeroi.Montar(def.nomeExibicao, ItensDeHeroi.Set(PerfilJogadorAtivo.Dados, idHeroi)) is { } visual) go.GetComponent<AnimadorCriatura>().Configurar(visual);
         return go;
     }
 

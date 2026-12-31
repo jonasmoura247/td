@@ -19,9 +19,13 @@ public static class ComposicaoDaOnda
         ["sombria"] = (new[] { "Aranha", "Fada", "Zumbi", "Espantalho", "Fantasma", "Matinta", "Bruxa", "Gargula", "Lobisomem", "Cuca" }, "SemCabeca", "Lich")
     };
 
-    /// <summary>Os 12 chefes de cada mundo, na ordem em que estreiam. Mundo que ainda não está aqui usa o subchefe e o chefe.</summary>
+    /// <summary>
+    /// Os 12 chefes de cada mundo, na ordem em que estreiam. Mundo que ainda não está aqui usa o subchefe e o chefe.
+    /// No Natural, enquanto os chefes próprios não têm desenho, a criatura comum vem gigante.
+    /// </summary>
     public static readonly Dictionary<string, string[]> Chefes = new()
     {
+        ["natural"] = new[] { "Rato", "Formiga", "Javali", "Vespa", "Sapo", "Tigre", "Ogro", "Amazona", "Saci", "Centauro", "Curupira", "Ent" },
         ["gelo"] = new[] { "LoboAlfa", "LadraoMor", "RainhaHarpia", "SerpenteAncia", "DamaNevasca", "MorsaAlmirante", "Yeti", "IpupiaraRei", "CapeloboAnciao", "GeneralCongelado", "MamuteCerco", "Dragao" }
     };
 
@@ -29,8 +33,11 @@ public static class ComposicaoDaOnda
     public static string[] Moradores(string mundo)
     {
         (string[] monstros, string subchefe, string chefe) = Mundos[mundo];
-        return monstros.Concat(Chefes.TryGetValue(mundo, out string[] c) ? c : new[] { subchefe, chefe }).ToArray();
+        return monstros.Union(Chefes.TryGetValue(mundo, out string[] c) ? c : new[] { subchefe, chefe }).ToArray();
     }
+
+    /// <summary>É criatura comum de algum mundo? Como chefe, vem gigante.</summary>
+    public static bool Comum(string simbolo) => Mundos.Values.Any(m => m.monstros.Contains(simbolo));
 
     /// <summary>
     /// Quem vem em "gelo_3": começa com 3 criaturas e cada fase traz uma nova. O subchefe estreia na fase 5 e o chefe na 10;
