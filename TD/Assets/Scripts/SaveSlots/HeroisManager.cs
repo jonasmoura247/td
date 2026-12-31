@@ -154,12 +154,35 @@ public class HeroisManager : MonoBehaviour
         {
             dados.heroisContratados.Remove(expirado.idHeroi);
             dados.contratosHerois.Remove(expirado);
+            ItensDeHeroi.Guardar(dados, expirado.idHeroi);
             OnContratoExpirado?.Invoke(expirado);
             Debug.LogFormat("[CONTRATO] Contrato de '{0}' expirou.", expirado.idHeroi);
         }
 
         if (SaveSlotManager.Instance != null)
             SaveSlotManager.Instance.AtualizarSlotAtivo(d => { });
+    }
+
+    /// <summary>No começo da fase, cada herói contratado fica de guarda em uma estrada, um pouco antes do castelo.</summary>
+    public void EntrarNaPartida(Transform rotas)
+    {
+        IReadOnlyList<string> contratados = GetHeroisContratados();
+        for (int i = 0; i < contratados.Count; i++) SpawnarHeroi(contratados[i], PostoNaEstrada(rotas.GetChild(i % rotas.childCount), DistanciaDoCastelo + 3f * (i / rotas.childCount)));
+    }
+
+    private const float DistanciaDoCastelo = 9f;
+
+    /// <summary>O ponto da estrada que fica a esta distância do fim dela.</summary>
+    public static Vector2 PostoNaEstrada(Transform rota, float antesDoFim)
+    {
+        for (int i = rota.childCount - 1; i > 0; i--)
+        {
+            Vector2 fim = rota.GetChild(i).position, antes = rota.GetChild(i - 1).position;
+            float trecho = Vector2.Distance(fim, antes);
+            if (trecho >= antesDoFim) return Vector2.MoveTowards(fim, antes, antesDoFim);
+            antesDoFim -= trecho;
+        }
+        return rota.GetChild(0).position;
     }
 
     // ── Spawn ────────────────────────────────────────────────────────────
@@ -184,7 +207,11 @@ public class HeroisManager : MonoBehaviour
         }
 
         var go = Instantiate(def.prefab, posicao, Quaternion.identity);
-        PatrulhaUnidade.Preparar(go.GetComponent<UnidadeController>());
+        var heroi = go.GetComponent<UnidadeController>();
+        heroi.DefinirFaccaoParaSpawn(Faccao.Jogador);
+        PatrulhaUnidade.Preparar(heroi);
+        DadosSlotSave dados = PerfilJogadorAtivo.Dados;
+        if (VisualDoHeroi.Montar(def.nomeExibicao, ItensDeHeroi.De(dados, idHeroi, LugarDoItem.Cabeca), ItensDeHeroi.De(dados, idHeroi, LugarDoItem.Arma)) is { } visual) go.GetComponent<AnimadorCriatura>().Configurar(visual);
         return go;
     }
 
@@ -223,6 +250,7 @@ public class HeroisManager : MonoBehaviour
         if (removido)
         {
             dados.contratosHerois?.RemoveAll(c => c.idHeroi == idHeroi);
+            ItensDeHeroi.Guardar(dados, idHeroi);
             SaveSlotManager.Instance.AtualizarSlotAtivo(d => { });
         }
         return removido;

@@ -130,6 +130,7 @@ public static class HabilidadeDoJogador
             if (Tem("hum_parede") && Parado(alvo)) vezes *= 1f - MenosParado;
         }
         if (alvo.faccao == Faccao.Jogador) vezes *= ReliquiaDoJogador.DanoNa(alvo);
+        vezes *= ItensDeHeroi.NoGolpe(autor, alvo);
         return vezes == 1f ? dano : Mathf.Max(1, Mathf.RoundToInt(dano * vezes));
     }
 
@@ -173,6 +174,7 @@ public static class HabilidadeDoJogador
     public static void AoPegar(UnidadeController autor, UnidadeController alvo)
     {
         if (autor.faccao != Faccao.Jogador || alvo.faccao == Faccao.Jogador) return;
+        ItensDeHeroi.AoPegar(autor, alvo);
         if (Tem("ana_pesado") && autor is AnaoBucaneiro) Estourar(alvo, Mathf.Max(1, Mathf.RoundToInt(autor.GetDanoAtaque() * ParteDoTiroPesado)));
         if (Tem("ana_cerveja") && autor.EstaVivo && Sorte(ChanceDeGole))
         {

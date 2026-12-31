@@ -77,6 +77,9 @@ public class DadosSlotSave
     /// <summary>Contratos de heróis ativos (máx 3). Cada contrato tem duração em fases.</summary>
     public List<ContratoHeroi> contratosHerois = new List<ContratoHeroi>();
 
+    /// <summary>Itens dos heróis: os que estão na mochila e os que algum herói leva.</summary>
+    public List<ItemGuardado> itensDeHeroi = new List<ItemGuardado>();
+
     public DadosSlotSave()
     {
         indiceSlot = 0;
@@ -129,6 +132,8 @@ public class DadosSlotSave
         if (estadoEventos == null)
             estadoEventos = new EstadoEventosRun();
         estadoEventos.Normalizar();
+        itensDeHeroi ??= new List<ItemGuardado>();
+        itensDeHeroi.RemoveAll(i => !Array.Exists(ItensDeHeroi.Todos, t => t.id == i.id));
         if (contratosHerois == null)
             contratosHerois = new List<ContratoHeroi>();
     }

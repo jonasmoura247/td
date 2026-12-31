@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: 2b0395e8c16074f4ebfc232c54ac94cc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8656179433511885617
+    second: HumanoLenhadorFemininaDanca_0
+  - first:
+      213: 5593385231982968449
+    second: HumanoLenhadorFemininaDanca_1
+  - first:
+      213: 798075062572683911
+    second: HumanoLenhadorFemininaDanca_2
+  - first:
+      213: -7815835276811604992
+    second: HumanoLenhadorFemininaDanca_3
+  - first:
+      213: -1265597181508260599
+    second: HumanoLenhadorFemininaDanca_4
+  - first:
+      213: -8878589188672022522
+    second: HumanoLenhadorFemininaDanca_5
+  - first:
+      213: -3129843361191140996
+    second: HumanoLenhadorFemininaDanca_6
+  - first:
+      213: 4911613971649426054
+    second: HumanoLenhadorFemininaDanca_7
+  - first:
+      213: 1376529373362999899
+    second: HumanoLenhadorFemininaDanca_8
+  - first:
+      213: 4515303777554979573
+    second: HumanoLenhadorFemininaDanca_9
+  - first:
+      213: -395670864133109892
+    second: HumanoLenhadorFemininaDanca_10
+  - first:
+      213: -903871047873191564
+    second: HumanoLenhadorFemininaDanca_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: -0.25
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: danca00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 201
+        width: 60
+        height: 98
+      alignment: 9
+      pivot: {x: 0.6, y: 0.057653077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3cd6665ac0b5924893dafae9d1dc495
+      internalID: 1355314841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca01
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 202
+        width: 62
+        height: 97
+      alignment: 9
+      pivot: {x: 0.5645161, y: 0.05824744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28477de9e2b9e5446a43991a301a5cfc
+      internalID: 1836062617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca02
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 221
+        width: 60
+        height: 78
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.13653848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b7cb43795e583a4aaa89826f198c5ff
+      internalID: 1257668326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca03
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 221
+        width: 58
+        height: 78
+      alignment: 9
+      pivot: {x: 0.55172414, y: 0.13653848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a83892f67e34a25448eec236f78f362e
+      internalID: -1407794530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca04
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 121
+        width: 60
+        height: 78
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.13653848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f0055e6a05440f4eadf258d09984621
+      internalID: 1959945687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca05
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 102
+        width: 62
+        height: 97
+      alignment: 9
+      pivot: {x: 0.5645161, y: 0.05824744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ce357b2bd93c284592e68e21080f85d
+      internalID: 961968602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca06
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 101
+        width: 60
+        height: 98
+      alignment: 9
+      pivot: {x: 0.6, y: 0.057653077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 397cef8aba2cd8440be8c1ac7912ef1b
+      internalID: 1859489531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca07
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 101
+        width: 62
+        height: 98
+      alignment: 9
+      pivot: {x: 0.61290324, y: 0.06785716}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57096b6f1e4adaa4e884b6d5805006ca
+      internalID: -125613746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca08
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 18
+        width: 55
+        height: 81
+      alignment: 9
+      pivot: {x: 0.58181816, y: 0.15617286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4a3ea986aa7cba498c35143c24e0f91
+      internalID: 436406357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca09
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 18
+        width: 56
+        height: 81
+      alignment: 9
+      pivot: {x: 0.58928573, y: 0.16851854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b38153e50313ded4c84260906fac796f
+      internalID: -818106955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca10
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 18
+        width: 55
+        height: 81
+      alignment: 9
+      pivot: {x: 0.58181816, y: 0.15617286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 723c7556bce6c8940abdf5b583c4fb93
+      internalID: 700086824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: danca11
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 1
+        width: 62
+        height: 98
+      alignment: 9
+      pivot: {x: 0.61290324, y: 0.06785716}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 518f392474e86fd4e9fba2ff0d160816
+      internalID: 407027856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bb1f680ad99869f43917933039fc304f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      danca00: 1355314841
+      danca01: 1836062617
+      danca02: 1257668326
+      danca03: -1407794530
+      danca04: 1959945687
+      danca05: 961968602
+      danca06: 1859489531
+      danca07: -125613746
+      danca08: 436406357
+      danca09: -818106955
+      danca10: 700086824
+      danca11: 407027856
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

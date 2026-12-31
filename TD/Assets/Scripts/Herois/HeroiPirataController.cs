@@ -15,10 +15,4 @@ public class HeroiPirataController : UnidadeController
         base.Awake();
         faccao = Faccao.Jogador;
     }
-
-    protected override void Start()
-    {
-        base.Start();
-        Debug.Log("[HEROI PIRATA SPAWNADO]");
-    }
 }

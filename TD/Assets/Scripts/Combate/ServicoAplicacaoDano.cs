@@ -28,6 +28,7 @@ public static class ServicoAplicacaoDano
             if (quantidade <= 0) return true; // imune
             if (golpe && (blindado.Defender() || HabilidadeDoJogador.Escapou(blindado)) || tiro && EstadoDaUnidade.Barrado(blindado)) return false;
             pedido.Armadura = quantidade.CompareTo(cheio);
+            if (pedido.Tipo == TipoDanoCombate.Fisico) quantidade = Mathf.CeilToInt(quantidade * ItensDeHeroi.DanoFisicoNo(blindado));
             if (ElementosDaUnidade.Tem(blindado, Elemento.Choque)) quantidade = Mathf.CeilToInt(quantidade * ElementosDaUnidade.DanoComChoque);
             if (EstadoDaUnidade.Marcada(blindado)) quantidade = Mathf.CeilToInt(quantidade * (1f + HabilidadeDoJogador.DanoNoMarcado));
             if (blindado.faccao == Faccao.Inimigo) quantidade = Mathf.RoundToInt(quantidade * (ReliquiaDoJogador.DanoNoInimigo(blindado) + RunaEstadoInimigo.DanoAMais(blindado)));

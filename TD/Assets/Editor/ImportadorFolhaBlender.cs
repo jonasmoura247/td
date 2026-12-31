@@ -59,6 +59,15 @@ public static class ImportadorFolhaBlender
         ConfigurarTextura(png, folha.pixelsPorUnidade, SpriteImportMode.Multiple);
         Recortar(png, folha);
 
+        if (json.EndsWith("Danca.json"))
+        {
+            var dono = AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>(json.Replace("Danca.json", "Isometrico.asset"));
+            Sprite[] passos = AssetDatabase.LoadAllAssetsAtPath(png).OfType<Sprite>().ToArray();
+            dono.danca = folha.sprites.Select(r => passos.First(s => s.name == r.nome)).ToArray();
+            EditorUtility.SetDirty(dono);
+            return;
+        }
+
         if (folha.acoes == null || folha.acoes.Length == 0) return;
 
         var porNome = AssetDatabase.LoadAllAssetsAtPath(png).OfType<Sprite>().ToDictionary(s => s.name);
@@ -69,13 +78,33 @@ public static class ImportadorFolhaBlender
             dados = ScriptableObject.CreateInstance<DadosAnimacaoCriatura>();
             AssetDatabase.CreateAsset(dados, caminho);
         }
-        dados.quadros = folha.sprites.Select(r => porNome[r.nome]).ToArray();
+        dados.quadros = folha.sprites.Where(r => !r.nome.StartsWith("danca")).Select(r => porNome[r.nome]).ToArray();
+        if (dados.quadros.Length < folha.sprites.Length) dados.danca = folha.sprites.Where(r => r.nome.StartsWith("danca")).Select(r => porNome[r.nome]).ToArray();
         dados.quadrosPorDirecao = folha.quadrosPorDirecao;
         dados.quadroDoGolpe = folha.quadroDoGolpe;
         dados.velocidadeDoPasso = folha.velocidadeDoPasso;
         dados.acoes = folha.acoes;
         EditorUtility.SetDirty(dados);
         Debug.Log($"[ImportadorFolhaBlender] {caminho}: {dados.quadros.Length} quadros");
+    }
+
+    /// <summary>O herói em camadas: corpo (recortado, com as ações) e um desenho do mesmo tamanho para cada arma e cabeça.</summary>
+    [MenuItem("TD/Importar Heróis em Camadas")]
+    public static void ImportarHerois()
+    {
+        AssetDatabase.Refresh();
+        if (File.Exists("Assets/Resources/Herois/itens.json")) Importar("Assets/Resources/Herois/itens.json");
+        foreach (string pasta in Directory.GetDirectories("Assets/Resources/Herois"))
+            foreach (string png in Directory.GetFiles(pasta, "*.png").Select(p => p.Replace('\\', '/')))
+            {
+                bool corpo = Path.GetFileName(png) == "corpo.png";
+                if (corpo) Importar(Path.ChangeExtension(png, ".json"));
+                else ConfigurarTextura(png, 32, SpriteImportMode.Single);
+                var importador = (TextureImporter)AssetImporter.GetAtPath(png);
+                (importador.isReadable, importador.mipmapEnabled) = (true, corpo); // a mistura é feita na memória
+                importador.SaveAndReimport();
+            }
+        AssetDatabase.SaveAssets();
     }
 
     public static void ConfigurarTextura(string png, int pixelsPorUnidade, SpriteImportMode modo)

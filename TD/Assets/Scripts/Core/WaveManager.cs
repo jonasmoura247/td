@@ -165,6 +165,7 @@ public class WaveManager : MonoBehaviour
         if (!PerfilJogadorAtivo.TemPerfilAtivo)
             Debug.LogWarning("[WaveManager] Perfil ativo nao encontrado: o filtro de raca inimiga esta desativado (todas as racas em configuracoesRacas podem ser sorteadas). Entre no mapa pelo fluxo de slots (criar ou carregar perfil).");
 
+        if (HeroisManager.Instance != null && rotasPai != null) HeroisManager.Instance.EntrarNaPartida(rotasPai);
         DefinirProximaWave();
 
         botaoPlay.onClick.AddListener(ForcarInicioWave);

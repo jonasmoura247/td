@@ -128,6 +128,20 @@ public class VisualIsometricoTests
         CollectionAssert.AreEquivalent(cores.Select(c => raca + trabalho + c), BotaoUnidadesMineiroHumanoController.Versoes(raca + trabalho).Select(p => p.name));
     }
 
+    private static string[] QuemDanca => Folhas.Where(f => TabelaDeRacas.Any(f.StartsWith)).Concat(Trabalhadores).ToArray();
+    private static readonly string[] TabelaDeRacas = { "Humano", "Goblin", "Elfo", "Anao" };
+
+    [Test]
+    public void Should_HaveVictoryDance([ValueSource(nameof(QuemDanca))] string folha)
+    {
+        var d = AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>($"Assets/Sprites/Isometrico/{folha}Isometrico.asset");
+        Assert.AreEqual(12, d.danca.Distinct().Count(q => q != null));
+        StringAssert.EndsWith($"/{folha}Danca.png", AssetDatabase.GetAssetPath(d.danca[0]));
+        Assert.AreEqual(32f, d.danca[0].pixelsPerUnit);
+        Assert.AreEqual(d.danca[1], d.Danca(d.tempoDaDanca * 13.5f), "repete");
+        foreach (Sprite q in d.danca) Assert.That(q.pivot.y, Is.InRange(-40f, q.rect.height * .4f), q.name + ": pivo no chao, mesmo no pulo");
+    }
+
     private static string[] Novas => ComposicaoDaOnda.Mundos.Keys.SelectMany(ComposicaoDaOnda.Moradores).Except(Folhas).ToArray();
 
     [Test]

@@ -48,6 +48,6 @@ DE=dict(hum_g=guerreiro,hum_a=arqueiro,hum_f=mago,gob_g=gob_guerreiro,gob_l=gob_
 def da(nome):
     p=nome.split("_"); k="_".join(p[:2]); 
     if p[0].startswith("pir"): return pirata
-    if p[1][0]=="w": return lenhador
+    if p[1][0]=="w": return (lambda dz: lenhador(dz+.14)) if p[0]=="elfo" else lenhador   # o elfo tem o rosto mais alto: sem isto o machado tapa os olhos
     if k not in DE and p[1][0]=="m": return mineiro
-    return DE.get(k) or DE[k[:-1]] if k!="gob_bm" else gob_bruxo
+    return gob_bruxo if k=="gob_bm" else next(DE[k[:n]] for n in(len(k),-1,-2) if k[:n] in DE)

@@ -27,6 +27,16 @@ def mascara_osso(s,C,W):
         s.tubo([C.p(sg*.095,-.080,.130),C.p(sg*.165,-.100,.185),C.p(sg*.200,-.125,.265),C.p(sg*.170,-.165,.330)],[.034*k,.030*k,.020*k,.004],"osso","Head",lambda P,N:-.12+.16*np.sin(P[:,2]*170),h=.005)
     s.dentes(C,[((x,-.185+x*.45,-.050),(x,-.190+x*.45,-.078),(x*.98,-.186+x*.45,-.104)) for x in(.022,.052,.082)],(.013,.011,.003),"osso")
 def _p(a,c): return lambda: pirata(a,c)
-A2=dict(e=espada_capitao,m=machado_lenha,g=glaive); C2=dict(f=elmo_ferro,o=mascara_osso,b=bandana)
+def nada(*a): pass   # para separar as camadas: corpo sem arma e sem chapeu
+A2=dict(n=nada,e=espada_capitao,m=machado_lenha,g=glaive); C2=dict(n=nada,f=elmo_ferro,o=mascara_osso,b=bandana)
 for a in A2:
     for c in C2: globals()[f"pir_{a}{c}"]=_p(A2[a],C2[c])
+
+# ---- icones: so o item, sem o heroi. ico_<item>
+def _ico(arma=None,cabeca=None,ppu=80):
+    def F():
+        def cab(s,C,W): s.pecas.clear(); (cabeca or nada)(s,C,W); s.guarda=list(s.pecas)
+        def arm(s): s.pecas[:]=s.guarda; (arma or nada)(s)
+        g,T=pirata(arm,cab); w,h,c=g.H; g.ppu=ppu; g.H=(int(w*1.6),600,c); return g,T
+    return F
+ico_espada=_ico(espada_capitao,None,71); ico_machado=_ico(machado_lenha,None,65); ico_elmo=_ico(None,elmo_ferro,170); ico_mascara=_ico(None,mascara_osso,150)
