@@ -288,6 +288,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (!estaVivo)
             return;
 
+        if (TryGetComponent(out EstadoDaUnidade estado)) estado.Desvirar(); // enfeitiçada, morre como tropa do jogador
         estaVivo = false;
         HabilidadeDoJogador.AoMorrer(this);
 

@@ -206,6 +206,7 @@ MonoBehaviour:
   multiplicadorCritico: 1.5
   multiplicadorDano: 1
   mal: {fileID: 0}
+  servo: {fileID: 0}
   tiroPrefab: {fileID: 6822740865347936723, guid: 91110323c44b4814da080cf021dc424d, type: 3}
 --- !u!114 &6050162233596878723
 MonoBehaviour:

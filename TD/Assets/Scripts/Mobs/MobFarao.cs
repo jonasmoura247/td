@@ -3,8 +3,6 @@ using UnityEngine;
 /// <summary>Chefe. Ataca de longe, levanta múmias da areia e amaldiçoa uma torre.</summary>
 public class MobFarao : MobAtirador
 {
-    [SerializeField] private GameObject servo;
-
     protected override float Recarga => 10f;
 
     protected override void Start()

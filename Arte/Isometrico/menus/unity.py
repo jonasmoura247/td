@@ -48,7 +48,7 @@ def titulo():
     L+=[f'fogo - {x:.0f} {y:.0f} {k:.3f}' for x,y,k in fogos]+[f'rota - {x:.4f} {y:.4f} 0' for x,y in rota]+[f'agua - {cx0[0]} {cx0[1]} 0']
     atlas(F,'titulo',4090); open(S+'cena.txt','w',newline='\n').write('\n'.join(L)); print('soltas',len(fr),'de',len(pecas),'agua',cx0)
 if __name__=='__main__':
-    titulo(); atlas([(f'{n}_{q}',*f[f'd0_q{q:02}']) for n in p.MONSTROS+p.TROPAS for f in[p.folha(n+'Isometrico')] for q in(*range(6),*range(14,24))],'cria',2048)
+    titulo(); atlas([(f'{n}_{q}',*f[f'd0_q{q:02}']) for n in p.MONSTROS+p.TROPAS for f in[p.folha(n+'Isometrico')] for q in(*range(6),*range(14,24))],'cria',4096)
     def limpa(o): a=np.array(Image.open(p.R+o).convert('RGB')); h,w=a.shape[:2]; z=round(w*.052); x,y=round(w*.952)-z//2,round(h*.922)-z//2; a[y:y+z,x:x+z]=a[y:y+z,x-z-8:x-8]; return Image.fromarray(a)
     for i,(o,n) in enumerate((('Natural',''),('Gelo','_gelo'),('Magma','_magma'),('Deserto','_deserto'),('DarkFlorest','_sombria'))): limpa(f'Scenes/Mapas/Mapamundo_{i+1}/Mapa{o}.png').save(S+f'mundo{n}.png',optimize=True)
     im=limpa('Scenes/SaloesDeReliquia/SalaoReliquiaGoblin/SalaoReliquiaGoblin.jpg'); im=im.resize((990,540),0).crop((45,0,945,540)); im.save(S+'reliquias.png',optimize=True)

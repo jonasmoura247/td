@@ -86,7 +86,17 @@ public static class TabelaDeArmaduras
         [typeof(MobIpupiaraRei)] = (0.2f, Fraco, 0f, 0f),
         [typeof(MobCapeloboAnciao)] = (0f, 0.6f, 0.6f, 0.6f),
         [typeof(MobGeneralCongelado)] = (0.4f, Fraco, Resiste, 0f),
-        [typeof(MobMamuteCerco)] = (0.3f, Fraco, 0f, 0f)
+        [typeof(MobMamuteCerco)] = (0.3f, Fraco, 0f, 0f),
+        [typeof(MobReiRato)] = (0f, Fraco, Resiste, 0f),
+        [typeof(MobFormigaRainha)] = (0.2f, Fraco, 0f, 0f),
+        [typeof(MobJavaliGuerra)] = (0.3f, 0f, Fraco, 0f),
+        [typeof(MobRainhaVespa)] = (0f, Fraco, Resiste, 0f),
+        [typeof(MobSapoBoi)] = (0f, Fraco, Resiste, 0f),
+        [typeof(MobTigreFantasma)] = (0.2f, 0f, 0f, Fraco),
+        [typeof(MobRainhaAmazona)] = (0.3f, 0f, Fraco, 0f),
+        [typeof(MobSaciVelho)] = (0f, Resiste, 0f, Fraco),
+        [typeof(MobCentauroCapitao)] = (0.35f, 0f, Fraco, 0f),
+        [typeof(MobCurupiraAnciao)] = (0f, Resiste, Fraco, 0.2f)
     };
 
     public static (float fisico, float fogo, float veneno, float magia) Da(TipoRaca raca) => Racas[raca];

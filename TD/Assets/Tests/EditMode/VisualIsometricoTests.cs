@@ -160,13 +160,28 @@ public class VisualIsometricoTests
     }
 
     [Test]
+    public void Should_HaveEggAndNest_Breakable_OutOfBestiary([Values("Ovo", "Ninho")] string nome)
+    {
+        Should_ImportEveryCreature_WithAllFrames(nome);
+        var p = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Largados/Mob{nome}.prefab");
+        Assert.IsInstanceOf<MobParado>(p.GetComponent<UnidadeController>());
+        Assert.IsNull(p.GetComponent<SistemaIAUnidade>(), "nao luta");
+        Assert.IsNull(p.GetComponent<IdentificadorBestiarioInimigo>(), "nao conta no bestiario");
+        Assert.IsNull(MenuLobby.DesenhoDoBicho("mob_" + nome.ToLowerInvariant()));
+    }
+
+    [TestCase("ReiRato", "MobRato")] [TestCase("FormigaRainha", "MobOvo")] [TestCase("RainhaVespa", "MobNinho")] [TestCase("Farao", "MobMumia")]
+    public void Should_KnowWhomToCall(string chefe, string servo) =>
+        Assert.AreEqual(servo, new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Sprites/Npc/{chefe}/Mob{chefe}.prefab").GetComponent<MobController>()).FindProperty("servo").objectReferenceValue.name);
+
+    [Test]
     public void Should_DressEveryCreaturePrefab()
     {
         var prefabs = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Sprites/Npc", "Assets/Prefabs/Herois" })
             .Append(AssetDatabase.AssetPathToGUID("Assets/Prefabs/Characters/Goblins/BossGoblinNivel3.prefab"))
             .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
             .Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
-        Assert.AreEqual(72, prefabs.Length);
+        Assert.AreEqual(82, prefabs.Length);
         CollectionAssert.AllItemsAreUnique(prefabs.Where(p => p.GetComponent<MobController>() != null).Select(p => p.GetComponent<IdentificadorBestiarioInimigo>().CriaturaId), "cada criatura conta a propria morte");
         foreach (GameObject p in prefabs)
         {
@@ -175,7 +190,7 @@ public class VisualIsometricoTests
             Assert.IsNull(p.GetComponent<AnimacaoAtaqueSprite>(), p.name);
         }
         string[] usadas = prefabs.Select(p => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite)).ToArray();
-        Assert.AreEqual(72, usadas.Distinct().Count(), "cada criatura com a sua folha");
+        Assert.AreEqual(82, usadas.Distinct().Count(), "cada criatura com a sua folha");
         Assert.IsTrue(usadas.All(u => u.EndsWith("Isometrico.png")));
     }
 

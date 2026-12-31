@@ -18,7 +18,12 @@ public class EstadoDaUnidade : MonoBehaviour
     private Vector2 _muro, _beira, _empurrao;
     private float _empurraoAte, _sumidaAte, _vistaAte, _marcadaAte;
     private bool _fantasma, _apagada;
+    private float _vista, _escudoAte, _viradaAte;
+    private int _escudo;
+    private EfeitoVisual _escudoNoCorpo, _feitico;
+    private UnidadeController _quemVirou;
     private const float TempoDoEmpurrao = .25f, VistaAoAtacar = .5f;
+    private static readonly Color CorDoEscudo = new Color32(255, 214, 90, 255), CorDoFeitico = new Color32(160, 230, 90, 255);
     private static readonly Color Apagada = new(.62f, .8f, 1f, .4f);
     private Vector2 _fuga;
     private EfeitoVisual _marca;
@@ -110,12 +115,13 @@ public class EstadoDaUnidade : MonoBehaviour
     /// <summary>Ninguém consegue mirar nela por um tempo.</summary>
     public void Sumir(float segundos) => _sumidaAte = Time.time + segundos;
 
-    /// <summary>Só aparece na hora em que ataca.</summary>
-    public void VirarFantasma()
+    /// <summary>Só aparece quando ataca, e fica à vista por <paramref name="vista"/> segundos.</summary>
+    public void VirarFantasma(float vista = VistaAoAtacar)
     {
+        _vista = vista;
         if (_fantasma) return;
         _fantasma = true;
-        _unidade.OnAtaqueExecutado += () => _vistaAte = Time.time + VistaAoAtacar;
+        _unidade.OnAtaqueExecutado += () => _vistaAte = Time.time + _vista;
     }
 
     private bool Sumida => Time.time < _sumidaAte || _fantasma && Time.time >= _vistaAte;
@@ -150,6 +156,59 @@ public class EstadoDaUnidade : MonoBehaviour
 
     public static bool Barrado(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._protegidaAte;
 
+    /// <summary>Escudo que aguenta certa quantidade de dano de qualquer tipo. Não soma: vale o último.</summary>
+    public void Escudar(int aguenta, float segundos)
+    {
+        TirarEscudo();
+        (_escudo, _escudoAte) = (aguenta, Time.time + segundos);
+        _escudoNoCorpo = EfeitoVisual.Tocar("escudo", transform.position, 6f, NaFrente, segundos, 0f, transform)?.Pintar(CorDoEscudo);
+    }
+
+    private void TirarEscudo()
+    {
+        _escudoAte = 0f;
+        if (_escudoNoCorpo != null) Destroy(_escudoNoCorpo.gameObject);
+    }
+
+    /// <summary>O dano que passa do escudo.</summary>
+    public static int DepoisDoEscudo(UnidadeController u, int dano)
+    {
+        if (!u.TryGetComponent(out EstadoDaUnidade e) || Time.time >= e._escudoAte) return dano;
+        int segura = Mathf.Min(dano, e._escudo);
+        e._escudo -= segura;
+        if (e._escudo > 0) return dano - segura;
+        e.TirarEscudo();
+        Combinacoes.Avisar(u, "Escudo quebrou!", CorDoEscudo);
+        return dano - segura;
+    }
+
+    public bool Virada { get; private set; }
+    public static bool EstaVirada(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && e.Virada;
+
+    /// <summary>Luta do outro lado até o tempo acabar ou <paramref name="quem"/> cair.</summary>
+    public void Virar(UnidadeController quem, float segundos)
+    {
+        if (Virada || !_unidade.EstaVivo) return;
+        (Virada, _quemVirou, _viradaAte) = (true, quem, Time.time + segundos);
+        TrocarDeLado();
+        _feitico = EfeitoVisual.Tocar("furia", transform.position, 4f, NaFrente, segundos, 0f, transform)?.Pintar(CorDoFeitico);
+    }
+
+    public void Desvirar()
+    {
+        if (!Virada) return;
+        Virada = false;
+        TrocarDeLado();
+        if (_feitico != null) Destroy(_feitico.gameObject);
+    }
+
+    private void TrocarDeLado()
+    {
+        _unidade.faccao = _unidade.faccao == Faccao.Jogador ? Faccao.Inimigo : Faccao.Jogador;
+        gameObject.layer = LayerMask.NameToLayer(_unidade.faccao == Faccao.Jogador ? "Jogador" : "Inimigo");
+        if (_ia != null) _ia.TrocarDeLado();
+    }
+
     /// <summary>Uma fúria mais fraca e que acabaria antes não estraga a que já está valendo.</summary>
     public void Enfurecer(float dano, float segundos, float golpe = 1f)
     {
@@ -165,6 +224,7 @@ public class EstadoDaUnidade : MonoBehaviour
             _apagada = !_apagada;
             ControladorEfeitosStatusUnidade.De(_unidade).Tingir(_apagada ? Apagada : Color.white);
         }
+        if (Virada && (Time.time >= _viradaAte || _quemVirou == null || !_quemVirou.EstaVivo)) Desvirar();
         if (!_presa || Time.time < _presaAte) return;
         _presa = false;
         _unidade.enabled = true;

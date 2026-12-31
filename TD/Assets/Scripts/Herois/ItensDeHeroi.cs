@@ -74,21 +74,21 @@ public static class ItensDeHeroi
     // "chefe" é o símbolo da criatura (ver ComposicaoDaOnda.Chefes).
     public static readonly ItemDeHeroi[] Todos =
     {
-        new ItemDeHeroi { id = "tricornio_capitao", nome = "Tricórnio do Capitão", lugar = LugarDoItem.Elmo, roupa = Couro, chefe = "Javali", dano = .1f },
-        new ItemDeHeroi { id = "casaco_capitao", nome = "Casaco do Capitão", lugar = LugarDoItem.Armadura, roupa = Couro, chefe = "Saci", vida = .15f },
-        new ItemDeHeroi { id = "calca_listrada", nome = "Calça Listrada", lugar = LugarDoItem.Calca, roupa = Couro, chefe = "Sapo", passo = .1f },
-        new ItemDeHeroi { id = "bota_conves", nome = "Bota de Convés", lugar = LugarDoItem.Bota, roupa = Couro, chefe = "Rato", passo = .15f },
-        new ItemDeHeroi { id = Espada, nome = "Espada do Capitão", lugar = LugarDoItem.Arma, pede = (Maestria.Espada, 5), chefe = "Curupira", especial = "Cada golpe acerta 2 inimigos." },
+        new ItemDeHeroi { id = "tricornio_capitao", nome = "Tricórnio do Capitão", lugar = LugarDoItem.Elmo, roupa = Couro, chefe = "JavaliGuerra", dano = .1f },
+        new ItemDeHeroi { id = "casaco_capitao", nome = "Casaco do Capitão", lugar = LugarDoItem.Armadura, roupa = Couro, chefe = "SaciVelho", vida = .15f },
+        new ItemDeHeroi { id = "calca_listrada", nome = "Calça Listrada", lugar = LugarDoItem.Calca, roupa = Couro, chefe = "SapoBoi", passo = .1f },
+        new ItemDeHeroi { id = "bota_conves", nome = "Bota de Convés", lugar = LugarDoItem.Bota, roupa = Couro, chefe = "ReiRato", passo = .15f },
+        new ItemDeHeroi { id = Espada, nome = "Espada do Capitão", lugar = LugarDoItem.Arma, pede = (Maestria.Espada, 5), chefe = "CurupiraAnciao", especial = "Cada golpe acerta 2 inimigos." },
         new ItemDeHeroi { id = "broquel_capitao", nome = "Broquel do Capitão", lugar = LugarDoItem.Escudo, pede = (Maestria.Escudo, 2), chefe = "Ogro", bloqueio = .15f },
-        new ItemDeHeroi { id = Elmo, nome = "Elmo de Ferro", lugar = LugarDoItem.Elmo, roupa = Placa, chefe = "Vespa", menosFisico = .2f },
-        new ItemDeHeroi { id = "peitoral_ferro", nome = "Peitoral de Ferro", lugar = LugarDoItem.Armadura, roupa = Placa, chefe = "Centauro", vida = .25f },
-        new ItemDeHeroi { id = "calca_malha", nome = "Calça de Malha", lugar = LugarDoItem.Calca, roupa = Placa, chefe = "Tigre", menosFisico = .1f },
-        new ItemDeHeroi { id = "greva_ferro", nome = "Greva de Ferro", lugar = LugarDoItem.Bota, roupa = Placa, chefe = "Formiga", menosFisico = .1f },
+        new ItemDeHeroi { id = Elmo, nome = "Elmo de Ferro", lugar = LugarDoItem.Elmo, roupa = Placa, chefe = "RainhaVespa", menosFisico = .2f },
+        new ItemDeHeroi { id = "peitoral_ferro", nome = "Peitoral de Ferro", lugar = LugarDoItem.Armadura, roupa = Placa, chefe = "CentauroCapitao", vida = .25f },
+        new ItemDeHeroi { id = "calca_malha", nome = "Calça de Malha", lugar = LugarDoItem.Calca, roupa = Placa, chefe = "TigreFantasma", menosFisico = .1f },
+        new ItemDeHeroi { id = "greva_ferro", nome = "Greva de Ferro", lugar = LugarDoItem.Bota, roupa = Placa, chefe = "FormigaRainha", menosFisico = .1f },
         new ItemDeHeroi { id = Machado, nome = "Machado de Lenha", lugar = LugarDoItem.Arma, pede = (Maestria.Machado, 3), chefe = "Ent", especial = "50% mais dano em plantas e feras." },
-        new ItemDeHeroi { id = "escudo_ferro", nome = "Escudo de Ferro", lugar = LugarDoItem.Escudo, pede = (Maestria.Escudo, 3), chefe = "Amazona", bloqueio = .25f },
+        new ItemDeHeroi { id = "escudo_ferro", nome = "Escudo de Ferro", lugar = LugarDoItem.Escudo, pede = (Maestria.Escudo, 3), chefe = "RainhaAmazona", bloqueio = .25f },
         // Fora dos sets.
         new ItemDeHeroi { id = Mascara, nome = "Máscara de Osso", lugar = LugarDoItem.Elmo, roupa = Couro, chefe = "Ent", especial = "Inimigos perto causam 15% menos dano." },
-        new ItemDeHeroi { id = Chapeu, nome = "Chapéu de Mago", lugar = LugarDoItem.Elmo, roupa = TipoDeRoupa.Tecido, pede = (Maestria.Magia, 3), chefe = "Curupira", dano = .15f }
+        new ItemDeHeroi { id = Chapeu, nome = "Chapéu de Mago", lugar = LugarDoItem.Elmo, roupa = TipoDeRoupa.Tecido, pede = (Maestria.Magia, 3), chefe = "CurupiraAnciao", dano = .15f }
     };
 
     public static ItemDeHeroi Do(string id) => Todos.First(t => t.id == id);
@@ -170,7 +170,8 @@ public static class ItensDeHeroi
 
     public static bool PlantaOuFera(UnidadeController u) => u is MobEnt or MobEspantalho or MobRato or MobLobo or MobLoboAlfa or MobTigre or MobJavali or MobAranha or MobFormiga or MobVespa or MobSapo
         or MobMorsa or MobMorsaAlmirante or MobMamute or MobMamuteCerco or MobSerpente or MobSerpenteAncia or MobYeti or MobCao or MobMorcego or MobSalamandra or MobTartaruga or MobEscaravelho or MobEscorpiao
-        or MobVerme or MobAbutre or MobLobisomem or MobCapelobo or MobCapeloboAnciao or MobMula or MobNaga;
+        or MobVerme or MobAbutre or MobLobisomem or MobCapelobo or MobCapeloboAnciao or MobMula or MobNaga or MobReiRato or MobFormigaRainha
+        or MobJavaliGuerra or MobRainhaVespa or MobSapoBoi or MobTigreFantasma;
 
     /// <summary>Quanto muda o dano de um golpe, visto quem bate e quem leva.</summary>
     public static float NoGolpe(UnidadeController autor, UnidadeController alvo)

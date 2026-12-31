@@ -240,7 +240,7 @@ public class MenusTests
         Assert.IsNull(Botao("Levar para a partida"));
         yield return Clicar("Natural");
         yield return Clicar("Reliquia_reliquia_coroa");
-        Assert.IsTrue(Mostra("Rei Rato") && Mostra("ainda não chegou"), "chefe que ainda nao existe avisa");
+        Assert.IsTrue(Mostra("Rei Rato"));
         yield return Clicar("Reliquia_reliquia_clava");
         Assert.IsTrue(Mostra("Ogro"));
         Assert.IsFalse(Mostra("ainda não chegou"));
@@ -298,7 +298,7 @@ public class MenusTests
         yield return Clicar("Runas");
         Assert.IsTrue(Mostra("Guardadas: 1"));
         yield return Clicar("Criaturas");
-        foreach (var (aba, quantas) in new[] { ("Natural", 12), ("Deserto", 12), ("Sombria", 12), ("Magma", 12) })
+        foreach (var (aba, quantas) in new[] { ("Natural", 22), ("Deserto", 12), ("Sombria", 12), ("Magma", 12) })
         {
             yield return Clicar(aba);
             Assert.AreEqual(quantas, Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None).Count(b => b.name.StartsWith("Bicho_")), aba);
@@ -337,7 +337,7 @@ public class MenusTests
         var ondas = Object.FindFirstObjectByType<WaveManager>();
         string[] Simbolos(string campo) => ((GameObject[])typeof(WaveManager).GetField(campo, Privado).GetValue(ondas)).Select(p => TelaPixel.SimboloDe(p.name)).ToArray();
         CollectionAssert.AreEqual(new[] { "Rato", "Formiga", "Vespa", "Javali" }, Simbolos("monstros"), "so quem mora no mundo natural");
-        CollectionAssert.AreEqual(new[] { "Formiga", "Javali", "Vespa" }, Simbolos("chefesMonstros"), "tres por fase, com um novo em cada uma");
+        CollectionAssert.AreEqual(new[] { "FormigaRainha", "JavaliGuerra", "RainhaVespa" }, Simbolos("chefesMonstros"), "tres por fase, com um novo em cada uma");
     }
 
     [UnityTest]

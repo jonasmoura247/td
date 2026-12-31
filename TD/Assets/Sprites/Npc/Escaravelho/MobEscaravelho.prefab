@@ -206,6 +206,7 @@ MonoBehaviour:
   multiplicadorCritico: 1.5
   multiplicadorDano: 1
   mal: {fileID: 0}
+  servo: {fileID: 0}
 --- !u!114 &6050162233596878723
 MonoBehaviour:
   m_ObjectHideFlags: 0

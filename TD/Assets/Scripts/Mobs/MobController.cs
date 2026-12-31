@@ -18,6 +18,9 @@ public class MobController : UnidadeController
     [Tooltip("Veneno ou fogo que esta criatura passa.")]
     [SerializeField] protected DefinicaoDanoPorTempoSO mal;
 
+    [Tooltip("Quem esta criatura chama para a estrada.")]
+    [SerializeField] protected GameObject servo;
+
     protected int bonusDanoFixo = 0;
     private bool _intocavel;
     private int _roubado;
@@ -104,6 +107,14 @@ public class MobController : UnidadeController
     /// <summary>As tropas do outro lado em volta desta criatura.</summary>
     protected List<UnidadeController> EmVolta(float raio) => Combinacoes.Vizinhos(transform.position, raio, OutroLado);
 
+    /// <summary>A tropa mais perto. Mercenário e mineiro não contam.</summary>
+    protected UnidadeController TropaPerto(float raio) => EmVolta(raio)
+        .Where(u => u is not (HeroiPirataController or MineiroAliadoController) && !EstadoDaUnidade.Invisivel(u))
+        .OrderBy(u => Vector2.Distance(u.transform.position, transform.position)).FirstOrDefault();
+
+    /// <summary>Traz o servo desta criatura, seguindo a mesma estrada. Só com uma onda no mapa.</summary>
+    protected UnidadeController Chamar(Vector3 onde, float forca) => Ondas.Reforcar(this, onde, forca, 1f, servo);
+
     protected List<UnidadeController> Aliados(float raio)
     {
         List<UnidadeController> l = Combinacoes.Vizinhos(transform.position, raio, faccao);
@@ -147,15 +158,15 @@ public class MobController : UnidadeController
         EstadoDaUnidade.De(this).Passo = 1f;
     }
 
-    /// <summary>Atravessa a defesa: ninguém acerta, ninguém segura.</summary>
-    protected IEnumerator Passar(float passo, float segundos)
+    /// <summary>Atravessa a defesa: ninguém segura e, se <paramref name="intocavel"/>, ninguém acerta.</summary>
+    protected IEnumerator Passar(float passo, float segundos, bool intocavel = true)
     {
         var ia = GetComponent<SistemaIAUnidade>();
         bool pensava = ia != null && ia.enabled;
         if (pensava) { ia.LimparAlvo(); ia.enabled = false; }
         LayerMask antes = rb.excludeLayers;
         rb.excludeLayers = antes | LayerMask.GetMask("Jogador");
-        _intocavel = true;
+        _intocavel = intocavel;
         yield return Arrancar(passo, segundos);
         _intocavel = false;
         rb.excludeLayers = antes;

@@ -633,6 +633,86 @@ MonoBehaviour:
     icone: {fileID: 1213371245, guid: 1fac742d71e3c9642984d2181f245083, type: 3}
     iconeSilhueta: {fileID: 1213371245, guid: 1fac742d71e3c9642984d2181f245083, type: 3}
     marcosMortes: a00000009001000020030000
+  - id: mob_reirato
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Rei Rato
+    descricaoTooltip: Rei Rato
+    icone: {fileID: 1923369094, guid: 27e66ec1a4b8c174b9d5e8000f9551d6, type: 3}
+    iconeSilhueta: {fileID: 1923369094, guid: 27e66ec1a4b8c174b9d5e8000f9551d6, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_formigarainha
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Formiga Rainha
+    descricaoTooltip: Formiga Rainha
+    icone: {fileID: 2053568664, guid: fd0f9fbde8bd0df40a255ebdf62bfa03, type: 3}
+    iconeSilhueta: {fileID: 2053568664, guid: fd0f9fbde8bd0df40a255ebdf62bfa03, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_javaliguerra
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Javali de Guerra
+    descricaoTooltip: Javali de Guerra
+    icone: {fileID: 152070329, guid: 836322ae18c49eb48bed38671b3292f7, type: 3}
+    iconeSilhueta: {fileID: 152070329, guid: 836322ae18c49eb48bed38671b3292f7, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_rainhavespa
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Rainha Vespa
+    descricaoTooltip: Rainha Vespa
+    icone: {fileID: -798577021, guid: 20cfc3ca558a0ec47988e27a2b27580e, type: 3}
+    iconeSilhueta: {fileID: -798577021, guid: 20cfc3ca558a0ec47988e27a2b27580e, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_sapoboi
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Sapo-Boi
+    descricaoTooltip: Sapo-Boi
+    icone: {fileID: -1008827616, guid: 952a7def6f4c725418f395e02915624d, type: 3}
+    iconeSilhueta: {fileID: -1008827616, guid: 952a7def6f4c725418f395e02915624d, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_tigrefantasma
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Tigre Fantasma
+    descricaoTooltip: Tigre Fantasma
+    icone: {fileID: 1835854496, guid: 420d58b63cfd540409f9047e1d659378, type: 3}
+    iconeSilhueta: {fileID: 1835854496, guid: 420d58b63cfd540409f9047e1d659378, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_rainhaamazona
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Rainha Amazona
+    descricaoTooltip: Rainha Amazona
+    icone: {fileID: 1685684925, guid: 83023a48593db7e4c9bd4eb4ef1394a2, type: 3}
+    iconeSilhueta: {fileID: 1685684925, guid: 83023a48593db7e4c9bd4eb4ef1394a2, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_sacivelho
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Saci Velho
+    descricaoTooltip: Saci Velho
+    icone: {fileID: 1979449149, guid: e634989f5b78a1942ae37c246036b4ca, type: 3}
+    iconeSilhueta: {fileID: 1979449149, guid: e634989f5b78a1942ae37c246036b4ca, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_centaurocapitao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Centauro Capit\xE3o"
+    descricaoTooltip: "Centauro Capit\xE3o"
+    icone: {fileID: -664979067, guid: 01f7ff5e912c9fc4a8c17ff00570debd, type: 3}
+    iconeSilhueta: {fileID: -664979067, guid: 01f7ff5e912c9fc4a8c17ff00570debd, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_curupiraanciao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Curupira Anci\xE3o"
+    descricaoTooltip: "Curupira Anci\xE3o"
+    icone: {fileID: 1374744370, guid: 1c07c2c66164d2e40aca93312700ce37, type: 3}
+    iconeSilhueta: {fileID: 1374744370, guid: 1c07c2c66164d2e40aca93312700ce37, type: 3}
+    marcosMortes: a00000009001000020030000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor

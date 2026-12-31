@@ -65,16 +65,53 @@ public class MovimentoUnidade : MonoBehaviour
         EntrarModoWaypoints();
     }
 
+    /// <summary>Cada um continua do ponto da estrada em que o outro estava.</summary>
+    public void TrocarCom(MovimentoUnidade outro)
+    {
+        (pontos, pontoAtual, outro.pontos, outro.pontoAtual) = (outro.pontos, outro.pontoAtual, pontos, pontoAtual);
+        Vector3 aqui = transform.position;
+        Pular(outro.transform.position);
+        outro.Pular(aqui);
+    }
+
+    /// <summary>O corpo físico vai junto: sozinho, ele só veria o lugar novo no próximo passo da física.</summary>
+    private void Pular(Vector3 onde)
+    {
+        transform.position = onde;
+        if (rb != null) rb.position = onde;
+    }
+
+    /// <summary>O ponto da estrada mais perto daqui; sem estrada, aqui mesmo.</summary>
+    public Vector3 NaEstrada()
+    {
+        Vector2 aqui = transform.position, melhor = aqui;
+        float menor = float.MaxValue;
+        for (int i = 1; pontos != null && i < pontos.Length; i++)
+        {
+            Vector2 a = pontos[i - 1].position, ab = (Vector2)pontos[i].position - a;
+            Vector2 p = a + ab * Mathf.Clamp01(Vector2.Dot(aqui - a, ab) / Mathf.Max(0.0001f, ab.sqrMagnitude));
+            if (Vector2.Distance(aqui, p) >= menor) continue;
+            (menor, melhor) = (Vector2.Distance(aqui, p), p);
+        }
+        return melhor;
+    }
+
     public bool ChegouAoFim => pontos != null && pontoAtual >= pontos.Length;
 
     /// <summary>Vai reto a um único ponto, ignorando a estrada (voadores).</summary>
     public void DefinirDestino(Transform destino)
     {
         pontos = new[] { destino };
-        Voa = true;
-        rb.excludeLayers = LayerMask.GetMask("Water");
+        Voar();
         pontoAtual = 0;
         movimentando = true;
+    }
+
+    /// <summary>Por cima da água, mas ainda pela estrada, se tiver uma.</summary>
+    public void Voar()
+    {
+        Voa = true;
+        rb.excludeLayers = LayerMask.GetMask("Water");
     }
 
     void FixedUpdate()
@@ -126,7 +163,7 @@ public class MovimentoUnidade : MonoBehaviour
 
         foreach (var col in proximos)
         {
-            if (col.gameObject == gameObject) continue;
+            if (col.gameObject == gameObject || col.TryGetComponent(out MobParado _)) continue; // passa por cima de ovo e ninho
 
             Vector2 diff = (Vector2)(transform.position - col.transform.position);
             float dist = diff.magnitude;

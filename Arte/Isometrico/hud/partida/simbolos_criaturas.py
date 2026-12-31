@@ -2,14 +2,16 @@
 import os,sys,numpy as np
 from PIL import Image
 F=os.path.dirname(os.path.abspath(__file__))+'/fontes/criaturas/'; NOME=dict(corposeco='CorpoSeco',maedoouro='MaeDoOuro',semcabeca='SemCabeca',
- lobo_alfa='LoboAlfa',ladrao_mor='LadraoMor',rainha_harpia='RainhaHarpia',serpente_ancia='SerpenteAncia',dama_nevasca='DamaNevasca',morsa_almirante='MorsaAlmirante',ipupiara_rei='IpupiaraRei',capelobo_anciao='CapeloboAnciao',general_congelado='GeneralCongelado',mamute_cerco='MamuteCerco')
+ lobo_alfa='LoboAlfa',ladrao_mor='LadraoMor',rainha_harpia='RainhaHarpia',serpente_ancia='SerpenteAncia',dama_nevasca='DamaNevasca',morsa_almirante='MorsaAlmirante',ipupiara_rei='IpupiaraRei',capelobo_anciao='CapeloboAnciao',general_congelado='GeneralCongelado',mamute_cerco='MamuteCerco',
+ rei_rato='ReiRato',formiga_rainha='FormigaRainha',javali_guerra='JavaliGuerra',rainha_vespa='RainhaVespa',sapo_boi='SapoBoi',tigre_fantasma='TigreFantasma',rainha_amazona='RainhaAmazona',saci_velho='SaciVelho',centauro_capitao='CentauroCapitao',curupira_anciao='CurupiraAnciao')
 # canto e lado do quadrado do rosto
 R=dict(duende=(2,0,62),morsa=(52,0,78),serpente=(97,0,68),espirito=(28,0,62),cavaleiro=(60,0,54),yeti=(34,0,66),ipupiara=(17,0,68),capelobo=(26,0,78),mamute=(70,0,166),dragao=(180,140,94),
  javali=(76,28,66),vespa=(0,-22,128),sapo=(48,0,72),centauro=(72,0,86),ent=(28,0,140),saci=(10,0,62),curupira=(34,0,70),diabrete=(18,4,58),cao=(88,18,76),morcego=(-18,0,173),
  salamandra=(128,4,76),tartaruga=(-2,0,153),elemental=(30,0,80),cultista=(54,0,56),senhor=(102,0,106),boitata=(108,0,92),mula=(70,0,86),escaravelho=(64,0,98),escorpiao=(0,-16,200),mumia=(8,0,58),
  verme=(0,0,136),naga=(38,0,62),abutre=(78,100,62),genio=(10,0,66),farao=(76,0,78),corposeco=(10,0,56),maedoouro=(6,0,68),fantasma=(20,0,58),lobisomem=(38,0,72),bruxa=(26,0,76),
  gargula=(52,20,64),semcabeca=(44,0,104),lich=(52,0,74),cuca=(10,0,86),matinta=(4,0,72),
- lobo_alfa=(117,23,87),ladrao_mor=(22,0,84),rainha_harpia=(80,34,68),serpente_ancia=(97,0,114),dama_nevasca=(47,21,79),morsa_almirante=(68,10,88),ipupiara_rei=(20,0,84),capelobo_anciao=(34,36,92),general_congelado=(76,6,82),mamute_cerco=(122,168,148))
+ lobo_alfa=(117,23,87),ladrao_mor=(22,0,84),rainha_harpia=(80,34,68),serpente_ancia=(97,0,114),dama_nevasca=(47,21,79),morsa_almirante=(68,10,88),ipupiara_rei=(20,0,84),capelobo_anciao=(34,36,92),general_congelado=(76,6,82),mamute_cerco=(122,168,148),
+ rei_rato=(10,0,54),formiga_rainha=(66,28,56),javali_guerra=(66,72,66),rainha_vespa=(44,0,60),sapo_boi=(48,14,72),tigre_fantasma=(24,0,56),rainha_amazona=(2,14,66),saci_velho=(6,0,58),centauro_capitao=(46,8,66),curupira_anciao=(0,18,62))
 def reduz(i,l,lim=.4):
     """media por area, borda dura"""
     a=np.asarray(i).astype(np.float32); al=a[...,3:]/255; q=np.dstack([np.asarray(Image.fromarray(c).resize((l,l),Image.BOX)) for c in np.moveaxis(np.dstack([a[...,:3]*al,al]),2,0)])
@@ -20,6 +22,6 @@ def simbolo(n,l):
     a=np.pad(reduz(Image.fromarray(a),l-2),((1,1),(1,1),(0,0))); m=a[...,3]>0; v=np.pad(m,1); f=(v[2:,1:-1]|v[:-2,1:-1]|v[1:-1,2:]|v[1:-1,:-2])&~m
     a[f]=(22,14,22,255); r=Image.fromarray(a); return r.crop(r.getbbox())
 if __name__=='__main__':
-    assert len(R)==55
+    assert len(R)==65
     for n in R:
         for l in(41,46): simbolo(n,l).save(f'{sys.argv[1]}/{NOME.get(n,n.capitalize())}_{l}.png')

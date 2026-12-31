@@ -36,7 +36,7 @@ public static class AplicarReliquias
             ("gorro", "Gorro vermelho", "Golpes de tropa têm 8% de chance de fazer o inimigo voltar um trecho.", "mob_sacivelho", "Saci Velho"),
             ("trompa", "Trompa", "Toque em um inimigo para marcar: ele leva 15% mais dano. Um por vez.", "mob_centaurocapitao", "Centauro Capitão"),
             ("pegada", "Pegada ao contrário", "Um inimigo que cai tem 4% de chance de levantar do seu lado.", "mob_curupiraanciao", "Curupira Ancião"),
-            ("semente", "Semente viva", "Entre as ondas, o castelo recupera 1% da vida por segundo.", "mob_entanciao", "Ent Ancião")
+            ("semente", "Semente viva", "Entre as ondas, o castelo recupera 1% da vida por segundo.", "mob_ent", "Ent Ancião")
         }),
         ("Gelo", new[]
         {

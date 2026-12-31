@@ -60,7 +60,7 @@ public class TorreAlvejamentoCore
             if (col == null) continue;
 
             UnidadeController unidade = col.GetComponentInParent<UnidadeController>();
-            if (unidade == null || unidade.faccao != Faccao.Inimigo || !unidade.EstaVivo)
+            if (unidade == null || unidade.faccao != Faccao.Inimigo || !unidade.EstaVivo || EstadoDaUnidade.EstaVirada(unidade))
                 continue;
 
             IAlvoDeTorre especial = unidade.GetComponentInParent<IAlvoDeTorre>();

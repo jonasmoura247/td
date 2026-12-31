@@ -30237,10 +30237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ServicoColocacaoUnidade
   corFantasma: {r: 1, g: 1, b: 1, a: 0.45}
-  camadaBloqueiaColocacao:
-    serializedVersion: 2
-    m_Bits: 0
-  raioVerificacaoBloqueio: 0.35
+  corProibida: {r: 1, g: 0.25, b: 0.2, a: 0.55}
   bloquearQuandoPonteiroSobreUI: 1
 --- !u!1 &920000020
 GameObject:
@@ -47284,6 +47281,16 @@ MonoBehaviour:
   - {fileID: 6784590360578038517, guid: d228e7884c44da84d98c3d992f570814, type: 3}
   - {fileID: 6784590360578038517, guid: 7136054e0f4028346a8f38a54ac71826, type: 3}
   - {fileID: 6784590360578038517, guid: 7e5a63c12d712414bbfc0113023a708a, type: 3}
+  - {fileID: 6784590360578038517, guid: 5c76a0d2c2bfa2a42975f940f89c4062, type: 3}
+  - {fileID: 6784590360578038517, guid: 108c27a4e30a25845b39618357ea4ca0, type: 3}
+  - {fileID: 6784590360578038517, guid: 5c906870d2098694eacf3b531ec2f3d7, type: 3}
+  - {fileID: 6784590360578038517, guid: 6569a15ca3292c94abcfefe79dd53368, type: 3}
+  - {fileID: 6784590360578038517, guid: e35caa7f5a835794c8700439f9fabea0, type: 3}
+  - {fileID: 6784590360578038517, guid: 02e18b2a176d421448147f8297485603, type: 3}
+  - {fileID: 6784590360578038517, guid: ed75a63d91792ec409c7b9e2a6989c8e, type: 3}
+  - {fileID: 6784590360578038517, guid: ad0c17e7fd3c0ff4798981d64bfc6985, type: 3}
+  - {fileID: 6784590360578038517, guid: 03a08b3524c1c7949984309f3c7c5118, type: 3}
+  - {fileID: 6784590360578038517, guid: 4300e499981aba74aa1db39dbfd88cca, type: 3}
   chefesMonstros:
   - {fileID: 9181620896176561909, guid: ef64c837d0d56f04a8caadacb8fa74ae, type: 3}
   - {fileID: 2311688914885544383, guid: 94ba6e7cc36336e4b8c4e87bf1453893, type: 3}
@@ -49093,6 +49100,8 @@ MonoBehaviour:
   - {x: 11.8855, y: -4.8438, z: -7.1148}
   - {x: 10.7886, y: -1.9351, z: -3.9668}
   - {x: 14.455, y: -3.7683, z: -5.8}
+  pas: []
+  moinho: {x: 0, y: 0, z: 0}
 --- !u!4 &1547793779
 Transform:
   m_ObjectHideFlags: 0
@@ -54301,13 +54310,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 421a2ba6154f7004cb0fc9f2526cec2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnOuro
-  prefabMinerio: {fileID: 2947673057475326901, guid: 5339ced3c345c5648a4e948fefaae660, type: 3}
-  quantidadeParaGerar: 1
-  intervaloSpawn: 5
-  distanciaMinimaBase: 6
-  distanciaMaximaBase: 50
-  areaMin: {x: 19, y: -8}
-  areaMax: {x: 22.5, y: -6.3}
 --- !u!4 &1753505713
 Transform:
   m_ObjectHideFlags: 0

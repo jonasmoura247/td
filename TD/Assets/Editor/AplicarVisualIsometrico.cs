@@ -133,7 +133,44 @@ public static class AplicarVisualIsometrico
         ("CapeloboAnciao", "Capelobo Ancião", 0.95f, 2.2f, "", ""),
         ("GeneralCongelado", "General Congelado", 0.9f, 2.6f, "", ""),
         ("MamuteCerco", "Mamute de Cerco", 1.4f, 3f, "", ""),
+        // Chefes do Natural
+        ("ReiRato", "Rei Rato", 0.7f, 0f, "", ""),
+        ("FormigaRainha", "Formiga Rainha", 0.95f, 2.2f, "", ""),
+        ("JavaliGuerra", "Javali de Guerra", 0.9f, 2.2f, "", ""),
+        ("RainhaVespa", "Rainha Vespa", 0.8f, 6.5f, "Ferrao", "Veneno"),
+        ("SapoBoi", "Sapo-Boi", 1f, 4.5f, "", ""),
+        ("TigreFantasma", "Tigre Fantasma", 0.85f, 2.2f, "", ""),
+        ("RainhaAmazona", "Rainha Amazona", 0.7f, 2.4f, "", ""),
+        ("SaciVelho", "Saci Velho", 0.6f, 0f, "", ""),
+        ("CentauroCapitao", "Centauro Capitão", 0.95f, 7.5f, "Flecha", ""),
+        ("CurupiraAnciao", "Curupira Ancião", 0.65f, 2.2f, "", ""),
     };
+
+    /// <summary>O que os chefes largam na estrada. Não é criatura: não entra no bestiário.</summary>
+    public static readonly (string folha, float raio, string servo)[] Largados = { ("Ovo", 0.4f, "Formiga"), ("Ninho", 0.55f, "Vespa") };
+
+    public static string PrefabDoLargado(string folha) => $"Assets/Prefabs/Largados/Mob{folha}.prefab";
+
+    private static void CriarLargados()
+    {
+        Directory.CreateDirectory("Assets/Prefabs/Largados");
+        AssetDatabase.Refresh();
+        foreach (var l in Largados)
+        {
+            ImportadorFolhaBlender.Importar($"{Pasta}/{l.folha}Isometrico.json");
+            Copiar("Assets/Sprites/Npc/Rato/MobRato.prefab", PrefabDoLargado(l.folha));
+            Editar(PrefabDoLargado(l.folha), raiz =>
+            {
+                raiz.name = "Mob" + l.folha;
+                TrocarScript<MobController>(raiz, typeof(MobController).Assembly.GetType(raiz.name, true));
+                VestirCriatura(raiz, l.folha, l.raio);
+                Object.DestroyImmediate(raiz.GetComponent<SistemaIAUnidade>());
+                Object.DestroyImmediate(raiz.GetComponent<RegistoMorteBestiario>());
+                Object.DestroyImmediate(raiz.GetComponent<IdentificadorBestiarioInimigo>());
+                Definir<MobController>(raiz, "servo", AssetDatabase.LoadAssetAtPath<GameObject>(PrefabDe(l.servo)));
+            });
+        }
+    }
 
     public static string PrefabDe(string folha) => $"Assets/Sprites/Npc/{folha}/Mob{folha}.prefab";
 
@@ -364,7 +401,9 @@ public static class AplicarVisualIsometrico
             });
             Cadastrar("mob_" + c.folha.ToLowerInvariant(), c.nome, c.folha);
         }
-        Editar(PrefabDe("Farao"), raiz => Definir<MobFarao>(raiz, "servo", AssetDatabase.LoadAssetAtPath<GameObject>(PrefabDe("Mumia"))));
+        CriarLargados();
+        foreach ((string quem, string servo) in new[] { ("Farao", PrefabDe("Mumia")), ("ReiRato", PrefabDe("Rato")), ("FormigaRainha", PrefabDoLargado("Ovo")), ("RainhaVespa", PrefabDoLargado("Ninho")) })
+            Editar(PrefabDe(quem), raiz => Definir<MobController>(raiz, "servo", AssetDatabase.LoadAssetAtPath<GameObject>(servo)));
         AssetDatabase.SaveAssets();
         Debug.Log("[AplicarVisualIsometrico] criaturas novas prontas");
     }

@@ -186,6 +186,12 @@ public class SistemaIAUnidade : MonoBehaviour
         _offsetSlotAtaque = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * (alcanceAtaque * 0.45f);
 
         CachearLimitesTela();
+    }
+
+    // Aqui, e não no Start: quem foi engolida volta ao mapa e precisa enxergar de novo.
+    private void OnEnable()
+    {
+        StopAllCoroutines();
         StartCoroutine(LoopScan());
         StartCoroutine(LoopDeteccaoOverlap());
     }
@@ -199,7 +205,7 @@ public class SistemaIAUnidade : MonoBehaviour
         }
 
         // Retarget imediato se alvo morreu
-        if (AlvoAtual != null && (!AlvoAtual.EstaVivo || EstadoDaUnidade.Invisivel(AlvoAtual)))
+        if (AlvoAtual != null && (!AlvoAtual.EstaVivo || !AlvoAtual.gameObject.activeInHierarchy || AlvoAtual.faccao == _eu.faccao || EstadoDaUnidade.Invisivel(AlvoAtual)))
             LimparAlvo();
 
         AtualizarMaquinaEstados();
@@ -423,8 +429,24 @@ public class SistemaIAUnidade : MonoBehaviour
     /// <summary>Passa a cumprir as ordens do jogador.</summary>
     public void Obedecer(PatrulhaUnidade ordem) => _patrulha = ordem;
 
+    /// <summary>Larga o que está fazendo e vai neste alvo.</summary>
+    public void Mandar(UnidadeController alvo)
+    {
+        if (!enabled || !_eu.EstaVivo) return;
+        AlvoAtual = alvo;
+        MudarEstado(DefinirProximoEstadoParaAlvo());
+    }
+
+    /// <summary>A unidade mudou de facção: os alvos agora são os antigos amigos.</summary>
+    public void TrocarDeLado()
+    {
+        layerAlvos = LayerMask.GetMask(_eu.faccao == Faccao.Jogador ? "Inimigo" : "Jogador");
+        LimparAlvo();
+    }
+
     private float CalcularScore(UnidadeController alvo)
     {
+        if (_eu.faccao == Faccao.Inimigo && EstadoDaUnidade.Marcada(alvo)) return Vector2.Distance(transform.position, alvo.transform.position) - DepoisDosPreferidos; // ordem do Centauro Capitão
         if (!Preferido(alvo)) return DepoisDosPreferidos + Vector2.Distance(transform.position, alvo.transform.position);
         switch (prioridade)
         {
@@ -536,6 +558,12 @@ public class SistemaIAUnidade : MonoBehaviour
                 if (AlvoAtual == null)
                 {
                     LimparAlvo();
+                    break;
+                }
+                // Quem entrou no corpo a corpo pela distância não tem OnCollisionExit2D para avisar que o alvo foi embora.
+                if (DistanciaAoAlvo() > alcanceAtaque + MargemSaidaAtaque && !Encosta(AlvoAtual))
+                {
+                    MudarEstado(perseguirAlvo ? EstadoIA.Perseguindo : EstadoIA.Ocioso);
                     break;
                 }
                 TentarAtacar();
@@ -985,6 +1013,10 @@ public class SistemaIAUnidade : MonoBehaviour
     }
 
     // ─── Utilitários ──────────────────────────────────────────────────────
+
+    // Bicho grande encosta com o centro fora do alcance.
+    private bool Encosta(UnidadeController alvo)
+        => TryGetComponent(out Collider2D meu) && alvo.TryGetComponent(out Collider2D dele) && meu.Distance(dele).distance < 0.5f;
 
     private float DistanciaAoAlvo()
     {

@@ -21,11 +21,10 @@ public static class ComposicaoDaOnda
 
     /// <summary>
     /// Os 12 chefes de cada mundo, na ordem em que estreiam. Mundo que ainda não está aqui usa o subchefe e o chefe.
-    /// No Natural, enquanto os chefes próprios não têm desenho, a criatura comum vem gigante.
     /// </summary>
     public static readonly Dictionary<string, string[]> Chefes = new()
     {
-        ["natural"] = new[] { "Rato", "Formiga", "Javali", "Vespa", "Sapo", "Tigre", "Ogro", "Amazona", "Saci", "Centauro", "Curupira", "Ent" },
+        ["natural"] = new[] { "ReiRato", "FormigaRainha", "JavaliGuerra", "RainhaVespa", "SapoBoi", "TigreFantasma", "Ogro", "RainhaAmazona", "SaciVelho", "CentauroCapitao", "CurupiraAnciao", "Ent" },
         ["gelo"] = new[] { "LoboAlfa", "LadraoMor", "RainhaHarpia", "SerpenteAncia", "DamaNevasca", "MorsaAlmirante", "Yeti", "IpupiaraRei", "CapeloboAnciao", "GeneralCongelado", "MamuteCerco", "Dragao" }
     };
 

@@ -263,7 +263,7 @@ public class HabilidadesTests
     }
 
     [UnityTest]
-    public IEnumerator Should_BringNewestAsGiantBoss_BeforeSubchief([Values("natural_1", "sombria_4")] string fase)
+    public IEnumerator Should_BringNewestAsGiantBoss_BeforeSubchief([Values("magma_1", "sombria_4")] string fase)
     {
         yield return Abrir(fase);
         var ondas = Object.FindFirstObjectByType<WaveManager>();

@@ -93,8 +93,9 @@ public class RecompensaDoChefeTests
         Assert.AreEqual(24, deChefe.Length);
         CollectionAssert.AllItemsAreUnique(deChefe.Select(r => r.chefe));
         BestiarioDatabase b = BestiarioCatalogoUtil.CarregarOuNull(null);
-        foreach (ReliquiaDef r in deChefe.Where(r => r.mundo == "Gelo")) Assert.IsNotNull(b.ObterCriatura(r.chefe), r.chefe);
-        Assert.IsNotNull(b.ObterCriatura(todas.First(r => r.idReliquia == "reliquia_clava").chefe));
+        foreach (ReliquiaDef r in deChefe) Assert.IsNotNull(b.ObterCriatura(r.chefe), r.chefe);
+        foreach (string mundo in new[] { "Natural", "Gelo" })
+            CollectionAssert.AreEquivalent(ComposicaoDaOnda.Chefes[mundo.ToLowerInvariant()], deChefe.Where(r => r.mundo == mundo).Select(r => MenuLobby.DesenhoDoBicho(r.chefe)), "cada chefe tem a sua");
         Assert.AreEqual(18, b.runas.Length);
         foreach (BestiarioRunaDef r in b.runas) Assert.IsNotNull(r.icone, r.id);
     }
@@ -126,9 +127,9 @@ public class RecompensaDoChefeTests
     [Test]
     public void Should_DropOnlyThisChiefsItems_AndNeverTwice()
     {
-        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "Rato", () => .2f), "20% de chance");
-        Assert.AreEqual("bota_conves", RecompensaDoChefe.SoltarItens(_d, "Rato", () => .19f)[0].id);
-        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "Rato", () => 0f), "ja tem");
+        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "ReiRato", () => .2f), "20% de chance");
+        Assert.AreEqual("bota_conves", RecompensaDoChefe.SoltarItens(_d, "ReiRato", () => .19f)[0].id);
+        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "ReiRato", () => 0f), "ja tem");
         Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "Yeti", () => 0f), "ainda sem peca");
         Assert.AreEqual(2, RecompensaDoChefe.SoltarItens(_d, "Ent", () => 0f).Count);
         Assert.AreEqual(3, _d.itensDeHeroi.Count);
