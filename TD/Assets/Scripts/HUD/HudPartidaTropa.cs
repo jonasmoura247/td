@@ -36,14 +36,9 @@ public partial class HudPartida
         _alvoTropa = OpcaoDoMenu(_menuTropa, "Alvo", "AlvoTropa", 260, TrocarAlvoDaTropa);
         _avisoTropa = Escrever(_menuTropa, "", LarguraDoMenu / 2, 312, 22, SemOuro, TextAnchor.MiddleCenter);
 
-        _faixaMarcar = Canto("FaixaMarcar", 0.5f, 1f);
-        _faixaMarcar.sizeDelta = new Vector2(760f, 160f);
-        _faixaMarcar.anchoredPosition = new Vector2(0f, -170f);
-        Retangulo(_faixaMarcar, 0, 0, 760, 160, _contorno).raycastTarget = true;
-        Retangulo(_faixaMarcar, 4, 4, 752, 152, _fundoBarra);
-        _textoMarcar = Escrever(_faixaMarcar, "", 380, 36, 28, _texto, TextAnchor.MiddleCenter);
-        _pronto = BotaoDaFaixa("Pronto", 210, ConcluirRota);
-        BotaoDaFaixa("Cancelar", 550, () => Marcar(Marcando.Nada));
+        _faixaMarcar = Faixa("FaixaMarcar", out _textoMarcar);
+        _pronto = BotaoDaFaixa(_faixaMarcar, "Pronto", 210, ConcluirRota);
+        BotaoDaFaixa(_faixaMarcar, "Cancelar", 550, () => Marcar(Marcando.Nada));
 
         _linhaDaOrdem = new GameObject("OrdemDaTropa").AddComponent<LineRenderer>();
         (_linhaDaOrdem.widthMultiplier, _linhaDaOrdem.numCornerVertices, _linhaDaOrdem.numCapVertices, _linhaDaOrdem.sortingOrder) = (0.22f, 4, 4, OrdemPorProfundidade.AcimaDeTudo);
@@ -52,10 +47,21 @@ public partial class HudPartida
         Escolher((PatrulhaUnidade)null);
     }
 
-    private GameObject BotaoDaFaixa(string nome, int x, UnityEngine.Events.UnityAction acao)
+    /// <summary>A faixa no alto que diz o que tocar no mapa.</summary>
+    private RectTransform Faixa(string nome, out Text texto)
+    {
+        RectTransform f = Canto(nome, 0.5f, 1f);
+        (f.sizeDelta, f.anchoredPosition) = (new Vector2(760f, 160f), new Vector2(0f, -170f));
+        Retangulo(f, 0, 0, 760, 160, _contorno).raycastTarget = true;
+        Retangulo(f, 4, 4, 752, 152, _fundoBarra);
+        texto = Escrever(f, "", 380, 36, 28, _texto, TextAnchor.MiddleCenter);
+        return f;
+    }
+
+    private GameObject BotaoDaFaixa(RectTransform faixa, string nome, int x, UnityEngine.Events.UnityAction acao)
     {
         var grupo = new GameObject("Opcao" + nome, typeof(RectTransform)).GetComponent<RectTransform>();
-        Esticar(grupo, _faixaMarcar);
+        Esticar(grupo, faixa);
         var area = Clicavel(grupo, nome + "Ordem", x, 104, 300, Figura(grupo, "botao", x, 104, true), acao).GetComponent<RectTransform>();
         (area.sizeDelta, area.anchoredPosition) = (new Vector2(300f, 72f), new Vector2(x - 150f, -68f));
         Escrever(grupo, nome, x, 104, 30, _texto, TextAnchor.MiddleCenter);

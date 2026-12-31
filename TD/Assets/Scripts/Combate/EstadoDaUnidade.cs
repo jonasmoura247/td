@@ -101,8 +101,10 @@ public class EstadoDaUnidade : MonoBehaviour
 
     public static bool Barrado(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._protegidaAte;
 
+    /// <summary>Uma fúria mais fraca e que acabaria antes não estraga a que já está valendo.</summary>
     public void Enfurecer(float dano, float segundos, float golpe = 1f)
     {
+        if (Time.time + segundos <= _furiaAte && dano <= _dano && golpe <= _golpe) return;
         if (Time.time >= _furiaAte) EfeitoVisual.Tocar("furia", transform.position, 4f, NaFrente, segundos, 0f, transform);
         (_dano, _golpe, _furiaAte) = (dano, golpe, Time.time + segundos);
     }

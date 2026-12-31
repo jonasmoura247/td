@@ -187,6 +187,7 @@ public class MenusTests
         Assert.AreEqual(total - 2, Dados.talentos.pontosDisponiveis);
         yield return Clicar("Talento_gob_p_bombas");
         Assert.IsNull(Botao("Aprender"), "poder nao se aprende com ponto");
+        Assert.IsTrue(Mostra("Na batalha"));
         yield return Clicar("Talento_gob_bando");
         yield return Clicar("Desfazer");
         Assert.IsEmpty(Dados.talentos.nosDesbloqueados);
@@ -201,6 +202,8 @@ public class MenusTests
         yield return Clicar("Talentos");
         Assert.IsFalse(Botao("Aprender").interactable);
         Assert.IsTrue(Mostra("Precisa do nível 2"));
+        Assert.IsTrue(Mostra("Nível 3") && Mostra("Nível 9"), "os poderes dizem em que nivel abrem");
+        Assert.IsFalse(Mostra("Na batalha"));
     }
 
     [UnityTest]

@@ -48,6 +48,7 @@ public partial class HudPartida : TelaPixel
         MontarMenuTorre();
         MontarMenuTropa();
         MontarMenuMineiro();
+        MontarPoderes(raca);
         MontarPausa();
         MontarAvisos();
 
@@ -98,8 +99,8 @@ public partial class HudPartida : TelaPixel
         }
 
         // Esc primeiro cancela a colocação ou fecha o menu aberto; só pausa se não havia nenhum.
-        bool ocupado = _colocava || TorreEscolhida != null || TropaEscolhida != null || MineiroEscolhido != null;
-        if (!AtualizarMenuMineiro(_colocava || escolhido >= 0) && !AtualizarMenuTropa(_colocava || escolhido >= 0)) AtualizarMenuTorre(_colocava || escolhido >= 0);
+        bool ocupado = _colocava || TorreEscolhida != null || TropaEscolhida != null || MineiroEscolhido != null || _mirando != null;
+        if (!AtualizarPoderes(escolhido >= 0) && !AtualizarMenuMineiro(_colocava || escolhido >= 0) && !AtualizarMenuTropa(_colocava || escolhido >= 0)) AtualizarMenuTorre(_colocava || escolhido >= 0);
         if (Input.GetKeyDown(KeyCode.Escape) && !ocupado && PauseManager.Instance != null) PauseManager.Instance.AlternarPause();
         _colocava = escolhido >= 0;
     }

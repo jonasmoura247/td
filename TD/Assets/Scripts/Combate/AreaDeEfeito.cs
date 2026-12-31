@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public enum TipoArea { Tornado, TornadoDeFogo, TornadoDeVeneno, Fogo, Veneno, Oleo }
+public enum TipoArea { Tornado, TornadoDeFogo, TornadoDeVeneno, Fogo, Veneno, Oleo, Gosma }
 
 /// <summary>Tornado, incêndio, nuvem ou poça no mapa. Fere os inimigos em cima, e muda a flecha que passa por dentro.</summary>
 public class AreaDeEfeito : MonoBehaviour
@@ -21,7 +21,7 @@ public class AreaDeEfeito : MonoBehaviour
     public TipoArea Tipo { get; private set; }
     public bool EhTornado => Tipo <= TipoArea.TornadoDeVeneno;
     public bool TemFogo => Tipo is TipoArea.Fogo or TipoArea.TornadoDeFogo;
-    public bool TemVeneno => Tipo is TipoArea.Veneno or TipoArea.TornadoDeVeneno;
+    public bool TemVeneno => Tipo is TipoArea.Veneno or TipoArea.TornadoDeVeneno or TipoArea.Gosma;
 
     /// <param name="fere">Falso = só o rastro de um tiro que já feriu: serve para as combinações.</param>
     public static AreaDeEfeito Criar(TipoArea tipo, Vector2 onde, float raio, float segundos, bool fere = true)
@@ -30,7 +30,7 @@ public class AreaDeEfeito : MonoBehaviour
         a.transform.position = onde;
         (a.Tipo, a._raio, a._ate, a._fere) = (tipo, raio, Time.time + segundos, fere);
         if (a.EhTornado) a.Vestir();
-        else if (tipo == TipoArea.Oleo) a._visual = EfeitoVisual.Tocar("poca", onde, 6f, -1, segundos, 0f, a.transform);
+        else if (tipo is TipoArea.Oleo or TipoArea.Gosma) a._visual = EfeitoVisual.Tocar(tipo == TipoArea.Oleo ? "poca" : "gosma", onde, 6f, -1, segundos, 0f, a.transform);
         else if (tipo == TipoArea.Fogo && fere)
             for (int i = 0; i < 9; i++)
             {
@@ -78,6 +78,7 @@ public class AreaDeEfeito : MonoBehaviour
         foreach (UnidadeController u in alvos)
         {
             if (EhTornado) ServicoAplicacaoDano.Aplicar(u, u.transform.position, DanoDoTornado, PedidoDanoFlutuante.Criar(DanoDoTornado, TipoDanoCombate.Fisico), false, golpe: false);
+            if (Tipo == TipoArea.Gosma) EstadoDaUnidade.De(u).Desacelerar(PoderDoJogador.RitmoNaGosma, Intervalo + .1f, "");
             if (u.EstaVivo && (TemFogo || TemVeneno))
                 ControladorEfeitosStatusUnidade.De(u).AplicarOuRenovar(DefinicaoDanoPorTempoSO.Padrao(TemFogo ? TipoEfeitoStatusDot.Queimadura : TipoEfeitoStatusDot.Veneno));
         }

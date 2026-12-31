@@ -281,7 +281,8 @@ MonoBehaviour:
     poderes:
     - id: gob_p_bombas
       nomeExibicao: Chuva de bombas
-      descricaoTooltip: "Bombas caem na parte do caminho que voc\xEA escolher."
+      descricaoTooltip: "7 bombas caem onde voc\xEA escolher. Cada uma d\xE1 45 de
+        dano. Espera 45 segundos."
       coluna: 0
       linha: 0
       icone: {fileID: 1461759261, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
@@ -294,7 +295,8 @@ MonoBehaviour:
       efeitos: []
     - id: gob_p_gosma
       nomeExibicao: "Po\xE7a de gosma"
-      descricaoTooltip: "Uma po\xE7a que envenena e deixa lento quem pisa."
+      descricaoTooltip: "Uma po\xE7a que envenena e deixa lento quem pisa, por 8
+        segundos. Com fogo, explode. Espera 40 segundos."
       coluna: 0
       linha: 1
       icone: {fileID: 673948142, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
@@ -307,7 +309,8 @@ MonoBehaviour:
       efeitos: []
     - id: gob_p_grito
       nomeExibicao: Grito da horda
-      descricaoTooltip: "Todas as suas tropas batem mais r\xE1pido por um tempo."
+      descricaoTooltip: "Todas as suas tropas batem 40% mais r\xE1pido por 8 segundos.
+        Espera 50 segundos."
       coluna: 0
       linha: 2
       icone: {fileID: 555578262, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
@@ -320,7 +323,8 @@ MonoBehaviour:
       efeitos: []
     - id: gob_p_tunel
       nomeExibicao: "T\xFAnel"
-      descricaoTooltip: Leva suas tropas para outro ponto do mapa.
+      descricaoTooltip: "Leva at\xE9 8 tropas para outro ponto do mapa na hora. Espera
+        30 segundos."
       coluna: 0
       linha: 3
       icone: {fileID: -909800187, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}

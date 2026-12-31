@@ -55,12 +55,12 @@ public static class PrimeirasHabilidades
         })
     };
 
-    private static readonly (string id, string nome, string texto)[] PoderesDoGoblin =
+    private static (string id, string nome, string texto)[] PoderesDoGoblin() => new[]
     {
-        ("gob_p_bombas", "Chuva de bombas", "Bombas caem na parte do caminho que você escolher."),
-        ("gob_p_gosma", "Poça de gosma", "Uma poça que envenena e deixa lento quem pisa."),
-        ("gob_p_grito", "Grito da horda", "Todas as suas tropas batem mais rápido por um tempo."),
-        ("gob_p_tunel", "Túnel", "Leva suas tropas para outro ponto do mapa.")
+        ("gob_p_bombas", "Chuva de bombas", $"{PoderDoJogador.Bombas} bombas caem onde você escolher. Cada uma dá {PoderDoJogador.DanoDaBomba} de dano. Espera {PoderDoJogador.De("gob_p_bombas").espera:0} segundos."),
+        ("gob_p_gosma", "Poça de gosma", $"Uma poça que envenena e deixa lento quem pisa, por {PoderDoJogador.TempoDaGosma:0} segundos. Com fogo, explode. Espera {PoderDoJogador.De("gob_p_gosma").espera:0} segundos."),
+        ("gob_p_grito", "Grito da horda", $"Todas as suas tropas batem {P(PoderDoJogador.PressaDoGrito)} mais rápido por {PoderDoJogador.TempoDoGrito:0} segundos. Espera {PoderDoJogador.De("gob_p_grito").espera:0} segundos."),
+        ("gob_p_tunel", "Túnel", $"Leva até {PoderDoJogador.MaximoNoTunel} tropas para outro ponto do mapa na hora. Espera {PoderDoJogador.De("gob_p_tunel").espera:0} segundos.")
     };
 
     private static (string, string, string, string, UnidadeSubtipo, StatTalento, float) Regra(string id, string nome, string texto) => (id, nome, texto, null, UnidadeSubtipo.Indefinido, StatTalento.Dano, 0f);
@@ -86,6 +86,7 @@ public static class PrimeirasHabilidades
         AssetDatabase.Refresh();
         ImportadorFolhaBlender.Importar("Assets/Resources/Efeitos/elementos.json");
         ImportadorFolhaBlender.Importar("Assets/Resources/Talentos/icones.json");
+        ImportadorFolhaBlender.Importar("Assets/Resources/Efeitos/poderes.json");
         var banco = AssetDatabase.LoadAssetAtPath<TalentTreeDatabase>("Assets/Resources/Talentos/TalentTreeDatabase.asset");
         foreach (var h in Lista)
         {
@@ -99,7 +100,7 @@ public static class PrimeirasHabilidades
             };
             arvore.nos = arvore.nos.Where(n => n.id != h.id).Append(no).ToArray();
         }
-        Plantar(banco, TipoRaca.Goblin, Goblin(), PoderesDoGoblin);
+        Plantar(banco, TipoRaca.Goblin, Goblin(), PoderesDoGoblin());
         EditorUtility.SetDirty(banco);
         AssetDatabase.SaveAssets();
         Debug.Log($"[AplicarVisual] {banco.arvoresPorRaca.Sum(a => a.nos.Length)} habilidades");

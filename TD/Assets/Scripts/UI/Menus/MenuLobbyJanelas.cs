@@ -163,9 +163,10 @@ public partial class MenuLobby
         for (int k = 0; k < poderes.Length; k++)
         {
             int y = 154 + k * 178;
-            Quadro(poderes[k], 1060, y, false);
-            Escrever(j, poderes[k].nomeExibicao, 1112, y + 130, 24, fraca, TextAnchor.MiddleCenter);
-            Escrever(j, "Em breve", 1112, y + 154, 22, fraca, TextAnchor.MiddleCenter);
+            bool aberto = nivel >= poderes[k].nivelMinimoRaca;
+            Quadro(poderes[k], 1060, y, aberto);
+            Escrever(j, poderes[k].nomeExibicao, 1112, y + 130, 24, aberto ? _texto : fraca, TextAnchor.MiddleCenter);
+            Escrever(j, aberto ? "Na batalha" : "Nível " + poderes[k].nivelMinimoRaca, 1112, y + 154, 22, aberto ? Bom : fraca, TextAnchor.MiddleCenter);
         }
 
         RectTransform d = Caixa(j, 1244, 92, 440, 772);
@@ -175,7 +176,7 @@ public partial class MenuLobby
         float fx = Ficha(d, "Nível " + no.nivelMinimoRaca, 34, 500);
         if (poderes.Contains(no))
         {
-            Paragrafo(d, "Poder de batalha: não gasta ponto. Ainda não dá para usar.", 34, 560, 372, _suave, 28);
+            Paragrafo(d, "Poder de batalha: não gasta ponto. " + (nivel >= no.nivelMinimoRaca ? "Use pelos botões da esquerda ou pelas teclas Q, W, E e R." : $"Abre sozinho no nível {no.nivelMinimoRaca}."), 34, 560, 372, _suave, 28);
             return;
         }
         Ficha(d, "Custa " + Colorir(no.custoPontos + (no.custoPontos > 1 ? " pontos" : " ponto"), Dourado), fx, 500);
