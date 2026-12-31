@@ -337,17 +337,152 @@ MonoBehaviour:
       efeitos: []
   - raca: 1
     nos:
-    - id: hum_incendiaria
-      nomeExibicao: "Flecha incendi\xE1ria"
-      descricaoTooltip: "Arqueiros t\xEAm 20% de chance de queimar o alvo."
+    - id: hum_escudo
+      nomeExibicao: Escudo firme
+      descricaoTooltip: "Guerreiros levam 25% menos dano de quem est\xE1 na frente
+        deles."
       coluna: 0
       linha: 0
-      icone: {fileID: -649225608, guid: 99f22afccb91cbf479354b52a8e3fa9d, type: 3}
+      icone: {fileID: 319596406, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
       custoPontos: 1
       nivelMinimoRaca: 2
       grupoEscolhaId: 
-      caminho: 
+      caminho: Muralha
       anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_lado
+      nomeExibicao: Lado a lado
+      descricaoTooltip: "Cada guerreiro perto de outro leva 8% menos dano, at\xE9
+        24%."
+      coluna: 0
+      linha: 1
+      icone: {fileID: -1658333536, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      caminho: Muralha
+      anteriorId: hum_escudo
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_pedra
+      nomeExibicao: Pedra boa
+      descricaoTooltip: O castelo tem 25% mais vida.
+      coluna: 0
+      linha: 2
+      icone: {fileID: -1750375756, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Muralha
+      anteriorId: hum_lado
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_segura
+      nomeExibicao: Segura
+      descricaoTooltip: Inimigos por perto preferem atacar os guerreiros, em vez
+        dos arqueiros e magos.
+      coluna: 0
+      linha: 3
+      icone: {fileID: 1996996076, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: Muralha
+      anteriorId: hum_pedra
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_revide
+      nomeExibicao: Revide
+      descricaoTooltip: 20% de chance de o guerreiro devolver o golpe na hora.
+      coluna: 0
+      linha: 4
+      icone: {fileID: -494845654, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 10
+      grupoEscolhaId: 
+      caminho: Muralha
+      anteriorId: hum_segura
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_parede
+      nomeExibicao: Parede viva
+      descricaoTooltip: Guerreiros parados levam 50% menos dano, mas andam 30% mais
+        devagar.
+      coluna: 0
+      linha: 5
+      icone: {fileID: -488566144, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Muralha
+      anteriorId: hum_revide
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_mira
+      nomeExibicao: Mira
+      descricaoTooltip: "Arqueiros t\xEAm 15% de chance de acerto cr\xEDtico, que
+        fere mais."
+      coluna: 1
+      linha: 0
+      icone: {fileID: 423324677, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      caminho: Arqueiros
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_corda
+      nomeExibicao: Corda nova
+      descricaoTooltip: Arqueiros atiram 20% mais longe.
+      coluna: 1
+      linha: 1
+      icone: {fileID: 404892084, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 4
+      grupoEscolhaId: 
+      caminho: Arqueiros
+      anteriorId: hum_mira
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_ponta
+      nomeExibicao: Ponta de ferro
+      descricaoTooltip: As flechas ignoram 50% da armadura.
+      coluna: 1
+      linha: 2
+      icone: {fileID: -1803738649, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Arqueiros
+      anteriorId: hum_corda
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_dupla
+      nomeExibicao: Flecha dupla
+      descricaoTooltip: 20% de chance de o arqueiro atirar duas flechas.
+      coluna: 1
+      linha: 3
+      icone: {fileID: -7844223, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: Arqueiros
+      anteriorId: hum_ponta
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_incendiaria
+      nomeExibicao: "Flecha incendi\xE1ria"
+      descricaoTooltip: Arqueiros ganham mais 20% de chance de queimar o alvo.
+      coluna: 1
+      linha: 4
+      icone: {fileID: -1776154749, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 10
+      grupoEscolhaId: 
+      caminho: Arqueiros
+      anteriorId: hum_dupla
       requisitosItemIds: []
       efeitos:
       - alvo: 0
@@ -356,18 +491,45 @@ MonoBehaviour:
         stat: 5
         valorFlat: 0
         valorPercentual: 20
+    - id: hum_elite
+      nomeExibicao: Atirador de elite
+      descricaoTooltip: "O cr\xEDtico dos arqueiros vale 3 vezes o dano, mas eles
+        atacam 25% mais devagar."
+      coluna: 1
+      linha: 5
+      icone: {fileID: -114647789, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Arqueiros
+      anteriorId: hum_incendiaria
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_bencao
+      nomeExibicao: "B\xEAn\xE7\xE3o"
+      descricaoTooltip: Suas tropas recuperam 1% da vida por segundo.
+      coluna: 2
+      linha: 0
+      icone: {fileID: 31437190, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 2
+      grupoEscolhaId: 
+      caminho: "F\xE9 e magia"
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
     - id: hum_faisca
       nomeExibicao: "Fa\xEDsca"
-      descricaoTooltip: A magia tem 25% de chance de dar choque. Com choque, o alvo
-        leva 25% mais dano de tudo.
-      coluna: 0
+      descricaoTooltip: Magos ganham mais 25% de chance de dar choque. Com choque,
+        o alvo leva 25% mais dano de tudo.
+      coluna: 2
       linha: 1
-      icone: {fileID: 1982962301, guid: 6e40d7dbf4b156841848a41e39efc7d4, type: 3}
+      icone: {fileID: 946244755, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
       custoPontos: 1
       nivelMinimoRaca: 4
       grupoEscolhaId: 
-      caminho: 
-      anteriorId: 
+      caminho: "F\xE9 e magia"
+      anteriorId: hum_bencao
       requisitosItemIds: []
       efeitos:
       - alvo: 0
@@ -376,7 +538,116 @@ MonoBehaviour:
         stat: 8
         valorFlat: 0
         valorPercentual: 25
-    poderes: []
+    - id: hum_luz
+      nomeExibicao: Luz
+      descricaoTooltip: Suas tropas ferem 40% mais os mortos-vivos.
+      coluna: 2
+      linha: 2
+      icone: {fileID: 743463775, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: "F\xE9 e magia"
+      anteriorId: hum_faisca
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_eco
+      nomeExibicao: Eco
+      descricaoTooltip: 20% de chance de o mago repetir a magia.
+      coluna: 2
+      linha: 3
+      icone: {fileID: -1670194701, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 8
+      grupoEscolhaId: 
+      caminho: "F\xE9 e magia"
+      anteriorId: hum_luz
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_coragem
+      nomeExibicao: Coragem
+      descricaoTooltip: "Tropas perto do her\xF3i batem 25% mais forte."
+      coluna: 2
+      linha: 4
+      icone: {fileID: 2025727259, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 1
+      nivelMinimoRaca: 10
+      grupoEscolhaId: 
+      caminho: "F\xE9 e magia"
+      anteriorId: hum_eco
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_milagre
+      nomeExibicao: Milagre
+      descricaoTooltip: Quando uma tropa vai cair, tem 25% de chance de voltar com
+        metade da vida. As outras curas ficam 50% mais fracas.
+      coluna: 2
+      linha: 5
+      icone: {fileID: 1972458280, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 2
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: "F\xE9 e magia"
+      anteriorId: hum_coragem
+      requisitosItemIds: []
+      efeitos: []
+    poderes:
+    - id: hum_p_reforcos
+      nomeExibicao: "Refor\xE7os"
+      descricaoTooltip: "3 guerreiros chegam onde voc\xEA escolher e lutam por 20
+        segundos. Espera 45 segundos."
+      coluna: 0
+      linha: 0
+      icone: {fileID: -397779116, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 3
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_p_flechas
+      nomeExibicao: Chuva de flechas
+      descricaoTooltip: "5 rajadas caem onde voc\xEA escolher. Cada uma d\xE1 10
+        de dano em todos l\xE1 dentro. Espera 40 segundos."
+      coluna: 0
+      linha: 1
+      icone: {fileID: -43028363, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 6
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_p_cura
+      nomeExibicao: "Cura em \xE1rea"
+      descricaoTooltip: "As tropas no c\xEDrculo recuperam 50% da vida. Espera 45
+        segundos."
+      coluna: 0
+      linha: 2
+      icone: {fileID: 192141887, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 9
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
+    - id: hum_p_muro
+      nomeExibicao: Muro de escudos
+      descricaoTooltip: Fecha a estrada por 8 segundos. Voadores passam por cima
+        e chefes derrubam. Espera 50 segundos.
+      coluna: 0
+      linha: 3
+      icone: {fileID: 1205385220, guid: 63070766fee4501469f3b5d42419d5fa, type: 3}
+      custoPontos: 0
+      nivelMinimoRaca: 12
+      grupoEscolhaId: 
+      caminho: Poderes
+      anteriorId: 
+      requisitosItemIds: []
+      efeitos: []
   - raca: 2
     nos:
     - id: elf_orvalho

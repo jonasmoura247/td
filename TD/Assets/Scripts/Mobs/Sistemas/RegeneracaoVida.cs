@@ -24,6 +24,7 @@ public class RegeneracaoVida : MonoBehaviour
         if (_unidade.GetVidaAtual() >= _unidade.vidaMaxima) return;
 
         _acumulador += Time.deltaTime;
+        if (vidaPorSegundo * _acumulador < 1f) return; // a cura é de 1 em 1: por quadro, curaria muito mais que o número
 
         int cura = RegeneracaoVidaLogica.CalcularCura(vidaPorSegundo, _acumulador);
         if (cura > 0)

@@ -70,11 +70,12 @@ public class LancaProjetil : MonoBehaviour
             else if (vidaAlvo != null && vidaAlvo.EstaVivo)
             {
                 Vector3 posFeedback = alvo.position;
+                int forte = HabilidadeDoJogador.DanoDoGolpe(Autor, vidaAlvo as UnidadeController, dano, out bool critico);
                 bool pegou = ServicoAplicacaoDano.Aplicar(
                     vidaAlvo,
                     posFeedback,
-                    dano,
-                    PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico),
+                    forte,
+                    PedidoDanoFlutuante.Criar(forte, TipoDanoCombate.Fisico, critico),
                     dispararProcsRunaBestiario: true,
                     tiro: true);
                 if (pegou && vidaAlvo is UnidadeController u)

@@ -102,6 +102,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     }
 
     private static readonly Vector3 AlturaDaMao = new Vector3(0f, 1.6f);
+    private const float EntreDoisTiros = .18f;
     private const float VelocidadeDoTiro = 25f; // dá para ver a flecha voando
 
     /// <summary>Vira para o alvo e começa a animação; o golpe sai quando a arma acerta.</summary>
@@ -118,21 +119,33 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (prefab == null || alvo == null) return;
         Golpear(alvo, () =>
         {
-            GameObject tiro = Instantiate(prefab, transform.position + AlturaDaMao, Quaternion.identity);
-            tiro.transform.localScale *= escala;
-            if (tiro.TryGetComponent(out LancaProjetil lanca))
-            {
-                lanca.velocidade = VelocidadeDoTiro;
-                lanca.Inicializar(alvo, dano, name);
-                lanca.Autor = this;
-                if (faccao == Faccao.Jogador) FlechaNoMapa.Por(tiro, dano);
-            }
-            else if (tiro.TryGetComponent(out FireballProjetil magia))
-            {
-                magia.Inicializar(alvo, dano, name);
-                magia.Autor = this;
-            }
+            Soltar(prefab, alvo, dano, escala);
+            if (HabilidadeDoJogador.RepeteOTiro(this)) StartCoroutine(SoltarOutro(prefab, alvo, dano, escala));
         });
+    }
+
+    private System.Collections.IEnumerator SoltarOutro(GameObject prefab, Transform alvo, int dano, float escala)
+    {
+        yield return new WaitForSeconds(EntreDoisTiros);
+        if (estaVivo && alvo != null) Soltar(prefab, alvo, dano, escala);
+    }
+
+    private void Soltar(GameObject prefab, Transform alvo, int dano, float escala)
+    {
+        GameObject tiro = Instantiate(prefab, transform.position + AlturaDaMao, Quaternion.identity);
+        tiro.transform.localScale *= escala;
+        if (tiro.TryGetComponent(out LancaProjetil lanca))
+        {
+            lanca.velocidade = VelocidadeDoTiro;
+            lanca.Inicializar(alvo, dano, name);
+            lanca.Autor = this;
+            if (faccao == Faccao.Jogador) FlechaNoMapa.Por(tiro, dano);
+        }
+        else if (tiro.TryGetComponent(out FireballProjetil magia))
+        {
+            magia.Inicializar(alvo, dano, name);
+            magia.Autor = this;
+        }
     }
 
     /// <summary>Quem atira no castelo por conta própria não leva o golpe automático de quem encosta na muralha.</summary>
@@ -221,6 +234,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             return;
 
         vidaAtual -= quantidade;
+        if (vidaAtual <= 0 && HabilidadeDoJogador.Milagre(this)) vidaAtual = Mathf.Max(1, vidaMaxima / 2);
 
         if (dispararRunas && faccao == Faccao.Inimigo)
             BestiarioDanoEcoRuna.TentarAposDanoDoJogador(this, quantidade);
@@ -293,7 +307,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>Dano de um golpe na muralha.</summary>
     public virtual int DanoNoCastelo() => GetDanoAtaque();
 
-    public float GetIntervaloAtaque() => Mathf.Max(0.1f, intervaloAtaque) / (TryGetComponent(out EstadoDaUnidade e) ? e.Ritmo * e.PressaNoGolpe : 1f);
+    public float GetIntervaloAtaque() => Mathf.Max(0.1f, intervaloAtaque) / (HabilidadeDoJogador.Ritmo(this) * (TryGetComponent(out EstadoDaUnidade e) ? e.Ritmo * e.PressaNoGolpe : 1f));
 
     protected int AplicarModificadoresTalentosDano(int valor)
     {
@@ -369,16 +383,21 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>O golpe corpo a corpo acertando.</summary>
     protected void Ferir(UnidadeController alvo, TipoDanoCombate tipo = TipoDanoCombate.Fisico, float vezes = 1f)
     {
-        int dano = Mathf.RoundToInt(GetDanoAtaque() * vezes);
+        int dano = HabilidadeDoJogador.DanoDoGolpe(this, alvo, Mathf.RoundToInt(GetDanoAtaque() * vezes), out bool critico);
         bool pegou = ServicoAplicacaoDano.Aplicar(
             alvo,
             alvo.transform.position,
             dano,
-            PedidoDanoFlutuante.Criar(dano, tipo),
+            PedidoDanoFlutuante.Criar(dano, tipo, critico),
             dispararProcsRunaBestiario: true);
         if (pegou) GolpePegou(alvo);
         if (!alvo.EstaVivo) AoMatar(alvo);
         else if (pegou) AoAcertar(alvo);
+        if (pegou && HabilidadeDoJogador.Revida(alvo, this))
+        {
+            Combinacoes.Avisar(alvo, "Revidou!", Color.white);
+            alvo.Ferir(this);
+        }
     }
 
     /// <summary>O golpe desta unidade pegou, de perto ou de longe: hora das habilidades com chance.</summary>

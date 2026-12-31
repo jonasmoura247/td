@@ -18,6 +18,7 @@ public class CasteloController : EstruturasController
 
     protected override void Start()
     {
+        vidaMaxima = HabilidadeDoJogador.VidaDoCastelo(vidaMaxima);
         base.Start();
         CriarBarraDeVida();
         StartCoroutine(LoopAtaque());

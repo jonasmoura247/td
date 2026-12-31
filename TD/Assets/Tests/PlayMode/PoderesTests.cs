@@ -6,18 +6,20 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
-/// <summary>Protege os 4 poderes do goblin, usados pelos botões no Mapa_1 de verdade.</summary>
+/// <summary>Protege os poderes das raças, usados pelos botões no Mapa_1 de verdade.</summary>
 public class PoderesTests
 {
     private static readonly Vector2 Clareira = new Vector2((420f - 960f) / 32f, (540f - 420f) / 32f);
     private HudPartida _hud;
 
-    private IEnumerator Abrir(int nivel)
+    private IEnumerator Abrir(int nivel, TipoRaca raca = TipoRaca.Goblin, params string[] sabe)
     {
         LogAssert.ignoreFailingMessages = true; // avisos antigos do mapa não são assunto destes testes
-        var d = new DadosSlotSave { ocupado = true, raca = TipoRaca.Goblin };
-        while (d.ObterNivelRaca(TipoRaca.Goblin) < nivel) d.AdicionarExpPermanenteRaca(TipoRaca.Goblin, 50);
-        Assert.AreEqual(nivel, d.ObterNivelRaca(TipoRaca.Goblin));
+        var d = new DadosSlotSave { ocupado = true, raca = raca };
+        while (d.ObterNivelRaca(raca) < nivel) d.AdicionarExpPermanenteRaca(raca, 50);
+        Assert.AreEqual(nivel, d.ObterNivelRaca(raca));
+        d.NormalizarTalentos();
+        d.talentos.nosDesbloqueados.AddRange(sabe);
         PerfilJogadorAtivo.DefinirPerfil(d);
         yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Scenes/Mapas/Mapa_1/Mapa_1.unity", new LoadSceneParameters(LoadSceneMode.Single));
         yield return null;
@@ -154,4 +156,89 @@ public class PoderesTests
         foreach (PatrulhaUnidade t in tropas) Assert.Less(Vector2.Distance(t.transform.position, saida), 3.5f);
         Assert.IsNull(Object.FindFirstObjectByType<PoderDoJogador>());
     }
+
+    private static UnidadeController[] Guerreiros => Object.FindObjectsByType<HumanoGuerreiro>(FindObjectsSortMode.None).Where(g => g.EstaVivo && g.TryGetComponent(out PatrulhaUnidade _)).ToArray(); // o mapa tem um esquecido fora da tela
+
+    [UnityTest]
+    public IEnumerator Should_BringWarriorsForAWhile()
+    {
+        yield return Abrir(12, TipoRaca.Humano);
+        int ouro = OuroManager.Instance.GetOuro();
+        Clicar(1);
+        Assert.IsTrue(_hud.MarcarPoder(Clareira));
+        yield return null;
+        Assert.AreEqual(PoderDoJogador.QuantosReforcos, Guerreiros.Length);
+        Assert.IsTrue(Guerreiros.All(g => g.faccao == Faccao.Jogador), "lutam por voce");
+        yield return null;
+        Assert.AreEqual(ouro, OuroManager.Instance.GetOuro(), "de graca");
+        yield return new WaitForSeconds(PoderDoJogador.TempoDosReforcos + .5f);
+        Assert.IsEmpty(Guerreiros);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_RainArrowsOnlyInside()
+    {
+        yield return Abrir(12, TipoRaca.Humano);
+        UnidadeController alvo = Unidade(Clareira, Faccao.Inimigo), longe = Unidade(Clareira + Vector2.right * 9f, Faccao.Inimigo), amigo = Unidade(Clareira, Faccao.Jogador);
+        Clicar(2);
+        Assert.IsTrue(_hud.MarcarPoder(Clareira));
+        yield return new WaitForSeconds(4f);
+        Assert.AreEqual(1000 - PoderDoJogador.Rajadas * PoderDoJogador.DanoDaRajada, alvo.GetVidaAtual());
+        Assert.AreEqual(1000, longe.GetVidaAtual());
+        Assert.AreEqual(1000, amigo.GetVidaAtual());
+        Assert.IsNull(Object.FindFirstObjectByType<PoderDoJogador>());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_HealHurtTroops_WeakerWithMiracle([Values] bool milagre)
+    {
+        yield return Abrir(12, TipoRaca.Humano, milagre ? new[] { "hum_bencao", "hum_faisca", "hum_luz", "hum_eco", "hum_coragem", "hum_milagre" } : new string[0]);
+        UnidadeController tropa = Unidade(Clareira, Faccao.Jogador), inimigo = Unidade(Clareira, Faccao.Inimigo);
+        yield return null;
+        Clicar(3);
+        Assert.IsFalse(_hud.MarcarPoder(Clareira), "ninguem ferido: nao gasta");
+        tropa.PerderVida(800, false);
+        inimigo.PerderVida(800, false);
+        int antes = tropa.GetVidaAtual();
+        Assert.IsTrue(_hud.MarcarPoder(Clareira));
+        Assert.AreEqual(antes + (milagre ? 250 : 500), tropa.GetVidaAtual());
+        Assert.AreEqual(200, inimigo.GetVidaAtual());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_HoldWalkersAtShieldWall_UntilChiefBreaksIt()
+    {
+        yield return Abrir(12, TipoRaca.Humano);
+        Transform[] rota = Object.FindFirstObjectByType<WaveManager>(FindObjectsInactive.Include).Rotas.Cast<Transform>().First().Cast<Transform>().ToArray();
+        int k = rota.Length / 2;
+        Vector2 muro = rota[k].position, rumo = (rota[k + 1].position - rota[k].position).normalized;
+        Clicar(4);
+        Assert.IsFalse(_hud.MarcarPoder(muro + new Vector2(-rumo.y, rumo.x) * 6f), "so na estrada");
+        Assert.IsTrue(_hud.MarcarPoder(muro));
+        UnidadeController atras = Andante(muro - rumo * 1.2f), passou = Andante(muro + rumo * 1f);
+        for (float t = 0f; t < 2f; t += Time.deltaTime) { Empurrar(atras, rumo); Empurrar(passou, rumo); yield return null; }
+        Assert.Less(Vector2.Dot((Vector2)atras.transform.position - muro, rumo), .3f, "o muro segura");
+        Assert.Greater(Vector2.Dot((Vector2)passou.transform.position - muro, rumo), 2f, "quem ja passou segue");
+        var lado = new Vector2(-rumo.y, rumo.x);
+        for (float t = 0f; t < 1.5f; t += Time.deltaTime) { Empurrar(atras, rumo + lado); yield return null; }
+        Assert.Less(Vector2.Dot((Vector2)atras.transform.position - muro, lado), 2.4f, "nem da a volta");
+        Assert.Less(Vector2.Dot((Vector2)atras.transform.position - muro, rumo), .3f);
+        UnidadeController chefe = Andante(muro - rumo);
+        chefe.Chefe = true;
+        yield return null;
+        yield return null;
+        yield return null;
+        Assert.IsNull(Object.FindFirstObjectByType<PoderDoJogador>(), "o chefe derruba");
+        for (float t = 0f; t < 2f; t += Time.deltaTime) { Empurrar(atras, rumo); yield return null; }
+        Assert.Greater(Vector2.Dot((Vector2)atras.transform.position - muro, rumo), 1f, "sem muro, passa");
+    }
+
+    private static UnidadeController Andante(Vector2 onde)
+    {
+        UnidadeController u = Unidade(onde, Faccao.Inimigo);
+        EstadoDaUnidade.De(u);
+        return u;
+    }
+
+    private static void Empurrar(UnidadeController u, Vector2 rumo) => u.GetComponent<Rigidbody2D>().linearVelocity = rumo * 3f;
 }

@@ -194,7 +194,7 @@ public class ServicoColocacaoUnidade : MonoBehaviour
 
     private const float EntreIrmas = 1.4f; // as que vêm juntas não nascem uma em cima da outra
 
-    private static void Nascer(UnidadesManager mgr, GameObject prefab, string nome, Vector3 onde)
+    public static UnidadeController Nascer(UnidadesManager mgr, GameObject prefab, string nome, Vector3 onde)
     {
         UnidadeController uc;
         if (mgr != null) uc = mgr.InstanciarUnidade(prefab, onde, Quaternion.identity, nome);
@@ -204,9 +204,10 @@ public class ServicoColocacaoUnidade : MonoBehaviour
             if (!string.IsNullOrEmpty(nome)) instancia.name = nome;
             uc = instancia.GetComponent<UnidadeController>();
         }
-        if (uc == null) return;
+        if (uc == null) return null;
         uc.DefinirFaccaoParaSpawn(Faccao.Jogador);
         PatrulhaUnidade.Preparar(uc);
+        return uc;
     }
 
     private static readonly Vector2 Pes = new Vector2(1f, 0.6f);

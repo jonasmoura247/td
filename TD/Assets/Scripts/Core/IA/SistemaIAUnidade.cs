@@ -441,7 +441,7 @@ public class SistemaIAUnidade : MonoBehaviour
                     : Vector2.Distance(transform.position, alvo.transform.position);
 
             default: // MaisProximo
-                return Vector2.Distance(transform.position, alvo.transform.position);
+                return Vector2.Distance(transform.position, alvo.transform.position) - HabilidadeDoJogador.Atracao(alvo);
         }
     }
 

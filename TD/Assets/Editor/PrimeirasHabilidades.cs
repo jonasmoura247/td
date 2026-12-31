@@ -9,8 +9,6 @@ public static class PrimeirasHabilidades
 
     private static readonly (TipoRaca raca, string id, string nome, string texto, int coluna, int nivel, string folha, string icone, AlvoEfeitoTalento alvo, UnidadeSubtipo quem, StatTalento stat, float chance)[] Lista =
     {
-        (TipoRaca.Humano, "hum_incendiaria", "Flecha incendiária", "Arqueiros têm 20% de chance de queimar o alvo.", 0, 2, Efeitos, "chama_q02", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Arqueiro, StatTalento.ChanceQueimar, 20),
-        (TipoRaca.Humano, "hum_faisca", "Faísca", "A magia tem 25% de chance de dar choque. Com choque, o alvo leva 25% mais dano de tudo.", 0, 4, Elementos, "estalo_q01", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Feiticeira, StatTalento.ChanceChoque, 25),
         (TipoRaca.Elfo, "elf_orvalho", "Orvalho", "Suas tropas têm 15% de chance de molhar o alvo. Molhado, ele congela na hora com frio.", 0, 2, Elementos, "molhado_q01", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Indefinido, StatTalento.ChanceMolhar, 15),
         (TipoRaca.Elfo, "elf_lamina", "Lâmina fina", "Todo assassino já pode fazer sangrar. Com esta, cada golpe ganha mais uma chance, de 25%.", 1, 2, Elementos, "sangra_q03", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Assassino, StatTalento.ChanceSangrar, 25),
         (TipoRaca.Elfo, "elf_geada", "Geada", "A magia tem 35% de chance de dar frio. O frio deixa lento, e na terceira vez congela.", 0, 4, Elementos, "gelado_q00", AlvoEfeitoTalento.MesmaRacaPerfil, UnidadeSubtipo.Mago, StatTalento.ChanceFrio, 35),
@@ -63,6 +61,45 @@ public static class PrimeirasHabilidades
         ("gob_p_tunel", "Túnel", $"Leva até {PoderDoJogador.MaximoNoTunel} tropas para outro ponto do mapa na hora. Espera {PoderDoJogador.De("gob_p_tunel").espera:0} segundos.")
     };
 
+    private static (string caminho, (string id, string nome, string texto, string onde, UnidadeSubtipo quem, StatTalento stat, float chance)[] nos)[] Humano() => new[]
+    {
+        ("Muralha", new[]
+        {
+            Regra("hum_escudo", "Escudo firme", $"Guerreiros levam {P(HabilidadeDoJogador.MenosDeFrente)} menos dano de quem está na frente deles."),
+            Regra("hum_lado", "Lado a lado", $"Cada guerreiro perto de outro leva {P(HabilidadeDoJogador.ArmaduraPorIrmao)} menos dano, até {P(HabilidadeDoJogador.ArmaduraPorIrmao * HabilidadeDoJogador.MaximoDeIrmaos)}."),
+            Regra("hum_pedra", "Pedra boa", $"O castelo tem {P(HabilidadeDoJogador.CasteloMaior)} mais vida."),
+            Regra("hum_segura", "Segura", $"Inimigos por perto preferem atacar os guerreiros, em vez dos arqueiros e magos."),
+            Regra("hum_revide", "Revide", $"{P(HabilidadeDoJogador.ChanceDeRevide)} de chance de o guerreiro devolver o golpe na hora."),
+            Regra("hum_parede", "Parede viva", $"Guerreiros parados levam {P(HabilidadeDoJogador.MenosParado)} menos dano, mas andam {P(HabilidadeDoJogador.PassoPerdidoNaParede)} mais devagar.")
+        }),
+        ("Arqueiros", new[]
+        {
+            Regra("hum_mira", "Mira", $"Arqueiros têm {P(HabilidadeDoJogador.ChanceDeMira)} de chance de acerto crítico, que fere mais."),
+            Regra("hum_corda", "Corda nova", $"Arqueiros atiram {P(HabilidadeDoJogador.CordaMaior)} mais longe."),
+            Regra("hum_ponta", "Ponta de ferro", $"As flechas ignoram {P(HabilidadeDoJogador.ArmaduraFurada)} da armadura."),
+            Regra("hum_dupla", "Flecha dupla", $"{P(HabilidadeDoJogador.ChanceDeDupla)} de chance de o arqueiro atirar duas flechas."),
+            ("hum_incendiaria", "Flecha incendiária", "Arqueiros ganham mais 20% de chance de queimar o alvo.", Tropas, UnidadeSubtipo.Arqueiro, StatTalento.ChanceQueimar, 20f),
+            Regra("hum_elite", "Atirador de elite", $"O crítico dos arqueiros vale {HabilidadeDoJogador.CriticoDaElite:0} vezes o dano, mas eles atacam {P(HabilidadeDoJogador.RitmoPerdidoNaElite)} mais devagar.")
+        }),
+        ("Fé e magia", new[]
+        {
+            Regra("hum_bencao", "Bênção", $"Suas tropas recuperam {P(HabilidadeDoJogador.CuraPorSegundo)} da vida por segundo."),
+            ("hum_faisca", "Faísca", "Magos ganham mais 25% de chance de dar choque. Com choque, o alvo leva 25% mais dano de tudo.", Tropas, UnidadeSubtipo.Feiticeira, StatTalento.ChanceChoque, 25f),
+            Regra("hum_luz", "Luz", $"Suas tropas ferem {P(HabilidadeDoJogador.DanoDaLuz)} mais os mortos-vivos."),
+            Regra("hum_eco", "Eco", $"{P(HabilidadeDoJogador.ChanceDeEco)} de chance de o mago repetir a magia."),
+            Regra("hum_coragem", "Coragem", $"Tropas perto do herói batem {P(HabilidadeDoJogador.DanoDaCoragem)} mais forte."),
+            Regra("hum_milagre", "Milagre", $"Quando uma tropa vai cair, tem {P(HabilidadeDoJogador.ChanceDeMilagre)} de chance de voltar com metade da vida. As outras curas ficam {P(HabilidadeDoJogador.CuraPerdidaNoMilagre)} mais fracas.")
+        })
+    };
+
+    private static (string id, string nome, string texto)[] PoderesDoHumano() => new[]
+    {
+        ("hum_p_reforcos", "Reforços", $"{PoderDoJogador.QuantosReforcos} guerreiros chegam onde você escolher e lutam por {PoderDoJogador.TempoDosReforcos:0} segundos. Espera {PoderDoJogador.De("hum_p_reforcos").espera:0} segundos."),
+        ("hum_p_flechas", "Chuva de flechas", $"{PoderDoJogador.Rajadas} rajadas caem onde você escolher. Cada uma dá {PoderDoJogador.DanoDaRajada} de dano em todos lá dentro. Espera {PoderDoJogador.De("hum_p_flechas").espera:0} segundos."),
+        ("hum_p_cura", "Cura em área", $"As tropas no círculo recuperam {P(PoderDoJogador.ParteDaCura)} da vida. Espera {PoderDoJogador.De("hum_p_cura").espera:0} segundos."),
+        ("hum_p_muro", "Muro de escudos", $"Fecha a estrada por {PoderDoJogador.TempoDoMuro:0} segundos. Voadores passam por cima e chefes derrubam. Espera {PoderDoJogador.De("hum_p_muro").espera:0} segundos.")
+    };
+
     private static (string, string, string, string, UnidadeSubtipo, StatTalento, float) Regra(string id, string nome, string texto) => (id, nome, texto, null, UnidadeSubtipo.Indefinido, StatTalento.Dano, 0f);
 
     /// <summary>Três caminhos de seis: níveis 2 a 12, cada uma pede a anterior, a última custa 2. Poderes nos níveis 3, 6, 9 e 12.</summary>
@@ -101,6 +138,7 @@ public static class PrimeirasHabilidades
             arvore.nos = arvore.nos.Where(n => n.id != h.id).Append(no).ToArray();
         }
         Plantar(banco, TipoRaca.Goblin, Goblin(), PoderesDoGoblin());
+        Plantar(banco, TipoRaca.Humano, Humano(), PoderesDoHumano());
         EditorUtility.SetDirty(banco);
         AssetDatabase.SaveAssets();
         Debug.Log($"[AplicarVisual] {banco.arvoresPorRaca.Sum(a => a.nos.Length)} habilidades");

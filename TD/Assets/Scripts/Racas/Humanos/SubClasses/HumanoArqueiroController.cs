@@ -15,7 +15,7 @@ public class HumanoArqueiroController : HumanoController
     private float proximoAtaque;
     private SistemaIAUnidade _ia;
 
-    public override float AlcanceDeTiro => 25f; // vale antes do Start, que põe o mesmo valor no prefab
+    public override float AlcanceDeTiro => 25f * HabilidadeDoJogador.AlcanceDoArqueiro; // vale antes do Start, que põe o mesmo valor no prefab
 
     protected override void Start()
     {

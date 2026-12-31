@@ -262,7 +262,7 @@ TextureImporter:
       name: gosma_q00
       rect:
         serializedVersion: 2
-        x: 213
+        x: 308
         y: 177
         width: 167
         height: 86
@@ -284,7 +284,7 @@ TextureImporter:
       name: gosma_q01
       rect:
         serializedVersion: 2
-        x: 382
+        x: 477
         y: 177
         width: 167
         height: 86
@@ -306,8 +306,8 @@ TextureImporter:
       name: gosma_q02
       rect:
         serializedVersion: 2
-        x: 551
-        y: 177
+        x: 1
+        y: 89
         width: 167
         height: 86
       alignment: 9
@@ -328,7 +328,7 @@ TextureImporter:
       name: gosma_q03
       rect:
         serializedVersion: 2
-        x: 1
+        x: 170
         y: 89
         width: 167
         height: 86
@@ -350,7 +350,7 @@ TextureImporter:
       name: gosma_q04
       rect:
         serializedVersion: 2
-        x: 170
+        x: 339
         y: 89
         width: 167
         height: 86
@@ -372,7 +372,7 @@ TextureImporter:
       name: gosma_q05
       rect:
         serializedVersion: 2
-        x: 339
+        x: 508
         y: 89
         width: 167
         height: 86
@@ -394,8 +394,8 @@ TextureImporter:
       name: gosma_q06
       rect:
         serializedVersion: 2
-        x: 508
-        y: 89
+        x: 1
+        y: 1
         width: 167
         height: 86
       alignment: 9
@@ -416,7 +416,7 @@ TextureImporter:
       name: gosma_q07
       rect:
         serializedVersion: 2
-        x: 1
+        x: 170
         y: 1
         width: 167
         height: 86
@@ -430,6 +430,72 @@ TextureImporter:
       bones: []
       spriteID: ec4ab567af14eef42ae343adee17c055
       internalID: -527675832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_q00
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 223
+        width: 12
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ea771f2ec60a8949aa0ff3fbe252711
+      internalID: -295517079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_q00
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 201
+        width: 55
+        height: 62
+      alignment: 9
+      pivot: {x: 0.4909091, y: 0.09677419}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d85aa01119e42a4fa12b28d49f3c098
+      internalID: -1744317203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cura_q00
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 241
+        width: 22
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0ebb2c95bbd9d0459da3160612a8a60
+      internalID: -242171603
       vertices: []
       indices: 
       edges: []
@@ -452,6 +518,8 @@ TextureImporter:
       bomba_q01: -924254748
       bomba_q02: 1523204127
       bomba_q03: -1117275484
+      cura_q00: -242171603
+      flecha_q00: -295517079
       gosma_q00: -1119864630
       gosma_q01: -134716690
       gosma_q02: -1787050063
@@ -460,6 +528,7 @@ TextureImporter:
       gosma_q05: 1365701164
       gosma_q06: -1197943157
       gosma_q07: -527675832
+      muro_q00: -1744317203
       tunel_q00: 793161768
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

@@ -14,7 +14,8 @@ public class EstadoDaUnidade : MonoBehaviour
     private SistemaIAUnidade _ia;
     private Rigidbody2D _rb;
     private bool _presa, _iaLigada;
-    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _golpe = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas;
+    private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _golpe = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas, _barradaAte;
+    private Vector2 _muro, _beira;
     private Vector2 _fuga;
     private EfeitoVisual _marca;
 
@@ -75,6 +76,9 @@ public class EstadoDaUnidade : MonoBehaviour
         return true;
     }
 
+    /// <summary>Tem um muro na frente (e a beira dele ao lado): não avança, mas luta e abre espaço para quem está junto.</summary>
+    public void Barrar(Vector2 frente, Vector2 beira, float segundos) => (_muro, _beira, _barradaAte) = (frente, beira, Time.time + segundos);
+
     /// <summary>Acaba antes da hora (o gelo quebrou ou derreteu).</summary>
     public void Soltar()
     {
@@ -121,5 +125,7 @@ public class EstadoDaUnidade : MonoBehaviour
     {
         if (_rb == null || !_unidade.EstaVivo) return;
         _rb.linearVelocity = _presa ? (Time.time < _voltaEm ? _fuga : -_fuga) : Time.time < _travadaAte ? Vector2.zero : _rb.linearVelocity * (Ritmo * Passo * Pressa);
+        if (Time.time >= _barradaAte) return;
+        foreach (Vector2 lado in new[] { _muro, _beira }) _rb.linearVelocity -= lado * Mathf.Max(0f, Vector2.Dot(_rb.linearVelocity, lado));
     }
 }
