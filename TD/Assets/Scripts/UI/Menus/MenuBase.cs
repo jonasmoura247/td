@@ -127,7 +127,7 @@ public abstract class MenuBase : TelaPixel
         return Retangulo(pai, x, y, w, h, _fundoBarra).rectTransform;
     }
 
-    private static Button Ligar(Image alvo, string nome, UnityAction acao, bool ligado)
+    protected static Button Ligar(Image alvo, string nome, UnityAction acao, bool ligado)
     {
         alvo.name = nome;
         alvo.raycastTarget = true;

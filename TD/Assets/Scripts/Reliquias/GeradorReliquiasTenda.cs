@@ -61,7 +61,7 @@ public class GeradorReliquiasTenda
         foreach (var def in db.entradas)
         {
             if (def == null || string.IsNullOrEmpty(def.idReliquia)) continue;
-            if (!string.IsNullOrEmpty(def.chefe)) continue; // essa só cai do chefe
+            if (!string.IsNullOrEmpty(def.chefe) || def.guardada) continue; // essa só cai do chefe, ou ainda não chegou
             if (possuidas != null && possuidas.Contains(def.idReliquia)) continue;
             pool.Add(def);
         }

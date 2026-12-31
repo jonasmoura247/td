@@ -214,10 +214,58 @@ public class MenusTests
         yield return Abrir("LobbyElfo");
         yield return Clicar("Relíquias");
         Assert.IsTrue(Mostra("Vença uma fase com ela"), "a descricao so abre depois de vencer com a reliquia");
-        yield return Clicar("Levar_" + ReliquiaIds.OlhoQueNadaVe);
+        yield return Clicar("Levar para a partida");
         Assert.AreEqual(ReliquiaIds.OlhoQueNadaVe, Dados.reliquiasPorSlot[0]);
-        yield return Clicar("Tirar_" + ReliquiaIds.OlhoQueNadaVe);
+        yield return Clicar("Guardar");
         Assert.AreEqual("", Dados.reliquiasPorSlot[0]);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ShowEveryRelic_AndWhereMissingOnesComeFrom()
+    {
+        DadosSlotSave d = Jornada(TipoRaca.Goblin);
+        d.reliquiasPossuidas.Add("reliquia_uivo");
+        yield return Abrir("LobbyGoblin");
+        yield return Clicar("Relíquias");
+        Assert.IsTrue(Mostra("de 36"));
+        foreach (string aba in new[] { "Tendas", "Natural", "Gelo" })
+        {
+            if (aba != "Tendas") yield return Clicar(aba);
+            Assert.AreEqual(12, Object.FindObjectsByType<Button>(FindObjectsSortMode.None).Count(b => b.name.StartsWith("Reliquia_")), aba);
+        }
+        Assert.IsTrue(Mostra("Uivo preso"), "comeca pela que ele tem");
+        yield return Clicar("Reliquia_reliquia_sopro");
+        Assert.IsTrue(Mostra("???") && Mostra("Dragão de Gelo"));
+        Assert.IsFalse(Mostra("Sopro engarrafado"), "o nome so depois de achar");
+        Assert.IsNull(Botao("Levar para a partida"));
+        yield return Clicar("Natural");
+        yield return Clicar("Reliquia_reliquia_coroa");
+        Assert.IsTrue(Mostra("Rei Rato") && Mostra("ainda não chegou"), "chefe que ainda nao existe avisa");
+        yield return Clicar("Reliquia_reliquia_clava");
+        Assert.IsTrue(Mostra("Ogro"));
+        Assert.IsFalse(Mostra("ainda não chegou"));
+        yield return Clicar("Tendas");
+        yield return Clicar("Reliquia_reliquia_moeda");
+        Assert.IsTrue(Mostra("Vendida nas tendas"));
+    }
+
+    [UnityTest]
+    public IEnumerator Should_NotTakeSixthRelic()
+    {
+        DadosSlotSave d = Jornada(TipoRaca.Goblin);
+        string[] cinco = { "uivo", "saco", "pena", "escama", "veu" };
+        d.reliquiasPossuidas.AddRange(cinco.Append("marfim").Select(i => "reliquia_" + i));
+        d.reliquiasPorSlot = cinco.Select(i => "reliquia_" + i).ToArray();
+        yield return Abrir("LobbyGoblin");
+        yield return Clicar("Relíquias");
+        yield return Clicar("Gelo");
+        yield return Clicar("Reliquia_reliquia_marfim");
+        Assert.IsFalse(Botao("Já leva cinco").interactable);
+        yield return Clicar("Posta_reliquia_veu");
+        yield return Clicar("Guardar");
+        yield return Clicar("Reliquia_reliquia_marfim");
+        yield return Clicar("Levar para a partida");
+        Assert.AreEqual("reliquia_marfim", Dados.reliquiasPorSlot[4]);
     }
 
     [UnityTest]
@@ -259,6 +307,9 @@ public class MenusTests
         Assert.IsTrue(Mostra("Desconhecida"), "nunca derrotado");
         yield return Clicar("Gelo");
         yield return Clicar("Bicho_" + lobo);
+        yield return Clicar("Runa_" + runa);
+        Assert.IsEmpty(BestiarioRegras.RunasNaCriatura(Dados.bestiario, lobo), "o primeiro clique so explica");
+        Assert.IsTrue(Mostra("envenenar"));
         yield return Clicar("Runa_" + runa);
         CollectionAssert.AreEqual(new[] { runa }, BestiarioRegras.RunasNaCriatura(Dados.bestiario, lobo));
         yield return Clicar("Runa_" + runa);

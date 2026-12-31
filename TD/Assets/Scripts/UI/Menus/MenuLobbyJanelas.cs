@@ -175,10 +175,19 @@ public partial class MenuLobby
 
     // ─── Relíquias ───
 
-    private Image CasaDeReliquia(Transform p, ReliquiaDef def, float x, float y, float lado, UnityEngine.Events.UnityAction acao, string nome, bool ligado = true)
+    private string _reliquia, _estante = "";
+
+    private Image CasaDeReliquia(Transform p, ReliquiaDef def, float x, float y, float lado, UnityEngine.Events.UnityAction acao, string nome, bool tem = true) =>
+        Casa(p, x, y, lado, DesenhoDaReliquia(def, tem), lado >= 140 ? 104 : 80, FundoReliquia, acao, nome);
+
+    private static Sprite DesenhoDaReliquia(ReliquiaDef def, bool tem) => !tem ? def.iconeApagado : SimboloDaReliquia(def.idReliquia) is string s ? Desenho(s + "_46") : def.icone;
+
+    /// <summary>De onde esta relíquia vem, para quem ainda não a tem.</summary>
+    private static string Origem(ReliquiaDef def)
     {
-        string simbolo = def == null ? null : SimboloDaReliquia(def.idReliquia);
-        return Casa(p, x, y, lado, simbolo != null ? Desenho(simbolo + "_46") : def != null ? def.icone : null, lado * .65f, def != null ? FundoReliquia : (Color?)null, acao, nome, ligado: ligado);
+        if (def.chefe == "") return def.guardada ? "Vai ser vendida nas tendas quando os heróis chegarem." : "Vendida nas tendas do caminho.";
+        bool existe = BestiarioCatalogoUtil.CarregarOuNull(null).ObterCriatura(def.chefe) != null;
+        return $"Cai de um chefe do mundo {def.mundo}: {def.nomeDoChefe}." + (existe ? "" : " Ele ainda não chegou ao jogo.");
     }
 
     private void Reliquias()
@@ -187,37 +196,48 @@ public partial class MenuLobby
         ReliquiasManager m = ReliquiasManager.Instance;
         RectTransform j = Janela("Relíquias", 1560, 880);
         string[] postas = Enumerable.Range(0, 5).Select(m.GetReliquiaNoSlot).ToArray();
-        string[] guardadas = m.GetReliquiasPossuidas().Where(id => !postas.Contains(id)).ToArray();
         int livre = System.Array.IndexOf(postas, null);
+        ReliquiaDef[] todas = reliquias.entradas.Where(e => e != null).ToArray();
 
+        float ax = 330;
+        foreach (string mundo in todas.Select(r => r.mundo).Distinct())
+            ax = Aba(j, mundo == "" ? "Tendas" : mundo, ax, 0, _estante == mundo, () => { (_estante, _reliquia) = (mundo, null); Reliquias(); });
+        Ficha(j, "Encontradas: " + Colorir($"{todas.Count(r => m.PossuiReliquia(r.idReliquia))} de {todas.Length}", Dourado), 1330, 4, 36, true);
+
+        // A parede do fundo da sala, de perto: cada relíquia em um nicho.
         Caixa(j, 4, 90, 900, 540);
-        Foto(j, "Menus/reliquias", 4, 90, 900, 540);
-        for (int i = 0; i < guardadas.Length; i++)
+        Foto(j, "Menus/reliquias", 4, 90, 900, 540, new Rect(300f / 900f, 1f - 350f / 540f, 300f / 900f, 180f / 540f));
+        ReliquiaDef[] daqui = todas.Where(r => r.mundo == _estante).ToArray();
+        ReliquiaDef atual = daqui.FirstOrDefault(r => r.idReliquia == _reliquia) ?? daqui.FirstOrDefault(r => m.PossuiReliquia(r.idReliquia)) ?? daqui[0];
+        for (int i = 0; i < daqui.Length; i++)
         {
-            string id = guardadas[i];
-            CasaDeReliquia(j, reliquias.ObterPorId(id), 40 + i % 5 * 172, 250 + i / 5 * 160, 140, () => { m.EquiparNoSlot(livre, id); Reliquias(); }, "Levar_" + id, livre >= 0);
-        }
-        if (guardadas.Length == 0) Escrever(j, m.GetReliquiasPossuidas().Count == 0 ? "Você ainda não achou nenhuma relíquia." : "Todas já vão com você.", 454, 330, 36, _texto, TextAnchor.MiddleCenter);
-
-        float y = 90;
-        foreach (ReliquiaDef def in reliquias.entradas.Where(e => e != null))
-        {
-            bool tem = m.PossuiReliquia(def.idReliquia);
-            string texto = !tem ? "Você ainda não encontrou esta relíquia." : Dados.DescricaoDesbloqueada(def.idReliquia) ? def.descricao : "Vença uma fase com ela para descobrir o que faz.";
-            RectTransform c = Caixa(j, 928, y, 516, 162);
-            Escrever(c, tem ? def.nomeExibicao : "???", 24, 34, 36, tem ? _texto : _suave);
-            Paragrafo(c, texto, 24, 62, 470, _suave, 28);
-            y += 188;
+            ReliquiaDef def = daqui[i];
+            Sprite s = DesenhoDaReliquia(def, m.PossuiReliquia(def.idReliquia));
+            Vector2 t = s.rect.size * 2f;
+            Image nicho = Icone(j, s, 134 + i % 6 * 129 - t.x / 2f, (i < 6 ? 232 : 368) - t.y / 2f, t.x, t.y);
+            if (def == atual) Icone(nicho.transform, Desenho("selecionado_" + Raca), t.x / 2f - 62, t.y / 2f - 62, 124, 124);
+            if (postas.Contains(def.idReliquia)) Escrever(nicho.transform, "levando", (int)t.x / 2, (int)t.y / 2 + 66, 26, Dourado, TextAnchor.MiddleCenter); // na tábua, embaixo do item
+            Ligar(nicho, "Reliquia_" + def.idReliquia, () => { _reliquia = def.idReliquia; Reliquias(); }, true);
         }
 
-        Paragrafo(j, "Levar para a partida", 0, 666, 200, _texto, 36);
+        bool tem = m.PossuiReliquia(atual.idReliquia), levando = postas.Contains(atual.idReliquia);
+        RectTransform c = Caixa(j, 928, 90, 516, 540);
+        CasaDeReliquia(c, atual, 188, 24, 140, null, "Casa", tem);
+        Escrever(c, tem ? atual.nomeExibicao : "???", 258, 196, 40, tem ? _texto : _suave, TextAnchor.MiddleCenter);
+        string texto = !tem ? "Você ainda não encontrou esta relíquia." : Dados.DescricaoDesbloqueada(atual.idReliquia) ? atual.descricao : "Vença uma fase com ela para descobrir o que faz.";
+        float alto = 232 + Paragrafo(c, texto, 28, 232, 460, _texto) + 16;
+        Paragrafo(c, Origem(atual), 28, alto, 460, _suave, 28);
+        if (levando) Botao(c, "Guardar", 28, 440, 460, () => { m.DesequiparSlot(System.Array.IndexOf(postas, atual.idReliquia)); Reliquias(); });
+        else if (tem) Botao(c, livre >= 0 ? "Levar para a partida" : "Já leva cinco", 28, 440, 460, () => { m.EquiparNoSlot(livre, atual.idReliquia); Reliquias(); }, ligado: livre >= 0);
+
+        Paragrafo(j, "Vão com você na partida", 0, 666, 200, _texto, 36);
         for (int i = 0; i < 5; i++)
         {
-            int slot = i;
-            if (postas[i] == null) Casa(j, 220 + i * 140, 640, 128, null, 0, null);
-            else CasaDeReliquia(j, reliquias.ObterPorId(postas[i]), 220 + i * 140, 640, 128, () => { m.DesequiparSlot(slot); Reliquias(); }, "Tirar_" + postas[i]);
+            ReliquiaDef def = postas[i] == null ? null : reliquias.ObterPorId(postas[i]);
+            if (def == null) Casa(j, 220 + i * 140, 640, 128, null, 0, null);
+            else CasaDeReliquia(j, def, 220 + i * 140, 640, 128, () => { (_estante, _reliquia) = (def.mundo, def.idReliquia); Reliquias(); }, "Posta_" + def.idReliquia);
         }
-        Paragrafo(j, "Clique numa relíquia para levar. Clique de novo para guardar.", 940, 672, 500, _suave, 28);
+        Paragrafo(j, "As apagadas você ainda não achou. Clique para ver de onde vêm.", 940, 672, 500, _suave, 28);
         Focar(foco);
     }
 
@@ -332,53 +352,67 @@ public partial class MenuLobby
         }
 
         List<string> postas = BestiarioRegras.RunasNaCriatura(Dados.bestiario, atual.id);
-        int custo = BestiarioRegras.CalcularCustoOuroRemocaoRuna(Dados), rx = 28;
+        int custo = BestiarioRegras.CalcularCustoOuroRemocaoRuna(Dados), n = 0;
         string aviso = null;
         BestiarioRunaDef[] runas = db.ObterRunasOrdenadas();
         foreach (BestiarioRunaDef r in runas)
         {
             bool aqui = postas.Contains(r.id);
             bool pode = aqui ? BestiarioRegras.PodeRemoverRunaComOuro(atual.id, r.id, db, Dados, out string motivo) : BestiarioRegras.PodeEquiparRuna(atual.id, r.id, db, Dados, out motivo);
-            if (aqui && pode && _confirma == r.id) aviso = $"Clique de novo para tirar {r.nomeExibicao} por {custo} de ouro.";
-            Image casa = Casa(d, rx, 536, 104, r.icone, 68, null, () =>
+            if (pode && _confirma == r.id) aviso = aqui ? $"Clique de novo para tirar {r.nomeExibicao} por {custo} de ouro." : $"{r.nomeExibicao}: {r.descricaoCatalogo} Clique de novo para colocar.";
+            Image casa = Casa(d, 28 + n % 9 * 59, 492 + n / 9 * 59, 57, r.icone, 52, null, () =>
             {
-                if (!aqui) Salvar(s => BestiarioRegras.TentarEquiparRuna(atual.id, r.id, db, s));
-                else if (_confirma == r.id) { Salvar(s => BestiarioRegras.TentarRemoverRunaComOuro(atual.id, r.id, db, s)); _confirma = null; }
-                else _confirma = r.id;
+                if (_confirma != r.id) _confirma = r.id; // o primeiro clique só explica
+                else
+                {
+                    Salvar(s => _ = aqui ? BestiarioRegras.TentarRemoverRunaComOuro(atual.id, r.id, db, s) : BestiarioRegras.TentarEquiparRuna(atual.id, r.id, db, s));
+                    _confirma = null;
+                }
                 Bestiario();
             }, "Runa_" + r.id, aqui, pode);
             int guardadas = Dados.bestiario.runasGuardadas.Count(g => g == r.id);
-            if (guardadas > 0) Escrever(casa.transform, "x" + guardadas, 92, 88, 26, _texto, TextAnchor.MiddleRight);
-            if (!pode && !aqui) casa.GetComponentsInChildren<Image>().First(im => im.name == "Icone").color = new Color(.38f, .36f, .4f);
-            rx += 112;
+            if (guardadas > 0) Escrever(casa.transform, "x" + guardadas, 56, 46, 24, _texto, TextAnchor.MiddleRight);
+            if (!pode && !aqui) Apagar(casa);
+            n++;
         }
         int espacos = BestiarioRegras.Espacos(atual, Dados);
         aviso ??= espacos == 0 ? $"O primeiro espaço para runa abre com {atual.marcosMortes[0]} derrotas."
             : postas.Count < espacos ? $"Runas: {postas.Count} de {espacos}. " + (runas.Any(r => BestiarioRegras.PodeEquiparRuna(atual.id, r.id, db, Dados, out _)) ? "Escolha uma." : "Derrote chefes para achar outra.")
             : $"Runas: {postas.Count} de {espacos}. Tirar uma custa {custo} de ouro.";
-        Paragrafo(d, aviso, rx + 6, 540, 560 - rx - 6, _suave, 26);
+        Paragrafo(d, aviso, 28, 612, 528, _suave, 26);
     }
 
     /// <summary>A maior escala em que a criatura cabe inteira no quadro do bestiário, que tem 268 acima do chão.</summary>
     public static float EscalaNoQuadro(float altura) => new[] { 3f, 2f, 1.5f }.FirstOrDefault(e => altura * e <= 268f) is float f && f > 0f ? f : 1f;
 
+    private string _runa;
+
     private void Runas(RectTransform j, BestiarioDatabase db)
     {
-        float y = 112;
-        foreach (BestiarioRunaDef r in db.ObterRunasOrdenadas())
+        BestiarioRunaDef[] todas = db.ObterRunasOrdenadas();
+        int Guardadas(BestiarioRunaDef r) => Dados.bestiario.runasGuardadas.Count(g => g == r.id);
+        string[] Onde(BestiarioRunaDef r) => Dados.bestiario.runasEquipadas.Where(e => e.runaId == r.id).Select(e => db.ObterCriatura(e.criaturaId)?.nomeExibicao).ToArray();
+        BestiarioRunaDef atual = todas.FirstOrDefault(r => r.id == _runa) ?? todas.FirstOrDefault(r => Guardadas(r) > 0) ?? todas[0];
+        for (int i = 0; i < todas.Length; i++)
         {
-            RectTransform c = Caixa(j, 4, y, 1440, 194);
-            Icone(c, r.icone, 30, 22, 150, 150);
-            Escrever(c, r.nomeExibicao, 214, 50, 44, _texto);
-            Paragrafo(c, r.descricaoCatalogo, 214, 82, 640, _suave);
-            int guardadas = Dados.bestiario.runasGuardadas.Count(g => g == r.id);
-            string[] onde = Dados.bestiario.runasEquipadas.Where(e => e.runaId == r.id).Select(e => db.ObterCriatura(e.criaturaId)?.nomeExibicao).ToArray();
-            Escrever(c, "Guardadas: " + guardadas, 900, 50, 34, guardadas > 0 ? Bom : _suave);
-            Paragrafo(c, onde.Length > 0 ? "Em uso: " + string.Join(", ", onde) : guardadas > 0 ? "Coloque numa criatura na aba Criaturas." : "Ainda não caiu de nenhum chefe.", 900, 82, 510, _suave, 28);
-            y += 220;
+            BestiarioRunaDef r = todas[i];
+            Image casa = Casa(j, 4 + i % 6 * 148, 112 + i / 6 * 160, 140, r.icone, 104, null, () => { _runa = r.id; Bestiario(); }, "VerRuna_" + r.id, r == atual);
+            if (Guardadas(r) > 0) Escrever(casa.transform, "x" + Guardadas(r), 126, 118, 28, _texto, TextAnchor.MiddleRight);
+            else if (Onde(r).Length == 0) Apagar(casa);
         }
-        Paragrafo(j, $"Runas caem dos chefes: {RecompensaDoChefe.RunaNaPrimeira * 100:0}% de chance na primeira vitória sobre cada um e {RecompensaDoChefe.RunaDepois * 100:0}% nas seguintes.", 6, y - 4, 1430, _texto, 28);
+        Paragrafo(j, $"Runas caem dos chefes: {RecompensaDoChefe.RunaNaPrimeira * 100:0}% de chance na primeira vitória sobre cada um e {RecompensaDoChefe.RunaDepois * 100:0}% nas seguintes.", 6, 610, 870, _texto, 28);
+
+        RectTransform c = Caixa(j, 916, 112, 528, 600);
+        Icone(c, atual.icone, 212, 34, 104, 104);
+        Escrever(c, atual.nomeExibicao, 264, 178, 44, _texto, TextAnchor.MiddleCenter);
+        float y = 214 + Paragrafo(c, atual.descricaoCatalogo, 28, 214, 472, _texto) + 24;
+        int guardadas = Guardadas(atual);
+        string[] onde = Onde(atual);
+        Escrever(c, "Guardadas: " + guardadas, 28, Mathf.RoundToInt(y) + 16, 34, guardadas > 0 ? Bom : _suave);
+        Paragrafo(c, onde.Length > 0 ? "Em uso: " + string.Join(", ", onde) : guardadas > 0 ? "Coloque numa criatura na aba Criaturas." : "Ainda não caiu de nenhum chefe.", 28, y + 44, 472, _suave, 28);
     }
+
+    private static void Apagar(Image casa) => casa.GetComponentsInChildren<Image>().First(im => im.name == "Icone").color = new Color(.38f, .36f, .4f);
 
     // ─── Estatísticas ───
 

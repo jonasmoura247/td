@@ -23,11 +23,20 @@ public class MobController : UnidadeController
     private int _roubado;
     protected int Roubado => _roubado;
     private float _proximaHabilidade;
+    private bool _usando; // a runa do Silêncio já foi sorteada para este uso
 
     /// <summary>Chance (0 a 1) de a habilidade acontecer em cada oportunidade.</summary>
     [System.NonSerialized] public float chance = 1f;
 
-    protected bool Sorte() => Random.value < chance;
+    protected bool Sorte() => Random.value < chance && (_usando || !Calou());
+
+    // A runa do Silêncio: a habilidade ia sair e falha.
+    private bool Calou()
+    {
+        if (!RunaEstadoInimigo.Saiu(this, TipoEfeitoRuna.Calar)) return false;
+        Combinacoes.Avisar(this, "Falhou!", Cinza);
+        return true;
+    }
 
     /// <summary>Segundos entre dois usos da habilidade.</summary>
     protected virtual float Recarga => 0f;
@@ -72,7 +81,9 @@ public class MobController : UnidadeController
     protected bool TentarHabilidade()
     {
         if (Time.time < _proximaHabilidade) return false;
-        bool usou = UsarHabilidade();
+        _usando = true;
+        bool usou = Calou() || UsarHabilidade();
+        _usando = false;
         _proximaHabilidade = Time.time + (usou ? Recarga : NovaTentativa);
         return usou;
     }
@@ -118,6 +129,7 @@ public class MobController : UnidadeController
     /// <summary>Tira ouro do jogador; volta tudo quando esta criatura morre.</summary>
     protected bool Roubar(int quanto)
     {
+        if (faccao == Faccao.Jogador) return false; // do nosso lado, não rouba da gente
         OuroManager cofre = OuroManager.Instance;
         quanto = cofre == null ? 0 : Mathf.Min(quanto, cofre.GetOuro());
         if (quanto <= 0) return false;

@@ -32,7 +32,7 @@ public abstract class MobAtirador : MobController
         // Com uma unidade por perto quem manda é a IA; sem ninguém, o alvo é o castelo.
         if (!estaVivo || _castelo == null || !_castelo.EstaVivo) return;
         if (_ia != null && _ia.Estado != EstadoIA.Ocioso) return;
-        if (Vector2.Distance(transform.position, _castelo.transform.position) > AlcanceCastelo) return;
+        if (Vector2.Distance(transform.position, _castelo.transform.position) > AlcanceCastelo * ReliquiaDoJogador.AlcanceDe(this)) return;
 
         movimento.PararMovimento();
         if (Time.time < _proximoAtaque) return;

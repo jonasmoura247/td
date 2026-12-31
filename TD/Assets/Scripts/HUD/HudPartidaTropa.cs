@@ -191,7 +191,7 @@ public partial class HudPartida
         if (!Input.GetMouseButtonDown(0) || SobreAHud()) return false;
         PatrulhaUnidade tocada = TropaEm(Camera.main.ScreenToWorldPoint(Input.mousePosition));
         if (tocada != null || TropaEscolhida != null) Escolher(tocada);
-        return tocada != null;
+        return tocada != null || ReliquiaDoJogador.Marcar(Camera.main.ScreenToWorldPoint(Input.mousePosition), RaioDoToque);
     }
 
     /// <summary>A tropa do jogador neste ponto do mapa; se houver várias, a mais perto do toque.</summary>

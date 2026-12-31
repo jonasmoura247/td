@@ -40,6 +40,7 @@ public class ResistenciaDano : MonoBehaviour
             _                       => 0f
         };
         if (Rachada) res = Mathf.Min(res, 0f);
+        if (res > 0f && res < 1f && TryGetComponent(out UnidadeController u)) res *= 1f - RunaEstadoInimigo.Valor(u, TipoEfeitoRuna.FurarArmadura); // quem é imune continua
         return ResistenciaDanoLogica.AplicarResistencia(danoOriginal, res);
     }
 }

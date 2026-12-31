@@ -15,7 +15,7 @@ public static class BestiarioTextoRunaUtil
             case TipoEfeitoRuna.VenenoAoReceberDano:
                 return $"Veneno: {Mathf.RoundToInt(r.parametroChance * 100f)}% por golpe";
             default:
-                return "Sem efeito configurado.";
+                return r.descricaoCatalogo;
         }
     }
 

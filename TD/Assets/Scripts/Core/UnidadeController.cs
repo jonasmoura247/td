@@ -339,6 +339,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// </summary>
     protected UnidadeController EncontrarInimigoMaisProximo(float alcanceMaximo, LayerMask? layerOverride = null)
     {
+        alcanceMaximo *= ReliquiaDoJogador.AlcanceDe(this);
         LayerMask mask = layerOverride ?? LayerMask.GetMask(
             faccao == Faccao.Jogador ? "Inimigo" : "Jogador");
 

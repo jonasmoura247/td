@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d16fda15b0d7dfa4ba9be210bd2322f7, type: 3}
+  m_Name: Reliquia_frasco
+  m_EditorClassIdentifier: TD.GameCode::ReliquiaDef
+  idReliquia: reliquia_frasco
+  nomeExibicao: Frasco escuro
+  descricao: "Cada tropa que cai deixa as outras 5% mais fortes, at\xE9 50%."
+  icone: {fileID: 9248882, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+  iconeApagado: {fileID: 93392565, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+  prefabEfeitoPartida: {fileID: 0}
+  raridade: 2
+  chefe: mob_capeloboanciao
+  nomeDoChefe: "Capelobo Anci\xE3o"
+  mundo: Gelo
+  guardada: 0

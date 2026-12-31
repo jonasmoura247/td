@@ -38,7 +38,7 @@ public class ElfoMago : UnidadeController
             alvo = inimigo.transform;
         }
 
-        if (Vector2.Distance(transform.position, alvo.position) > distanciaAtaque)
+        if (Vector2.Distance(transform.position, alvo.position) > distanciaAtaque * ReliquiaDoJogador.AlcanceDe(this))
         {
             movimento?.ContinuarMovimento();
             return;

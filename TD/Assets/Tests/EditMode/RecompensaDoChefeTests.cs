@@ -74,6 +74,43 @@ public class RecompensaDoChefeTests
         Assert.AreEqual(100, ProgressaoFases.OuroDaVitoria(null));
     }
 
+    private static ReliquiaDatabase Reliquias => UnityEditor.AssetDatabase.LoadAssetAtPath<ReliquiaDatabase>("Assets/Prefabs/Reliquias/ReliquiaDatabase.asset");
+
+    [Test]
+    public void Should_HaveEveryRelicReady_OnePerChief()
+    {
+        ReliquiaDef[] todas = Reliquias.entradas;
+        Assert.AreEqual(36, todas.Length);
+        CollectionAssert.AllItemsAreUnique(todas.Select(r => r.idReliquia));
+        foreach (ReliquiaDef r in todas)
+        {
+            Assert.IsNotNull(r.icone, r.idReliquia);
+            Assert.IsNotNull(r.iconeApagado, r.idReliquia);
+            Assert.IsNotEmpty(r.nomeExibicao, r.idReliquia);
+            Assert.IsNotEmpty(r.descricao, r.idReliquia);
+        }
+        ReliquiaDef[] deChefe = todas.Where(r => r.chefe != "").ToArray();
+        Assert.AreEqual(24, deChefe.Length);
+        CollectionAssert.AllItemsAreUnique(deChefe.Select(r => r.chefe));
+        BestiarioDatabase b = BestiarioCatalogoUtil.CarregarOuNull(null);
+        foreach (ReliquiaDef r in deChefe.Where(r => r.mundo == "Gelo")) Assert.IsNotNull(b.ObterCriatura(r.chefe), r.chefe);
+        Assert.IsNotNull(b.ObterCriatura(todas.First(r => r.idReliquia == "reliquia_clava").chefe));
+        Assert.AreEqual(18, b.runas.Length);
+        foreach (BestiarioRunaDef r in b.runas) Assert.IsNotNull(r.icone, r.id);
+    }
+
+    [Test]
+    public void Should_NotSellContract_UntilHeroesExist()
+    {
+        for (int s = 0; s < 200; s++)
+            foreach (string id in new GeradorReliquiasTenda().GerarOpcoes(Reliquias, null, new RNGDeterministico(s)))
+            {
+                ReliquiaDef r = Reliquias.ObterPorId(id);
+                Assert.AreEqual("", r.chefe);
+                Assert.AreNotEqual("reliquia_contrato", id);
+            }
+    }
+
     [Test]
     public void Should_HaveEveryRealRune_DoSomething()
     {

@@ -257,7 +257,7 @@ public partial class HudPartida : TelaPixel
             if (simbolo != null) { Figura(p, simbolo + "_41", 1533 + 76 * i, 999); continue; }
             ReliquiaDef def = reliquias != null ? reliquias.ObterPorId(id) : null;
             if (def == null || def.icone == null) continue;
-            Image icone = Retangulo(p, 1513 + 76 * i, 979, 40, 40, Color.white);
+            Image icone = Retangulo(p, 1507 + 76 * i, 973, 52, 52, Color.white); // o desenho tem 52: nenhum pixel se perde
             (icone.sprite, icone.preserveAspect) = (def.icone, true);
         }
     }

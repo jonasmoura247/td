@@ -110,6 +110,7 @@ public class TorreController : MonoBehaviour, IDanificavel
         _mods = new TorreSistemaModificadoresCore();
         _atributos = new TorreAtributosCore();
         _atributos.Configurar(dados, _mods);
+        SomarNivel(TipoStatTorre.Alcance, ReliquiaDoJogador.AlcanceDaTorre);
 
         _alvejamento = new TorreAlvejamentoCore();
         if (dados != null) Prioridade = dados.prioridadeAlvo;

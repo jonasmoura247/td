@@ -101,10 +101,6 @@ public static class AplicarMenus
         BestiarioDatabase b = BestiarioCatalogoUtil.CarregarOuNull(null);
         b.ObterCriatura("mob_zumbie").nomeExibicao = "Zumbi";
         b.ObterCriatura("ana_guerreiro").nomeExibicao = "Anão Guerreiro";
-        void Runa(string id, string nome, string texto) { BestiarioRunaDef r = b.ObterRuna(id); (r.nomeExibicao, r.descricaoCatalogo) = (nome, texto); }
-        Runa("runa_eco_guerreiro", "Eco de dor", "Cada golpe seu tem 15% de chance de tirar mais 5% da vida total.");
-        Runa("runa_crit_guerreiro", "Crítico brutal", "Cada golpe seu tem 20% de chance de ser crítico e causar 150% do dano.");
-        Runa("toque_venenoso", "Toque venenoso", "Cada golpe seu tem 10% de chance de envenenar.");
         EditorUtility.SetDirty(b);
         AssetDatabase.SaveAssets();
     }

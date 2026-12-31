@@ -173,6 +173,9 @@ public class SistemaIAUnidade : MonoBehaviour
             if (idxProprio >= 0) layerUnidades = 1 << idxProprio;
         }
 
+        float alcance = ReliquiaDoJogador.AlcanceDe(_eu);
+        (alcanceAtaque, alcanceDeteccao) = (alcanceAtaque * alcance, alcanceDeteccao * alcance);
+
         if (_rb != null)
             _posicaoAnterior = _rb.position;
 

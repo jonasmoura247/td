@@ -168,18 +168,18 @@ public static class PrimeirasHabilidades
 
     private static string Espera(string poder) => $"Espera {PoderDoJogador.De(poder).espera:0} segundos.";
 
-    // O lobo do mapa, guardado onde o jogo consegue carregar na hora.
-    private static void CriarLobo()
+    /// <summary>Uma criatura do mapa em versão espírito, guardada onde o jogo consegue carregar na hora.</summary>
+    public static void CriarAliado(string caminho, string nome)
     {
         System.IO.Directory.CreateDirectory("Assets/Resources/Poderes");
-        var lobo = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Sprites/Npc/Lobo/MobLobo.prefab"));
+        var lobo = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Sprites/Npc/{caminho}.prefab"));
         var ia = new SerializedObject(lobo.GetComponent<SistemaIAUnidade>());
         ia.FindProperty("layerAlvos").intValue = ia.FindProperty("layerUnidades").intValue = 0; // vazio: a IA escolhe pelo lado em que ele nasce
         ia.ApplyModifiedPropertiesWithoutUndo();
         var espirito = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Poderes/Espirito.mat");
         if (espirito == null) AssetDatabase.CreateAsset(espirito = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Resources/Poderes/Espirito.shader")), "Assets/Resources/Poderes/Espirito.mat");
         lobo.GetComponent<SpriteRenderer>().sharedMaterial = espirito;
-        PrefabUtility.SaveAsPrefabAsset(lobo, "Assets/Resources/Poderes/LoboEspiritual.prefab");
+        PrefabUtility.SaveAsPrefabAsset(lobo, $"Assets/Resources/Poderes/{nome}.prefab");
         Object.DestroyImmediate(lobo);
     }
 
@@ -214,7 +214,7 @@ public static class PrimeirasHabilidades
         Plantar(banco, TipoRaca.Humano, Humano(), PoderesDoHumano());
         Plantar(banco, TipoRaca.Elfo, Elfo(), PoderesDoElfo());
         Plantar(banco, TipoRaca.Anao, Anao(), PoderesDoAnao());
-        CriarLobo();
+        CriarAliado("Lobo/MobLobo", "LoboEspiritual");
         EditorUtility.SetDirty(banco);
         AssetDatabase.SaveAssets();
         Debug.Log($"[AplicarVisual] {banco.arvoresPorRaca.Sum(a => a.nos.Length)} habilidades");

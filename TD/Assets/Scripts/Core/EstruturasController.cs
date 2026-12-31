@@ -59,5 +59,12 @@ public class EstruturasController : MonoBehaviour, IDanificavel
         Destroy(gameObject);
     }
 
+    public void Curar(int quanto)
+    {
+        if (destruida || quanto <= 0 || vidaAtual >= vidaMaxima) return;
+        vidaAtual = Mathf.Min(vidaMaxima, vidaAtual + quanto);
+        AoMudarVida?.Invoke((float)vidaAtual / vidaMaxima);
+    }
+
     public int GetVidaAtual() => vidaAtual;
 }

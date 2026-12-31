@@ -82,7 +82,7 @@ public class GoblinLanceiro : GoblinController
     private bool CasteloEmAlcance()
     {
         if (_casteloCache == null || !_casteloCache.EstaVivo || _casteloCache.faccao == faccao) return false; // o nosso não é alvo
-        return Vector2.Distance(transform.position, _casteloCache.transform.position) <= distanciaDeAtaque;
+        return Vector2.Distance(transform.position, _casteloCache.transform.position) <= distanciaDeAtaque * ReliquiaDoJogador.AlcanceDe(this);
     }
 
     private void AtacarCasteloLanceiro()

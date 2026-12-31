@@ -160,6 +160,7 @@ public class WaveManager : MonoBehaviour
     private void Start()
     {
         tempoAtual = tempoEntreWaves;
+        Render(ReliquiaDoJogador.OuroInicial);
 
         if (!PerfilJogadorAtivo.TemPerfilAtivo)
             Debug.LogWarning("[WaveManager] Perfil ativo nao encontrado: o filtro de raca inimiga esta desativado (todas as racas em configuracoesRacas podem ser sorteadas). Entre no mapa pelo fluxo de slots (criar ou carregar perfil).");
@@ -185,6 +186,7 @@ public class WaveManager : MonoBehaviour
             return;
         if (waveAtiva) return;
 
+        ReliquiaDoJogador.EntreOndas(Time.deltaTime);
         tempoAtual -= Time.deltaTime;
 
         if (textoTimer != null)
@@ -352,12 +354,18 @@ public class WaveManager : MonoBehaviour
         };
     }
 
+    private static void Render(int ouro)
+    {
+        if (ouro > 0 && OuroManager.Instance != null) OuroManager.Instance.AdicionarOuro(ouro);
+    }
+
     public void ForcarInicioWave()
     {
         if (partidaFinalizada)
             return;
         if (waveAtiva) return;
 
+        Render(ReliquiaDoJogador.OuroPorAdiantar(tempoAtual));
         tempoAtual = 0;
         IniciarWave();
     }

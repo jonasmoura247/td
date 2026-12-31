@@ -176,8 +176,11 @@ public class ServicoColocacaoUnidade : MonoBehaviour
             mgr = FindFirstObjectByType<UnidadesManager>(FindObjectsInactive.Exclude);
 
         int madeira = ColetaRegras.MadeiraPara(_prefabAtual);
-        if (OuroManager.Instance == null || OuroManager.Instance.Madeira.GetOuro() < madeira || !OuroManager.Instance.GastarOuro(HabilidadeDoJogador.CustoDaTropa(_dadosAtual.custoOuro)))
+        int custo = HabilidadeDoJogador.CustoDaTropa(_dadosAtual.custoOuro);
+        if (OuroManager.Instance == null || OuroManager.Instance.Madeira.GetOuro() < madeira || OuroManager.Instance.GetOuro() < custo)
             return;
+        if (ReliquiaDoJogador.TropaDeGraca()) TextoDanoFlutuante.Criar(posicaoMundo + Vector3.up * 3.9f, "De graça!", new Color32(255, 214, 110, 255), 40, 1.4f);
+        else OuroManager.Instance.GastarOuro(custo);
         OuroManager.Instance.Madeira.GastarOuro(madeira);
 
         int quantas = HabilidadeDoJogador.PorCompra();

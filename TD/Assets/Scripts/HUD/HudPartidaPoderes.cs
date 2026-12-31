@@ -87,7 +87,7 @@ public partial class HudPartida
     private void Soltar(BotaoDePoder b)
     {
         b.regra.usar(_mira.ToList());
-        b.prontoEm = Time.time + b.regra.espera;
+        b.prontoEm = Time.time + ReliquiaDoJogador.EsperaDoPoder(b.regra.espera);
         Mirar(null);
     }
 
@@ -132,7 +132,7 @@ public partial class HudPartida
             if (Input.GetKeyDown(TeclasDosPoderes[i])) UsarPoder(i);
             if (!b.aberto) continue;
             float falta = Mathf.Max(0f, b.prontoEm - Time.time);
-            b.descanso.fillAmount = falta / b.regra.espera;
+            b.descanso.fillAmount = falta / ReliquiaDoJogador.EsperaDoPoder(b.regra.espera);
             Trocar(b.conta, falta > 0f ? Mathf.CeilToInt(falta).ToString() : "");
         }
         if (_mirando == null) return false;

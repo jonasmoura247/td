@@ -638,9 +638,8 @@ MonoBehaviour:
     nomeExibicao: Eco de dor
     descricaoTooltip: Chance de sofrer dano extra ao receber dano (fracao da vida
       maxima).
-    descricaoCatalogo: "A criatura pode sofrer um segundo golpe quando voc\xEA a
-      atinge."
-    icone: {fileID: -4243275058067700186, guid: 7afa256aff015fe4a9b55af9a6e3a237, type: 3}
+    descricaoCatalogo: 15% de chance de o golpe tirar mais 5% da vida total.
+    icone: {fileID: -708536226, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
     iconeSilhueta: {fileID: -4243275058067700186, guid: 7afa256aff015fe4a9b55af9a6e3a237, type: 3}
     criaturaAlvoId: 
     textoRequisitosCatalogo: Cai dos chefes
@@ -650,9 +649,8 @@ MonoBehaviour:
   - id: runa_crit_guerreiro
     nomeExibicao: "Cr\xEDtico brutal"
     descricaoTooltip: 20% de chance de levar um golpe critico de 150%.
-    descricaoCatalogo: "Cada golpe seu tem 20% de chance de ser cr\xEDtico e causar
-      150% do dano."
-    icone: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
+    descricaoCatalogo: 20% de chance de o golpe causar 150% do dano.
+    icone: {fileID: 1264575212, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
     iconeSilhueta: {fileID: -3473050044218385976, guid: d660749af041c7b40ae28d28bc7f0523, type: 3}
     criaturaAlvoId: 
     textoRequisitosCatalogo: Cai dos chefes
@@ -663,11 +661,176 @@ MonoBehaviour:
     nomeExibicao: Toque venenoso
     descricaoTooltip: Quando um aliado ataca uma criatura inimiga 10% de chance de
       causar dano de veneno
-    descricaoCatalogo: Cada ataque aliado tem 10% de chance de causar dano de veneno.
-    icone: {fileID: 7724256273548432313, guid: fa4a3bc2cbb1aa545884b79f09d45197, type: 3}
+    descricaoCatalogo: 10% de chance de o golpe envenenar.
+    icone: {fileID: -183394311, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
     iconeSilhueta: {fileID: 7724256273548432313, guid: fa4a3bc2cbb1aa545884b79f09d45197, type: 3}
     criaturaAlvoId: 
     textoRequisitosCatalogo: Cai dos chefes
     tipoEfeito: 3
     parametroChance: 0.1
-    parametroValor: 1.5
+    parametroValor: 0
+  - id: runa_brasa
+    nomeExibicao: Brasa
+    descricaoTooltip: 
+    descricaoCatalogo: 10% de chance de o golpe queimar.
+    icone: {fileID: 93178180, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 4
+    parametroChance: 0.1
+    parametroValor: 0
+  - id: runa_geada
+    nomeExibicao: Geada
+    descricaoTooltip: 
+    descricaoCatalogo: 10% de chance de o golpe deixar lenta.
+    icone: {fileID: 902165561, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 5
+    parametroChance: 0.1
+    parametroValor: 0
+  - id: runa_faisca
+    nomeExibicao: "Fa\xEDsca"
+    descricaoTooltip: 
+    descricaoCatalogo: 10% de chance de o golpe dar choque.
+    icone: {fileID: 2146111116, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 6
+    parametroChance: 0.1
+    parametroValor: 0
+  - id: runa_corte
+    nomeExibicao: Corte fundo
+    descricaoTooltip: 
+    descricaoCatalogo: 10% de chance de o golpe fazer sangrar.
+    icone: {fileID: 1866316377, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 7
+    parametroChance: 0.1
+    parametroValor: 0
+  - id: runa_oleo
+    nomeExibicao: "\xD3leo"
+    descricaoTooltip: 
+    descricaoCatalogo: "8% de chance de o golpe sujar de \xF3leo."
+    icone: {fileID: 1770700364, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 8
+    parametroChance: 0.08
+    parametroValor: 0
+  - id: runa_peso
+    nomeExibicao: Peso
+    descricaoTooltip: 
+    descricaoCatalogo: 5% de chance de o golpe atordoar.
+    icone: {fileID: -1417284828, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 9
+    parametroChance: 0.05
+    parametroValor: 1.2
+  - id: runa_casco
+    nomeExibicao: Quebra-casco
+    descricaoTooltip: 
+    descricaoCatalogo: Seus golpes ignoram 20% da armadura dela.
+    icone: {fileID: 19059245, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 12
+    parametroChance: 1
+    parametroValor: 0.2
+  - id: runa_cacador
+    nomeExibicao: "Ca\xE7ador"
+    descricaoTooltip: 
+    descricaoCatalogo: Ela leva 10% mais dano.
+    icone: {fileID: -1667044307, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 13
+    parametroChance: 1
+    parametroValor: 0.1
+  - id: runa_carrasco
+    nomeExibicao: Carrasco
+    descricaoTooltip: 
+    descricaoCatalogo: Com pouca vida, ela leva 25% mais dano.
+    icone: {fileID: 2090821994, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 14
+    parametroChance: 1
+    parametroValor: 0.25
+  - id: runa_corrente
+    nomeExibicao: Corrente
+    descricaoTooltip: 
+    descricaoCatalogo: 10% de chance de o golpe pular para outra.
+    icone: {fileID: -232517174, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 10
+    parametroChance: 0.1
+    parametroValor: 0
+  - id: runa_estouro
+    nomeExibicao: Estouro
+    descricaoTooltip: 
+    descricaoCatalogo: 15% de chance de explodir ao morrer.
+    icone: {fileID: 311540956, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 15
+    parametroChance: 0.15
+    parametroValor: 0.3
+  - id: runa_ganancia
+    nomeExibicao: "Gan\xE2ncia"
+    descricaoTooltip: 
+    descricaoCatalogo: 10% de chance de dar ouro em dobro.
+    icone: {fileID: 2035629441, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 16
+    parametroChance: 0.1
+    parametroValor: 0
+  - id: runa_medo
+    nomeExibicao: Medo
+    descricaoTooltip: 
+    descricaoCatalogo: "5% de chance de andar para tr\xE1s por um instante."
+    icone: {fileID: -1436702547, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 11
+    parametroChance: 0.05
+    parametroValor: 1.2
+  - id: runa_silencio
+    nomeExibicao: "Sil\xEAncio"
+    descricaoTooltip: 
+    descricaoCatalogo: 15% de chance de a habilidade dela falhar.
+    icone: {fileID: 636670824, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 17
+    parametroChance: 0.15
+    parametroValor: 0
+  - id: runa_sede
+    nomeExibicao: Sede
+    descricaoTooltip: 
+    descricaoCatalogo: 20% de chance de curar um quinto da vida de quem a mata.
+    icone: {fileID: 824929991, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+    iconeSilhueta: {fileID: 0}
+    criaturaAlvoId: 
+    textoRequisitosCatalogo: 
+    tipoEfeito: 18
+    parametroChance: 0.2
+    parametroValor: 0.2

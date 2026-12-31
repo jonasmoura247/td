@@ -119,7 +119,7 @@ public class ServicoColocacaoTorre : MonoBehaviour
         }
 
         _armaFantasma.sprite = slot.prefabTorre.TryGetComponent(out VisualTorre visual) ? visual.ArmaParada : null;
-        _indicadorAlcance.DefinirRaio(_dadosAtual.alcanceAtaque);
+        _indicadorAlcance.DefinirRaio(_dadosAtual.alcanceAtaque * ReliquiaDoJogador.AlcanceDaTorre);
 
         ModoColocacaoAtivo = true;
         _raizPreview.gameObject.SetActive(true);

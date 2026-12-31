@@ -31,7 +31,9 @@ public class EstadoDaUnidade : MonoBehaviour
     public float Ritmo => (Time.time < _lentaAte ? _ritmoDaTeia : 1f) * RitmoDosElementos;
     /// <summary>Lentidão do frio e do óleo.</summary>
     public float RitmoDosElementos { get; set; } = 1f;
-    public float Dano => Time.time < _furiaAte ? _dano : 1f;
+    public float Dano => (Time.time < _furiaAte ? _dano : 1f) * Rancor;
+    /// <summary>Dano que cresce a cada companheira que cai (Frasco escuro).</summary>
+    public float Rancor { get; set; } = 1f;
     /// <summary>Quantas vezes mais rápido ela bate; não muda o passo.</summary>
     public float PressaNoGolpe => Time.time < _furiaAte ? _golpe : 1f;
 

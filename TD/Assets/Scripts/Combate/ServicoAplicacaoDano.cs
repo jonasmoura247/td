@@ -30,6 +30,7 @@ public static class ServicoAplicacaoDano
             pedido.Armadura = quantidade.CompareTo(cheio);
             if (ElementosDaUnidade.Tem(blindado, Elemento.Choque)) quantidade = Mathf.CeilToInt(quantidade * ElementosDaUnidade.DanoComChoque);
             if (EstadoDaUnidade.Marcada(blindado)) quantidade = Mathf.CeilToInt(quantidade * (1f + HabilidadeDoJogador.DanoNoMarcado));
+            if (blindado.faccao == Faccao.Inimigo) quantidade = Mathf.RoundToInt(quantidade * (ReliquiaDoJogador.DanoNoInimigo(blindado) + RunaEstadoInimigo.DanoAMais(blindado)));
             pedido.ValorExibicao = quantidade;
         }
         if (pedido.ValorExibicao <= 0)

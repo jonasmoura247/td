@@ -61,6 +61,7 @@ public static class Combinacoes
     {
         if (!u.TryGetComponent(out ElementosDaUnidade e) || !e.Congelada) return;
         e.Descongelar();
+        int dano = Mathf.RoundToInt(DanoDoEstilhaco * ReliquiaDoJogador.ForcaDoEstilhaco(u));
         Vector3 onde = u.transform.position;
         EfeitoVisual.Tocar("estilhaco", onde, 15f, 40);
         TremorDaCamera.Tremer();
@@ -69,9 +70,9 @@ public static class Combinacoes
         {
             if (v == u) continue;
             if (canhao && v.TryGetComponent(out ResistenciaDano armadura)) armadura.Rachar(TempoRachada);
-            Ferir(v, DanoDoEstilhaco / 2, ElementosDaUnidade.Gelo);
+            Ferir(v, dano / 2, ElementosDaUnidade.Gelo);
         }
-        Ferir(u, DanoDoEstilhaco, ElementosDaUnidade.Gelo, true);
+        Ferir(u, dano, ElementosDaUnidade.Gelo, true);
     }
 
     /// <summary>O raio pula de molhado em molhado: seca, fere e deixa todos com choque.</summary>

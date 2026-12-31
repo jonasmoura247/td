@@ -121,7 +121,8 @@ public class ElementosDaUnidade : MonoBehaviour
         Mostrar();
     }
 
-    private bool Congelar()
+    /// <summary>Falso se ainda descansa do último atordoamento.</summary>
+    public bool Congelar()
     {
         if (!EstadoDaUnidade.De(_unidade).Atordoar(TempoCongelada, "gelado")) return false; // ainda descansa do último
         _congeladaAte = Time.time + TempoCongelada;
@@ -170,7 +171,7 @@ public class ElementosDaUnidade : MonoBehaviour
         for (int i = 0; i < _ate.Length; i++)
             if (Tem((Elemento)i)) cor *= Visual[i].cor;
         ControladorEfeitosStatusUnidade.De(_unidade).Tingir(cor);
-        float ritmo = (Tem(Elemento.Frio) ? RitmoComFrio : 1f) * (Tem(Elemento.Oleo) ? RitmoComOleo : 1f);
+        float ritmo = (Tem(Elemento.Frio) ? RitmoComFrio * ReliquiaDoJogador.PassoNoFrio(_unidade) : 1f) * (Tem(Elemento.Oleo) ? RitmoComOleo : 1f);
         if (ritmo < 1f || TryGetComponent<EstadoDaUnidade>(out _)) EstadoDaUnidade.De(_unidade).RitmoDosElementos = ritmo;
     }
 }
