@@ -153,7 +153,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 366
+        y: 542
         width: 30
         height: 29
       alignment: 9
@@ -175,7 +175,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 33
-        y: 365
+        y: 541
         width: 29
         height: 30
       alignment: 9
@@ -197,7 +197,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 366
+        y: 542
         width: 30
         height: 29
       alignment: 9
@@ -219,7 +219,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 96
-        y: 365
+        y: 541
         width: 29
         height: 30
       alignment: 9
@@ -241,7 +241,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 127
-        y: 311
+        y: 487
         width: 84
         height: 84
       alignment: 9
@@ -263,7 +263,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 517
-        y: 199
+        y: 375
         width: 167
         height: 86
       alignment: 9
@@ -285,7 +285,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 89
+        y: 265
         width: 167
         height: 86
       alignment: 9
@@ -307,7 +307,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 170
-        y: 89
+        y: 265
         width: 167
         height: 86
       alignment: 9
@@ -329,7 +329,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 339
-        y: 89
+        y: 265
         width: 167
         height: 86
       alignment: 9
@@ -351,7 +351,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 508
-        y: 89
+        y: 265
         width: 167
         height: 86
       alignment: 9
@@ -373,7 +373,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 1
+        y: 177
         width: 167
         height: 86
       alignment: 9
@@ -395,7 +395,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 170
-        y: 1
+        y: 177
         width: 167
         height: 86
       alignment: 9
@@ -417,7 +417,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 339
-        y: 1
+        y: 177
         width: 167
         height: 86
       alignment: 9
@@ -439,7 +439,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 213
-        y: 355
+        y: 531
         width: 12
         height: 40
       alignment: 9
@@ -461,7 +461,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 227
-        y: 333
+        y: 509
         width: 55
         height: 62
       alignment: 9
@@ -483,7 +483,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 284
-        y: 373
+        y: 549
         width: 22
         height: 22
       alignment: 9
@@ -505,7 +505,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 308
-        y: 337
+        y: 513
         width: 56
         height: 58
       alignment: 9
@@ -527,7 +527,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 366
-        y: 375
+        y: 551
         width: 13
         height: 20
       alignment: 9
@@ -549,7 +549,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 381
-        y: 365
+        y: 541
         width: 30
         height: 30
       alignment: 9
@@ -571,7 +571,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 413
-        y: 345
+        y: 521
         width: 44
         height: 50
       alignment: 9
@@ -593,7 +593,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 459
-        y: 361
+        y: 537
         width: 34
         height: 34
       alignment: 9
@@ -615,7 +615,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 405
-        y: 259
+        y: 435
         width: 26
         height: 26
       alignment: 9
@@ -637,7 +637,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 433
-        y: 259
+        y: 435
         width: 26
         height: 26
       alignment: 9
@@ -659,7 +659,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 461
-        y: 259
+        y: 435
         width: 26
         height: 26
       alignment: 9
@@ -681,7 +681,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 489
-        y: 259
+        y: 435
         width: 26
         height: 26
       alignment: 9
@@ -703,7 +703,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 495
-        y: 287
+        y: 463
         width: 200
         height: 108
       alignment: 9
@@ -725,7 +725,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1
-        y: 177
+        y: 353
         width: 200
         height: 108
       alignment: 9
@@ -747,7 +747,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 203
-        y: 177
+        y: 353
         width: 200
         height: 108
       alignment: 9
@@ -760,6 +760,182 @@ TextureImporter:
       bones: []
       spriteID: 890da657f7adf0f47b20b44d2795f2ae
       internalID: 971248206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 89
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0a26799ccee88a40b66513ce34feee4
+      internalID: 1280885168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q01
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 89
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3133f2b8ca954874ab2f1a5f41f962fd
+      internalID: 895848565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q02
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 89
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e06b549e95ce2a243a6ca1264bb69c7e
+      internalID: 1733618868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q03
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 89
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0484576c60053e4590f680d6da07abb
+      internalID: -1521690995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q04
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6cdce414a4096143bba96bee02e68b6
+      internalID: -1024072085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q05
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 1
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d294fa26105fe5429eb3bb3f1b4a3e3
+      internalID: -1491915926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q06
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 1
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 730203145516c434e8efdf9da4777ee2
+      internalID: -1014259934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lava_q07
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 1
+        width: 167
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4491018, y: 0.4883721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d47a3cc901496f4abcfe5d2547f0949
+      internalID: -105602984
       vertices: []
       indices: 
       edges: []
@@ -798,6 +974,14 @@ TextureImporter:
       gosma_q06: -1197943157
       gosma_q07: -527675832
       gota_q00: 461424426
+      lava_q00: 1280885168
+      lava_q01: 895848565
+      lava_q02: 1733618868
+      lava_q03: -1521690995
+      lava_q04: -1024072085
+      lava_q05: -1491915926
+      lava_q06: -1014259934
+      lava_q07: -105602984
       marca_q00: 54469487
       muro_q00: -1744317203
       obra_q00: 1639976116

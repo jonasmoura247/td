@@ -25,7 +25,8 @@ public static class ComposicaoDaOnda
     public static readonly Dictionary<string, string[]> Chefes = new()
     {
         ["natural"] = new[] { "ReiRato", "FormigaRainha", "JavaliGuerra", "RainhaVespa", "SapoBoi", "TigreFantasma", "Ogro", "RainhaAmazona", "SaciVelho", "CentauroCapitao", "CurupiraAnciao", "Ent" },
-        ["gelo"] = new[] { "LoboAlfa", "LadraoMor", "RainhaHarpia", "SerpenteAncia", "DamaNevasca", "MorsaAlmirante", "Yeti", "IpupiaraRei", "CapeloboAnciao", "GeneralCongelado", "MamuteCerco", "Dragao" }
+        ["gelo"] = new[] { "LoboAlfa", "LadraoMor", "RainhaHarpia", "SerpenteAncia", "DamaNevasca", "MorsaAlmirante", "Yeti", "IpupiaraRei", "CapeloboAnciao", "GeneralCongelado", "MamuteCerco", "Dragao" },
+        ["magma"] = new[] { "DiabreteMor", "MorcegoRei", "OrcSenhor", "Cerbero", "SalamandraRainha", "SumoCultista", "Golem", "MulaInfernal", "ElementalAzul", "TartarugaVulcao", "BoitataAncestral", "Senhor" }
     };
 
     /// <summary>Todas as criaturas que moram neste mundo, chefes no fim.</summary>

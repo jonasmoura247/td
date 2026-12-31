@@ -298,7 +298,7 @@ public class MenusTests
         yield return Clicar("Runas");
         Assert.IsTrue(Mostra("Guardadas: 1"));
         yield return Clicar("Criaturas");
-        foreach (var (aba, quantas) in new[] { ("Natural", 22), ("Deserto", 12), ("Sombria", 12), ("Magma", 12) })
+        foreach (var (aba, quantas) in new[] { ("Natural", 22), ("Deserto", 12), ("Sombria", 12), ("Magma", 22) })
         {
             yield return Clicar(aba);
             Assert.AreEqual(quantas, Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None).Count(b => b.name.StartsWith("Bicho_")), aba);

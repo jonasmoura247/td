@@ -713,6 +713,86 @@ MonoBehaviour:
     icone: {fileID: 1374744370, guid: 1c07c2c66164d2e40aca93312700ce37, type: 3}
     iconeSilhueta: {fileID: 1374744370, guid: 1c07c2c66164d2e40aca93312700ce37, type: 3}
     marcosMortes: a00000009001000020030000
+  - id: mob_diabretemor
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Diabrete-Mor
+    descricaoTooltip: Diabrete-Mor
+    icone: {fileID: -1615596463, guid: 23a02f8b0bda02847bc9b84be0c2237a, type: 3}
+    iconeSilhueta: {fileID: -1615596463, guid: 23a02f8b0bda02847bc9b84be0c2237a, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_morcegorei
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Morcego Rei
+    descricaoTooltip: Morcego Rei
+    icone: {fileID: -1928245161, guid: db248c65d5718444cb23c3be6b0a5335, type: 3}
+    iconeSilhueta: {fileID: -1928245161, guid: db248c65d5718444cb23c3be6b0a5335, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_orcsenhor
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Orc Senhor da Guerra
+    descricaoTooltip: Orc Senhor da Guerra
+    icone: {fileID: -1338663503, guid: 0c5e3ad827de2eb43b329de399fde122, type: 3}
+    iconeSilhueta: {fileID: -1338663503, guid: 0c5e3ad827de2eb43b329de399fde122, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_cerbero
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "C\xE9rbero"
+    descricaoTooltip: "C\xE9rbero"
+    icone: {fileID: -808004476, guid: b6a7cbabc71ac98458e921b3b53ccbae, type: 3}
+    iconeSilhueta: {fileID: -808004476, guid: b6a7cbabc71ac98458e921b3b53ccbae, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_salamandrarainha
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Salamandra Rainha
+    descricaoTooltip: Salamandra Rainha
+    icone: {fileID: 1851785791, guid: 77188cbe65f37684a923490bcc36d8d2, type: 3}
+    iconeSilhueta: {fileID: 1851785791, guid: 77188cbe65f37684a923490bcc36d8d2, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_sumocultista
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Sumo Cultista
+    descricaoTooltip: Sumo Cultista
+    icone: {fileID: -43404738, guid: d67d41a7495c8154cb8d16766fef7b18, type: 3}
+    iconeSilhueta: {fileID: -43404738, guid: d67d41a7495c8154cb8d16766fef7b18, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_mulainfernal
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Mula Infernal
+    descricaoTooltip: Mula Infernal
+    icone: {fileID: -1692392768, guid: 3ed34f9f01867bd49a776988476233a8, type: 3}
+    iconeSilhueta: {fileID: -1692392768, guid: 3ed34f9f01867bd49a776988476233a8, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_elementalazul
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Elemental Azul
+    descricaoTooltip: Elemental Azul
+    icone: {fileID: 476338909, guid: 223b80573bf90ec4b92da06c2a48fab5, type: 3}
+    iconeSilhueta: {fileID: 476338909, guid: 223b80573bf90ec4b92da06c2a48fab5, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_tartarugavulcao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Tartaruga Vulc\xE3o"
+    descricaoTooltip: "Tartaruga Vulc\xE3o"
+    icone: {fileID: 1848557147, guid: 71c209685ab04a742b152018dac607d8, type: 3}
+    iconeSilhueta: {fileID: 1848557147, guid: 71c209685ab04a742b152018dac607d8, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_boitataancestral
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Boitat\xE1 Ancestral"
+    descricaoTooltip: "Boitat\xE1 Ancestral"
+    icone: {fileID: 944953691, guid: 7a6c513732eba52478247affcfec5370, type: 3}
+    iconeSilhueta: {fileID: 944953691, guid: 7a6c513732eba52478247affcfec5370, type: 3}
+    marcosMortes: a00000009001000020030000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor

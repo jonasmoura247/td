@@ -217,10 +217,13 @@ public class MobController : UnidadeController
         if (alvo != null && alvo.EstaVivo) Ferir(alvo, vezes: vezes);
     }
 
-    protected TorreController TorreParaEnfeiticar(float raio) =>
+    protected TorreController TorreParaEnfeiticar(float raio) => TorresParaEnfeiticar(raio).FirstOrDefault();
+
+    /// <summary>As torres em volta que podem ser enfeitiçadas agora, da mais perto para a mais longe.</summary>
+    protected IEnumerable<TorreController> TorresParaEnfeiticar(float raio) =>
         FindObjectsByType<TorreController>(FindObjectsSortMode.None)
             .Where(t => t.PodeEnfeiticar && Vector2.Distance(t.transform.position, transform.position) <= raio)
-            .OrderBy(t => Vector2.Distance(t.transform.position, transform.position)).FirstOrDefault();
+            .OrderBy(t => Vector2.Distance(t.transform.position, transform.position));
 
     /// <summary>Joga um efeito até o alvo e avisa quando chega.</summary>
     protected IEnumerator Jogar(string efeito, Transform alvo, float altura, float segundos, System.Action chegou)

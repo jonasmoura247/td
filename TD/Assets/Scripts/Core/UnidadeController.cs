@@ -238,6 +238,9 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>Verdadeiro se este golpe não pega (desviou, bloqueou). Gasta a defesa.</summary>
     public virtual bool Defender() => false;
 
+    /// <summary>Verdadeiro se este dano faz bem a ela em vez de ferir.</summary>
+    public virtual bool Absorver(TipoDanoCombate tipo, int quantidade) => false;
+
     /// <summary>Dano que sobra depois da armadura desta unidade.</summary>
     public int DepoisDaArmadura(int quantidade, TipoDanoCombate tipo) =>
         TryGetComponent(out ResistenciaDano armadura) ? armadura.CalcularDanoFinal(quantidade, tipo) : quantidade;

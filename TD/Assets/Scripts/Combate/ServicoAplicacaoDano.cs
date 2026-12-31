@@ -24,6 +24,7 @@ public static class ServicoAplicacaoDano
         int cheio = quantidade;
         if (alvo is UnidadeController blindado)
         {
+            if (blindado.Absorver(pedido.Tipo, quantidade)) return false;
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
             if (quantidade <= 0) return true; // imune
             if (golpe && (blindado.Defender() || HabilidadeDoJogador.Escapou(blindado)) || tiro && EstadoDaUnidade.Barrado(blindado)) return false;

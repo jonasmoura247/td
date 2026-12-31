@@ -144,6 +144,17 @@ public static class AplicarVisualIsometrico
         ("SaciVelho", "Saci Velho", 0.6f, 0f, "", ""),
         ("CentauroCapitao", "Centauro Capitão", 0.95f, 7.5f, "Flecha", ""),
         ("CurupiraAnciao", "Curupira Ancião", 0.65f, 2.2f, "", ""),
+        // Chefes do Magma
+        ("DiabreteMor", "Diabrete-Mor", 0.6f, 2.2f, "", ""),
+        ("MorcegoRei", "Morcego Rei", 0.75f, 2.2f, "", ""),
+        ("OrcSenhor", "Orc Senhor da Guerra", 0.9f, 2.2f, "", ""),
+        ("Cerbero", "Cérbero", 1f, 2.4f, "", "Queimadura"),
+        ("SalamandraRainha", "Salamandra Rainha", 0.9f, 6.5f, "OrbeLaranja", "Queimadura"),
+        ("SumoCultista", "Sumo Cultista", 0.7f, 7f, "OrbeLaranja", ""),
+        ("MulaInfernal", "Mula Infernal", 0.95f, 2.2f, "", "Queimadura"),
+        ("ElementalAzul", "Elemental Azul", 0.9f, 2.2f, "", "Queimadura"),
+        ("TartarugaVulcao", "Tartaruga Vulcão", 1.2f, 7f, "OrbeLaranja", ""),
+        ("BoitataAncestral", "Boitatá Ancestral", 1f, 7.5f, "OrbeLaranja", "Queimadura"),
     };
 
     /// <summary>O que os chefes largam na estrada. Não é criatura: não entra no bestiário.</summary>
@@ -375,6 +386,7 @@ public static class AplicarVisualIsometrico
     public static void CriarNovas()
     {
         AssetDatabase.Refresh();
+        ImportadorFolhaBlender.Importar("Assets/Resources/Efeitos/poderes.json"); // a poça de lava
         foreach (string tiro in new[] { "BlocoDeGelo", "Pocao", "Ferrao" })
         {
             ImportadorFolhaBlender.ConfigurarTextura($"{Pasta}/{tiro}.png", 32, SpriteImportMode.Single);
