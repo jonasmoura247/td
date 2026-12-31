@@ -392,8 +392,12 @@ public class MenusTests
         Dados.itensDeHeroi = new[] { ItensDeHeroi.Espada, ItensDeHeroi.Chapeu, ItensDeHeroi.Elmo }.Select(i => new ItemGuardado { id = i }).ToList();
         yield return Clicar("Mercenários");
         Assert.IsTrue(Mostra(">1 de 3<"));
+        string Status(string nome) => System.Text.RegularExpressions.Regex.Replace(GameObject.Find("Status_" + nome).GetComponent<Text>().text, "<.*?>", "");
+        Assert.AreEqual("20", Status("Dano"));
         yield return Clicar("Item_" + ItensDeHeroi.Espada);
+        Assert.AreEqual("20 > 23", Status("Dano"), "mostra antes de usar");
         yield return Clicar("Usar");
+        Assert.AreEqual("20 > 23", Status("Dano"), "sem nada > com o set");
         Assert.AreEqual(ItensDeHeroi.Espada, ItensDeHeroi.De(Dados, HeroiIds.Pirata, LugarDoItem.Arma));
         Assert.IsNull(Botao("Item_" + ItensDeHeroi.Espada), "saiu da mochila");
         yield return Clicar("Item_" + ItensDeHeroi.Chapeu);

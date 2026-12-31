@@ -145,6 +145,21 @@ public class ItensDeHeroiTests
     }
 
     [Test]
+    public void Should_FightWithTheSameNumbers_ShownOnScreen([ValueSource(nameof(DoPirata))] string id)
+    {
+        Levar(true, id);
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        p.GetComponent<MovimentoUnidade>().velocidade = 8f;
+        var tela = StatusDoMercenario.De(p, HeroiIds.Pirata, new[] { id }).ToDictionary(s => s.nome, s => s.valor);
+        Assert.AreEqual(tela["Dano"], Golpe(p, Unidade<MobEsqueleto>(1f, Faccao.Inimigo)));
+        Assert.AreEqual(tela["Contra feras"], Golpe(p, Unidade<MobLobo>(1f, Faccao.Inimigo)));
+        Assert.AreEqual(tela["Armadura"], 1f - I.DanoFisicoNo(p), .001f);
+        Assert.AreEqual(tela["Bloqueio"], I.ChanceDeBloquear(p), .001f);
+        I.Vestir(p);
+        Assert.AreEqual((tela["Vida"], tela["Velocidade"]), ((float)p.vidaMaxima, p.GetComponent<MovimentoUnidade>().velocidade));
+    }
+
+    [Test]
     public void Should_BlockHit_OnlyWithShield_AndLuck([Values] bool escudo, [Values(.26f, .27f)] float sorte)
     {
         Levar(escudo, "escudo_ferro");

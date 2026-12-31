@@ -53,6 +53,20 @@ public class MochilaDeHeroiTests
         Assert.IsEmpty(d.itensDeHeroi);
     }
 
+    private static string[] Status(params string[] set) =>
+        StatusDoMercenario.De(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Prefabs/Herois/HeroiPirata.prefab").GetComponent<UnidadeController>(), P, set).Select(s => s.nome + " " + s.texto).ToArray();
+
+    [Test]
+    public void Should_ShowStatus_BeforeAndAfterItems()
+    {
+        CollectionAssert.AreEqual(new[] { "Dano 20", "Contra feras 20", "Alvos por golpe 1", "Velocidade 8", "Vida 150", "Armadura 0%", "Bloqueio 0%", "Dano inimigo 0%" }, Status());
+        CollectionAssert.IsSubsetOf(new[] { "Dano 22", "Contra feras 32" }, Status(null, I.Machado), "10% da maestria que sobra e 50% em feras");
+        CollectionAssert.AreEqual(new[] { "Dano 25", "Contra feras 25", "Alvos por golpe 2", "Velocidade 10", "Vida 172", "Armadura 0%", "Bloqueio 16,5%", "Dano inimigo 0%" },
+            Status("tricornio_capitao", "casaco_capitao", "calca_listrada", "bota_conves", I.Espada, "broquel_capitao"));
+        CollectionAssert.IsSubsetOf(new[] { "Vida 188", "Armadura 40%" }, Status(I.Elmo, "peitoral_ferro", "calca_malha", "greva_ferro"));
+        CollectionAssert.Contains(Status(I.Mascara), "Dano inimigo -15%");
+    }
+
     [Test]
     public void Should_NameEveryItemOnce()
     {

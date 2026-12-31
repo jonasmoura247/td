@@ -43,6 +43,13 @@ public sealed class ItemDeHeroi
     private static string Parte(float quanto, string oQue) => quanto > 0f ? $"{quanto * 100f:0}% {oQue}." : "";
 }
 
+/// <summary>Tudo o que um set soma. A batalha e a tela leem daqui.</summary>
+public struct BonusDoSet
+{
+    public float dano, contraFeras, vida, passo, menosFisico, bloqueio, menosDosPertos;
+    public bool acertaDois;
+}
+
 /// <summary>Os itens dos mercenários: o que existe, quem usa e o que cada um muda na luta.</summary>
 public static class ItensDeHeroi
 {
@@ -137,7 +144,26 @@ public static class ItensDeHeroi
     private static IEnumerable<ItemDeHeroi> Leva(UnidadeController u) =>
         Quem(u) is { } heroi && PerfilJogadorAtivo.Dados?.itensDeHeroi is { } todos ? todos.Where(i => i.heroi == heroi).Select(i => Do(i.id)) : Enumerable.Empty<ItemDeHeroi>();
 
-    private static bool Usa(UnidadeController u, string id) => Leva(u).Any(i => i.id == id);
+    private static BonusDoSet Bonus(UnidadeController u) => Quem(u) is { } heroi ? Somar(heroi, Leva(u)) : default;
+
+    /// <summary>O que estas peças somam neste mercenário, já com a maestria que sobra.</summary>
+    public static BonusDoSet Somar(string heroi, IEnumerable<ItemDeHeroi> pecas)
+    {
+        var b = new BonusDoSet();
+        foreach (ItemDeHeroi i in pecas)
+        {
+            float sobra = Sobra(heroi, i);
+            b.dano += i.dano + (i.lugar == LugarDoItem.Arma ? sobra : 0f);
+            b.vida += i.vida;
+            b.passo += i.passo;
+            b.menosFisico += i.menosFisico;
+            b.bloqueio += i.bloqueio * (1f + sobra);
+            if (i.id == Machado) b.contraFeras += DanoDoMachado;
+            if (i.id == Mascara) b.menosDosPertos += MenosComMascara;
+            if (i.id == Espada) b.acertaDois = true;
+        }
+        return b;
+    }
 
     /// <summary>5% a mais por ponto de maestria acima do que o item pede.</summary>
     public static float Sobra(string heroi, ItemDeHeroi item) => item.pede is { } p ? PorPontoAMais * Mathf.Max(0, Fichas[heroi].maestrias[p.qual] - p.minimo) : 0f;
@@ -151,31 +177,29 @@ public static class ItensDeHeroi
     {
         if (autor.faccao == Faccao.Jogador)
         {
-            if (Quem(autor) is not { } heroi) return 1f;
-            float vezes = 1f;
-            foreach (ItemDeHeroi i in Leva(autor)) vezes += i.dano + (i.lugar == LugarDoItem.Arma ? Sobra(heroi, i) : 0f) + (i.id == Machado && PlantaOuFera(alvo) ? DanoDoMachado : 0f);
-            return vezes;
+            BonusDoSet b = Bonus(autor);
+            return 1f + b.dano + (PlantaOuFera(alvo) ? b.contraFeras : 0f);
         }
-        return Combinacoes.Vizinhos(autor.transform.position, RaioDaMascara, Faccao.Jogador).Any(v => Usa(v, Mascara)) ? 1f - MenosComMascara : 1f;
+        return 1f - Combinacoes.Vizinhos(autor.transform.position, RaioDaMascara, Faccao.Jogador).Select(v => Bonus(v).menosDosPertos).DefaultIfEmpty(0f).Max();
     }
 
     /// <summary>Quanto passa do dano físico, de perto ou de longe.</summary>
-    public static float DanoFisicoNo(UnidadeController u) => 1f - Leva(u).Sum(i => i.menosFisico);
+    public static float DanoFisicoNo(UnidadeController u) => 1f - Bonus(u).menosFisico;
 
     /// <summary>A chance de o escudo parar um golpe ou tiro.</summary>
-    public static float ChanceDeBloquear(UnidadeController u) => Leva(u).Sum(i => i.bloqueio * (1f + Sobra(Quem(u), i)));
+    public static float ChanceDeBloquear(UnidadeController u) => Bonus(u).bloqueio;
 
     /// <summary>Vida e passo a mais, uma vez só, quando ele entra na batalha.</summary>
     public static void Vestir(UnidadeController u)
     {
-        u.vidaMaxima = Mathf.RoundToInt(u.vidaMaxima * (1f + Leva(u).Sum(i => i.vida)));
-        u.GetComponent<MovimentoUnidade>().velocidade *= 1f + Leva(u).Sum(i => i.passo);
+        u.vidaMaxima = Mathf.RoundToInt(u.vidaMaxima * (1f + Bonus(u).vida));
+        u.GetComponent<MovimentoUnidade>().velocidade *= 1f + Bonus(u).passo;
     }
 
     /// <summary>A espada corta também o inimigo mais perto do alvo.</summary>
     public static void AoPegar(UnidadeController autor, UnidadeController alvo)
     {
-        if (!Usa(autor, Espada)) return;
+        if (!Bonus(autor).acertaDois) return;
         UnidadeController outro = Combinacoes.Vizinhos(alvo.transform.position, RaioDaEspada, Faccao.Inimigo).Where(v => v != alvo).OrderBy(v => Vector2.Distance(v.transform.position, alvo.transform.position)).FirstOrDefault();
         if (outro == null) return;
         int dano = autor.GetDanoAtaque();
