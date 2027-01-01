@@ -179,8 +179,17 @@ public static class AplicarVisualIsometrico
         ("CucaRainha", "Cuca Rainha", 0.85f, 7f, "OrbeRoxo", ""),
     };
 
+    /// <summary>O chefe de cada raça, na ordem de TipoRaca.</summary>
+    public static readonly (string folha, string nome, float raio, float alcance, string tiro, string mal)[] DeRaca =
+    {
+        ("ChefeDosGoblins", "Chefe dos Goblins", 0.85f, 2.3f, "", ""),
+        ("ChefeDosHumanos", "Chefe dos Humanos", 0.8f, 2.3f, "", ""),
+        ("ChefeDosElfos", "Chefe dos Elfos", 0.7f, 7.5f, "Flecha", ""),
+        ("ChefeDosAnoes", "Chefe dos Anões", 0.75f, 7f, "BalaDeChumbo", "")
+    };
+
     /// <summary>O que os chefes largam na estrada. Não é criatura: não entra no bestiário.</summary>
-    public static readonly (string folha, float raio, string servo)[] Largados = { ("Ovo", 0.4f, "Formiga"), ("Ninho", 0.55f, "Vespa") };
+    public static readonly (string folha, float raio, string servo)[] Largados = { ("Ovo", 0.4f, "Formiga"), ("Ninho", 0.55f, "Vespa"), ("CanhaoAnao", 0.7f, "") };
 
     public static string PrefabDoLargado(string folha) => $"Assets/Prefabs/Largados/Mob{folha}.prefab";
 
@@ -415,7 +424,7 @@ public static class AplicarVisualIsometrico
             ImportadorFolhaBlender.ConfigurarTextura($"{Pasta}/{tiro}.png", 32, SpriteImportMode.Single);
             CriarTiro<LancaProjetil>(tiro);
         }
-        foreach (var c in Novas)
+        foreach (var c in Novas.Concat(DeRaca))
         {
             ImportadorFolhaBlender.Importar($"{Pasta}/{c.folha}Isometrico.json");
             foreach (int lado in new[] { 41, 46 }) AplicarHudPartida.Importar($"Assets/Resources/Hud/{c.folha}_{lado}.png");
@@ -434,10 +443,11 @@ public static class AplicarVisualIsometrico
                 var ia = raiz.GetComponent<SistemaIAUnidade>();
                 if (c.alcance > 0f) (ia.alcanceAtaque, ia.ehRanged, ia.distanciaSegurancaKite) = (c.alcance, c.tiro != "", 0f);
             });
-            Cadastrar("mob_" + c.folha.ToLowerInvariant(), c.nome, c.folha);
+            int raca = System.Array.IndexOf(DeRaca, c);
+            Cadastrar("mob_" + c.folha.ToLowerInvariant(), c.nome, c.folha, raca < 0 ? "mobs" : BestiarioRacaIdUtil.ParaId((TipoRaca)raca));
         }
         CriarLargados();
-        foreach ((string quem, string servo) in new[] { ("Farao", PrefabDe("Mumia")), ("ReiRato", PrefabDe("Rato")), ("FormigaRainha", PrefabDoLargado("Ovo")), ("RainhaVespa", PrefabDoLargado("Ninho")), ("ViuvaNegra", PrefabDe("Aranha")), ("BruxaMestra", PrefabDe("Sapo")) })
+        foreach ((string quem, string servo) in new[] { ("Farao", PrefabDe("Mumia")), ("ReiRato", PrefabDe("Rato")), ("FormigaRainha", PrefabDoLargado("Ovo")), ("RainhaVespa", PrefabDoLargado("Ninho")), ("ViuvaNegra", PrefabDe("Aranha")), ("BruxaMestra", PrefabDe("Sapo")), ("ChefeDosAnoes", PrefabDoLargado("CanhaoAnao")) })
             Editar(PrefabDe(quem), raiz => Definir<MobController>(raiz, "servo", AssetDatabase.LoadAssetAtPath<GameObject>(servo)));
         AssetDatabase.SaveAssets();
         Debug.Log("[AplicarVisualIsometrico] criaturas novas prontas");
@@ -450,7 +460,7 @@ public static class AplicarVisualIsometrico
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    private static void Cadastrar(string id, string nome, string folha)
+    private static void Cadastrar(string id, string nome, string folha, string raca = "mobs")
     {
         var livro = new SerializedObject(AssetDatabase.LoadAssetAtPath<BestiarioDatabase>("Assets/Resources/Bestiario/BestiarioDatabase.asset"));
         SerializedProperty criaturas = livro.FindProperty("criaturas");
@@ -458,6 +468,7 @@ public static class AplicarVisualIsometrico
         criaturas.InsertArrayElementAtIndex(criaturas.arraySize - 1); // repete a última e troca o que é dela
         SerializedProperty nova = criaturas.GetArrayElementAtIndex(criaturas.arraySize - 1);
         nova.FindPropertyRelative("id").stringValue = id;
+        nova.FindPropertyRelative("racaId").stringValue = raca;
         nova.FindPropertyRelative("nomeExibicao").stringValue = nova.FindPropertyRelative("descricaoTooltip").stringValue = nome;
         nova.FindPropertyRelative("icone").objectReferenceValue = nova.FindPropertyRelative("iconeSilhueta").objectReferenceValue =
             AssetDatabase.LoadAssetAtPath<DadosAnimacaoCriatura>($"{Pasta}/{folha}Isometrico.asset").quadros[0];

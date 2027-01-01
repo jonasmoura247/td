@@ -57,7 +57,7 @@ public abstract class TelaPixel : MonoBehaviour
     public static string SimboloDe(string prefab)
     {
         string nome = prefab.StartsWith("Mob") ? prefab[3..].Replace("(Clone)", "").Trim() : null;
-        if (ComposicaoDaOnda.Chefes.Values.Any(c => c.Contains(nome))) return nome; // "MobLoboAlfa" não é um Lobo
+        if (ComposicaoDaOnda.ChefesDeRaca.Contains(nome) || ComposicaoDaOnda.Chefes.Values.Any(c => c.Contains(nome))) return nome; // "MobLoboAlfa" não é um Lobo
         return Simbolos.FirstOrDefault(s => prefab.Contains(s.trecho)).simbolo ?? nome;
     }
 

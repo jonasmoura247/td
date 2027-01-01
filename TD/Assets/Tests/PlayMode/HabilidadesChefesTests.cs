@@ -1151,5 +1151,138 @@ public class HabilidadesChefesTests
         Assert.AreEqual(3, Dormem(), "os outros seguem dormindo");
         yield return Ate(() => Dormem() == 0, 6f);
     }
+
+    private static UnidadeController GoblinInimigo(float x)
+    {
+        var u = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Goblins/GoblinGuerreiro_Prefab.prefab"), new Vector3(x, 0f), Quaternion.identity).GetComponent<UnidadeController>();
+        u.DefinirFaccaoParaSpawn(Faccao.Inimigo);
+        if (u.TryGetComponent(out SistemaIAUnidade ia)) ia.enabled = false;
+        return u;
+    }
+
+    [UnityTest]
+    public IEnumerator Should_GoblinChief_StrengthenGoblinsNear_LifeOnlyOnce()
+    {
+        UnidadeController perto = GoblinInimigo(3f), longe = GoblinInimigo(30f), rato = Mob("Rato/MobRato", -3f);
+        yield return null;
+        int vida = perto.vidaMaxima, dano = perto.GetDanoAtaque(), vidaDoRato = rato.vidaMaxima;
+        float intervalo = perto.GetIntervaloAtaque();
+        Chefe<MobChefeDosGoblins>();
+        yield return Ate(() => perto.vidaMaxima > vida, 3f);
+        int reforcada = perto.vidaMaxima;
+        Assert.AreEqual(vida * 1.3f, reforcada, 1f);
+        Assert.AreEqual(reforcada, perto.GetVidaAtual(), "a vida a mais ja vem cheia");
+        Assert.Greater(perto.GetDanoAtaque(), dano);
+        Assert.Less(perto.GetIntervaloAtaque(), intervalo);
+        Assert.AreEqual(vida, longe.vidaMaxima);
+        Assert.AreEqual(vidaDoRato, rato.vidaMaxima, "so goblin ouve a corneta");
+        Time.timeScale = 4f;
+        yield return Ate(() => EstadoDaUnidade.De(perto).Dano == 1f, 8f);
+        yield return Ate(() => EstadoDaUnidade.De(perto).Dano > 1f, 8f);
+        Assert.AreEqual(reforcada, perto.vidaMaxima, "toca de novo, mas a vida nao soma outra vez");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_HumanChief_ShieldWall_StopHitsFromTheFront_Only()
+    {
+        UnidadeController isca = Tropa(7f), atras = Mob("Mamute/MobMamute", -2f);
+        yield return null;
+        var m = Chefe<MobChefeDosHumanos>();
+        bool Acerta(UnidadeController u, float x, float y) => ServicoAplicacaoDano.Aplicar(u, u.transform.position, 20, PedidoDanoFlutuante.Criar(20, TipoDanoCombate.Magico), false, tiro: true, de: new Vector2(x, y));
+        yield return null;
+        Assert.IsTrue(Acerta(m, 7f, 0f), "sem a parede, acerta");
+        yield return Ate(() => m.ParedeDePe, 3f);
+        int vida = m.GetVidaAtual();
+        Assert.IsFalse(Acerta(m, 7f, 0f));
+        Assert.IsFalse(Acerta(atras, 7f, 0f), "protege quem vem atras");
+        Assert.AreEqual(vida, m.GetVidaAtual());
+        Assert.AreEqual(1000, isca.GetVidaAtual());
+        Assert.IsTrue(Acerta(isca, -7f, 0f), "nao protege o outro lado");
+        Assert.IsTrue(Acerta(m, 0f, 8f), "pelo lado passa");
+        Assert.IsTrue(Acerta(m, -7f, 0f), "por tras passa");
+        Assert.IsTrue(Acerta(m, 1f, 0f), "quem atravessou acerta");
+        Time.timeScale = 4f;
+        yield return Ate(() => !m.ParedeDePe, 8f);
+        Assert.IsTrue(Acerta(m, 7f, 0f), "a parede cai sozinha");
+        yield return Ate(() => m.ParedeDePe, 12f);
+        m.ReceberDanoSemProcs(99999);
+        yield return new WaitForSeconds(1f);
+        Assert.IsTrue(Acerta(atras, 7f, 0f), "sem o chefe nao ha parede");
+        Assert.AreEqual(0, Object.FindObjectsByType<EfeitoVisual>(FindObjectsSortMode.None).Count(e => e.name == "Efeito_muro"));
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ElfChief_RainArrows_OnTheCrowd_WithTimeToLeave()
+    {
+        UnidadeController sozinha = Tropa(-5f), a = Tropa(6f), b = Tropa(6f, 1f), sai = Tropa(6f, -1f);
+        yield return null;
+        var m = Chefe<MobChefeDosElfos>();
+        bool Avisou() => Object.FindObjectsByType<EfeitoVisual>(FindObjectsSortMode.None).Any(e => e.name == "Efeito_luzfora");
+        yield return Ate(Avisou, 3f);
+        foreach (UnidadeController u in new[] { a, b, sai }) Assert.AreEqual(1000, u.GetVidaAtual(), "primeiro so avisa");
+        sai.transform.position = new Vector3(6f, -12f);
+        yield return Ate(() => a.GetVidaAtual() < 1000 && b.GetVidaAtual() < 1000, 2f);
+        yield return new WaitForSeconds(1.5f);
+        Assert.AreEqual(1000, sai.GetVidaAtual(), "quem saiu a tempo nao leva");
+        Assert.AreEqual(1000, sozinha.GetVidaAtual(), "cai onde ha mais gente");
+        Assert.IsTrue(m.AtacaDeLonge);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_DwarfChief_BuildCannons_ThatShoot_AndCanBeBroken()
+    {
+        yield return MapaVazio();
+        var ondas = Object.FindFirstObjectByType<WaveManager>();
+        UnidadeController tropa = Tropa(5f, 60f, 5000), vizinha = Tropa(5.8f, 60f, 5000);
+        ondas.Reforcar(Mob("Rato/MobRato", 60f, 60f), new Vector3(60f, 60f), 1f, 1f); // ainda ha inimigo na onda
+        var m = Chefe<MobChefeDosAnoes>(0f, 60f);
+        yield return Ate(() => Vivos<MobCanhaoAnao>().Length == 1, 3f);
+        MobCanhaoAnao canhao = Vivos<MobCanhaoAnao>()[0];
+        CollectionAssert.Contains(ondas.InimigosVivos, canhao.gameObject);
+        yield return Ate(() => tropa.GetVidaAtual() < 5000 && vizinha.GetVidaAtual() < 5000, 5f);
+        Time.timeScale = 4f;
+        yield return Ate(() => Vivos<MobCanhaoAnao>().Length == 2, 14f);
+        yield return new WaitForSeconds(12f);
+        Assert.AreEqual(2, Vivos<MobCanhaoAnao>().Length, "no maximo dois");
+        canhao.ReceberDanoSemProcs(99999);
+        yield return Ate(() => Vivos<MobCanhaoAnao>().Any(c => c != canhao) && Vivos<MobCanhaoAnao>().Length == 2, 14f);
+        Assert.IsTrue(m.EstaVivo);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_Cannon_FallApart_WhenOnlyCannonsAreLeft()
+    {
+        yield return MapaVazio();
+        var ondas = Object.FindFirstObjectByType<WaveManager>();
+        var m = Chefe<MobChefeDosAnoes>(0f, 60f);
+        UnidadeController rato = ondas.Reforcar(Mob("Rato/MobRato", 40f, 60f), new Vector3(40f, 60f), 1f, 1f);
+        yield return Ate(() => Vivos<MobCanhaoAnao>().Length == 1, 3f);
+        Object.Destroy(m.gameObject);
+        yield return new WaitForSeconds(2f);
+        Assert.AreEqual(1, Vivos<MobCanhaoAnao>().Length, "ainda tem inimigo: o canhao fica");
+        rato.ReceberDanoSemProcs(99999);
+        yield return Ate(() => Vivos<MobCanhaoAnao>().Length == 0 && ondas.InimigosVivos.Count == 0, 4f);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_RaceChief_TakeFirstBossPlace_FromPhase2_NeverFromPlayersRace([Values(1, 2, 7)] int fase)
+    {
+        yield return Abrir("gelo_" + fase);
+        var ondas = Object.FindFirstObjectByType<WaveManager>();
+        const System.Reflection.BindingFlags Privado = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        string primeiro = ComposicaoDaOnda.DaFase("gelo_" + fase).chefes[0];
+        for (int vez = 0; vez < 12; vez++)
+            foreach (int onda in new[] { 3, 6, 8 })
+            {
+                typeof(WaveManager).GetField("numeroWave", Privado).SetValue(ondas, onda - 1);
+                typeof(WaveManager).GetMethod("DefinirProximaWave", Privado).Invoke(ondas, null);
+                string chefe = TelaPixel.SimboloDe(ondas.ResumoDaOnda()[0].nome);
+                object raca = typeof(WaveManager).GetField("configRacaAtual", Privado).GetValue(ondas);
+                string daRaca = ComposicaoDaOnda.ChefesDeRaca[(int)(TipoRaca)raca.GetType().GetField("raca").GetValue(raca)];
+                if (onda == 3) Assert.AreEqual(fase == 1 ? primeiro : daRaca, chefe);
+                else CollectionAssert.DoesNotContain(ComposicaoDaOnda.ChefesDeRaca, chefe);
+                if (PerfilJogadorAtivo.TemPerfilAtivo) Assert.AreNotEqual(ComposicaoDaOnda.ChefesDeRaca[(int)PerfilJogadorAtivo.Raca], chefe);
+            }
+    }
 }
 #endif

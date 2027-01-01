@@ -953,6 +953,38 @@ MonoBehaviour:
     icone: {fileID: -386302981, guid: f2e583fda13ac8e4d89eaea72d44131e, type: 3}
     iconeSilhueta: {fileID: -386302981, guid: f2e583fda13ac8e4d89eaea72d44131e, type: 3}
     marcosMortes: a00000009001000020030000
+  - id: mob_chefedosgoblins
+    racaId: Goblin
+    nivelDificuldade: 2
+    nomeExibicao: Chefe dos Goblins
+    descricaoTooltip: Chefe dos Goblins
+    icone: {fileID: -1511322053, guid: 71c5dd32b6197d24a99249ccb5939b4d, type: 3}
+    iconeSilhueta: {fileID: -1511322053, guid: 71c5dd32b6197d24a99249ccb5939b4d, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_chefedoshumanos
+    racaId: Humano
+    nivelDificuldade: 2
+    nomeExibicao: Chefe dos Humanos
+    descricaoTooltip: Chefe dos Humanos
+    icone: {fileID: -115120455, guid: f961d1194f5942f4aa28a17c98f9ce2b, type: 3}
+    iconeSilhueta: {fileID: -115120455, guid: f961d1194f5942f4aa28a17c98f9ce2b, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_chefedoselfos
+    racaId: Elfo
+    nivelDificuldade: 2
+    nomeExibicao: Chefe dos Elfos
+    descricaoTooltip: Chefe dos Elfos
+    icone: {fileID: -1001504562, guid: 96e3f9ef7d0182748887b50df42346c6, type: 3}
+    iconeSilhueta: {fileID: -1001504562, guid: 96e3f9ef7d0182748887b50df42346c6, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_chefedosanoes
+    racaId: Anao
+    nivelDificuldade: 2
+    nomeExibicao: "Chefe dos An\xF5es"
+    descricaoTooltip: "Chefe dos An\xF5es"
+    icone: {fileID: 463637964, guid: 394e680955030b541823b08bddd2f522, type: 3}
+    iconeSilhueta: {fileID: 463637964, guid: 394e680955030b541823b08bddd2f522, type: 3}
+    marcosMortes: a00000009001000020030000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor

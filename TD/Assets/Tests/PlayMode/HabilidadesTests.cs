@@ -258,7 +258,8 @@ public class HabilidadesTests
             typeof(WaveManager).GetMethod("DefinirProximaWave", Privado).Invoke(ondas, null);
             string[] fila = ondas.ResumoDaOnda().Select(r => TelaPixel.SimboloDe(r.nome)).ToArray();
             CollectionAssert.IsEmpty(fila.Intersect(outros), "onda " + (onda + 1));
-            if (onda is 2 or 5 or 7) Assert.AreEqual(chefes[chefes.Length == 1 || onda == 2 ? 0 : onda == 5 ? 1 : 2], fila[0], "chefe na frente");
+            if (onda == 2 && fase > 1) CollectionAssert.Contains(ComposicaoDaOnda.ChefesDeRaca, fila[0], "o chefe da raca toma o lugar do primeiro");
+            else if (onda is 2 or 5 or 7) Assert.AreEqual(chefes[onda == 2 ? 0 : onda == 5 ? 1 : 2], fila[0], "chefe na frente");
         }
     }
 }

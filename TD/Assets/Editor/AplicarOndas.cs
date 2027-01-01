@@ -51,7 +51,7 @@ public static class AplicarOndas
             r.FindPropertyRelative("raca").enumValueIndex = i;
             Preencher(r.FindPropertyRelative("prefabs"), Tropas[i]);
             Preencher(r.FindPropertyRelative("prefabsFemininos"), Femininas[i]);
-            r.FindPropertyRelative("bossPrefab").objectReferenceValue = i == (int)TipoRaca.Goblin ? Carregar(P + "Goblins/BossGoblinNivel3") : null;
+            r.FindPropertyRelative("bossPrefab").objectReferenceValue = Carregar($"{N}{ComposicaoDaOnda.ChefesDeRaca[i]}/Mob{ComposicaoDaOnda.ChefesDeRaca[i]}");
         }
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.MarkSceneDirty(cena);

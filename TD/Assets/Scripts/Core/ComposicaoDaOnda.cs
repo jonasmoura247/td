@@ -31,6 +31,12 @@ public static class ComposicaoDaOnda
         ["sombria"] = new[] { "ViuvaNegra", "RainhaFada", "ZumbiGigante", "ReiEspantalho", "Banshee", "MatintaAncia", "SemCabeca", "BruxaMestra", "GargulaGuardia", "LobisomemAlfa", "CucaRainha", "Lich" }
     };
 
+    /// <summary>O chefe de cada raça, na ordem de TipoRaca. Só estes aparecem em mais de um mundo.</summary>
+    public static readonly string[] ChefesDeRaca = { "ChefeDosGoblins", "ChefeDosHumanos", "ChefeDosElfos", "ChefeDosAnoes" };
+
+    /// <summary>O chefe da raça toma o lugar do primeiro chefe (onda 3). Menos na fase 1 de cada mundo: é a única em que o primeiro chefe do mundo aparece.</summary>
+    public static bool VemOChefeDaRaca(string fase, int onda) => IndiceDoChefe(onda) == 0 && Avanco(fase).fase > 0;
+
     /// <summary>Todas as criaturas que moram neste mundo, chefes no fim.</summary>
     public static string[] Moradores(string mundo) => Mundos[mundo].monstros.Union(Chefes[mundo]).ToArray();
 

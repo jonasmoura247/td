@@ -29,7 +29,7 @@ public static class ServicoAplicacaoDano
             if (blindado.Absorver(pedido.Tipo, quantidade)) return false;
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
             if (quantidade <= 0) return true; // imune
-            if (golpe && de is Vector2 lado && blindado.Aparar(lado)) return false;
+            if (golpe && de is Vector2 lado && (blindado.Aparar(lado) || MobChefeDosHumanos.Segura(blindado, lado))) return false;
             if (golpe && (blindado.Defender() || HabilidadeDoJogador.Escapou(blindado)) || tiro && EstadoDaUnidade.Barrado(blindado)) return false;
             pedido.Armadura = quantidade.CompareTo(cheio);
             if (pedido.Tipo == TipoDanoCombate.Fisico) quantidade = Mathf.CeilToInt(quantidade * ItensDeHeroi.DanoFisicoNo(blindado));

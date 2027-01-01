@@ -126,7 +126,11 @@ public static class TabelaDeArmaduras
         [typeof(MobBruxaMestra)] = (0f, Fraco, Resiste, 0f),
         [typeof(MobGargulaGuardia)] = (0.4f, Resiste, 1f, Fraco),
         [typeof(MobLobisomemAlfa)] = (0.2f, Fraco, 0f, 0f),
-        [typeof(MobCucaRainha)] = (0f, 0f, Resiste, Fraco)
+        [typeof(MobCucaRainha)] = (0f, 0f, Resiste, Fraco),
+        [typeof(MobChefeDosGoblins)] = (0.2f, Fraco, Resiste, 0f),
+        [typeof(MobChefeDosHumanos)] = (Resiste, 0f, 0f, Fraco),
+        [typeof(MobChefeDosElfos)] = (Fraco, 0f, 0f, Resiste),
+        [typeof(MobChefeDosAnoes)] = (0.2f, Resiste, Fraco, 0f)
     };
 
     public static (float fisico, float fogo, float veneno, float magia) Da(TipoRaca raca) => Racas[raca];

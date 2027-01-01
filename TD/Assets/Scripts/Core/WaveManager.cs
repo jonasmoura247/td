@@ -92,7 +92,7 @@ public class WaveManager : MonoBehaviour
     [Header("===== MONSTROS (neutros, vem com qualquer raca) =====")]
     [Tooltip("Do mais fraco ao mais forte. Cada fase usa so os do proprio mundo.")]
     [SerializeField] private GameObject[] monstros;
-    [Tooltip("Chefes das ondas 3, 6 e 8 quando a raca sorteada nao tem chefe proprio.")]
+    [Tooltip("Chefes das ondas 3, 6 e 8 (da fase 2 em diante, na 3 vem o chefe da raca).")]
     [SerializeField] private GameObject[] chefesMonstros;
 
     [Header("===== TALENTOS =====")]
@@ -248,10 +248,9 @@ public class WaveManager : MonoBehaviour
 
         bool ondaBoss = waveNumero == 3 || waveNumero == 6 || waveNumero == TotalOndas;
         GameObject boss = raca.bossPrefab;
-        if (chefesMonstros != null && chefesMonstros.Length > 0)
-        {
-            boss = chefesMonstros[Mathf.Min(ComposicaoDaOnda.IndiceDoChefe(waveNumero), chefesMonstros.Length - 1)]; // vem na frente do chefe da raça
-        }
+        bool daRaca = boss != null && ComposicaoDaOnda.VemOChefeDaRaca(FaseIdentificacao.FaseAtualId, waveNumero);
+        if (!daRaca && chefesMonstros != null && chefesMonstros.Length > 0)
+            boss = chefesMonstros[Mathf.Min(ComposicaoDaOnda.IndiceDoChefe(waveNumero), chefesMonstros.Length - 1)];
         int bosses = ondaBoss && boss != null ? 1 : 0;
 
         return new WaveConfig

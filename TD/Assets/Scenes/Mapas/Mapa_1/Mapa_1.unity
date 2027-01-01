@@ -47171,7 +47171,7 @@ MonoBehaviour:
     baseQtd: 5
     incrementoPorWave: 5
     temBoss: 0
-    bossPrefab: {fileID: 7786830080767764776, guid: 3c1d5464eac7bfb4ca8a1408fa68b18f, type: 3}
+    bossPrefab: {fileID: 6784590360578038517, guid: b39393ee4880c9c4faf6418f2cf0d5d3, type: 3}
     bossPrefabFeminino: {fileID: 0}
   - raca: 1
     prefabs:
@@ -47185,7 +47185,7 @@ MonoBehaviour:
     baseQtd: 0
     incrementoPorWave: 1
     temBoss: 0
-    bossPrefab: {fileID: 0}
+    bossPrefab: {fileID: 6784590360578038517, guid: 1c529d1eb936cd2478d98220663f13b0, type: 3}
     bossPrefabFeminino: {fileID: 0}
   - raca: 2
     prefabs:
@@ -47197,7 +47197,7 @@ MonoBehaviour:
     baseQtd: 0
     incrementoPorWave: 1
     temBoss: 0
-    bossPrefab: {fileID: 0}
+    bossPrefab: {fileID: 6784590360578038517, guid: 41e99ad0a8cb605499b9e6cfcf6389cb, type: 3}
     bossPrefabFeminino: {fileID: 0}
   - raca: 3
     prefabs:
@@ -47211,7 +47211,7 @@ MonoBehaviour:
     baseQtd: 0
     incrementoPorWave: 1
     temBoss: 0
-    bossPrefab: {fileID: 0}
+    bossPrefab: {fileID: 6784590360578038517, guid: b44ed97555988f1458bc01e277765243, type: 3}
     bossPrefabFeminino: {fileID: 0}
   monstros:
   - {fileID: 6784590360578038517, guid: 538b4d7ead259d64fb4e087f276bc0b9, type: 3}

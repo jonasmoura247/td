@@ -184,7 +184,7 @@ public class PoderDoJogador : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private IEnumerator CairFlecha(Vector2 onde, float espera, string desenho = "flecha")
+    public static IEnumerator CairFlecha(Vector2 onde, float espera, string desenho = "flecha")
     {
         yield return new WaitForSeconds(espera);
         EfeitoVisual flecha = EfeitoVisual.Tocar(desenho, onde + Vector2.up * AlturaDaQueda, 1f, PorCimaDeTudo, QuedaDaFlecha + .1f);

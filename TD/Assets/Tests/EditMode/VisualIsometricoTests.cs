@@ -151,7 +151,7 @@ public class VisualIsometricoTests
         foreach (Sprite q in d.danca) Assert.That(q.pivot.y, Is.InRange(-40f, q.rect.height * .4f), q.name + ": pivo no chao, mesmo no pulo");
     }
 
-    private static string[] Novas => ComposicaoDaOnda.Mundos.Keys.SelectMany(ComposicaoDaOnda.Moradores).Except(Folhas).ToArray();
+    private static string[] Novas => ComposicaoDaOnda.Mundos.Keys.SelectMany(ComposicaoDaOnda.Moradores).Except(Folhas).Concat(ComposicaoDaOnda.ChefesDeRaca).ToArray();
 
     [Test]
     public void Should_HaveEveryNewCreature_Complete([ValueSource(nameof(Novas))] string nome)
@@ -169,7 +169,16 @@ public class VisualIsometricoTests
     }
 
     [Test]
-    public void Should_HaveEggAndNest_Breakable_OutOfBestiary([Values("Ovo", "Ninho")] string nome)
+    public void Should_HideRaceChief_FromItsOwnRace_InBestiary([Values] TipoRaca raca)
+    {
+        var livro = AssetDatabase.LoadAssetAtPath<BestiarioDatabase>("Assets/Resources/Bestiario/BestiarioDatabase.asset");
+        string[] ve = livro.ObterCriaturasParaBestiarioDoJogador(raca).Select(c => c.id).ToArray();
+        for (int i = 0; i < 4; i++)
+            Assert.AreEqual(i != (int)raca, ve.Contains("mob_" + ComposicaoDaOnda.ChefesDeRaca[i].ToLowerInvariant()), ComposicaoDaOnda.ChefesDeRaca[i]);
+    }
+
+    [Test]
+    public void Should_HaveEggAndNest_Breakable_OutOfBestiary([Values("Ovo", "Ninho", "CanhaoAnao")] string nome)
     {
         Should_ImportEveryCreature_WithAllFrames(nome);
         var p = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Largados/Mob{nome}.prefab");
@@ -179,7 +188,7 @@ public class VisualIsometricoTests
         Assert.IsNull(MenuLobby.DesenhoDoBicho("mob_" + nome.ToLowerInvariant()));
     }
 
-    [TestCase("ReiRato", "MobRato")] [TestCase("FormigaRainha", "MobOvo")] [TestCase("RainhaVespa", "MobNinho")] [TestCase("Farao", "MobMumia")]
+    [TestCase("ReiRato", "MobRato")] [TestCase("FormigaRainha", "MobOvo")] [TestCase("RainhaVespa", "MobNinho")] [TestCase("Farao", "MobMumia")] [TestCase("ChefeDosAnoes", "MobCanhaoAnao")]
     public void Should_KnowWhomToCall(string chefe, string servo) =>
         Assert.AreEqual(servo, new SerializedObject(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Sprites/Npc/{chefe}/Mob{chefe}.prefab").GetComponent<MobController>()).FindProperty("servo").objectReferenceValue.name);
 
@@ -190,7 +199,7 @@ public class VisualIsometricoTests
             .Append(AssetDatabase.AssetPathToGUID("Assets/Prefabs/Characters/Goblins/BossGoblinNivel3.prefab"))
             .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
             .Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
-        Assert.AreEqual(112, prefabs.Length);
+        Assert.AreEqual(116, prefabs.Length);
         CollectionAssert.AllItemsAreUnique(prefabs.Where(p => p.GetComponent<MobController>() != null).Select(p => p.GetComponent<IdentificadorBestiarioInimigo>().CriaturaId), "cada criatura conta a propria morte");
         foreach (GameObject p in prefabs)
         {
@@ -199,7 +208,7 @@ public class VisualIsometricoTests
             Assert.IsNull(p.GetComponent<AnimacaoAtaqueSprite>(), p.name);
         }
         string[] usadas = prefabs.Select(p => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite)).ToArray();
-        Assert.AreEqual(112, usadas.Distinct().Count(), "cada criatura com a sua folha");
+        Assert.AreEqual(116, usadas.Distinct().Count(), "cada criatura com a sua folha");
         Assert.IsTrue(usadas.All(u => u.EndsWith("Isometrico.png")));
     }
 

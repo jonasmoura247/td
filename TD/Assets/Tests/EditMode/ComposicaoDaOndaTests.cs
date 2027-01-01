@@ -89,6 +89,18 @@ public class ComposicaoDaOndaTests
     }
 
     [Test]
+    public void Should_BringRaceChief_OnlyOnWave3_FromPhase2()
+    {
+        foreach (string mundo in ComposicaoDaOnda.Mundos.Keys)
+            for (int fase = 1; fase <= 10; fase++)
+                foreach (int onda in new[] { 3, 6, 8 })
+                    Assert.AreEqual(onda == 3 && fase > 1, ComposicaoDaOnda.VemOChefeDaRaca($"{mundo}_{fase}", onda), $"{mundo}_{fase} onda {onda}");
+        Assert.IsFalse(ComposicaoDaOnda.VemOChefeDaRaca(null, 3), "sem fase vale a primeira");
+        Assert.AreEqual(System.Enum.GetValues(typeof(TipoRaca)).Length, ComposicaoDaOnda.ChefesDeRaca.Distinct().Count());
+        CollectionAssert.IsEmpty(ComposicaoDaOnda.ChefesDeRaca.Intersect(ComposicaoDaOnda.Mundos.Keys.SelectMany(ComposicaoDaOnda.Moradores)));
+    }
+
+    [Test]
     public void Should_StillFillWave_WhenRaceOrMonstersAreMissing()
     {
         Assert.AreEqual(7, ComposicaoDaOnda.Sortear(2, 7, 0, 11, false).Count(i => i < 0));
@@ -116,7 +128,7 @@ public class ComposicaoDaOndaTests
             Assert.AreEqual(homens.Length, mulheres.Length, raca + " masculino e feminino");
             foreach (GameObject p in homens.Concat(mulheres)) Assert.AreEqual(raca, TabelaDeArmaduras.RacaDe(p.GetComponent<UnidadeController>()), p.name);
             var chefe = (GameObject)r.FindPropertyRelative("bossPrefab").objectReferenceValue;
-            if (chefe != null) Assert.AreEqual(raca, TabelaDeArmaduras.RacaDe(chefe.GetComponent<UnidadeController>()), "chefe da propria raca");
+            Assert.AreEqual(ComposicaoDaOnda.ChefesDeRaca[(int)raca], TelaPixel.SimboloDe(chefe.name), "chefe da propria raca");
         }
     }
 
