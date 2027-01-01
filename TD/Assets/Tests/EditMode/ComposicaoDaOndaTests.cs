@@ -71,7 +71,14 @@ public class ComposicaoDaOndaTests
     }
 
     [Test]
-    public void Should_BringThreeBosses_AndOneNewBoss_EachPhase([Values("natural", "gelo", "magma", "deserto")] string mundo)
+    public void Should_BringOneNewCreature_ExceptOnPhases5And10([Values("natural", "gelo", "magma", "deserto", "sombria")] string mundo)
+    {
+        int[] quantas = Enumerable.Range(1, 10).Select(f => ComposicaoDaOnda.DaFase(mundo + "_" + f).monstros.Length).ToArray();
+        CollectionAssert.AreEqual(new[] { 3, 4, 5, 6, 6, 7, 8, 9, 10, 10 }, quantas);
+    }
+
+    [Test]
+    public void Should_BringThreeBosses_AndOneNewBoss_EachPhase([Values("natural", "gelo", "magma", "deserto", "sombria")] string mundo)
     {
         string[] doze = ComposicaoDaOnda.Chefes[mundo];
         Assert.AreEqual(12, doze.Distinct().Count());
@@ -79,28 +86,6 @@ public class ComposicaoDaOndaTests
         for (int fase = 1; fase <= 10; fase++)
             CollectionAssert.AreEqual(new[] { doze[fase - 1], doze[fase], doze[fase + 1] }, ComposicaoDaOnda.DaFase(mundo + "_" + fase).chefes);
         CollectionAssert.AreEquivalent(ComposicaoDaOnda.Mundos[mundo].monstros, ComposicaoDaOnda.DaFase(mundo + "_10").monstros);
-    }
-
-    private static string[] SemOsDoze => MenuMapa.Ids.Except(ComposicaoDaOnda.Chefes.Keys).ToArray();
-
-    [Test]
-    public void Should_BringExactlyOneNewCreature_EachPhase([ValueSource(nameof(SemOsDoze))] string mundo)
-    {
-        (string[] todos, string subchefe, string chefe) = ComposicaoDaOnda.Mundos[mundo];
-        var vistas = ComposicaoDaOnda.DaFase(mundo + "_1").monstros.ToList();
-        Assert.AreEqual(3, vistas.Count);
-        for (int fase = 1; fase <= 10; fase++)
-        {
-            (string[] monstros, string[] chefes) = ComposicaoDaOnda.DaFase(mundo + "_" + fase);
-            string[] novas = monstros.Concat(chefes).Except(vistas).Distinct().ToArray();
-            if (fase > 1) Assert.AreEqual(1, novas.Length, mundo + "_" + fase);
-            if (fase == 5) Assert.AreEqual(subchefe, novas[0]);
-            if (fase == 10) Assert.AreEqual(chefe, novas[0]);
-            if (fase < 5) Assert.AreEqual(monstros[^1], chefes.Single(), "ate o subchefe, a mais nova vem gigante");
-            vistas.AddRange(novas);
-        }
-        CollectionAssert.AreEquivalent(todos.Append(subchefe).Append(chefe), vistas, "na fase 10 o jogador ja viu as 12");
-        Assert.AreEqual(chefe, ComposicaoDaOnda.DaFase(mundo + "_10").chefes[^1], "o chefe do mundo fecha a ultima onda");
     }
 
     [Test]

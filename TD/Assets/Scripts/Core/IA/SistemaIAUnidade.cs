@@ -686,7 +686,7 @@ public class SistemaIAUnidade : MonoBehaviour
 
     private void TentarAtacar()
     {
-        if (Time.time < _proximoAtaque) return;
+        if (Time.time < _proximoAtaque || EstadoDaUnidade.SemAtaque(_eu)) return;
         if (AlvoAtual == null || !AlvoAtual.EstaVivo) return;
 
         _proximoAtaque = Time.time + _eu.GetIntervaloAtaque();

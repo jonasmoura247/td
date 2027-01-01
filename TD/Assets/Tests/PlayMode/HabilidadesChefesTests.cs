@@ -901,5 +901,255 @@ public class HabilidadesChefesTests
             yield return null;
         }
     }
+
+    // ─── Sombria ───
+
+    private static UnidadeController Prefab(string caminho, float x, float y = 0f)
+    {
+        var u = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(caminho), new Vector3(x, y), Quaternion.identity).GetComponent<UnidadeController>();
+        u.DefinirFaccaoParaSpawn(Faccao.Jogador);
+        if (u.TryGetComponent(out SistemaIAUnidade ia)) ia.enabled = false;
+        return u;
+    }
+
+    private const string Guerreiro = "Assets/Prefabs/Characters/Humanos/HumanoGuerreiro.prefab", Arqueiro = "Assets/Sprites/Racas/Humanos/HumanoArqueiro.prefab";
+
+    [UnityTest]
+    public IEnumerator Should_BlackWidow_DropBabies_WhenHurt_AndWhenItFalls()
+    {
+        yield return Abrir("sombria_1");
+        var ondas = Object.FindFirstObjectByType<WaveManager>();
+        ondas.enabled = false;
+        var m = Chefe<MobViuvaNegra>(0f, 60f);
+        m.GetComponent<MovimentoUnidade>().DefinirRota(Rota(60f, 0f, 90f));
+        yield return null;
+        MobAranha[] Filhotes() => Object.FindObjectsByType<MobAranha>(FindObjectsSortMode.None).Where(a => a.EstaVivo).ToArray();
+        m.ReceberDanoSemProcs(m.vidaMaxima / 20);
+        Assert.IsEmpty(Filhotes(), "golpe fraco so junta");
+        m.ReceberDanoSemProcs(m.vidaMaxima / 10);
+        Assert.AreEqual(1, Filhotes().Length);
+        m.ReceberDanoSemProcs(m.vidaMaxima / 5);
+        Assert.AreEqual(3, Filhotes().Length);
+        Assert.IsTrue(Filhotes().All(f => ondas.InimigosVivos.Contains(f.gameObject) && f.faccao == Faccao.Inimigo && OuroManager.Recompensa(f) == 0), "a onda espera por eles e nao pagam");
+        Assert.Less(Filhotes()[0].transform.localScale.x, 0.6f);
+        m.ReceberDanoSemProcs(99999);
+        Assert.AreEqual(6, Filhotes().Length);
+        m.ReceberDanoSemProcs(99999);
+        Assert.AreEqual(6, Filhotes().Length, "morre uma vez so");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_FairyQueen_CharmThreeTowers_TheNearest()
+    {
+        TorreController[] torres = { Torre(3f), Torre(-4f), Torre(5f), Torre(-8f) };
+        yield return null;
+        var m = Chefe<MobRainhaFada>();
+        yield return Ate(() => torres.Take(3).All(t => t.Enfeiticada), 3f);
+        Assert.IsFalse(torres[3].Enfeiticada);
+        Assert.IsTrue(m.Voa);
+        yield return Ate(() => torres.All(t => !t.Enfeiticada), 4f);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_GiantZombieCloud_HalveDamage_OnlyInside()
+    {
+        UnidadeController dentro = Tropa(4f), fora = Tropa(12f);
+        dentro.danoBase = fora.danoBase = 20;
+        yield return null;
+        var m = Chefe<MobZumbiGigante>();
+        yield return Ate(() => dentro.GetDanoAtaque() == 10, 3f);
+        Assert.AreEqual(20, fora.GetDanoAtaque());
+        Object.Destroy(m.gameObject);
+        yield return new WaitForSeconds(1f);
+        Assert.AreEqual(10, dentro.GetDanoAtaque(), "a nuvem fica sem ele");
+        Assert.AreEqual(1000, dentro.GetVidaAtual(), "nao fere");
+        dentro.transform.position = new Vector3(-12f, 0f);
+        yield return Ate(() => dentro.GetDanoAtaque() == 20, 1.5f);
+        yield return Ate(() => Object.FindFirstObjectByType<NuvemPodre>() == null, 7f);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ScarecrowKingCrows_SpoilTowerAim_ForAWhile()
+    {
+        TorreController perto = Torre(4f), longe = Torre(40f);
+        yield return null;
+        var m = Chefe<MobReiEspantalho>();
+        yield return Ate(() => perto.MiraRuim, 3f);
+        Assert.IsFalse(longe.MiraRuim);
+        Assert.IsFalse(perto.Enfeiticada, "continua atirando");
+        Assert.IsFalse(perto.AtrapalharMira(1f, 50f), "nao soma");
+        Object.Destroy(m.gameObject);
+        yield return Ate(() => !perto.MiraRuim, 6f);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_TowerShot_MissOnlyWithCrows([Values] bool corvos, [Values(TipoTorre.Besta, TipoTorre.Fogo, TipoTorre.Raio)] TipoTorre tipo)
+    {
+        UnidadeController alvo = Mob("Mamute/MobMamute", 6f);
+        yield return null;
+        var tiro = TiroDeTorre.Criar(new Vector3(0f, 1f), alvo.transform, tipo, 30, null, 1f);
+        if (corvos) tiro.Desviar();
+        yield return Ate(() => tiro == null, 2f);
+        Assert.AreEqual(corvos, alvo.GetVidaAtual() == alvo.vidaMaxima);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_BansheeScream_CutTheSwing_AndStopNewOnes()
+    {
+        UnidadeController alvo = Mob("Mamute/MobMamute", 1.5f, 20f), cortado = Prefab(Guerreiro, 0f, 20f), livre = Prefab(Guerreiro, 3f, 20f);
+        yield return null;
+        alvo.vidaMaxima = 99999;
+        alvo.CurarVida(99999);
+        int vida = alvo.GetVidaAtual();
+        cortado.ExecutarAtaqueIA(alvo);
+        Assert.Greater(cortado.AtrasoDoGolpe, 0f, "o golpe demora para chegar");
+        EstadoDaUnidade.De(cortado).Interromper(1f);
+        Assert.AreEqual(AcaoCriatura.Parado, cortado.GetComponent<AnimadorCriatura>().Acao);
+        cortado.ExecutarAtaqueIA(alvo);
+        Assert.AreEqual(AcaoCriatura.Parado, cortado.GetComponent<AnimadorCriatura>().Acao);
+        yield return new WaitForSeconds(0.8f);
+        Assert.AreEqual(vida, alvo.GetVidaAtual());
+        livre.ExecutarAtaqueIA(alvo);
+        yield return Ate(() => alvo.GetVidaAtual() < vida, 1.5f);
+        vida = alvo.GetVidaAtual();
+        yield return new WaitForSeconds(0.4f);
+        cortado.ExecutarAtaqueIA(alvo);
+        yield return Ate(() => alvo.GetVidaAtual() < vida, 1.5f);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_BansheeScream_ReachTroopsAround_AndDropShotsInTheAir()
+    {
+        UnidadeController perto = Tropa(4f), longe = Tropa(25f);
+        var m = Chefe<MobBanshee>();
+        m.enabled = false;
+        yield return null;
+        m.enabled = true;
+        yield return null; // comecou o grito
+        var naMira = new GameObject("Alvo").transform;
+        naMira.position = new Vector3(300f, 3f);
+        var tiro = TiroDeTorre.Criar(new Vector3(-2f, 3f), naMira, TipoTorre.Oleo, 1, null, 1f);
+        yield return Ate(() => EstadoDaUnidade.SemAtaque(perto), 2f);
+        yield return null;
+        Assert.IsTrue(tiro == null, "o tiro cai");
+        Assert.IsFalse(EstadoDaUnidade.SemAtaque(longe));
+        Assert.IsFalse(EstadoDaUnidade.De(perto).Presa, "ainda anda");
+        yield return Ate(() => !EstadoDaUnidade.SemAtaque(perto), 3f);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ElderMatinta_MakeTroopsMiss_ByChance()
+    {
+        UnidadeController perto = Tropa(4f), longe = Tropa(25f), alvo = Mob("Mamute/MobMamute", 5f, 3f);
+        perto.danoBase = 1;
+        yield return null;
+        var m = Chefe<MobMatintaAncia>();
+        yield return Ate(() => Enumerable.Range(0, 60).Any(_ => EstadoDaUnidade.Errou(perto)), 3f);
+        Random.InitState(5);
+        Assert.AreEqual(0.45f, Enumerable.Range(0, 400).Count(_ => EstadoDaUnidade.Errou(perto)) / 400f, 0.08f);
+        Assert.IsFalse(Enumerable.Range(0, 60).Any(_ => EstadoDaUnidade.Errou(longe)));
+        Assert.IsFalse(EstadoDaUnidade.Errou(null));
+        Object.Destroy(m.gameObject);
+        perto.transform.position = alvo.transform.position + Vector3.left;
+        EstadoDaUnidade.De(perto).Azarar(1f, 0.6f);
+        perto.ExecutarAtaqueIA(alvo);
+        yield return new WaitForSeconds(0.3f);
+        Assert.AreEqual(alvo.vidaMaxima, alvo.GetVidaAtual(), "com azar certo nao pega");
+        yield return new WaitForSeconds(0.5f);
+        perto.danoBase = 50;
+        perto.ExecutarAtaqueIA(alvo);
+        yield return Ate(() => alvo.GetVidaAtual() < alvo.vidaMaxima, 1f);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_Arrow_FailWithBadLuck([Values] bool azar)
+    {
+        UnidadeController arqueiro = Prefab(Arqueiro, 0f), alvo = Mob("Mamute/MobMamute", 5f);
+        yield return null;
+        if (azar) EstadoDaUnidade.De(arqueiro).Azarar(1f, 10f);
+        arqueiro.ExecutarAtaqueIA(alvo);
+        yield return Ate(() => Object.FindFirstObjectByType<LancaProjetil>() != null, 2f);
+        yield return Ate(() => Object.FindFirstObjectByType<LancaProjetil>() == null, 2f);
+        Assert.AreEqual(azar, alvo.GetVidaAtual() == alvo.vidaMaxima);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_MasterWitch_TurnTroopIntoFrog_AndBack()
+    {
+        UnidadeController alvo = Prefab(Guerreiro, 5f);
+        var anim = alvo.GetComponent<AnimadorCriatura>();
+        yield return null;
+        DadosAnimacaoCriatura gente = anim.Dados;
+        Vector3 tamanho = alvo.transform.localScale;
+        var m = Chefe<MobBruxaMestra>();
+        yield return Ate(() => anim.Disfarcada, 3f);
+        StringAssert.Contains("Sapo", anim.Dados.name);
+        Assert.IsTrue(EstadoDaUnidade.De(alvo).Presa, "sapo nao luta");
+        Assert.Less(alvo.transform.localScale.x, tamanho.x);
+        Object.Destroy(m.gameObject);
+        yield return Ate(() => !anim.Disfarcada && !EstadoDaUnidade.De(alvo).Presa, 5f);
+        Assert.AreSame(gente, anim.Dados);
+        Assert.AreEqual(tamanho, alvo.transform.localScale);
+        anim.Disfarcar(Mob("Sapo/MobSapo", 60f).GetComponent<AnimadorCriatura>().Dados, 0.6f, 9f);
+        anim.Dancar();
+        Assert.AreSame(gente, anim.Dados, "na festa dança como gente");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_GuardianGargoyle_ShareDamage_WithAlliesNear()
+    {
+        var m = Chefe<MobGargulaGuardia>();
+        yield return null;
+        m.ReceberDanoSemProcs(90);
+        Assert.AreEqual(m.vidaMaxima - 90, m.GetVidaAtual(), "sozinha leva tudo");
+        UnidadeController[] perto = { Mob("Mamute/MobMamute", 2f), Mob("Mamute/MobMamute", -2f) };
+        UnidadeController longe = Mob("Mamute/MobMamute", 30f), outra = Chefe<MobGargulaGuardia>(0f, 2f);
+        yield return new WaitForFixedUpdate();
+        yield return null;
+        int antes = m.GetVidaAtual();
+        m.ReceberDanoSemProcs(90);
+        Assert.AreEqual(antes - 30, m.GetVidaAtual());
+        foreach (UnidadeController u in perto) Assert.Less(u.GetVidaAtual(), u.vidaMaxima);
+        foreach (UnidadeController u in new[] { longe, outra }) Assert.AreEqual(u.vidaMaxima, u.GetVidaAtual());
+    }
+
+    [UnityTest]
+    public IEnumerator Should_AlphaWerewolf_BecomeBeast_ThenTurnBack_AndRepeat()
+    {
+        var m = Chefe<MobLobisomemAlfa>();
+        yield return new WaitForSeconds(0.5f);
+        Assert.IsFalse(m.Fera, "sem ninguem perto nao vira");
+        Tropa(5f);
+        float intervalo = m.GetIntervaloAtaque(), tamanho = m.transform.localScale.x;
+        Time.timeScale = 3f;
+        for (int vez = 0; vez < 2; vez++)
+        {
+            yield return Ate(() => m.Fera, 15f);
+            yield return null;
+            Assert.Greater(EstadoDaUnidade.De(m).Passo, 1.5f);
+            Assert.Less(m.GetIntervaloAtaque(), intervalo * 0.7f);
+            Assert.Greater(m.transform.localScale.x, tamanho * 1.2f);
+            yield return Ate(() => !m.Fera, 7f);
+            Assert.AreEqual(1f, EstadoDaUnidade.De(m).Passo);
+            Assert.AreEqual(tamanho, m.transform.localScale.x, 0.001f);
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator Should_QueenCuca_PutFourToSleep_AndHitWakesOne()
+    {
+        UnidadeController[] tropas = { Tropa(3f), Tropa(-3f), Tropa(0f, 3f), Tropa(0f, -3f), Tropa(5f) };
+        yield return null;
+        Chefe<MobCucaRainha>();
+        int Dormem() => tropas.Count(u => EstadoDaUnidade.De(u).Presa);
+        yield return Ate(() => Dormem() > 0, 3f);
+        Assert.AreEqual(4, Dormem());
+        UnidadeController acorda = tropas.First(u => EstadoDaUnidade.De(u).Presa);
+        yield return null;
+        acorda.ReceberDanoSemProcs(5);
+        yield return Ate(() => !EstadoDaUnidade.De(acorda).Presa, 0.5f);
+        Assert.AreEqual(3, Dormem(), "os outros seguem dormindo");
+        yield return Ate(() => Dormem() == 0, 6f);
+    }
 }
 #endif

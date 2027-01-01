@@ -49,7 +49,7 @@ public class FireballProjetil : MonoBehaviour
             IDanificavel danificavel = alvo.GetComponentInParent<IDanificavel>();
 
             if (aoAcertar != null) aoAcertar();
-            else if (danificavel != null && danificavel.EstaVivo)
+            else if (danificavel != null && danificavel.EstaVivo && !EstadoDaUnidade.Errou(Autor))
             {
                 int forte = HabilidadeDoJogador.DanoDoGolpe(Autor, danificavel as UnidadeController, danoAplicar, out _);
                 bool pegou = ServicoAplicacaoDano.Aplicar(

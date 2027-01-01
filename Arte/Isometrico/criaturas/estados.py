@@ -158,6 +158,15 @@ for q in range(4):
     for (x, y), z in zip(((6,29),(14+o,18),(25-o,5)), ZZ): mapa(d, x, y-o//2, z, {'Z': (214,176,255,255)})
     poe('sono', q, contorno(im, (74,44,120,255)), 22, 38+CABECA-10)
 
+# corvos: quatro, rodando em volta do alto da torre. Recortados do ataque do Rei Espantalho: direita (asa alta, baixa) e esquerda
+CORVO = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'corvo.png'))
+for q in range(8):
+    im, d = novo(184, 124); pts = [((q/8+k)/4*2*math.pi, k) for k in range(4)]
+    for a, k in sorted(pts, key=lambda p: math.sin(p[0])):
+        c = CORVO.crop(((i := 2*(math.sin(a) > 0) + (q//2+k) % 2)*56, 0, i*56+56, 64))  # na frente voa para a esquerda
+        im.paste(c, (round(92+62*math.cos(a))-28, round(62+24*math.sin(a)+6*(k % 2))-32), c)
+    poe('corvos', q, contorno(im, (186,176,226,255)), 92, 62+124)
+
 # folha
 L = 512; x = y = alto = 0; lugares = []
 for n, im, px, py in quadros:

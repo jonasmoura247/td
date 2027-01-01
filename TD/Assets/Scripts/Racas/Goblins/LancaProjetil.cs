@@ -67,7 +67,7 @@ public class LancaProjetil : MonoBehaviour
         if (distancia <= distanciaImpacto)
         {
             if (aoAcertar != null) aoAcertar();
-            else if (vidaAlvo != null && vidaAlvo.EstaVivo)
+            else if (vidaAlvo != null && vidaAlvo.EstaVivo && !EstadoDaUnidade.Errou(Autor))
             {
                 Vector3 posFeedback = alvo.position;
                 int forte = HabilidadeDoJogador.DanoDoGolpe(Autor, vidaAlvo as UnidadeController, dano, out bool critico);

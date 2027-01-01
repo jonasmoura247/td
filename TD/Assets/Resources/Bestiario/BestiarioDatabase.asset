@@ -873,6 +873,86 @@ MonoBehaviour:
     icone: {fileID: -882035432, guid: 3dd6351fca61ec54e8b989df575f80dd, type: 3}
     iconeSilhueta: {fileID: -882035432, guid: 3dd6351fca61ec54e8b989df575f80dd, type: 3}
     marcosMortes: a00000009001000020030000
+  - id: mob_viuvanegra
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Vi\xFAva-Negra"
+    descricaoTooltip: "Vi\xFAva-Negra"
+    icone: {fileID: -980989042, guid: f67d76c1fbc36054b8284a32ded5b685, type: 3}
+    iconeSilhueta: {fileID: -980989042, guid: f67d76c1fbc36054b8284a32ded5b685, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_rainhafada
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Rainha Fada
+    descricaoTooltip: Rainha Fada
+    icone: {fileID: 870794805, guid: 885bda809ceb41c48a56ed6b42379bf3, type: 3}
+    iconeSilhueta: {fileID: 870794805, guid: 885bda809ceb41c48a56ed6b42379bf3, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_zumbigigante
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Zumbi Gigante
+    descricaoTooltip: Zumbi Gigante
+    icone: {fileID: 2096056314, guid: 8f87fba9cdcc94249b5014966f5b3592, type: 3}
+    iconeSilhueta: {fileID: 2096056314, guid: 8f87fba9cdcc94249b5014966f5b3592, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_reiespantalho
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Rei Espantalho
+    descricaoTooltip: Rei Espantalho
+    icone: {fileID: 1477555275, guid: b024ea6e2bef58b43887a9d1e9721c9c, type: 3}
+    iconeSilhueta: {fileID: 1477555275, guid: b024ea6e2bef58b43887a9d1e9721c9c, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_banshee
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Banshee
+    descricaoTooltip: Banshee
+    icone: {fileID: -255813166, guid: 558310f8ad0ece24a81c86ede95f6b5a, type: 3}
+    iconeSilhueta: {fileID: -255813166, guid: 558310f8ad0ece24a81c86ede95f6b5a, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_matintaancia
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Matinta Anci\xE3"
+    descricaoTooltip: "Matinta Anci\xE3"
+    icone: {fileID: -1351131611, guid: bed19de8f18bf5742841e5edf8bd3318, type: 3}
+    iconeSilhueta: {fileID: -1351131611, guid: bed19de8f18bf5742841e5edf8bd3318, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_bruxamestra
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Bruxa-Mestra
+    descricaoTooltip: Bruxa-Mestra
+    icone: {fileID: -2024249263, guid: b86e9b38a08000f4b8f0bfbea5efbed0, type: 3}
+    iconeSilhueta: {fileID: -2024249263, guid: b86e9b38a08000f4b8f0bfbea5efbed0, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_gargulaguardia
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "G\xE1rgula Guardi\xE3"
+    descricaoTooltip: "G\xE1rgula Guardi\xE3"
+    icone: {fileID: 254528423, guid: bd59581152b2ad14c892571b01279033, type: 3}
+    iconeSilhueta: {fileID: 254528423, guid: bd59581152b2ad14c892571b01279033, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_lobisomemalfa
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Lobisomem Alfa
+    descricaoTooltip: Lobisomem Alfa
+    icone: {fileID: 462922477, guid: a1a2ab0f7c032764dbdc89d812ed22fd, type: 3}
+    iconeSilhueta: {fileID: 462922477, guid: a1a2ab0f7c032764dbdc89d812ed22fd, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_cucarainha
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Cuca Rainha
+    descricaoTooltip: Cuca Rainha
+    icone: {fileID: -386302981, guid: f2e583fda13ac8e4d89eaea72d44131e, type: 3}
+    iconeSilhueta: {fileID: -386302981, guid: f2e583fda13ac8e4d89eaea72d44131e, type: 3}
+    marcosMortes: a00000009001000020030000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor

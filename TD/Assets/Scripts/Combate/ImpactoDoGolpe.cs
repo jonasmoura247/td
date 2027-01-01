@@ -23,7 +23,9 @@ public static class ImpactoDoGolpe
         [typeof(MobFantasma)] = Sombra, [typeof(MobMatinta)] = Sombra, [typeof(MobFada)] = Sombra, [typeof(MobGenio)] = Sombra, [typeof(MobSemCabeca)] = Sombra,
         [typeof(MobElementalAzul)] = Brasa, [typeof(MobSalamandraRainha)] = Brasa, [typeof(MobBoitataAncestral)] = Brasa, [typeof(MobMulaInfernal)] = Brasa, [typeof(MobTartarugaVulcao)] = Pedra,
         [typeof(MobEsqueletoRei)] = Osso, [typeof(MobMumiaSacerdotisa)] = Osso, [typeof(MobCorpoSecoAnciao)] = Osso, [typeof(MobEscaravelhoDourado)] = Gosma, [typeof(MobEscorpiaoImperador)] = Gosma, [typeof(MobVermeColossal)] = Gosma,
-        [typeof(MobMaeDoOuroReal)] = Brasa, [typeof(MobGenioMaior)] = Sombra
+        [typeof(MobMaeDoOuroReal)] = Brasa, [typeof(MobGenioMaior)] = Sombra,
+        [typeof(MobViuvaNegra)] = Gosma, [typeof(MobZumbiGigante)] = Gosma, [typeof(MobReiEspantalho)] = Madeira, [typeof(MobGargulaGuardia)] = Pedra,
+        [typeof(MobBanshee)] = Sombra, [typeof(MobRainhaFada)] = Sombra, [typeof(MobMatintaAncia)] = Sombra
     };
 
     public static string CorpoDe(UnidadeController u) => Corpos.TryGetValue(u.GetType(), out string corpo) ? corpo : Sangue;

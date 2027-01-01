@@ -166,6 +166,17 @@ public static class AplicarVisualIsometrico
         ("GenioMaior", "Gênio Maior", 0.9f, 7f, "OrbeAzul", "Queimadura"),
         ("MaeDoOuroReal", "Mãe-do-ouro Real", 0.75f, 7f, "OrbeLaranja", ""),
         ("VermeColossal", "Verme Colossal", 1.3f, 2.8f, "", ""),
+        // Chefes da Sombria
+        ("ViuvaNegra", "Viúva-Negra", 1f, 2.6f, "", ""),
+        ("RainhaFada", "Rainha Fada", 0.7f, 7f, "OrbeRoxo", ""),
+        ("ZumbiGigante", "Zumbi Gigante", 1f, 2.6f, "", ""),
+        ("ReiEspantalho", "Rei Espantalho", 0.75f, 2.4f, "", ""),
+        ("Banshee", "Banshee", 0.7f, 6.5f, "OrbeAzul", ""),
+        ("MatintaAncia", "Matinta Anciã", 0.7f, 6.5f, "OrbeRoxo", ""),
+        ("BruxaMestra", "Bruxa-Mestra", 0.85f, 7f, "Pocao", ""),
+        ("GargulaGuardia", "Gárgula Guardiã", 0.95f, 2.6f, "", ""),
+        ("LobisomemAlfa", "Lobisomem Alfa", 0.9f, 2.4f, "", ""),
+        ("CucaRainha", "Cuca Rainha", 0.85f, 7f, "OrbeRoxo", ""),
     };
 
     /// <summary>O que os chefes largam na estrada. Não é criatura: não entra no bestiário.</summary>
@@ -398,6 +409,7 @@ public static class AplicarVisualIsometrico
     {
         AssetDatabase.Refresh();
         ImportadorFolhaBlender.Importar("Assets/Resources/Efeitos/poderes.json"); // a poça de lava
+        ImportadorFolhaBlender.Importar("Assets/Resources/Efeitos/estados.json"); // os corvos
         foreach (string tiro in new[] { "BlocoDeGelo", "Pocao", "Ferrao" })
         {
             ImportadorFolhaBlender.ConfigurarTextura($"{Pasta}/{tiro}.png", 32, SpriteImportMode.Single);
@@ -425,7 +437,7 @@ public static class AplicarVisualIsometrico
             Cadastrar("mob_" + c.folha.ToLowerInvariant(), c.nome, c.folha);
         }
         CriarLargados();
-        foreach ((string quem, string servo) in new[] { ("Farao", PrefabDe("Mumia")), ("ReiRato", PrefabDe("Rato")), ("FormigaRainha", PrefabDoLargado("Ovo")), ("RainhaVespa", PrefabDoLargado("Ninho")) })
+        foreach ((string quem, string servo) in new[] { ("Farao", PrefabDe("Mumia")), ("ReiRato", PrefabDe("Rato")), ("FormigaRainha", PrefabDoLargado("Ovo")), ("RainhaVespa", PrefabDoLargado("Ninho")), ("ViuvaNegra", PrefabDe("Aranha")), ("BruxaMestra", PrefabDe("Sapo")) })
             Editar(PrefabDe(quem), raiz => Definir<MobController>(raiz, "servo", AssetDatabase.LoadAssetAtPath<GameObject>(servo)));
         AssetDatabase.SaveAssets();
         Debug.Log("[AplicarVisualIsometrico] criaturas novas prontas");

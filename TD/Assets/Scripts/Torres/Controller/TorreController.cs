@@ -20,6 +20,8 @@ public class TorreController : MonoBehaviour, IDanificavel
 
     public const float DescansoDoFeitico = 4f; // depois de um feitiço, este tempo livre de outro
     public bool Enfeiticada => Time.time < _feiticoAte;
+    private float _miraRuimAte, _chanceDeErrar;
+    public bool MiraRuim => Time.time < _miraRuimAte;
     public bool PodeEnfeiticar => EstaViva && Time.time >= _feiticoAte + DescansoDoFeitico;
 
     private const float AlturaDaMarca = 4.2f;
@@ -85,6 +87,16 @@ public class TorreController : MonoBehaviour, IDanificavel
         if (marca != null) Destroy(marca.gameObject);
         _mods.RemoverPrimeiro(m => m.tipo == TipoStatTorre.Alcance && m.multiplicador == sobra);
         _curtaAte = 0f;
+    }
+
+    /// <summary>Corvos em volta: cada tiro tem esta chance de ir para o lado.</summary>
+    public bool AtrapalharMira(float chance, float segundos)
+    {
+        if (!EstaViva || MiraRuim || Resistiu()) return false;
+        segundos *= HabilidadeDoJogador.TempoDoFeitico;
+        (_chanceDeErrar, _miraRuimAte) = (chance, Time.time + segundos);
+        EfeitoVisual.Tocar("corvos", transform.position, 9f, 140, segundos);
+        return true;
     }
 
     private bool Resistiu()
@@ -161,7 +173,8 @@ public class TorreController : MonoBehaviour, IDanificavel
             return;
 
         _proximoTiro = Time.time + _atributos.ObterIntervaloEfetivo() / (Enfeiticada ? _ritmo : 1f);
-        TiroDeTorre.Criar(_visual.Disparar(), alvo, dados.tipo, _atributos.ObterDanoEfetivo(), _atributos.ObterDefinicaoDot(), TorreEconomia.Forca(Nivel));
+        TiroDeTorre tiro = TiroDeTorre.Criar(_visual.Disparar(), alvo, dados.tipo, _atributos.ObterDanoEfetivo(), _atributos.ObterDefinicaoDot(), TorreEconomia.Forca(Nivel));
+        if (MiraRuim && Random.value < _chanceDeErrar) tiro.Desviar();
     }
 
     public virtual void ReceberDano(int quantidade)

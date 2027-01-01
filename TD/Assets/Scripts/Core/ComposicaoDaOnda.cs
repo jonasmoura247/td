@@ -20,44 +20,32 @@ public static class ComposicaoDaOnda
     };
 
     /// <summary>
-    /// Os 12 chefes de cada mundo, na ordem em que estreiam. Mundo que ainda não está aqui usa o subchefe e o chefe.
+    /// Os 12 chefes de cada mundo, na ordem em que estreiam.
     /// </summary>
     public static readonly Dictionary<string, string[]> Chefes = new()
     {
         ["natural"] = new[] { "ReiRato", "FormigaRainha", "JavaliGuerra", "RainhaVespa", "SapoBoi", "TigreFantasma", "Ogro", "RainhaAmazona", "SaciVelho", "CentauroCapitao", "CurupiraAnciao", "Ent" },
         ["gelo"] = new[] { "LoboAlfa", "LadraoMor", "RainhaHarpia", "SerpenteAncia", "DamaNevasca", "MorsaAlmirante", "Yeti", "IpupiaraRei", "CapeloboAnciao", "GeneralCongelado", "MamuteCerco", "Dragao" },
         ["magma"] = new[] { "DiabreteMor", "MorcegoRei", "OrcSenhor", "Cerbero", "SalamandraRainha", "SumoCultista", "Golem", "MulaInfernal", "ElementalAzul", "TartarugaVulcao", "BoitataAncestral", "Senhor" },
-        ["deserto"] = new[] { "EsqueletoRei", "EscaravelhoDourado", "AbutreRei", "EscorpiaoImperador", "MumiaSacerdotisa", "NagaRainha", "Minotauro", "CorpoSecoAnciao", "GenioMaior", "MaeDoOuroReal", "VermeColossal", "Farao" }
+        ["deserto"] = new[] { "EsqueletoRei", "EscaravelhoDourado", "AbutreRei", "EscorpiaoImperador", "MumiaSacerdotisa", "NagaRainha", "Minotauro", "CorpoSecoAnciao", "GenioMaior", "MaeDoOuroReal", "VermeColossal", "Farao" },
+        ["sombria"] = new[] { "ViuvaNegra", "RainhaFada", "ZumbiGigante", "ReiEspantalho", "Banshee", "MatintaAncia", "SemCabeca", "BruxaMestra", "GargulaGuardia", "LobisomemAlfa", "CucaRainha", "Lich" }
     };
 
     /// <summary>Todas as criaturas que moram neste mundo, chefes no fim.</summary>
-    public static string[] Moradores(string mundo)
-    {
-        (string[] monstros, string subchefe, string chefe) = Mundos[mundo];
-        return monstros.Union(Chefes.TryGetValue(mundo, out string[] c) ? c : new[] { subchefe, chefe }).ToArray();
-    }
-
-    /// <summary>É criatura comum de algum mundo? Como chefe, vem gigante.</summary>
-    public static bool Comum(string simbolo) => Mundos.Values.Any(m => m.monstros.Contains(simbolo));
+    public static string[] Moradores(string mundo) => Mundos[mundo].monstros.Union(Chefes[mundo]).ToArray();
 
     /// <summary>
-    /// Quem vem em "gelo_3": começa com 3 criaturas e cada fase traz uma nova. O subchefe estreia na fase 5 e o chefe na 10;
-    /// antes deles o chefe é a criatura mais nova, gigante. Sem fase, vale a primeira.
-    /// Mundo com 12 chefes: três por fase e um estreia em cada uma (fase 1 = 1, 2 e 3; fase 10 = 10, 11 e 12).
+    /// Quem vem em "gelo_3": começa com 3 criaturas e cada fase traz uma nova, menos a 5 e a 10. Sem fase, vale a primeira.
+    /// São três chefes por fase e um estreia em cada uma (fase 1 = 1, 2 e 3; fase 10 = 10, 11 e 12).
     /// </summary>
     public static (string[] monstros, string[] chefes) DaFase(string fase)
     {
         string[] partes = (fase ?? "").Split('_');
-        if (!Mundos.TryGetValue(partes[0], out var m)) m = Mundos["natural"];
+        string mundo = Mundos.ContainsKey(partes[0]) ? partes[0] : "natural";
         int n = partes.Length > 1 && int.TryParse(partes[1], out int lido) ? Mathf.Clamp(lido, 1, FaseDoChefe) : 1;
-        int quantas = NoComeco + n - 1 - (n >= FaseDoSubchefe ? 1 : 0) - (n >= FaseDoChefe ? 1 : 0); // nessas duas a novidade é o chefe
-        string[] monstros = m.monstros.Take(quantas).ToArray();
-        if (Chefes.TryGetValue(partes[0], out string[] doze)) return (monstros, doze.Skip(n - 1).Take(3).ToArray());
-        return (monstros, n >= FaseDoChefe ? new[] { m.subchefe, m.subchefe, m.chefe } : new[] { n >= FaseDoSubchefe ? m.subchefe : monstros[^1] });
+        int quantas = NoComeco + n - 1 - (n >= FaseDoSubchefe ? 1 : 0) - (n >= FaseDoChefe ? 1 : 0);
+        return (Mundos[mundo].monstros.Take(quantas).ToArray(), Chefes[mundo].Skip(n - 1).Take(3).ToArray());
     }
-
-    /// <summary>Uma criatura comum no lugar do chefe vem maior e mais forte.</summary>
-    public const float ForcaDoGigante = 2.5f, TamanhoDoGigante = 1.5f;
 
     // Os prefabs das raças servem também ao jogador; como inimigos, valem estes números (onda 1).
     private static readonly (int vida, int dano, float velocidade)[] Tropa = { (60, 7, 10f), (90, 9, 7f), (70, 10, 8f), (110, 11, 6f) };

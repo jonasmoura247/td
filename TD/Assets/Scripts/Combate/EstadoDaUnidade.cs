@@ -25,6 +25,7 @@ public class EstadoDaUnidade : MonoBehaviour
     private const float TempoDoEmpurrao = .25f, VistaAoAtacar = .5f;
     private static readonly Color CorDoEscudo = new Color32(255, 214, 90, 255), CorDoFeitico = new Color32(160, 230, 90, 255), CorSemCura = new Color32(190, 90, 255, 255);
     private static readonly Color Apagada = new(.62f, .8f, 1f, .4f);
+    private float _semAtaqueAte, _azarAte, _chanceDeErrar, _fracaAte, _fraqueza = 1f;
     private Vector2 _fuga;
     private EfeitoVisual _marca;
 
@@ -36,7 +37,7 @@ public class EstadoDaUnidade : MonoBehaviour
     public float Ritmo => (Time.time < _lentaAte ? _ritmoDaTeia : 1f) * RitmoDosElementos;
     /// <summary>Lentidão do frio e do óleo.</summary>
     public float RitmoDosElementos { get; set; } = 1f;
-    public float Dano => (Time.time < _furiaAte ? _dano : 1f) * Rancor;
+    public float Dano => (Time.time < _furiaAte ? _dano : 1f) * (Time.time < _fracaAte ? _fraqueza : 1f) * Rancor;
     /// <summary>Dano que cresce a cada companheira que cai (Frasco escuro).</summary>
     public float Rancor { get; set; } = 1f;
     /// <summary>Quantas vezes mais rápido ela bate; não muda o passo.</summary>
@@ -119,6 +120,38 @@ public class EstadoDaUnidade : MonoBehaviour
         _semCuraAte = Time.time + segundos;
     }
     public static bool SemCura(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._semCuraAte;
+
+    /// <summary>Perde o golpe que estava dando e não começa outro por um tempo. Ainda anda.</summary>
+    public void Interromper(float segundos)
+    {
+        _semAtaqueAte = Time.time + segundos;
+        if (TryGetComponent(out AnimadorCriatura animador)) animador.PararGolpe();
+        EfeitoVisual.Tocar("medo", transform.position, 8f, NaFrente, segundos, 0f, transform);
+    }
+    public static bool SemAtaque(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._semAtaqueAte;
+
+    /// <summary>Azar: cada golpe ou tiro dela tem esta chance de falhar.</summary>
+    public void Azarar(float chance, float segundos)
+    {
+        if (Time.time >= _azarAte && EfeitoVisual.Tocar("marca", transform.position, 1f, NaFrente, segundos, 0f, transform) is EfeitoVisual m) m.Pintar(CorSemCura).Desvio = Vector3.up * 3.2f;
+        (_chanceDeErrar, _azarAte) = (chance, Time.time + segundos);
+    }
+
+    /// <summary>O azar pegou neste golpe?</summary>
+    public static bool Errou(UnidadeController u)
+    {
+        if (u == null || !u.TryGetComponent(out EstadoDaUnidade e) || Time.time >= e._azarAte || Random.value >= e._chanceDeErrar) return false;
+        Combinacoes.Avisar(u, "Errou!", CorSemCura);
+        return true;
+    }
+
+    /// <summary>Bate mais fraco por um tempo (0.5 = metade). Verdadeiro se ainda não estava fraca.</summary>
+    public bool Enfraquecer(float sobra, float segundos)
+    {
+        bool nova = Time.time >= _fracaAte;
+        (_fraqueza, _fracaAte) = (sobra, Time.time + segundos);
+        return nova;
+    }
 
     /// <summary>Ninguém consegue mirar nela por um tempo.</summary>
     public void Sumir(float segundos) => _sumidaAte = Time.time + segundos;

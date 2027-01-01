@@ -261,19 +261,5 @@ public class HabilidadesTests
             if (onda is 2 or 5 or 7) Assert.AreEqual(chefes[chefes.Length == 1 || onda == 2 ? 0 : onda == 5 ? 1 : 2], fila[0], "chefe na frente");
         }
     }
-
-    [UnityTest]
-    public IEnumerator Should_BringNewestAsGiantBoss_BeforeSubchief([Values("sombria_1", "sombria_4")] string fase)
-    {
-        yield return Abrir(fase);
-        var ondas = Object.FindFirstObjectByType<WaveManager>();
-        typeof(WaveManager).GetField("numeroWave", Privado).SetValue(ondas, 2);
-        typeof(WaveManager).GetMethod("DefinirProximaWave", Privado).Invoke(ondas, null);
-        ondas.ForcarInicioWave();
-        yield return new WaitForSeconds(2f);
-        GameObject[] vivos = ondas.InimigosVivos.Where(g => g != null).ToArray();
-        Assert.AreEqual(1.5f, vivos[0].transform.localScale.x, 0.01f);
-        Assert.IsTrue(vivos.Skip(1).All(g => g.transform.localScale.x < 1.2f), "so o primeiro e gigante");
-    }
 }
 #endif

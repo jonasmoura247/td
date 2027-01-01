@@ -9,6 +9,8 @@ public class TiroDeTorre : MonoBehaviour
     public const int SaltosDoRaio = 2;
     public const float RaioDoSalto = 4.5f, TempoDoTornado = 3f, TempoDaPoca = 4f;
 
+    private const float LongeDoAlvo = 3.5f; // mais que o raio de qualquer explosão
+
     private TipoTorre _tipo;
     private Transform _alvo;
     private Vector3 _saida, _fim;
@@ -31,6 +33,14 @@ public class TiroDeTorre : MonoBehaviour
         if (tipo == TipoTorre.Besta) FlechaNoMapa.Por(t.gameObject, dano);
         t.Mover();
         return t;
+    }
+
+    /// <summary>Vai cair longe do alvo.</summary>
+    public void Desviar()
+    {
+        float g = Random.value * 2f * Mathf.PI;
+        (_alvo, _fim) = (null, _fim + new Vector3(Mathf.Cos(g), Mathf.Sin(g)) * LongeDoAlvo);
+        TextoDanoFlutuante.Criar(_saida + Vector3.up * 2f, "Errou!", Color.white, 34, 0.9f);
     }
 
     private void Update()

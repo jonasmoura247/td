@@ -91,6 +91,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>Executa o golpe quando a arma acerta. Se esta unidade morrer antes, o golpe não sai.</summary>
     public void NoMomentoDoGolpe(System.Action golpe)
     {
+        if (EstadoDaUnidade.SemAtaque(this)) return;
         if (AtrasoDoGolpe <= 0f)
             golpe();
         else
@@ -100,7 +101,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     private System.Collections.IEnumerator EsperarGolpe(System.Action golpe)
     {
         yield return new WaitForSeconds(AtrasoDoGolpe);
-        if (estaVivo) golpe();
+        if (estaVivo && !EstadoDaUnidade.SemAtaque(this)) golpe();
     }
 
     private static readonly Vector3 AlturaDaMao = new Vector3(0f, 1.6f);
@@ -271,6 +272,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (!estaVivo || quantidade <= 0)
             return;
 
+        quantidade = Repartir(quantidade);
         vidaAtual -= quantidade;
         if (vidaAtual <= 0 && HabilidadeDoJogador.Milagre(this)) vidaAtual = Mathf.Max(1, vidaMaxima / 2);
 
@@ -286,6 +288,9 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             ClaraoDeDano.Piscar(this);
         AoPerderVida(quantidade);
     }
+
+    /// <summary>Passa parte do dano para outros. Devolve o que fica com ela.</summary>
+    protected virtual int Repartir(int quantidade) => quantidade;
 
     protected virtual void AoPerderVida(int quantidade) { }
 
@@ -425,7 +430,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>O golpe corpo a corpo acertando.</summary>
     protected void Ferir(UnidadeController alvo, TipoDanoCombate tipo = TipoDanoCombate.Fisico, float vezes = 1f)
     {
-        if (!Alcanca(alvo, AtrasoDoGolpe)) return;
+        if (!Alcanca(alvo, AtrasoDoGolpe) || EstadoDaUnidade.Errou(this)) return;
         if (Voa && !AtacaDeLonge) Descer();
         int dano = HabilidadeDoJogador.DanoDoGolpe(this, alvo, Mathf.RoundToInt(GetDanoAtaque() * vezes), out bool critico);
         bool pegou = ServicoAplicacaoDano.Aplicar(

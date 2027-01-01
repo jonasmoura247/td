@@ -19,11 +19,17 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
     private float _ritmoAtaque = 1f;
     private float _travadoAte;
     private float _queda; // 1 = desmontando, -1 = remontando
+    private DadosAnimacaoCriatura _deVerdade; // enquanto disfarçada
+    private Vector3 _tamanho;
+    private float _disfarceAte;
 
     public AcaoCriatura Acao { get; private set; } = AcaoCriatura.Parado;
     public int Direcao { get; private set; }
     /// <summary>Com a carga nas costas até largar.</summary>
     public bool Carregando { get; set; }
+
+    public DadosAnimacaoCriatura Dados => dados;
+    public bool Disfarcada => _deVerdade != null;
 
     public void Configurar(DadosAnimacaoCriatura novosDados) => dados = novosDados;
 
@@ -40,7 +46,7 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
 
     private void AoAtacar()
     {
-        if (dados == null || Acao is AcaoCriatura.Dancar or AcaoCriatura.Morrer) return;
+        if (dados == null || Acao is AcaoCriatura.Dancar or AcaoCriatura.Morrer || EstadoDaUnidade.SemAtaque(_unidade)) return;
 
         // Quem ataca rápido acelera a animação; quem ataca devagar não a arrasta.
         DadosAnimacaoCriatura.Acao ataque = dados.Obter(AcaoCriatura.Atacar);
@@ -72,6 +78,7 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
     /// <summary>A comemoração, até sair do mapa. Continua com o jogo parado no fim da partida.</summary>
     public void Dancar()
     {
+        TirarDisfarce();
         (Carregando, _travadoAte) = (false, 0f);
         Trocar(AcaoCriatura.Dancar);
     }
@@ -87,11 +94,35 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
         return dados == null ? 0f : dados.Obter(AcaoCriatura.Morrer).Duracao;
     }
 
+    /// <summary>Larga o golpe no meio.</summary>
+    public void PararGolpe()
+    {
+        if (Acao == AcaoCriatura.Atacar) Trocar(AcaoCriatura.Parado);
+    }
+
+    /// <summary>Fica com o desenho de outra criatura por um tempo.</summary>
+    public void Disfarcar(DadosAnimacaoCriatura outra, float tamanho, float segundos)
+    {
+        if (dados == null || Disfarcada) return;
+        (_deVerdade, _tamanho, _disfarceAte, dados) = (dados, transform.localScale, Time.time + segundos, outra);
+        transform.localScale *= tamanho;
+        Trocar(AcaoCriatura.Parado);
+    }
+
+    private void TirarDisfarce()
+    {
+        if (!Disfarcada) return;
+        transform.localScale = _tamanho;
+        (dados, _deVerdade) = (_deVerdade, null);
+        Trocar(AcaoCriatura.Parado);
+    }
+
     /// <summary>Segura o quadro atual por um instante.</summary>
     public void Travar(float segundos) => _travadoAte = Mathf.Max(_travadoAte, Time.time + segundos);
 
     private void LateUpdate()
     {
+        if (Time.time >= _disfarceAte) TirarDisfarce();
         if (dados == null || Time.time < _travadoAte) return;
 
         float dt = Time.deltaTime;
