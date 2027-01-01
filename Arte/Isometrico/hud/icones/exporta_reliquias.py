@@ -2,10 +2,11 @@
 import json,os
 from PIL import Image
 from reliquias import tudo,apagada,REL,SINAL,D
+from reliquias2 import tudo2,REL2
 A=D+'/../../../../TD/Assets/Resources/'
-IDS='moeda dado martelo bota lanterna sino cantil ampulheta contrato coroa ovo presa ferrao lingua pele clava penas gorro trompa pegada semente uivo saco pena escama veu marfim coracao anzol frasco peitoral osso sopro'.split()
+IDS='moeda dado martelo bota lanterna sino cantil ampulheta contrato coroa ovo presa ferrao lingua pele clava penas gorro trompa pegada semente uivo saco pena escama veu marfim coracao anzol frasco peitoral osso sopro espelho calice faixa coleira cauda adaga nucleo ferradura chama casco olho_fogo vulcao cranio escaravelho garra escorpiao sagrada olho_pedra chifre boneco lampada pepita dente mascara novelo varinha mao chapeu pente apito abobora caldeirao asa lua caixinha livro'.split()
 RUNAS='runa_eco_guerreiro runa_crit_guerreiro toque_venenoso runa_brasa runa_geada runa_faisca runa_corte runa_oleo runa_peso runa_casco runa_cacador runa_carrasco runa_corrente runa_estouro runa_ganancia runa_medo runa_silencio runa_sede'.split()
-rel,run=tudo(); nomes=[n for _,l in REL for n,_ in l]; assert len(IDS)==len(nomes)==33 and len(RUNAS)==len(SINAL)==18
+rel,run=tudo(); rel.update(tudo2()); nomes=[n for _,l in REL for n,_ in l]+[x[0] for _,l in REL2 for x in l]; assert len(set(IDS))==len(rel)==len(nomes)==69 and len(RUNAS)==len(SINAL)==18
 for i,n in zip(IDS,nomes): print(i,'=',n,end='; ')
 L=[(i,rel[n]) for i,n in zip(IDS,nomes)]+[('apagada_'+i,apagada(rel[n])) for i,n in zip(IDS,nomes)]+[(i,run[n]) for i,n in zip(RUNAS,SINAL)]
 for v in 'olho carvao bussola'.split(): L.append(('apagada_'+v,apagada(Image.open(f'{A}Hud/reliq_{v}_46.png').convert('RGBA'))))

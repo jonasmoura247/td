@@ -35,7 +35,7 @@ public static class ServicoAplicacaoDano
             if (pedido.Tipo == TipoDanoCombate.Fisico) quantidade = Mathf.CeilToInt(quantidade * ItensDeHeroi.DanoFisicoNo(blindado));
             if (ElementosDaUnidade.Tem(blindado, Elemento.Choque)) quantidade = Mathf.CeilToInt(quantidade * ElementosDaUnidade.DanoComChoque);
             if (EstadoDaUnidade.Marcada(blindado)) quantidade = Mathf.CeilToInt(quantidade * (1f + HabilidadeDoJogador.DanoNoMarcado));
-            if (blindado.faccao == Faccao.Inimigo) quantidade = Mathf.RoundToInt(quantidade * (ReliquiaDoJogador.DanoNoInimigo(blindado) + RunaEstadoInimigo.DanoAMais(blindado)));
+            if (blindado.faccao == Faccao.Inimigo) quantidade = Mathf.RoundToInt(quantidade * (ReliquiaDoJogador.DanoNoInimigo(blindado, pedido.Tipo) + RunaEstadoInimigo.DanoAMais(blindado)));
             quantidade = EstadoDaUnidade.DepoisDoEscudo(blindado, quantidade);
             if (quantidade <= 0) return false;
             pedido.ValorExibicao = quantidade;

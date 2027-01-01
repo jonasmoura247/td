@@ -393,6 +393,7 @@ public class WaveManager : MonoBehaviour
         botaoPlay.interactable = false;
 
         OnWaveIniciada?.Invoke();
+        ReliquiaDoJogador.ComecarOnda(Random.value);
 
         AtualizarHudOndas();
 
@@ -555,6 +556,7 @@ public class WaveManager : MonoBehaviour
 
         GameObject inimigo = Nascer(prefab, pontoInicial.position + (Vector3)offset, 1f);
         inimigo.GetComponent<UnidadeController>().Chefe = chefe;
+        ReliquiaDoJogador.AoEntrar(inimigo.GetComponent<UnidadeController>());
         if (inimigo.TryGetComponent(out MovimentoUnidade mov)) mov.DefinirRota(rota);
     }
 

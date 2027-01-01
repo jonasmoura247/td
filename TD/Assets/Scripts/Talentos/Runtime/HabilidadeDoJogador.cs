@@ -81,9 +81,9 @@ public static class HabilidadeDoJogador
 
     public static float Dano(UnidadeController u)
     {
-        if (u.faccao != Faccao.Jogador) return 1f;
-        if (Tem("gob_empurra")) return 1f + DanoPorPerto * Mathf.Min(MaximoPerto, Combinacoes.Vizinhos(u.transform.position, RaioDoBando, Faccao.Jogador).Count(v => v != u));
-        return Tem("ana_febre") && OuroManager.Instance != null ? 1f + Mathf.Min(MaximoDaFebre, OuroManager.Instance.GetOuro() / 100 * DanoPorCem) : 1f;
+        if (u.faccao != Faccao.Jogador) return ReliquiaDoJogador.DanoDoInimigo(u);
+        if (Tem("gob_empurra")) return ReliquiaDoJogador.DanoDaTropa * (1f + DanoPorPerto * Mathf.Min(MaximoPerto, Combinacoes.Vizinhos(u.transform.position, RaioDoBando, Faccao.Jogador).Count(v => v != u)));
+        return ReliquiaDoJogador.DanoDaTropa * (Tem("ana_febre") && OuroManager.Instance != null ? 1f + Mathf.Min(MaximoDaFebre, OuroManager.Instance.GetOuro() / 100 * DanoPorCem) : 1f);
     }
 
     /// <summary>Verdadeiro se a tropa escapou deste golpe.</summary>
@@ -108,6 +108,7 @@ public static class HabilidadeDoJogador
         {
             if (Tem("hum_luz") && MortoVivo(alvo)) vezes += DanoDaLuz;
             if (Tem("hum_coragem") && autor is not HeroiPirataController && Combinacoes.Vizinhos(autor.transform.position, RaioDaCoragem, Faccao.Jogador).Any(v => v is HeroiPirataController)) vezes += DanoDaCoragem;
+            vezes += ReliquiaDoJogador.DanoDoGolpe(autor, alvo);
             if (autor is HumanoArqueiroController)
             {
                 critico = Tem("hum_mira") && Sorte(ChanceDeMira);
@@ -121,6 +122,7 @@ public static class HabilidadeDoJogador
                 if (Tem("elf_tempestade")) vezes *= 1f - DanoPerdidoNaTempestade;
             }
             if (autor is AnaoBucaneiro && Tem("ana_chumbo") && distancia <= Perto) vezes += DanoDePerto;
+            if (!critico && ReliquiaDoJogador.Critico()) (critico, vezes) = (true, vezes * autor.multiplicadorCritico);
         }
         else if (Tem("ana_aco")) vezes = 1f - MenosComAco;
         else if (alvo is HumanoGuerreiro)
@@ -136,10 +138,10 @@ public static class HabilidadeDoJogador
 
     public static bool MortoVivo(UnidadeController u) => u is MobEsqueleto or MobZumbie or MobMumia or MobFarao or MobCorpoSeco or MobFantasma or MobEspirito or MobSemCabeca or MobLich;
 
-    private static bool Parado(UnidadeController u) => !u.TryGetComponent(out Rigidbody2D rb) || rb.linearVelocity.magnitude < QuaseParado;
+    internal static bool Parado(UnidadeController u) => !u.TryGetComponent(out Rigidbody2D rb) || rb.linearVelocity.magnitude < QuaseParado;
 
     /// <summary>Sem animação não há costas: conta como de frente.</summary>
-    private static bool DeFrente(UnidadeController alvo, UnidadeController autor)
+    internal static bool DeFrente(UnidadeController alvo, UnidadeController autor)
     {
         if (!alvo.TryGetComponent(out AnimadorCriatura a)) return true;
         int d = Mathf.Abs(DirecaoIsometrica.De(autor.transform.position - alvo.transform.position, a.Direcao) - a.Direcao);
@@ -173,8 +175,10 @@ public static class HabilidadeDoJogador
     /// <summary>Depois que o golpe ou tiro de uma tropa pega, tenha ou não matado.</summary>
     public static void AoPegar(UnidadeController autor, UnidadeController alvo)
     {
+        if (autor.faccao == Faccao.Inimigo && alvo.faccao == Faccao.Jogador) ReliquiaDoJogador.AoApanhar(alvo, autor);
         if (autor.faccao != Faccao.Jogador || alvo.faccao == Faccao.Jogador) return;
         ItensDeHeroi.AoPegar(autor, alvo);
+        ReliquiaDoJogador.AoBater(autor, alvo);
         if (Tem("ana_pesado") && autor is AnaoBucaneiro) Estourar(alvo, Mathf.Max(1, Mathf.RoundToInt(autor.GetDanoAtaque() * ParteDoTiroPesado)));
         if (Tem("ana_cerveja") && autor.EstaVivo && Sorte(ChanceDeGole))
         {
@@ -317,7 +321,7 @@ public static class HabilidadeDoJogador
     public static int OuroDaMina(int ouro)
     {
         if (Tem("gob_saqueador") && Object.FindFirstObjectByType<WaveManager>() is { OndaAtiva: false }) return 0;
-        return Mathf.RoundToInt(ouro * (Tem("ana_picareta") ? 1f + OuroDaPicareta : 1f)) * (Tem("ana_veio") && Sorte(ChanceDeVeio) ? 2 : 1);
+        return Mathf.RoundToInt(ouro * (Tem("ana_picareta") ? 1f + OuroDaPicareta : 1f) * ReliquiaDoJogador.OuroDaMina) * (Tem("ana_veio") && Sorte(ChanceDeVeio) ? 2 : 1);
     }
 
     public static void AoEntregarOuro()

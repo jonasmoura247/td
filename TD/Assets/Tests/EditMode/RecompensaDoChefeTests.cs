@@ -80,7 +80,7 @@ public class RecompensaDoChefeTests
     public void Should_HaveEveryRelicReady_OnePerChief()
     {
         ReliquiaDef[] todas = Reliquias.entradas;
-        Assert.AreEqual(36, todas.Length);
+        Assert.AreEqual(72, todas.Length);
         CollectionAssert.AllItemsAreUnique(todas.Select(r => r.idReliquia));
         foreach (ReliquiaDef r in todas)
         {
@@ -90,11 +90,11 @@ public class RecompensaDoChefeTests
             Assert.IsNotEmpty(r.descricao, r.idReliquia);
         }
         ReliquiaDef[] deChefe = todas.Where(r => r.chefe != "").ToArray();
-        Assert.AreEqual(24, deChefe.Length);
+        Assert.AreEqual(60, deChefe.Length);
         CollectionAssert.AllItemsAreUnique(deChefe.Select(r => r.chefe));
         BestiarioDatabase b = BestiarioCatalogoUtil.CarregarOuNull(null);
         foreach (ReliquiaDef r in deChefe) Assert.IsNotNull(b.ObterCriatura(r.chefe), r.chefe);
-        foreach (string mundo in new[] { "Natural", "Gelo" })
+        foreach (string mundo in new[] { "Natural", "Gelo", "Magma", "Deserto", "Sombria" })
             CollectionAssert.AreEquivalent(ComposicaoDaOnda.Chefes[mundo.ToLowerInvariant()], deChefe.Where(r => r.mundo == mundo).Select(r => MenuLobby.DesenhoDoBicho(r.chefe)), "cada chefe tem a sua");
         Assert.AreEqual(18, b.runas.Length);
         foreach (BestiarioRunaDef r in b.runas) Assert.IsNotNull(r.icone, r.id);

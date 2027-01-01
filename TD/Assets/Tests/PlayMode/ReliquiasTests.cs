@@ -326,6 +326,341 @@ public class ReliquiasTests
         if (sim) Assert.IsTrue(Vivos<MobLobo>(Faccao.Jogador)[0].Reforco, "nao paga nem conta como tropa perdida");
     }
 
+    // ─── Magma, Deserto e Sombria ───
+
+    private static bool Queima(UnidadeController u) => u.TryGetComponent(out ControladorEfeitosStatusUnidade e) && e.Tem(TipoEfeitoStatusDot.Queimadura);
+    private static void Pegar(UnidadeController u, TipoEfeitoStatusDot mal) => ControladorEfeitosStatusUnidade.De(u).AplicarOuRenovar(DefinicaoDanoPorTempoSO.Padrao(mal));
+
+    [Test]
+    public void Should_ChangePlainNumbers_OfTheLastThreeWorlds([Values] bool sim)
+    {
+        Levar(sim, "pepita");
+        Assert.AreEqual(sim ? 115 : 100, H.OuroDaMina(100));
+        Levar(sim, "varinha");
+        Assert.AreEqual(sim ? 60 : 50, R.DanoDoPoder(50));
+        Levar(sim, "apito");
+        Assert.AreEqual(sim, R.Critico());
+        H.SorteFixa = .99f;
+        Assert.IsFalse(R.Critico());
+    }
+
+    [Test]
+    public void Should_HitHarder_DependingOnWhoHitsWhom([Values] bool sim)
+    {
+        UnidadeController t = Tropa(0f), e = Inimigo(2f), outro = Inimigo(4f);
+        int Golpe(UnidadeController alvo) => H.DanoDoGolpe(t, alvo, 100, out bool _);
+        Levar(sim, "faixa");
+        Assert.AreEqual(100, Golpe(e), "inteira bate normal");
+        t.PerderVida(750, false);
+        Assert.AreEqual(sim ? 130 : 100, Golpe(e));
+        Levar(sim, "chifre");
+        Assert.AreEqual(100, Golpe(e), "o primeiro e normal");
+        H.AoPegar(t, e);
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim ? 108 : 100, Golpe(e));
+        Assert.AreEqual(100, Golpe(outro), "outro alvo nao conta");
+        for (int i = 0; i < 9; i++) H.AoPegar(t, e);
+        Assert.AreEqual(sim ? 120 : 100, Golpe(e), "para em 20%");
+        H.AoPegar(t, outro);
+        Assert.AreEqual(100, Golpe(e), "trocou, recomeca");
+        Levar(sim, "apito");
+        Assert.AreEqual(sim ? 150 : 100, H.DanoDoGolpe(t, e, 100, out bool critico));
+        Assert.AreEqual(sim, critico);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_HitHarder_FromBehind([Values] bool sim)
+    {
+        Levar(sim, "escaravelho");
+        UnidadeController lobo = HabilidadesTests.Mob("Lobo/MobLobo", 0f);
+        yield return null;
+        var a = lobo.GetComponent<AnimadorCriatura>();
+        int[] danos = Enumerable.Range(0, 8).Select(i =>
+        {
+            float volta = i * Mathf.PI / 4f;
+            UnidadeController t = Tropa(0f);
+            t.transform.position = new Vector3(Mathf.Cos(volta), Mathf.Sin(volta)) * 3f;
+            return H.DanoDoGolpe(t, lobo, 100, out bool _);
+        }).ToArray();
+        Assert.IsNotNull(a);
+        CollectionAssert.Contains(danos, 100, "de frente e normal");
+        Assert.AreEqual(sim, danos.Contains(120), "pelas costas");
+    }
+
+    [Test]
+    public void Should_HurtMore_WithFire_AndAlmostDead([Values] bool sim)
+    {
+        void Fogo(UnidadeController u, TipoDanoCombate tipo) => ServicoAplicacaoDano.Aplicar(u, u.transform.position, 100, PedidoDanoFlutuante.Criar(100, tipo), false, golpe: false);
+        Levar(sim, "chama");
+        UnidadeController a = Inimigo(0f), b = Inimigo(20f), nossa = Tropa(40f);
+        Fogo(a, TipoDanoCombate.Fogo);
+        Fogo(b, TipoDanoCombate.Veneno);
+        Fogo(nossa, TipoDanoCombate.Fogo);
+        Assert.AreEqual(sim ? 120 : 100, Perdeu(a));
+        Assert.AreEqual(100, Perdeu(b));
+        Assert.AreEqual(100, Perdeu(nossa));
+        Levar(sim, "garra");
+        Fogo(b, TipoDanoCombate.Veneno);
+        Assert.AreEqual(200, Perdeu(b), "com muita vida e normal");
+        b.PerderVida(600, false);
+        Fogo(b, TipoDanoCombate.Veneno);
+        Assert.AreEqual(sim ? 920 : 900, Perdeu(b));
+    }
+
+    [Test]
+    public void Should_HitTwice_OrThreeAtOnce([Values] bool sim)
+    {
+        UnidadeController t = Tropa(0f), e = Inimigo(2f), a = Inimigo(3f), b = Inimigo(4f), c = Inimigo(4.5f), longe = Inimigo(30f);
+        Levar(sim, "espelho");
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim ? 100 : 0, Perdeu(e));
+        Levar(sim, "coleira");
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim ? 2 : 0, new[] { a, b, c }.Count(u => Perdeu(u) == 100), "so mais dois");
+        Assert.AreEqual(0, Perdeu(longe));
+    }
+
+    [Test]
+    public void Should_HealMeleeOnHit_AndSpeedUpOnKill([Values] bool sim)
+    {
+        Levar(sim, "calice");
+        UnidadeController t = Tropa(0f), e = Inimigo(2f);
+        t.PerderVida(500, false);
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim ? 494 : 500, Perdeu(t));
+        Levar(sim, "lua");
+        H.AoPegar(t, e);
+        Assert.AreEqual(1f, EstadoDaUnidade.De(t).PressaNoGolpe, "nao matou");
+        e.ReceberDanoSemProcs(5000);
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim ? 1.2f : 1f, EstadoDaUnidade.De(t).PressaNoGolpe, .001f);
+    }
+
+    [Test]
+    public void Should_StopOnlyCommonEnemies([Values("olho_pedra", "caixinha", "caldeirao")] string nome, [Values] bool sim)
+    {
+        Levar(sim, nome);
+        UnidadeController t = Tropa(0f), e = HabilidadesTests.Mob("Lobo/MobLobo", 2f), chefe = HabilidadesTests.Mob("Lobo/MobLobo", 4f);
+        foreach (UnidadeController u in new[] { e, chefe }) { u.DefinirFaccaoParaSpawn(Faccao.Inimigo); u.SincronizarVidaAposSpawn(); }
+        chefe.Chefe = true;
+        H.AoPegar(t, e);
+        H.AoPegar(t, chefe);
+        Assert.AreEqual(sim, EstadoDaUnidade.De(e).Presa);
+        Assert.IsFalse(EstadoDaUnidade.De(chefe).Presa);
+        Assert.AreEqual(sim && nome == "caldeirao", e.GetComponent<AnimadorCriatura>().Disfarcada);
+    }
+
+    [Test]
+    public void Should_BlindOnce_Interrupt_AndBurn([Values] bool sim)
+    {
+        UnidadeController t = Tropa(0f), e = Inimigo(2f);
+        Levar(sim, "olho_fogo");
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim, EstadoDaUnidade.Errou(e));
+        Assert.IsFalse(EstadoDaUnidade.Errou(e), "so o proximo");
+        Levar(sim, "pente");
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim, EstadoDaUnidade.SemAtaque(e));
+        Levar(sim, "ferradura");
+        H.AoPegar(t, e);
+        Assert.AreEqual(sim, Queima(e));
+    }
+
+    [Test]
+    public void Should_MakeOnlyRangedEnemiesMiss([Values] bool sim)
+    {
+        Levar(sim, "chapeu");
+        UnidadeController harpia = HabilidadesTests.Mob("Harpia/MobHarpia", 0f), lobo = HabilidadesTests.Mob("Lobo/MobLobo", 20f);
+        foreach (UnidadeController u in new[] { harpia, lobo }) u.DefinirFaccaoParaSpawn(Faccao.Inimigo);
+        Assert.AreEqual(sim, EstadoDaUnidade.Errou(harpia));
+        Assert.IsFalse(EstadoDaUnidade.Errou(lobo));
+        harpia.DefinirFaccaoParaSpawn(Faccao.Jogador);
+        Assert.IsFalse(EstadoDaUnidade.Errou(harpia), "a nossa nao erra");
+    }
+
+    [Test]
+    public void Should_WeakenEnemies([Values] bool sim)
+    {
+        UnidadeController t = Tropa(0f), e = Inimigo(2f);
+        Levar(sim, "escorpiao");
+        Assert.AreEqual(100, e.GetDanoAtaque());
+        Pegar(e, TipoEfeitoStatusDot.Veneno);
+        Assert.AreEqual(sim ? 85 : 100, e.GetDanoAtaque());
+        Levar(sim, "mao");
+        H.AoPegar(e, t);
+        Assert.AreEqual(sim ? 90 : 100, e.GetDanoAtaque());
+        Assert.AreEqual(100, t.GetDanoAtaque());
+        Levar(sim, "sagrada");
+        foreach (UnidadeController u in new[] { t, e }) { u.PerderVida(500, false); u.CurarVida(100); }
+        Assert.AreEqual(sim ? 450 : 400, Perdeu(e));
+        Assert.AreEqual(400, Perdeu(t), "as nossas se curam inteiro");
+    }
+
+    [Test]
+    public void Should_CurseWhoKillsATroop([Values] bool sim)
+    {
+        Levar(sim, "boneco");
+        UnidadeController viva = Tropa(0f), morta = Tropa(10f), e = Inimigo(2f), chefe = Inimigo(12f);
+        chefe.Chefe = true;
+        H.AoPegar(e, viva);
+        Assert.AreEqual(0, Perdeu(e));
+        morta.ReceberDanoSemProcs(5000);
+        H.AoPegar(e, morta);
+        H.AoPegar(chefe, morta);
+        Assert.AreEqual(sim ? 150 : 0, Perdeu(e));
+        Assert.AreEqual(sim ? 30 : 0, Perdeu(chefe));
+    }
+
+    [Test]
+    public void Should_TakeLessDamage_StandingStill_AndShareIt([Values] bool sim)
+    {
+        Levar(sim, "casco");
+        UnidadeController t = Tropa(0f), e = Inimigo(2f);
+        Assert.AreEqual(sim ? 88 : 100, H.DanoDoGolpe(e, t, 100, out bool _));
+        t.GetComponent<Rigidbody2D>().linearVelocity = Vector2.right * 5f;
+        Assert.AreEqual(100, H.DanoDoGolpe(e, t, 100, out bool _), "andando nao vale");
+        Levar(sim, "asa");
+        UnidadeController a = Tropa(30f), b = Tropa(31f), c = Tropa(32f), so = Tropa(60f);
+        a.PerderVida(100, false);
+        so.PerderVida(100, false);
+        Assert.AreEqual(sim ? 80 : 100, Perdeu(a));
+        Assert.AreEqual(sim ? 20 : 0, Perdeu(b) + Perdeu(c));
+        Assert.AreEqual(100, Perdeu(so));
+    }
+
+    [Test]
+    public void Should_SurviveWithOneLife([Values] bool sim)
+    {
+        Levar(sim, "cranio");
+        UnidadeController t = Tropa(0f), e = Inimigo(20f);
+        foreach (UnidadeController u in new[] { t, e }) u.PerderVida(5000, false);
+        Assert.AreEqual(sim, t.EstaVivo);
+        if (sim) Assert.AreEqual(1, t.GetVidaAtual());
+        Assert.IsFalse(e.EstaVivo);
+        H.SorteFixa = .99f;
+        t.PerderVida(5000, false);
+        Assert.IsFalse(t.EstaVivo);
+    }
+
+    [Test]
+    public void Should_HealAround_WhenTroopFalls([Values] bool sim)
+    {
+        Levar(sim, "adaga");
+        UnidadeController perto = Tropa(0f), longe = Tropa(40f), cai = Tropa(2f);
+        foreach (UnidadeController u in new[] { perto, longe }) u.PerderVida(500, false);
+        cai.ReceberDanoSemProcs(5000);
+        Assert.AreEqual(sim ? 350 : 500, Perdeu(perto));
+        Assert.AreEqual(500, Perdeu(longe));
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ComeBackAsSkeleton_ForAWhile([Values] bool sim)
+    {
+        Levar(sim, "livro");
+        Inimigo(40f).ForcaDaOnda = 3f;
+        Tropa(0f).ReceberDanoSemProcs(5000);
+        yield return null;
+        MobEsqueleto[] e = Vivos<MobEsqueleto>(Faccao.Jogador);
+        Assert.AreEqual(sim ? 1 : 0, e.Length);
+        if (!sim) yield break;
+        Assert.AreEqual(3f, e[0].ForcaDaOnda, "acompanha a forca da onda");
+        e[0].ReceberDanoSemProcs(100000);
+        yield return null;
+        Assert.IsEmpty(Vivos<MobEsqueleto>(Faccao.Jogador), "o esqueleto nao volta de novo");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_RaiseTwoMummies_OnlyFromChiefs([Values] bool sim)
+    {
+        Levar(sim, "mascara");
+        Inimigo(0f).ReceberDanoSemProcs(5000);
+        yield return null;
+        Assert.IsEmpty(Vivos<MobMumia>(Faccao.Jogador));
+        UnidadeController chefe = Inimigo(10f);
+        chefe.Chefe = true;
+        chefe.ReceberDanoSemProcs(5000);
+        yield return null;
+        Assert.AreEqual(sim ? 2 : 0, Vivos<MobMumia>(Faccao.Jogador).Length);
+        Assert.IsEmpty(Vivos<MobMumia>(Faccao.Inimigo));
+    }
+
+    [Test]
+    public void Should_LeaveFire_OrExplode_WhenEnemyDies([Values] bool sim)
+    {
+        Levar(sim, "cauda");
+        UnidadeController queima = Inimigo(0f), normal = Inimigo(20f);
+        Pegar(queima, TipoEfeitoStatusDot.Queimadura);
+        normal.ReceberDanoSemProcs(5000);
+        Assert.IsEmpty(AreaDeEfeito.Ativas);
+        queima.ReceberDanoSemProcs(5000);
+        Assert.AreEqual(sim ? 1 : 0, AreaDeEfeito.Ativas.Count(a => a.TemFogo));
+        Levar(sim, "abobora");
+        UnidadeController perto = Inimigo(41f), longe = Inimigo(60f), nossa = Tropa(41f);
+        Inimigo(40f).ReceberDanoSemProcs(5000);
+        Assert.AreEqual(sim ? R.DanoDaAbobora : 0, Perdeu(perto));
+        Assert.AreEqual(0, Perdeu(longe) + Perdeu(nossa));
+    }
+
+    [UnityTest]
+    public IEnumerator Should_DropLavaRock_EveryTwentyFiveDeaths([Values] bool sim)
+    {
+        Levar(sim, "vulcao");
+        UnidadeController alvo = Inimigo(0f, 100000);
+        for (int volta = 1; volta <= 2; volta++)
+        {
+            for (int i = 0; i < R.MortesDoVulcao; i++) Inimigo(60f).ReceberDanoSemProcs(5000);
+            yield return new WaitForSeconds(1.5f);
+            Assert.AreEqual(sim ? R.DanoDoVulcao * volta : 0, Perdeu(alvo), "e repete");
+        }
+    }
+
+    [Test]
+    public void Should_SplitAndCatch_WithTowers([Values] bool sim)
+    {
+        UnidadeController e = Inimigo(0f), perto = Inimigo(2f), longe = Inimigo(30f);
+        Levar(sim, "nucleo");
+        Assert.AreEqual(sim ? perto : null, R.OutroAlvoDaTorre(e));
+        Assert.IsNull(R.OutroAlvoDaTorre(longe), "sozinho nao parte");
+        Levar(sim, "novelo");
+        e.GetComponent<Rigidbody2D>().linearVelocity = Vector2.right * 5f;
+        EstadoDaUnidade estado = EstadoDaUnidade.De(e);
+        H.NoTiroDeTorre(e);
+        typeof(EstadoDaUnidade).GetMethod("FixedUpdate", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(estado, null); // so o estado: o MovimentoUnidade pararia quem nao tem estrada
+        Assert.AreEqual(sim, e.GetComponent<Rigidbody2D>().linearVelocity == Vector2.zero);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_SplitOnce_WithARealTowerShot([Values] bool sim)
+    {
+        Levar(sim, "nucleo");
+        UnidadeController alvo = Inimigo(4f), outro = Inimigo(8f);
+        TiroDeTorre.Criar(Vector3.zero, alvo.transform, TipoTorre.Besta, 50, null, 1f);
+        yield return HabilidadesTests.Ate(() => Perdeu(alvo) > 0, 4f);
+        Assert.AreEqual(50, Perdeu(alvo));
+        Assert.AreEqual(sim ? 25 : 0, Perdeu(outro), "metade, e o pedaco nao volta");
+    }
+
+    [Test]
+    public void Should_SlowOnlyTheStart_OfTheRoad([Values] bool sim)
+    {
+        Levar(sim, "dente");
+        UnidadeController e = Inimigo(0f);
+        R.AoEntrar(e);
+        Assert.AreEqual(sim ? .8f : 1f, EstadoDaUnidade.De(e).Ritmo, .001f);
+    }
+
+    [Test]
+    public void Should_DrawOneBonus_EachWave([Values] bool sim, [Values(0f, .5f, .99f)] float sorte)
+    {
+        Levar(sim, "lampada");
+        UnidadeController t = Tropa(0f);
+        R.ComecarOnda(sorte);
+        Assert.AreEqual(sim && sorte == 0f ? 115 : 100, t.GetDanoAtaque());
+        Assert.AreEqual(sim && sorte == .5f ? 1.15f : 1f, H.Ritmo(t), .001f);
+        Assert.AreEqual(sim && sorte == .99f ? 25 : 20, H.OuroPorMorte(20));
+        Assert.AreEqual(0, H.OuroPorMorte(0));
+    }
+
     [UnityTest]
     public IEnumerator Should_NotStealOurGold_WhenOnOurSide()
     {

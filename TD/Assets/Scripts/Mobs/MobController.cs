@@ -112,8 +112,8 @@ public class MobController : UnidadeController
         .Where(u => u is not (HeroiPirataController or MineiroAliadoController) && !EstadoDaUnidade.Invisivel(u))
         .OrderBy(u => Vector2.Distance(u.transform.position, transform.position)).FirstOrDefault();
 
-    /// <summary>A tropa vira estátua: não anda, não luta e não se mexe. Falso se ainda descansa do último feitiço.</summary>
-    protected static bool Petrificar(UnidadeController u, float segundos, Color cor, string aviso)
+    /// <summary>Ela vira estátua: não anda, não luta e não se mexe. Falso se ainda descansa do último feitiço.</summary>
+    public static bool Petrificar(UnidadeController u, float segundos, Color cor, string aviso)
     {
         if (!EstadoDaUnidade.De(u).Atordoar(segundos, "estatua")) return false; // sem marca: o corpo todo já mostra
         CorpoDiferente.De(u)?.VirarEstatua(cor, segundos);

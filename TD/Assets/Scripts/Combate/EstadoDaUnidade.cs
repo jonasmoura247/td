@@ -17,7 +17,7 @@ public class EstadoDaUnidade : MonoBehaviour
     private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _golpe = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas, _barradaAte;
     private Vector2 _muro, _beira, _empurrao;
     private float _semCuraAte, _empurraoAte, _sumidaAte, _vistaAte, _marcadaAte;
-    private bool _fantasma, _apagada;
+    private bool _fantasma, _apagada, _cega;
     private float _vista, _escudoAte, _viradaAte;
     private int _escudo;
     private EfeitoVisual _escudoNoCorpo, _feitico;
@@ -89,10 +89,10 @@ public class EstadoDaUnidade : MonoBehaviour
     }
 
     /// <summary>Presa no chão, mas ainda luta.</summary>
-    public void Enraizar(float segundos)
+    public void Enraizar(float segundos, string marca = "raiz")
     {
         _travadaAte = Mathf.Max(_travadaAte, Time.time + segundos);
-        EfeitoVisual.Tocar("raiz", transform.position, 1f, NaFrente, segundos, 0f, transform);
+        EfeitoVisual.Tocar(marca, transform.position, 1f, NaFrente, segundos, 0f, transform);
     }
 
     /// <summary>Joga para trás: contra o próprio passo ou, parada, para longe de quem bateu.</summary>
@@ -137,10 +137,27 @@ public class EstadoDaUnidade : MonoBehaviour
         (_chanceDeErrar, _azarAte) = (chance, Time.time + segundos);
     }
 
-    /// <summary>O azar pegou neste golpe?</summary>
+    /// <summary>Erra o próximo golpe ou tiro.</summary>
+    public void Cegar()
+    {
+        if (_cega) return;
+        _cega = true;
+        Combinacoes.Avisar(_unidade, "Cegou!", CorSemCura);
+    }
+
+    private UnidadeController _insiste;
+    private int _seguidos;
+    /// <summary>Quantas vezes já bateu neste mesmo alvo sem trocar.</summary>
+    public int GolpesSeguidosEm(UnidadeController alvo) => _insiste == alvo ? _seguidos : 0;
+    public void BateuEm(UnidadeController alvo) => (_insiste, _seguidos) = (alvo, GolpesSeguidosEm(alvo) + 1);
+
+    /// <summary>O azar, a cegueira ou o Chapéu de palha pegou neste golpe?</summary>
     public static bool Errou(UnidadeController u)
     {
-        if (u == null || !u.TryGetComponent(out EstadoDaUnidade e) || Time.time >= e._azarAte || Random.value >= e._chanceDeErrar) return false;
+        if (u == null) return false;
+        bool errou = u.TryGetComponent(out EstadoDaUnidade e) && (e._cega || Time.time < e._azarAte && Random.value < e._chanceDeErrar);
+        if (errou) e._cega = false;
+        if (!errou && !ReliquiaDoJogador.ErrouOTiro(u)) return false;
         Combinacoes.Avisar(u, "Errou!", CorSemCura);
         return true;
     }

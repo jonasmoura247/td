@@ -51,12 +51,12 @@ public class FireballProjetil : MonoBehaviour
             if (aoAcertar != null) aoAcertar();
             else if (danificavel != null && danificavel.EstaVivo && !EstadoDaUnidade.Errou(Autor))
             {
-                int forte = HabilidadeDoJogador.DanoDoGolpe(Autor, danificavel as UnidadeController, danoAplicar, out _);
+                int forte = HabilidadeDoJogador.DanoDoGolpe(Autor, danificavel as UnidadeController, danoAplicar, out bool critico);
                 bool pegou = ServicoAplicacaoDano.Aplicar(
                     danificavel,
                     alvo.position,
                     forte,
-                    PedidoDanoFlutuante.Criar(forte, TipoDanoCombate.Magico),
+                    PedidoDanoFlutuante.Criar(forte, TipoDanoCombate.Magico, critico),
                     dispararProcsRunaBestiario: true,
                     tiro: true,
                     de: Autor != null ? Autor.transform.position : transform.position);

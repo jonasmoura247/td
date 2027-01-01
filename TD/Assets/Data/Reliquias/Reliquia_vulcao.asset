@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d16fda15b0d7dfa4ba9be210bd2322f7, type: 3}
+  m_Name: Reliquia_vulcao
+  m_EditorClassIdentifier: TD.GameCode::ReliquiaDef
+  idReliquia: reliquia_vulcao
+  nomeExibicao: "Pedra do vulc\xE3o"
+  descricao: "A cada 25 inimigos mortos, uma pedra de lava cai onde h\xE1 mais deles."
+  icone: {fileID: -1617424174, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+  iconeApagado: {fileID: -1480324650, guid: 4167c6c3a71f643438f21cc051346041, type: 3}
+  prefabEfeitoPartida: {fileID: 0}
+  raridade: 2
+  chefe: mob_senhor
+  nomeDoChefe: "Senhor do Vulc\xE3o"
+  mundo: Magma
+  guardada: 0

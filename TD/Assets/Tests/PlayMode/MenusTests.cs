@@ -227,8 +227,12 @@ public class MenusTests
         d.reliquiasPossuidas.Add("reliquia_uivo");
         yield return Abrir("LobbyGoblin");
         yield return Clicar("Relíquias");
-        Assert.IsTrue(Mostra("de 36"));
-        foreach (string aba in new[] { "Tendas", "Natural", "Gelo" })
+        Assert.IsTrue(Mostra("de 72"));
+        Rect Lugar(Component c) { var q = new Vector3[4]; ((RectTransform)c.transform).GetWorldCorners(q); return new Rect(q[0], q[2] - q[0]); }
+        Rect conta = Lugar(Object.FindObjectsByType<Text>(FindObjectsSortMode.None).First(t => t.text.Contains("de 72")).transform.parent);
+        foreach (string aba in new[] { "Tendas", "Natural", "Gelo", "Magma", "Deserto", "Sombria" })
+            Assert.IsFalse(Lugar(Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(b => b.name == aba)).Overlaps(conta), "a conta cobre a aba " + aba);
+        foreach (string aba in new[] { "Tendas", "Natural", "Magma", "Deserto", "Sombria", "Gelo" })
         {
             if (aba != "Tendas") yield return Clicar(aba);
             Assert.AreEqual(12, Object.FindObjectsByType<Button>(FindObjectsSortMode.None).Count(b => b.name.StartsWith("Reliquia_")), aba);

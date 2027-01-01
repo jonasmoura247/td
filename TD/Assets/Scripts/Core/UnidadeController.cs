@@ -245,6 +245,7 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     public void CurarVida(int quantidade)
     {
         if (!estaVivo || quantidade <= 0 || EstadoDaUnidade.SemCura(this)) return;
+        if (faccao == Faccao.Inimigo) quantidade = Mathf.CeilToInt(quantidade * ReliquiaDoJogador.CuraDoInimigo);
         vidaAtual = Mathf.Min(vidaAtual + quantidade, vidaMaxima);
     }
 
@@ -272,9 +273,10 @@ public class UnidadeController : MonoBehaviour, IDanificavel
         if (!estaVivo || quantidade <= 0)
             return;
 
-        quantidade = Repartir(quantidade);
+        quantidade = ReliquiaDoJogador.Dividir(this, Repartir(quantidade));
         vidaAtual -= quantidade;
         if (vidaAtual <= 0 && HabilidadeDoJogador.Milagre(this)) vidaAtual = Mathf.Max(1, vidaMaxima / 2);
+        if (vidaAtual <= 0 && ReliquiaDoJogador.NaoCaiu(this)) vidaAtual = 1;
 
         if (dispararRunas && faccao == Faccao.Inimigo)
             BestiarioDanoEcoRuna.TentarAposDanoDoJogador(this, quantidade);

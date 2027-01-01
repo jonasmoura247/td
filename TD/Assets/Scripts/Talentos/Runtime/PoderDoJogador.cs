@@ -82,17 +82,27 @@ public class PoderDoJogador : MonoBehaviour
     {
         for (int i = 0; i < Bombas; i++)
         {
-            StartCoroutine(Cair(Espalhado(meio, RaioDaChuva - .8f, i, Bombas)));
+            StartCoroutine(Cair(Espalhado(meio, RaioDaChuva - .8f, i, Bombas), "bomba", ReliquiaDoJogador.DanoDoPoder(DanoDaBomba)));
             yield return new WaitForSeconds(EntreBombas);
         }
         yield return new WaitForSeconds(Queda + .5f);
         Destroy(gameObject);
     }
 
-    private IEnumerator Cair(Vector2 onde, string desenho = "bomba", int dano = DanoDaBomba)
+    /// <summary>Uma pedra em brasa que cai do céu, sem ser poder de ninguém.</summary>
+    public static void PedraDeLava(Vector2 onde, int dano) => Novo().StartCoroutineDe(p => p.Uma(onde, dano));
+
+    private IEnumerator Uma(Vector2 onde, int dano)
+    {
+        yield return Cair(onde, "bala_d00", dano, new Color32(255, 140, 50, 255));
+        Destroy(gameObject);
+    }
+
+    private IEnumerator Cair(Vector2 onde, string desenho, int dano, Color? cor = null)
     {
         if (EfeitoVisual.Tocar("luzdentro", onde, 1f, -1, Queda) is EfeitoVisual sombra) sombra.Pintar(new Color(0f, 0f, 0f, .4f), .35f);
         EfeitoVisual bomba = EfeitoVisual.Tocar(desenho, onde + Vector2.up * AlturaDaQueda, 9f, PorCimaDeTudo, Queda + 1f);
+        if (bomba != null && cor is Color c) bomba.Pintar(c, 1.8f);
         for (float t = 0f; t < Queda; t += Time.deltaTime)
         {
             if (bomba != null) bomba.transform.position = onde + Vector2.up * (AlturaDaQueda * (1f - t / Queda * (t / Queda)));
@@ -169,6 +179,7 @@ public class PoderDoJogador : MonoBehaviour
 
     private IEnumerator Flechar(Vector2 meio)
     {
+        int dano = ReliquiaDoJogador.DanoDoPoder(DanoDaRajada);
         for (int r = 0; r < Rajadas; r++)
         {
             for (int i = 0; i < FlechasPorRajada; i++)
@@ -178,7 +189,7 @@ public class PoderDoJogador : MonoBehaviour
             }
             yield return new WaitForSeconds(EntreRajadas);
             foreach (UnidadeController u in Combinacoes.Vizinhos(meio, RaioDasFlechas, Faccao.Inimigo))
-                ServicoAplicacaoDano.Aplicar(u, u.transform.position, DanoDaRajada, PedidoDanoFlutuante.Criar(DanoDaRajada, TipoDanoCombate.Fisico), false, tiro: true);
+                ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico), false, tiro: true);
         }
         yield return new WaitForSeconds(EntreRajadas + QuedaDaFlecha);
         Destroy(gameObject);
@@ -269,7 +280,7 @@ public class PoderDoJogador : MonoBehaviour
         Estrada(onde, out Vector2 aqui, out Vector2 rumo);
         for (int i = 0; i < BalasDeCanhao; i++)
         {
-            StartCoroutine(Cair(aqui, "balaca", DanoDaBala));
+            StartCoroutine(Cair(aqui, "balaca", ReliquiaDoJogador.DanoDoPoder(DanoDaBala)));
             yield return new WaitForSeconds(EntreBalas);
             if (!Estrada(aqui - rumo * PassoDasBalas, out Vector2 seguinte, out rumo) || Vector2.Distance(aqui, seguinte) < .3f) break; // acabou a estrada
             aqui = seguinte;
@@ -302,13 +313,14 @@ public class PoderDoJogador : MonoBehaviour
 
     private IEnumerator Tremer()
     {
+        int dano = ReliquiaDoJogador.DanoDoPoder(DanoDoTerremoto);
         foreach (UnidadeController u in NoChao())
         {
             EfeitoVisual.Tocar("racha", u.transform.position, 10f, -1);
             EfeitoVisual.Tocar("rachada", u.transform.position, 1f, -1, TempoDoTremor, .2f);
             EfeitoVisual.Tocar("poeira", u.transform.position, 10f, 20);
             EstadoDaUnidade.De(u).Atordoar(u.Chefe ? TempoDoTremor / 2f : TempoDoTremor);
-            ServicoAplicacaoDano.Aplicar(u, u.transform.position, DanoDoTerremoto, PedidoDanoFlutuante.Criar(DanoDoTerremoto, TipoDanoCombate.Fisico), false);
+            ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico), false);
         }
         for (int i = 0; i < 5; i++)
         {

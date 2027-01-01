@@ -293,7 +293,6 @@ public partial class MenuLobby
         float ax = 330;
         foreach (string mundo in todas.Select(r => r.mundo).Distinct())
             ax = Aba(j, mundo == "" ? "Tendas" : mundo, ax, 0, _estante == mundo, () => { (_estante, _reliquia) = (mundo, null); Reliquias(); });
-        Ficha(j, "Encontradas: " + Colorir($"{todas.Count(r => m.PossuiReliquia(r.idReliquia))} de {todas.Length}", Dourado), 1330, 4, 36, true);
 
         // A parede do fundo da sala, de perto: cada relíquia em um nicho.
         Caixa(j, 4, 90, 900, 540);
@@ -328,7 +327,8 @@ public partial class MenuLobby
             if (def == null) Casa(j, 220 + i * 140, 640, 128, null, 0, null);
             else CasaDeReliquia(j, def, 220 + i * 140, 640, 128, () => { (_estante, _reliquia) = (def.mundo, def.idReliquia); Reliquias(); }, "Posta_" + def.idReliquia);
         }
-        Paragrafo(j, "As apagadas você ainda não achou. Clique para ver de onde vêm.", 940, 672, 500, _suave, 28);
+        Paragrafo(j, "As apagadas você ainda não achou. Clique para ver de onde vêm.", 940, 640, 500, _suave, 28);
+        Ficha(j, "Encontradas: " + Colorir($"{todas.Count(r => m.PossuiReliquia(r.idReliquia))} de {todas.Length}", Dourado), 940, 712, 36);
         Focar(foco);
     }
 

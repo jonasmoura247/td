@@ -165,11 +165,21 @@ public class TiroDeTorre : MonoBehaviour
 
     private bool Ferir(UnidadeController u, TipoDanoCombate tipo) => Ferir(u, tipo, _dano);
 
+    private bool _partido;
+
     private bool Ferir(UnidadeController u, TipoDanoCombate tipo, int dano)
     {
-        if (!ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, tipo), dispararProcsRunaBestiario: true, tiro: true, de: _saida)) return false;
+        bool critico = ReliquiaDoJogador.Critico();
+        if (critico) dano = Mathf.RoundToInt(dano * ReliquiaDoJogador.CriticoDaTorre);
+        if (!ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, tipo, critico), dispararProcsRunaBestiario: true, tiro: true, de: _saida)) return false;
         ModificadoresPartidaTalentos.NoTiroDeTorre(u);
         HabilidadeDoJogador.NoTiroDeTorre(u);
+        if (!_partido && ReliquiaDoJogador.OutroAlvoDaTorre(u) is UnidadeController outro)
+        {
+            _partido = true; // o pedaço não se parte de novo
+            Ferir(outro, tipo, Mathf.Max(1, dano / 2));
+            _partido = false;
+        }
         return true;
     }
 
