@@ -13,8 +13,8 @@ Shader "TD/ClaraoDeDano"
             #pragma fragment frag
             #pragma multi_compile_instancing
             #include "UnitySprites.cginc"
-            float _Recuo;
-            v2f vert(appdata_t v) { v.vertex.x += _Recuo; return SpriteVert(v); }
+            float _Recuo, _Altura; // a altura vem de CorpoDiferente
+            v2f vert(appdata_t v) { v.vertex.xy += float2(_Recuo, _Altura); return SpriteVert(v); }
             fixed4 frag(v2f i) : SV_Target
             {
                 fixed4 c = SampleSpriteTexture(i.texcoord);

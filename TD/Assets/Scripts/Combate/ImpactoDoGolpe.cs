@@ -20,7 +20,10 @@ public static class ImpactoDoGolpe
         [typeof(MobEnt)] = Madeira, [typeof(MobEspantalho)] = Madeira,
         [typeof(MobEspirito)] = Gelo, [typeof(MobDamaNevasca)] = Gelo, [typeof(MobCavaleiro)] = Gelo, [typeof(MobGeneralCongelado)] = Gelo,
         [typeof(MobElemental)] = Brasa, [typeof(MobSalamandra)] = Brasa, [typeof(MobBoitata)] = Brasa, [typeof(MobMula)] = Brasa, [typeof(MobSenhor)] = Brasa, [typeof(MobMaeDoOuro)] = Brasa,
-        [typeof(MobFantasma)] = Sombra, [typeof(MobMatinta)] = Sombra, [typeof(MobFada)] = Sombra, [typeof(MobGenio)] = Sombra, [typeof(MobSemCabeca)] = Sombra
+        [typeof(MobFantasma)] = Sombra, [typeof(MobMatinta)] = Sombra, [typeof(MobFada)] = Sombra, [typeof(MobGenio)] = Sombra, [typeof(MobSemCabeca)] = Sombra,
+        [typeof(MobElementalAzul)] = Brasa, [typeof(MobSalamandraRainha)] = Brasa, [typeof(MobBoitataAncestral)] = Brasa, [typeof(MobMulaInfernal)] = Brasa, [typeof(MobTartarugaVulcao)] = Pedra,
+        [typeof(MobEsqueletoRei)] = Osso, [typeof(MobMumiaSacerdotisa)] = Osso, [typeof(MobCorpoSecoAnciao)] = Osso, [typeof(MobEscaravelhoDourado)] = Gosma, [typeof(MobEscorpiaoImperador)] = Gosma, [typeof(MobVermeColossal)] = Gosma,
+        [typeof(MobMaeDoOuroReal)] = Brasa, [typeof(MobGenioMaior)] = Sombra
     };
 
     public static string CorpoDe(UnidadeController u) => Corpos.TryGetValue(u.GetType(), out string corpo) ? corpo : Sangue;

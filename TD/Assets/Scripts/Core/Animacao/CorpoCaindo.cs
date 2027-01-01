@@ -13,7 +13,7 @@ public class CorpoCaindo : MonoBehaviour
     private float _tempo = -ImpactoDoGolpe.TravaForte; // segura claro no golpe final antes de cair
     private Material _normal;
 
-    public static CorpoCaindo Criar(DadosAnimacaoCriatura dados, int direcao, SpriteRenderer origem, AcaoCriatura acao = AcaoCriatura.Morrer)
+    public static CorpoCaindo Criar(DadosAnimacaoCriatura dados, int direcao, SpriteRenderer origem, AcaoCriatura acao = AcaoCriatura.Morrer, bool jaCaido = false)
     {
         var go = new GameObject("Corpo");
         go.transform.SetPositionAndRotation(origem.transform.position, origem.transform.rotation);
@@ -24,10 +24,12 @@ public class CorpoCaindo : MonoBehaviour
         sprite.color = origem.color;
         sprite.sortingLayerID = origem.sortingLayerID;
         sprite.sortingOrder = origem.sortingOrder;
-        sprite.sprite = dados.Quadro(acao, direcao, 0f);
+        float comeco = jaCaido ? dados.Obter(acao).Duracao : 0f;
+        sprite.sprite = dados.Quadro(acao, direcao, comeco);
 
         var corpo = go.AddComponent<CorpoCaindo>();
         corpo._dados = dados;
+        corpo._tempo += comeco;
         corpo._acao = acao;
         corpo._direcao = direcao;
         corpo._sprite = sprite;

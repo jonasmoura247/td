@@ -18,6 +18,7 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
     private float _tempo;
     private float _ritmoAtaque = 1f;
     private float _travadoAte;
+    private float _queda; // 1 = desmontando, -1 = remontando
 
     public AcaoCriatura Acao { get; private set; } = AcaoCriatura.Parado;
     public int Direcao { get; private set; }
@@ -39,7 +40,7 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
 
     private void AoAtacar()
     {
-        if (dados == null || Acao == AcaoCriatura.Dancar) return;
+        if (dados == null || Acao is AcaoCriatura.Dancar or AcaoCriatura.Morrer) return;
 
         // Quem ataca rápido acelera a animação; quem ataca devagar não a arrasta.
         DadosAnimacaoCriatura.Acao ataque = dados.Obter(AcaoCriatura.Atacar);
@@ -75,8 +76,19 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
         Trocar(AcaoCriatura.Dancar);
     }
 
+    /// <summary>Cai em pedaços e fica no chão, ainda viva. Devolve quanto demora.</summary>
+    public float Desmontar() => Cair(1f, 0f);
+    /// <summary>A queda de trás para a frente, até ficar de pé.</summary>
+    public float Remontar() => Cair(-1f, dados == null ? 0f : dados.Obter(AcaoCriatura.Morrer).Duracao - 0.001f);
+
+    private float Cair(float lado, float de)
+    {
+        (Acao, _tempo, _queda, _travadoAte) = (AcaoCriatura.Morrer, de, lado, 0f);
+        return dados == null ? 0f : dados.Obter(AcaoCriatura.Morrer).Duracao;
+    }
+
     /// <summary>Segura o quadro atual por um instante.</summary>
-    public void Travar(float segundos) => _travadoAte = Time.time + segundos;
+    public void Travar(float segundos) => _travadoAte = Mathf.Max(_travadoAte, Time.time + segundos);
 
     private void LateUpdate()
     {
@@ -86,6 +98,13 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
         if (Acao == AcaoCriatura.Dancar)
         {
             _sprite.sprite = dados.Danca(_tempo += Time.unscaledDeltaTime);
+            return;
+        }
+        if (Acao == AcaoCriatura.Morrer)
+        {
+            _tempo += dt * _queda;
+            if (_tempo < 0f) Trocar(AcaoCriatura.Parado);
+            _sprite.sprite = dados.Quadro(Acao, Direcao, _tempo);
             return;
         }
         if (Acao == AcaoCriatura.Atacar)
@@ -141,11 +160,14 @@ public class AnimadorCriatura : MonoBehaviour, IMorteListener
 
     public void OlharPara(Vector2 ponto) => Direcao = DirecaoIsometrica.De(ponto - (Vector2)transform.position, Direcao);
 
+    /// <summary>1 = o ponto está bem na frente dela, 0 = ao lado, -1 = às costas.</summary>
+    public float NaFrente(Vector2 ponto) => DirecaoIsometrica.NaFrente(Direcao, ponto - (Vector2)transform.position);
+
     /// <summary>O corpo é um objeto à parte: a unidade some na hora de sempre e a onda não espera a animação.</summary>
     public void OnMorte(UnidadeController unidade)
     {
         if (dados == null) return;
-        CorpoCaindo.Criar(dados, Direcao, _sprite);
+        CorpoCaindo.Criar(dados, Direcao, _sprite, jaCaido: Acao == AcaoCriatura.Morrer);
         _sprite.enabled = false;
     }
 }

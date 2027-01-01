@@ -7,6 +7,7 @@ public static class ServicoAplicacaoDano
 
     /// <param name="golpe">Falso para o que já está no corpo (queimadura, veneno): disso ninguém desvia.</param>
     /// <param name="tiro">Veio voando (torre, flecha, magia): a barreira segura.</param>
+    /// <param name="de">De onde veio, para quem só se fere por um lado. Sem isso, pega em todos.</param>
     /// <returns>Falso se o alvo se defendeu do golpe.</returns>
     public static bool Aplicar(
         IDanificavel alvo,
@@ -15,7 +16,8 @@ public static class ServicoAplicacaoDano
         PedidoDanoFlutuante pedidoApresentacao,
         bool dispararProcsRunaBestiario,
         bool golpe = true,
-        bool tiro = false)
+        bool tiro = false,
+        Vector2? de = null)
     {
         if (alvo == null || quantidade <= 0 || !alvo.EstaVivo)
             return true;
@@ -27,6 +29,7 @@ public static class ServicoAplicacaoDano
             if (blindado.Absorver(pedido.Tipo, quantidade)) return false;
             quantidade = blindado.DepoisDaArmadura(quantidade, pedido.Tipo);
             if (quantidade <= 0) return true; // imune
+            if (golpe && de is Vector2 lado && blindado.Aparar(lado)) return false;
             if (golpe && (blindado.Defender() || HabilidadeDoJogador.Escapou(blindado)) || tiro && EstadoDaUnidade.Barrado(blindado)) return false;
             pedido.Armadura = quantidade.CompareTo(cheio);
             if (pedido.Tipo == TipoDanoCombate.Fisico) quantidade = Mathf.CeilToInt(quantidade * ItensDeHeroi.DanoFisicoNo(blindado));

@@ -74,6 +74,28 @@ public class MovimentoUnidade : MonoBehaviour
         outro.Pular(aqui);
     }
 
+    /// <summary>O lugar da estrada <paramref name="distancia"/> mais à frente. Falso se não sobra estrada depois dele.</summary>
+    public bool Adiante(float distancia, float sobra, out Vector3 onde, out int ponto)
+    {
+        (onde, ponto) = (transform.position, pontoAtual);
+        if (pontos == null || CalcularDistanciaRestanteNaRota() < distancia + sobra) return false;
+        while (Vector2.Distance(onde, pontos[ponto].position) is float trecho && trecho < distancia)
+        {
+            distancia -= trecho;
+            onde = pontos[ponto++].position;
+        }
+        onde = Vector2.MoveTowards(onde, pontos[ponto].position, distancia);
+        return true;
+    }
+
+    /// <summary>Aparece neste lugar e segue a estrada dali.</summary>
+    public void Surgir(Vector3 onde, int ponto)
+    {
+        pontoAtual = ponto;
+        Pular(onde);
+        EntrarModoWaypoints();
+    }
+
     /// <summary>O corpo físico vai junto: sozinho, ele só veria o lugar novo no próximo passo da física.</summary>
     private void Pular(Vector3 onde)
     {

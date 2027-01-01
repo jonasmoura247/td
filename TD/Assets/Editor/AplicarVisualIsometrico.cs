@@ -155,6 +155,17 @@ public static class AplicarVisualIsometrico
         ("ElementalAzul", "Elemental Azul", 0.9f, 2.2f, "", "Queimadura"),
         ("TartarugaVulcao", "Tartaruga Vulcão", 1.2f, 7f, "OrbeLaranja", ""),
         ("BoitataAncestral", "Boitatá Ancestral", 1f, 7.5f, "OrbeLaranja", "Queimadura"),
+        // Chefes do Deserto
+        ("EsqueletoRei", "Esqueleto Rei", 0.75f, 2.2f, "", ""),
+        ("EscaravelhoDourado", "Escaravelho Dourado", 0.9f, 2.2f, "", ""),
+        ("AbutreRei", "Abutre Rei", 0.8f, 2.2f, "", ""),
+        ("EscorpiaoImperador", "Escorpião Imperador", 1.05f, 2.6f, "", "Veneno"),
+        ("MumiaSacerdotisa", "Múmia Sacerdotisa", 0.7f, 7f, "OrbeRoxo", ""),
+        ("NagaRainha", "Naga Rainha", 0.85f, 6.5f, "OrbeVerde", ""),
+        ("CorpoSecoAnciao", "Corpo-seco Ancião", 0.85f, 2.4f, "", ""),
+        ("GenioMaior", "Gênio Maior", 0.9f, 7f, "OrbeAzul", "Queimadura"),
+        ("MaeDoOuroReal", "Mãe-do-ouro Real", 0.75f, 7f, "OrbeLaranja", ""),
+        ("VermeColossal", "Verme Colossal", 1.3f, 2.8f, "", ""),
     };
 
     /// <summary>O que os chefes largam na estrada. Não é criatura: não entra no bestiário.</summary>

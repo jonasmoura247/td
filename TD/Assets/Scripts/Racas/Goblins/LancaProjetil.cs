@@ -77,7 +77,8 @@ public class LancaProjetil : MonoBehaviour
                     forte,
                     PedidoDanoFlutuante.Criar(forte, TipoDanoCombate.Fisico, critico),
                     dispararProcsRunaBestiario: true,
-                    tiro: true);
+                    tiro: true,
+                    de: Autor != null ? Autor.transform.position : transform.position);
                 if (pegou && vidaAlvo is UnidadeController u)
                 {
                     if (TryGetComponent(out FlechaNoMapa flecha)) flecha.Levar(u);

@@ -33,6 +33,15 @@ public class ClaraoDeDano : MonoBehaviour
         return _claros[lado + 1];
     }
 
+    public static Material NormalDe(SpriteRenderer sprite) => sprite.TryGetComponent(out ClaraoDeDano c) ? c._normal : sprite.sharedMaterial;
+
+    /// <summary>Troca o material de sempre, mesmo no meio de um clarão.</summary>
+    public static void Vestir(SpriteRenderer sprite, Material material)
+    {
+        if (sprite.TryGetComponent(out ClaraoDeDano c)) c._normal = material;
+        if (c == null || !c.enabled) sprite.sharedMaterial = material;
+    }
+
     private void Awake()
     {
         _sprite = GetComponent<SpriteRenderer>();

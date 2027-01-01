@@ -243,12 +243,15 @@ public class UnidadeController : MonoBehaviour, IDanificavel
 
     public void CurarVida(int quantidade)
     {
-        if (!estaVivo || quantidade <= 0) return;
+        if (!estaVivo || quantidade <= 0 || EstadoDaUnidade.SemCura(this)) return;
         vidaAtual = Mathf.Min(vidaAtual + quantidade, vidaMaxima);
     }
 
     /// <summary>Verdadeiro se este golpe não pega (desviou, bloqueou). Gasta a defesa.</summary>
     public virtual bool Defender() => false;
+
+    /// <summary>Verdadeiro se um golpe vindo deste lado não entra.</summary>
+    public virtual bool Aparar(Vector2 de) => false;
 
     /// <summary>Verdadeiro se este dano faz bem a ela em vez de ferir.</summary>
     public virtual bool Absorver(TipoDanoCombate tipo, int quantidade) => false;
@@ -430,7 +433,8 @@ public class UnidadeController : MonoBehaviour, IDanificavel
             alvo.transform.position,
             dano,
             PedidoDanoFlutuante.Criar(dano, tipo, critico),
-            dispararProcsRunaBestiario: true);
+            dispararProcsRunaBestiario: true,
+            de: transform.position);
         if (pegou) GolpePegou(alvo);
         if (!alvo.EstaVivo) AoMatar(alvo);
         else if (pegou) AoAcertar(alvo);

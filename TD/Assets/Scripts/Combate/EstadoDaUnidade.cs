@@ -16,14 +16,14 @@ public class EstadoDaUnidade : MonoBehaviour
     private bool _presa, _iaLigada;
     private float _presaAte = -Descanso, _lentaAte, _ritmoDaTeia = 1f, _furiaAte, _dano = 1f, _golpe = 1f, _voltaEm, _pressa = 1f, _pressaAte, _protegidaAte, _travadaAte = -EntreTravas, _barradaAte;
     private Vector2 _muro, _beira, _empurrao;
-    private float _empurraoAte, _sumidaAte, _vistaAte, _marcadaAte;
+    private float _semCuraAte, _empurraoAte, _sumidaAte, _vistaAte, _marcadaAte;
     private bool _fantasma, _apagada;
     private float _vista, _escudoAte, _viradaAte;
     private int _escudo;
     private EfeitoVisual _escudoNoCorpo, _feitico;
     private UnidadeController _quemVirou;
     private const float TempoDoEmpurrao = .25f, VistaAoAtacar = .5f;
-    private static readonly Color CorDoEscudo = new Color32(255, 214, 90, 255), CorDoFeitico = new Color32(160, 230, 90, 255);
+    private static readonly Color CorDoEscudo = new Color32(255, 214, 90, 255), CorDoFeitico = new Color32(160, 230, 90, 255), CorSemCura = new Color32(190, 90, 255, 255);
     private static readonly Color Apagada = new(.62f, .8f, 1f, .4f);
     private Vector2 _fuga;
     private EfeitoVisual _marca;
@@ -111,6 +111,14 @@ public class EstadoDaUnidade : MonoBehaviour
         _marcadaAte = Time.time + segundos;
     }
     public static bool Marcada(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._marcadaAte;
+
+    /// <summary>Nada a cura por um tempo.</summary>
+    public void ProibirCura(float segundos)
+    {
+        if (Time.time >= _semCuraAte && EfeitoVisual.Tocar("cura", transform.position, 1f, NaFrente, 1f, 0f, transform) is EfeitoVisual m) m.Pintar(CorSemCura).Desvio = Vector3.up * 3.2f;
+        _semCuraAte = Time.time + segundos;
+    }
+    public static bool SemCura(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && Time.time < e._semCuraAte;
 
     /// <summary>Ninguém consegue mirar nela por um tempo.</summary>
     public void Sumir(float segundos) => _sumidaAte = Time.time + segundos;

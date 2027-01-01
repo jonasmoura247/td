@@ -58,7 +58,8 @@ public class FireballProjetil : MonoBehaviour
                     forte,
                     PedidoDanoFlutuante.Criar(forte, TipoDanoCombate.Magico),
                     dispararProcsRunaBestiario: true,
-                    tiro: true);
+                    tiro: true,
+                    de: Autor != null ? Autor.transform.position : transform.position);
                 if (pegou && Autor != null && danificavel is UnidadeController u) Autor.GolpePegou(u);
             }
 

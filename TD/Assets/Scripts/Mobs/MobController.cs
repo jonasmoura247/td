@@ -112,6 +112,17 @@ public class MobController : UnidadeController
         .Where(u => u is not (HeroiPirataController or MineiroAliadoController) && !EstadoDaUnidade.Invisivel(u))
         .OrderBy(u => Vector2.Distance(u.transform.position, transform.position)).FirstOrDefault();
 
+    /// <summary>A tropa vira estátua: não anda, não luta e não se mexe. Falso se ainda descansa do último feitiço.</summary>
+    protected static bool Petrificar(UnidadeController u, float segundos, Color cor, string aviso)
+    {
+        if (!EstadoDaUnidade.De(u).Atordoar(segundos, "estatua")) return false; // sem marca: o corpo todo já mostra
+        CorpoDiferente.De(u)?.VirarEstatua(cor, segundos);
+        if (u.TryGetComponent(out AnimadorCriatura animador)) animador.Travar(segundos);
+        EfeitoVisual.Tocar("poeira", u.transform.position, 14f, 2)?.Pintar(cor);
+        Combinacoes.Avisar(u, aviso, cor);
+        return true;
+    }
+
     /// <summary>Traz o servo desta criatura, seguindo a mesma estrada. Só com uma onda no mapa.</summary>
     protected UnidadeController Chamar(Vector3 onde, float forca) => Ondas.Reforcar(this, onde, forca, 1f, servo);
 

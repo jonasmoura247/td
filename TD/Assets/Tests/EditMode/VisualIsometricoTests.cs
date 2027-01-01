@@ -26,6 +26,15 @@ public class VisualIsometricoTests
             Assert.AreEqual(esperada, DirecaoIsometrica.De(new Vector2(x, y), atual));
     }
 
+    [TestCase(2, -1, 0)] [TestCase(1, 0, 1)] [TestCase(2, 1, 2)] [TestCase(0, 1, 3)]
+    [TestCase(-2, 1, 4)] [TestCase(-1, 0, 5)] [TestCase(-2, -1, 6)] [TestCase(0, -1, 7)]
+    public void Should_KnowFrontFromBack(float x, float y, int direcao)
+    {
+        Assert.AreEqual(1f, DirecaoIsometrica.NaFrente(direcao, new Vector2(x, y)), 0.001f);
+        Assert.AreEqual(-1f, DirecaoIsometrica.NaFrente(direcao, new Vector2(-x, -y)), 0.001f);
+        Assert.AreEqual(0.707f, DirecaoIsometrica.NaFrente((direcao + 1) % 8, new Vector2(x, y)), 0.01f);
+    }
+
     [Test]
     public void Should_KeepDirection_WhenStopped() => Assert.AreEqual(5, DirecaoIsometrica.De(Vector2.zero, 5));
 
@@ -181,7 +190,7 @@ public class VisualIsometricoTests
             .Append(AssetDatabase.AssetPathToGUID("Assets/Prefabs/Characters/Goblins/BossGoblinNivel3.prefab"))
             .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
             .Where(p => p.GetComponent<UnidadeController>() != null).ToArray();
-        Assert.AreEqual(92, prefabs.Length);
+        Assert.AreEqual(102, prefabs.Length);
         CollectionAssert.AllItemsAreUnique(prefabs.Where(p => p.GetComponent<MobController>() != null).Select(p => p.GetComponent<IdentificadorBestiarioInimigo>().CriaturaId), "cada criatura conta a propria morte");
         foreach (GameObject p in prefabs)
         {
@@ -190,7 +199,7 @@ public class VisualIsometricoTests
             Assert.IsNull(p.GetComponent<AnimacaoAtaqueSprite>(), p.name);
         }
         string[] usadas = prefabs.Select(p => AssetDatabase.GetAssetPath(p.GetComponent<SpriteRenderer>().sprite)).ToArray();
-        Assert.AreEqual(92, usadas.Distinct().Count(), "cada criatura com a sua folha");
+        Assert.AreEqual(102, usadas.Distinct().Count(), "cada criatura com a sua folha");
         Assert.IsTrue(usadas.All(u => u.EndsWith("Isometrico.png")));
     }
 

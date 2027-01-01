@@ -793,6 +793,86 @@ MonoBehaviour:
     icone: {fileID: 944953691, guid: 7a6c513732eba52478247affcfec5370, type: 3}
     iconeSilhueta: {fileID: 944953691, guid: 7a6c513732eba52478247affcfec5370, type: 3}
     marcosMortes: a00000009001000020030000
+  - id: mob_esqueletorei
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Esqueleto Rei
+    descricaoTooltip: Esqueleto Rei
+    icone: {fileID: -1464156675, guid: e2843c2f4c1fab24eb1d1544021befd4, type: 3}
+    iconeSilhueta: {fileID: -1464156675, guid: e2843c2f4c1fab24eb1d1544021befd4, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_escaravelhodourado
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Escaravelho Dourado
+    descricaoTooltip: Escaravelho Dourado
+    icone: {fileID: 230419029, guid: d74b8a6a540c43e48828d1b4aeaeb5df, type: 3}
+    iconeSilhueta: {fileID: 230419029, guid: d74b8a6a540c43e48828d1b4aeaeb5df, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_abutrerei
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Abutre Rei
+    descricaoTooltip: Abutre Rei
+    icone: {fileID: -956827821, guid: 9f6cb99ffa24f75438a461968fde9237, type: 3}
+    iconeSilhueta: {fileID: -956827821, guid: 9f6cb99ffa24f75438a461968fde9237, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_escorpiaoimperador
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Escorpi\xE3o Imperador"
+    descricaoTooltip: "Escorpi\xE3o Imperador"
+    icone: {fileID: -1245739008, guid: 1512d0bdb71b19d46a00cca33f189580, type: 3}
+    iconeSilhueta: {fileID: -1245739008, guid: 1512d0bdb71b19d46a00cca33f189580, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_mumiasacerdotisa
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "M\xFAmia Sacerdotisa"
+    descricaoTooltip: "M\xFAmia Sacerdotisa"
+    icone: {fileID: -1429844302, guid: 9174d7e981e3c7849909de535c20ddcd, type: 3}
+    iconeSilhueta: {fileID: -1429844302, guid: 9174d7e981e3c7849909de535c20ddcd, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_nagarainha
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Naga Rainha
+    descricaoTooltip: Naga Rainha
+    icone: {fileID: -1002274277, guid: a89355ee6f7dee6439609e9158e9c586, type: 3}
+    iconeSilhueta: {fileID: -1002274277, guid: a89355ee6f7dee6439609e9158e9c586, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_corposecoanciao
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "Corpo-seco Anci\xE3o"
+    descricaoTooltip: "Corpo-seco Anci\xE3o"
+    icone: {fileID: -816574178, guid: f92278837e48572409ef977955ea4f74, type: 3}
+    iconeSilhueta: {fileID: -816574178, guid: f92278837e48572409ef977955ea4f74, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_geniomaior
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "G\xEAnio Maior"
+    descricaoTooltip: "G\xEAnio Maior"
+    icone: {fileID: 792881487, guid: 2b5aea6972a05ab4b8682247093c10ea, type: 3}
+    iconeSilhueta: {fileID: 792881487, guid: 2b5aea6972a05ab4b8682247093c10ea, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_maedoouroreal
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: "M\xE3e-do-ouro Real"
+    descricaoTooltip: "M\xE3e-do-ouro Real"
+    icone: {fileID: 2043139269, guid: c68606b6621de364f80f2702d99186ed, type: 3}
+    iconeSilhueta: {fileID: 2043139269, guid: c68606b6621de364f80f2702d99186ed, type: 3}
+    marcosMortes: a00000009001000020030000
+  - id: mob_vermecolossal
+    racaId: mobs
+    nivelDificuldade: 2
+    nomeExibicao: Verme Colossal
+    descricaoTooltip: Verme Colossal
+    icone: {fileID: -882035432, guid: 3dd6351fca61ec54e8b989df575f80dd, type: 3}
+    iconeSilhueta: {fileID: -882035432, guid: 3dd6351fca61ec54e8b989df575f80dd, type: 3}
+    marcosMortes: a00000009001000020030000
   runas:
   - id: runa_eco_guerreiro
     nomeExibicao: Eco de dor

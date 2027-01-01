@@ -97,7 +97,7 @@ public static class Combinacoes
     }
 
     /// <summary>O desenho do raio esticado entre dois pontos.</summary>
-    public static void Ligar(Vector3 de, Vector3 ate)
+    public static void Ligar(Vector3 de, Vector3 ate, Color? cor = null)
     {
         const float Comprimento = 3f; // do desenho, em unidades
         Vector2 d = ate - de;
@@ -105,6 +105,7 @@ public static class Combinacoes
         for (int i = 0; i < partes; i++)
         {
             if (EfeitoVisual.Tocar("raio", de + (Vector3)d * i / partes + Vector3.up * TiroDeTorre.AlturaDoPeito, 14f, 150, 0.35f) is not EfeitoVisual r) return;
+            r.Pintar(cor ?? Color.white);
             r.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
             r.transform.localScale = new Vector3(d.magnitude / partes / Comprimento, 1f, 1f);
         }

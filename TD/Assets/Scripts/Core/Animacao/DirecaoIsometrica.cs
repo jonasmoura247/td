@@ -22,4 +22,11 @@ public static class DirecaoIsometrica
         if (Mathf.Abs(Mathf.DeltaAngle(graus, atual * 45f)) <= 22.5f + FolgaGraus) return atual;
         return (Mathf.RoundToInt(graus / 45f) + Total) % Total;
     }
+
+    /// <summary>Quem está virado para <paramref name="direcao"/> tem isto na frente? Cosseno do ângulo no chão: 1 = bem na frente, 0 = ao lado, -1 = às costas.</summary>
+    public static float NaFrente(int direcao, Vector2 naTela)
+    {
+        float g = direcao * 45f * Mathf.Deg2Rad;
+        return Vector2.Dot(new Vector2(Mathf.Sin(g) + Mathf.Cos(g), Mathf.Sin(g) - Mathf.Cos(g)).normalized, new Vector2(naTela.x, 2f * naTela.y).normalized);
+    }
 }

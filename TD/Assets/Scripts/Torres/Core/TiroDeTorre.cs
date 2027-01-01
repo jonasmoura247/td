@@ -155,9 +155,9 @@ public class TiroDeTorre : MonoBehaviour
 
     private bool Ferir(UnidadeController u, TipoDanoCombate tipo) => Ferir(u, tipo, _dano);
 
-    private static bool Ferir(UnidadeController u, TipoDanoCombate tipo, int dano)
+    private bool Ferir(UnidadeController u, TipoDanoCombate tipo, int dano)
     {
-        if (!ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, tipo), dispararProcsRunaBestiario: true, tiro: true)) return false;
+        if (!ServicoAplicacaoDano.Aplicar(u, u.transform.position, dano, PedidoDanoFlutuante.Criar(dano, tipo), dispararProcsRunaBestiario: true, tiro: true, de: _saida)) return false;
         ModificadoresPartidaTalentos.NoTiroDeTorre(u);
         HabilidadeDoJogador.NoTiroDeTorre(u);
         return true;
