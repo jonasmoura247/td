@@ -214,6 +214,7 @@ public class MobController : UnidadeController
         if (some) { GetComponent<SpriteRenderer>().enabled = true; NotificarAtaque(); }
         if (ia != null) ia.enabled = pensava;
         EfeitoVisual.Tocar("poeira", chegada, 14f, 2);
+        Descer();
         if (alvo != null && alvo.EstaVivo) Ferir(alvo, vezes: vezes);
     }
 

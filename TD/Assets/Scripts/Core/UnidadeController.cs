@@ -157,7 +157,19 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>Até onde esta tropa atira; 0 = corpo a corpo.</summary>
     public virtual float AlcanceDeTiro => 0f;
     public bool AtacaDeLonge => AtacaCasteloDeLonge || AlcanceDeTiro > 0f;
-    public bool Voa => movimento != null && movimento.Voa;
+    public virtual bool Voa => movimento != null && movimento.Voa;
+
+    private const float TempoEmbaixo = 0.5f;
+    private float _embaixoAte = float.NegativeInfinity;
+
+    /// <summary>O voador desceu para morder: por um instante, quem luta de perto alcança.</summary>
+    protected void Descer() => _embaixoAte = Time.time + TempoEmbaixo;
+
+    /// <summary>De perto não se acerta quem está no ar. Quem voa ou ataca de longe acerta todos.</summary>
+    /// <param name="golpeComecouHa">Segundos desde o começo do golpe: o que saiu a tempo ainda pega.</param>
+    public bool Alcanca(UnidadeController alvo, float golpeComecouHa = 0f) =>
+        !alvo.Voa || Voa || AtacaDeLonge || Time.time - golpeComecouHa <= alvo._embaixoAte;
+
     /// <summary>Com a IA ligada, é ela quem escolhe o alvo e manda atacar.</summary>
     protected bool IAManda => TryGetComponent(out SistemaIAUnidade ia) && ia.enabled;
 
@@ -349,7 +361,8 @@ public class UnidadeController : MonoBehaviour, IDanificavel
                alvo != this &&
                alvo.EstaVivo &&
                alvo.faccao != faccao &&
-               !EstadoDaUnidade.Invisivel(alvo);
+               !EstadoDaUnidade.Invisivel(alvo) &&
+               Alcanca(alvo);
     }
 
     // Buffer reutilizável por instância para EncontrarInimigoMaisProximo
@@ -409,6 +422,8 @@ public class UnidadeController : MonoBehaviour, IDanificavel
     /// <summary>O golpe corpo a corpo acertando.</summary>
     protected void Ferir(UnidadeController alvo, TipoDanoCombate tipo = TipoDanoCombate.Fisico, float vezes = 1f)
     {
+        if (!Alcanca(alvo, AtrasoDoGolpe)) return;
+        if (Voa && !AtacaDeLonge) Descer();
         int dano = HabilidadeDoJogador.DanoDoGolpe(this, alvo, Mathf.RoundToInt(GetDanoAtaque() * vezes), out bool critico);
         bool pegou = ServicoAplicacaoDano.Aplicar(
             alvo,

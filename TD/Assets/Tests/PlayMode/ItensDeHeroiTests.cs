@@ -65,6 +65,19 @@ public class ItensDeHeroiTests
     }
 
     [Test]
+    public void Should_NotReachFlyer_WithSecondCut()
+    {
+        Levar(true, I.Espada);
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo), voador = Unidade<UnidadeController>(1.5f, Faccao.Inimigo), chao = Unidade<UnidadeController>(2f, Faccao.Inimigo);
+        voador.GetComponent<MovimentoUnidade>().Voar();
+        Physics2D.SyncTransforms();
+        p.ExecutarAtaqueIA(alvo);
+        Assert.AreEqual(1000, voador.GetVidaAtual());
+        Assert.AreEqual(900, chao.GetVidaAtual(), "o segundo corte pula o voador");
+    }
+
+    [Test]
     public void Should_HurtPlantsAndBeastsMore_OnlyWithAxe([Values] bool sim)
     {
         Levar(sim, I.Machado);

@@ -3,6 +3,8 @@ using UnityEngine;
 /// <summary>Pula o rio, bate com a língua de longe e tem chance de puxar a tropa.</summary>
 public class MobSapo : MobController
 {
+    public override bool Voa => false; // vai reto, mas pula: a espada alcança
+
     protected override void Awake()
     {
         chance = 0.4f;

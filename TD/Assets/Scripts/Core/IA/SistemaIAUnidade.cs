@@ -205,7 +205,7 @@ public class SistemaIAUnidade : MonoBehaviour
         }
 
         // Retarget imediato se alvo morreu
-        if (AlvoAtual != null && (!AlvoAtual.EstaVivo || !AlvoAtual.gameObject.activeInHierarchy || AlvoAtual.faccao == _eu.faccao || EstadoDaUnidade.Invisivel(AlvoAtual)))
+        if (AlvoAtual != null && (!AlvoAtual.EstaVivo || !AlvoAtual.gameObject.activeInHierarchy || AlvoAtual.faccao == _eu.faccao || EstadoDaUnidade.Invisivel(AlvoAtual) || !PodeAcertar(AlvoAtual)))
             LimparAlvo();
 
         AtualizarMaquinaEstados();
@@ -259,7 +259,7 @@ public class SistemaIAUnidade : MonoBehaviour
 
         // GetComponentInParent garante detecção mesmo quando o controller está no pai
         UnidadeController alvo = col.gameObject.GetComponentInParent<UnidadeController>();
-        if (alvo == null || !alvo.EstaVivo || alvo.faccao == _eu.faccao || EstadoDaUnidade.Invisivel(alvo)) return;
+        if (alvo == null || !alvo.EstaVivo || alvo.faccao == _eu.faccao || EstadoDaUnidade.Invisivel(alvo) || !PodeAcertar(alvo)) return;
 
         AlvoAtual = alvo;
         MudarEstado(EstadoIA.Combate);
@@ -411,11 +411,13 @@ public class SistemaIAUnidade : MonoBehaviour
 
     private const float DepoisDosPreferidos = 1000f;
 
-    // Só segue quem está perto do posto ou da rota; e espada não alcança voador, a não ser o que desceu para brigar com ela.
+    private bool PodeAcertar(UnidadeController u) => ehRanged || _eu.Alcanca(u);
+
+    // Só segue quem está perto do posto ou da rota; e espada não alcança voador, a não ser o que acabou de descer para morder aqui do lado.
     private bool Alcanca(UnidadeController u)
     {
         if (_patrulha != null && !_patrulha.Cobre(u.transform.position, alcanceDeteccao + 1f)) return false;
-        return ehRanged || _eu.faccao != Faccao.Jogador || !u.Voa || Vector2.Distance(transform.position, u.transform.position) <= alcanceAtaque + 1f;
+        return ehRanged || !u.Voa || PodeAcertar(u) && Vector2.Distance(transform.position, u.transform.position) <= alcanceAtaque + 1f;
     }
 
     private bool Preferido(UnidadeController u) => prioridade switch

@@ -201,7 +201,7 @@ public static class ItensDeHeroi
     public static void AoPegar(UnidadeController autor, UnidadeController alvo)
     {
         if (!Bonus(autor).acertaDois) return;
-        UnidadeController outro = Combinacoes.Vizinhos(alvo.transform.position, RaioDaEspada, Faccao.Inimigo).Where(v => v != alvo).OrderBy(v => Vector2.Distance(v.transform.position, alvo.transform.position)).FirstOrDefault();
+        UnidadeController outro = Combinacoes.Vizinhos(alvo.transform.position, RaioDaEspada, Faccao.Inimigo).Where(v => v != alvo && autor.Alcanca(v)).OrderBy(v => Vector2.Distance(v.transform.position, alvo.transform.position)).FirstOrDefault();
         if (outro == null) return;
         int dano = autor.GetDanoAtaque();
         ServicoAplicacaoDano.Aplicar(outro, outro.transform.position, dano, PedidoDanoFlutuante.Criar(dano, TipoDanoCombate.Fisico, false), dispararProcsRunaBestiario: true);
