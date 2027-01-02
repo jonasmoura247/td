@@ -100,7 +100,7 @@ public class MochilaDeHeroiTests
     }
 
     [Test]
-    public void Should_DropTwoFullSets_InEachWorld([Values("natural", "magma", "deserto", "sombria")] string mundo)
+    public void Should_DropTwoFullSets_InEachWorld([Values("natural", "gelo", "magma", "deserto", "sombria")] string mundo)
     {
         string[] chefes = ComposicaoDaOnda.Chefes[mundo];
         ItemDeHeroi[] daqui = I.Todos.Where(t => chefes.Contains(t.chefe)).ToArray();
@@ -108,7 +108,7 @@ public class MochilaDeHeroiTests
         foreach (LugarDoItem l in System.Enum.GetValues(typeof(LugarDoItem)))
         {
             Assert.GreaterOrEqual(daqui.Count(t => t.lugar == l), 2, l.ToString());
-            Assert.AreEqual(mundo is "natural" or "sombria" ? 2 : 1, daqui.Count(t => t.lugar == l && I.PodeUsar(P, t.id) && t.id != I.Mascara), l + ": no Magma e no Deserto, um dos sets e de tecido");
+            Assert.AreEqual(mundo is "natural" or "sombria" ? 2 : mundo == "gelo" && (l is LugarDoItem.Arma or LugarDoItem.Escudo) ? 0 : 1, daqui.Count(t => t.lugar == l && I.PodeUsar(P, t.id) && t.id != I.Mascara), l + ": no Gelo, no Magma e no Deserto, um dos sets e de tecido; o arco e a aljava pedem mais Arco do que ele tem");
         }
     }
 
@@ -119,8 +119,8 @@ public class MochilaDeHeroiTests
     [Test]
     public void Should_RefuseMagicAndCloth_OnPirate()
     {
-        foreach (string id in new[] { "capuz_cultista", "saiote_real", "cetro_sol", "livro_mortos" }) Assert.IsFalse(I.PodeUsar(P, id), id);
-        foreach (string id in new[] { I.Pistola, "espadao_lich", "escudo_gargula", "martelo_vulcao" }) Assert.IsTrue(I.PodeUsar(P, id), id + ": maestria justa basta");
+        foreach (string id in new[] { "capuz_cultista", "saiote_real", "cetro_sol", "livro_mortos", "manto_nevasca", "cajado_inverno", I.Arco, "aljava_gelo" }) Assert.IsFalse(I.PodeUsar(P, id), id);
+        foreach (string id in new[] { I.Pistola, "espadao_lich", "escudo_gargula", "martelo_vulcao", "capuz_lobo", "casaco_pele", "calca_foca", "bota_neve" }) Assert.IsTrue(I.PodeUsar(P, id), id + ": maestria justa basta");
     }
 
     [Test]
@@ -139,11 +139,22 @@ public class MochilaDeHeroiTests
     }
 
     [Test]
-    public void Should_NeedTwoHands_ForEveryGun_AndGreatsword()
+    public void Should_NeedTwoHands_ForEveryGun_Greatsword_AndBow()
     {
-        Assert.IsTrue(I.Todos.Where(t => t.pede?.qual == Maestria.ArmaDeFogo).All(t => t.duasMaos));
-        CollectionAssert.AreEquivalent(new[] { I.Pistola, I.Espadao }, I.Todos.Where(t => t.duasMaos).Select(t => t.id));
+        Assert.IsTrue(I.Todos.Where(t => t.lugar == LugarDoItem.Arma && (t.pede?.qual is Maestria.ArmaDeFogo or Maestria.Arco)).All(t => t.duasMaos));
+        CollectionAssert.AreEquivalent(new[] { I.Pistola, I.Espadao, I.Arco }, I.Todos.Where(t => t.duasMaos).Select(t => t.id));
         StringAssert.Contains("Usa as duas mãos.", I.Do(I.Espadao).Texto);
+    }
+
+    [Test]
+    public void Should_PairBow_OnlyWithQuiver()
+    {
+        string[] So(string arma, string escudo) => new[] { null, null, null, null, arma, escudo };
+        CollectionAssert.AreEqual(So(I.Arco, "aljava_gelo"), I.Com(So(I.Arco, null), "aljava_gelo"));
+        CollectionAssert.AreEqual(So(I.Arco, "aljava_gelo"), I.Com(So(null, "aljava_gelo"), I.Arco));
+        CollectionAssert.AreEqual(So(I.Arco, null), I.Com(So(null, "escudo_ferro"), I.Arco), "o arco tira o escudo");
+        CollectionAssert.AreEqual(So(null, "escudo_ferro"), I.Com(So(I.Arco, null), "escudo_ferro"), "o escudo tira o arco");
+        CollectionAssert.AreEqual(So(I.Pistola, null), I.Com(So(null, "aljava_gelo"), I.Pistola), "a pistola nao usa aljava");
     }
 
     [Test]

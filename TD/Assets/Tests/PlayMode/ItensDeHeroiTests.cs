@@ -427,6 +427,104 @@ public class ItensDeHeroiTests
         Assert.AreEqual(sim ? 510 : 500, p.GetVidaAtual(), sim ? 2 : 0);
     }
 
+    // ─── Itens do Gelo ───
+
+    private static ElementosDaUnidade Gelos(UnidadeController u) => ElementosDaUnidade.De(u);
+
+    [Test]
+    public void Should_HurtSlowOrFrozenMore_OnlyWithWolfHood([Values] bool sim)
+    {
+        Levar(sim, "capuz_lobo");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController normal = Unidade<MobEsqueleto>(1f, Faccao.Inimigo), lento = Unidade<MobEsqueleto>(1f, Faccao.Inimigo), frio = Unidade<MobEsqueleto>(1f, Faccao.Inimigo), congelado = Unidade<MobEsqueleto>(1f, Faccao.Inimigo);
+        EstadoDaUnidade.De(lento).Desacelerar(.6f, 3f);
+        Gelos(frio).Aplicar(Elemento.Frio);
+        Assert.IsTrue(Gelos(congelado).Congelar());
+        Assert.AreEqual(100, Golpe(p, normal));
+        foreach (UnidadeController u in new[] { lento, frio, congelado }) Assert.AreEqual(sim ? 125 : 100, Golpe(p, u));
+    }
+
+    [Test]
+    public void Should_IgnoreSlowAndIce_OnlyWithSealPants([Values] bool sim)
+    {
+        Levar(sim, "calca_foca");
+        UnidadeController p = Unidade<HeroiPirataController>(0f, Faccao.Jogador), amigo = Unidade<HumanoGuerreiro>(5f, Faccao.Jogador);
+        foreach (UnidadeController u in new[] { p, amigo })
+        {
+            bool livre = sim && u == p;
+            EstadoDaUnidade e = EstadoDaUnidade.De(u);
+            e.Desacelerar(.6f, 3f);
+            Assert.AreEqual(livre ? 1f : .6f, e.Ritmo, .001f, "teia");
+            Gelos(u).Aplicar(Elemento.Oleo);
+            Assert.AreEqual(livre ? 1f : ElementosDaUnidade.RitmoComOleo, e.RitmoDosElementos, .001f, "oleo");
+            Gelos(u).Aplicar(Elemento.Frio);
+            Assert.AreEqual(!livre, Gelos(u).Tem(Elemento.Frio));
+            Assert.AreEqual(!livre, e.Atordoar(1f, "gelo"), "o sopro do Dragao e o golpe do Cavaleiro");
+        }
+        Assert.AreEqual(sim, EstadoDaUnidade.De(p).Atordoar(1f), "tonto ainda fica: a calca so segura o gelo");
+    }
+
+    [Test]
+    public void Should_FreezeTarget_OnlyWithBow_ByChance([Values] bool arco, [Values(.19f, .2f)] float sorte)
+    {
+        Forcar(arco, I.Arco);
+        H.SorteFixa = sorte;
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo), perto = Unidade<UnidadeController>(1.5f, Faccao.Inimigo);
+        Physics2D.SyncTransforms();
+        I.AoPegar(p, alvo);
+        Assert.AreEqual(arco && sorte < .2f, Gelos(alvo).Congelada);
+        Assert.IsFalse(Gelos(perto).Congelada, "so o alvo");
+    }
+
+    [Test]
+    public void Should_FreezeAround_OnlyWithStaff_ByChance([Values] bool cajado, [Values(.14f, .15f)] float sorte)
+    {
+        Forcar(cajado, "cajado_inverno");
+        H.SorteFixa = sorte;
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo), perto = Unidade<UnidadeController>(2f, Faccao.Inimigo), longe = Unidade<UnidadeController>(20f, Faccao.Inimigo), amigo = Unidade<HumanoGuerreiro>(1.5f, Faccao.Jogador);
+        Physics2D.SyncTransforms();
+        I.AoPegar(p, alvo);
+        bool pegou = cajado && sorte < .15f;
+        Assert.AreEqual((pegou, pegou, false, false), (Gelos(alvo).Congelada, Gelos(perto).Congelada, Gelos(longe).Congelada, Gelos(amigo).Congelada));
+    }
+
+    [Test]
+    public void Should_SlowAttacker_OnlyWithMantle([Values] bool sim)
+    {
+        Forcar(sim, "manto_nevasca");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController inimigo = Unidade<UnidadeController>(1f, Faccao.Inimigo), outro = Unidade<UnidadeController>(1f, Faccao.Inimigo);
+        inimigo.ExecutarAtaqueIA(p);
+        Assert.AreEqual(sim ? .6f : 1f, EstadoDaUnidade.De(inimigo).Ritmo, .001f);
+        Assert.AreEqual(1f, EstadoDaUnidade.De(outro).Ritmo, "quem nao bateu segue normal");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_KeepIceTwoSecondsLonger_OnlyWithFrozenBook([Values] bool sim)
+    {
+        Forcar(sim, "livro_congelado");
+        Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo), frio = Unidade<UnidadeController>(9f, Faccao.Inimigo);
+        Assert.AreEqual(0, I.MaisGelo(Unidade<HumanoGuerreiro>(5f, Faccao.Jogador)), "nos nossos nao");
+        Gelos(alvo).Congelar();
+        Gelos(frio).Aplicar(Elemento.Frio);
+        yield return new WaitForSeconds(ElementosDaUnidade.TempoCongelada + .5f);
+        Assert.AreEqual(sim, Gelos(alvo).Congelada);
+        yield return new WaitForSeconds(ElementosDaUnidade.Duracao - ElementosDaUnidade.TempoCongelada);
+        Assert.AreEqual((sim, false), (Gelos(frio).Tem(Elemento.Frio), Gelos(alvo).Congelada), "5,5 s: o frio dura 7 e o congelamento 4,5");
+    }
+
+    [Test]
+    public void Should_ShootTwice_OnlyWithQuiver_ByChance([Values] bool aljava, [Values(.19f, .2f)] float sorte)
+    {
+        Forcar(aljava, "aljava_gelo");
+        H.SorteFixa = sorte;
+        Assert.AreEqual(aljava && sorte < .2f, H.RepeteOTiro(Unidade<HeroiPirataController>(0f, Faccao.Jogador)));
+        Assert.IsFalse(H.RepeteOTiro(Unidade<HumanoGuerreiro>(5f, Faccao.Jogador)));
+    }
+
     [UnityTest]
     public IEnumerator Should_BringHiredHero_ToTheRoad_WearingItems()
     {

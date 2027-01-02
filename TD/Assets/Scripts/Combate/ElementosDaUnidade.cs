@@ -44,7 +44,7 @@ public class ElementosDaUnidade : MonoBehaviour
         switch (e)
         {
             case Elemento.Frio:
-                if (Congelada) return;
+                if (Congelada || ItensDeHeroi.ImuneAoGelo(_unidade)) return;
                 _frios = Tem(Elemento.Frio) ? _frios + 1 : 1;
                 if ((Tem(Elemento.Molhado) || _frios >= FriosParaCongelar) && Congelar()) return;
                 break;
@@ -75,7 +75,7 @@ public class ElementosDaUnidade : MonoBehaviour
         if (!_unidade.EstaVivo) return;
         int i = (int)e;
         if (e == Elemento.Sangramento && !Tem(e)) _proximoCorte = Time.time + 1f;
-        _ate[i] = Time.time + Duracao;
+        _ate[i] = Time.time + Duracao + (e == Elemento.Frio ? ItensDeHeroi.MaisGelo(_unidade) : 0);
         if (_marcas[i] == null) _marcas[i] = EfeitoVisual.Tocar(Visual[i].marca, transform.position, Visual[i].fps, 2, float.MaxValue, 0f, transform);
         Mostrar();
     }
@@ -124,8 +124,9 @@ public class ElementosDaUnidade : MonoBehaviour
     /// <summary>Falso se ainda descansa do último atordoamento.</summary>
     public bool Congelar()
     {
-        if (!EstadoDaUnidade.De(_unidade).Atordoar(TempoCongelada, "gelado")) return false; // ainda descansa do último
-        _congeladaAte = Time.time + TempoCongelada;
+        float tempo = TempoCongelada + ItensDeHeroi.MaisGelo(_unidade);
+        if (!EstadoDaUnidade.De(_unidade).Atordoar(tempo, "gelado")) return false; // ainda descansa do último
+        _congeladaAte = Time.time + tempo;
         Tirar(Elemento.Frio);
         Tirar(Elemento.Molhado);
         Mostrar();
@@ -172,6 +173,7 @@ public class ElementosDaUnidade : MonoBehaviour
             if (Tem((Elemento)i)) cor *= Visual[i].cor;
         ControladorEfeitosStatusUnidade.De(_unidade).Tingir(cor);
         float ritmo = (Tem(Elemento.Frio) ? RitmoComFrio * ReliquiaDoJogador.PassoNoFrio(_unidade) : 1f) * (Tem(Elemento.Oleo) ? RitmoComOleo : 1f);
+        if (ItensDeHeroi.ImuneAoGelo(_unidade)) ritmo = 1f; // o óleo suja, mas não segura
         if (ritmo < 1f || TryGetComponent<EstadoDaUnidade>(out _)) EstadoDaUnidade.De(_unidade).RitmoDosElementos = ritmo;
     }
 }

@@ -4,7 +4,7 @@ from PIL import Image
 from junta import peca,junta
 from exporta import PPU,B,ACOES,GOLPE
 from ids36 import IDS
-C=dict(corpo="mer_nnnnnn",calca_listrada="mer_nncnnn",calca_malha="mer_nnfnnn",bota_conves="mer_nnncnn",greva_ferro="mer_nnnfnn",casaco_capitao="mer_ncnnnn",peitoral_ferro="mer_nfnnnn",tricornio_capitao="mer_cnnnnn",elmo_ferro="mer_fnnnnn",mascara_osso="mer_onnnnn",broquel_capitao="mer_nnnnnc",escudo_ferro="mer_nnnnnf",espada_capitao="mer_nnnncn",machado_lenha="mer_nnnnfn",**{i:"mer_"+"n"*k+l+"n"*(5-k) for l,ids in IDS.items() if l in "jdkv" for k,i in enumerate(ids)}); out=sys.argv[1]; os.makedirs(out,exist_ok=True)
+C=dict(corpo="mer_nnnnnn",calca_listrada="mer_nncnnn",calca_malha="mer_nnfnnn",bota_conves="mer_nnncnn",greva_ferro="mer_nnnfnn",casaco_capitao="mer_ncnnnn",peitoral_ferro="mer_nfnnnn",tricornio_capitao="mer_cnnnnn",elmo_ferro="mer_fnnnnn",mascara_osso="mer_onnnnn",broquel_capitao="mer_nnnnnc",escudo_ferro="mer_nnnnnf",espada_capitao="mer_nnnncn",machado_lenha="mer_nnnnfn",**{i:"mer_"+"n"*k+l+"n"*(5-k) for l,ids in IDS.items() if l in "gjdkv" for k,i in enumerate(ids) if l!="g" or k<4}); out=sys.argv[1]; os.makedirs(out,exist_ok=True)
 VAZIO=np.zeros
 def le_quadro(n,m,s,q,d):
     """a pose de duas maos ganha 24 pixels de cada lado: a ponta do espadao erguido passava do quadro (FOLGA=36 na pasta _mF)"""
@@ -51,7 +51,7 @@ for k,n in C.items():
     Image.fromarray(F).save(f"{out}/{k}.png",optimize=True); print(k,F.shape,int((F[...,3]>0).sum()),os.path.getsize(f"{out}/{k}.png")//1024,"KB")
 v=json.load(open(sys.argv[2]))["velocidadeDoPasso"]; json.dump(dict(pixelsPorUnidade=PPU,sprites=S,quadrosPorDirecao=36,quadroDoGolpe=GOLPE,velocidadeDoPasso=v,acoes=[dict(inicio=a,quantidade=b,tempo=t) for _,a,b,t in ACOES]),open(out+"/corpo.json","w"))
 print("pixels do corpo que alguma camada apaga, no pior quadro:",sumiu)
-ORDEM=("calca","bota","armadura","elmo","escudo","arma"); PROVA={"mer_"+(l*5+"n" if l in "dv" else l*6):tuple(ids[i] for i in((2,3,1,0,4) if l in "dv" else (2,3,1,0,5,4))) for l,ids in dict(IDS,c="tricornio_capitao casaco_capitao calca_listrada bota_conves espada_capitao broquel_capitao".split(),f="elmo_ferro peitoral_ferro calca_malha greva_ferro machado_lenha escudo_ferro".split()).items() if l in "cfjdkv"}
+ORDEM=("calca","bota","armadura","elmo","escudo","arma"); PROVA={"mer_"+(l*5+"n" if l in "dv" else l*6):tuple(ids[i] for i in((2,3,1,0,4) if l in "dv" else (2,3,1,0,5,4))) for l,ids in dict(IDS,c="tricornio_capitao casaco_capitao calca_listrada bota_conves espada_capitao broquel_capitao".split(),f="elmo_ferro peitoral_ferro calca_malha greva_ferro machado_lenha escudo_ferro".split()).items() if l in "cfjdkv"}; _g=IDS["g"]; PROVA.update(mer_ggggcc=(_g[2],_g[3],_g[1],_g[0],"broquel_capitao","espada_capitao"),mer_ggggvn=(_g[2],_g[3],_g[1],_g[0],"espadao_lich"))
 pior={}
 for par,ks in PROVA.items():   # prova: juntar as camadas da o mesmo desenho aprovado?
     V=quadros(par); d=t=0; W=[]

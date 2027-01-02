@@ -10,9 +10,9 @@ for c in "$@"; do m=mer_$c; N=288; Q=tudo; M=272; QM=$(v 0 33)
   nnnnvn) N=96; Q=$(v 24 35); M=192; QM=$(v 0 23);;              # so corta
   nnnn[cfjk]n|nnnnn[cfjdkv]) M=0;;                               # uma mao e escudo
   cccccc|ffffff|jjjjjj|kkkkkk) N=32; Q=0,8,18,27; M=0;;          # prova
-  vvvvvn) N=0; M=32; QM=0,8,16,19;; dddddn) N=0; M=32; QM=0,8,27,30;; esac
+  vvvvvn|ggggvn) N=0; M=32; QM=0,8,16,19;; dddddn) N=0; M=32; QM=0,8,27,30;; esac
  [ $N != 0 ] && SUF= faz $m $N $Q $D
- case $c in cccccc|ffffff|jjjjjj|kkkkkk|vvvvvn|dddddn) ;; *) DANCA=1 SUF=_z faz ${m}_z 12 tudo 0;; esac
+ case $c in cccccc|ffffff|jjjjjj|kkkkkk|vvvvvn|dddddn|ggggvn) ;; *) DANCA=1 SUF=_z faz ${m}_z 12 tudo 0;; esac
  [ $M != 0 ] && MAOS=1 SUF=_m faz ${m}_m $M $QM $D
  echo "PRONTO $c $(n px_$m)/$N $(n px_${m}_z) $(n px_${m}_m)/$M"; rm -rf novos/t_$m novos/t_${m}_z novos/t_${m}_m
 done

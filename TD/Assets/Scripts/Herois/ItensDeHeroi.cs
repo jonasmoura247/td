@@ -31,7 +31,7 @@ public sealed class ItemDeHeroi
     public string id, nome, chefe, especial = "";
     public LugarDoItem lugar;
     public TipoDeRoupa roupa;
-    /// <summary>Arma de fogo e espada grande: não sobra mão para o escudo.</summary>
+    /// <summary>Arma de fogo, espada grande e arco: não sobra mão para o escudo. O arco aceita a aljava.</summary>
     public bool duasMaos;
     public (Maestria qual, int minimo)? pede;
     public float dano, vida, passo, menosFisico, bloqueio, desvio;
@@ -50,17 +50,17 @@ public sealed class ItemDeHeroi
 /// <summary>O que um item faz além dos números. Porcentagens de 0 a 1; as chances valem por golpe.</summary>
 public struct Poderes
 {
-    public float contraFeras, contraFracos, menosDosPertos, alcance, explodir, acender, erguer, assustar, rouba, regenera;
-    public int maisAlvos, maisFogo, maisOuro;
-    public bool emFila, brasas, semFogo, semVeneno;
+    public float contraFeras, contraFracos, contraLentos, menosDosPertos, alcance, explodir, acender, congelar, nevasca, erguer, assustar, rouba, regenera, outraFlecha;
+    public int maisAlvos, maisFogo, maisGelo, maisOuro;
+    public bool emFila, brasas, semFogo, semVeneno, semGelo, esfria;
 
     public static Poderes operator +(Poderes a, Poderes b) => new Poderes
     {
-        contraFeras = a.contraFeras + b.contraFeras, contraFracos = a.contraFracos + b.contraFracos, menosDosPertos = a.menosDosPertos + b.menosDosPertos,
-        alcance = Mathf.Max(a.alcance, b.alcance), explodir = a.explodir + b.explodir, acender = a.acender + b.acender, erguer = a.erguer + b.erguer,
-        assustar = a.assustar + b.assustar, rouba = a.rouba + b.rouba, regenera = a.regenera + b.regenera,
-        maisAlvos = a.maisAlvos + b.maisAlvos, maisFogo = a.maisFogo + b.maisFogo, maisOuro = a.maisOuro + b.maisOuro,
-        emFila = a.emFila || b.emFila, brasas = a.brasas || b.brasas, semFogo = a.semFogo || b.semFogo, semVeneno = a.semVeneno || b.semVeneno
+        contraFeras = a.contraFeras + b.contraFeras, contraFracos = a.contraFracos + b.contraFracos, contraLentos = a.contraLentos + b.contraLentos, menosDosPertos = a.menosDosPertos + b.menosDosPertos,
+        alcance = Mathf.Max(a.alcance, b.alcance), explodir = a.explodir + b.explodir, acender = a.acender + b.acender, congelar = a.congelar + b.congelar, nevasca = a.nevasca + b.nevasca, erguer = a.erguer + b.erguer,
+        assustar = a.assustar + b.assustar, rouba = a.rouba + b.rouba, regenera = a.regenera + b.regenera, outraFlecha = a.outraFlecha + b.outraFlecha,
+        maisAlvos = a.maisAlvos + b.maisAlvos, maisFogo = a.maisFogo + b.maisFogo, maisGelo = a.maisGelo + b.maisGelo, maisOuro = a.maisOuro + b.maisOuro,
+        emFila = a.emFila || b.emFila, brasas = a.brasas || b.brasas, semFogo = a.semFogo || b.semFogo, semVeneno = a.semVeneno || b.semVeneno, semGelo = a.semGelo || b.semGelo, esfria = a.esfria || b.esfria
     };
 }
 
@@ -74,9 +74,9 @@ public struct BonusDoSet
 /// <summary>Os itens dos mercenários: o que existe, quem usa e o que cada um muda na luta.</summary>
 public static class ItensDeHeroi
 {
-    public const string Espada = "espada_capitao", Machado = "machado_lenha", Elmo = "elmo_ferro", Mascara = "mascara_osso", Chapeu = "chapeu_mago", Pistola = "pistola_deserto", Espadao = "espadao_lich";
+    public const string Espada = "espada_capitao", Machado = "machado_lenha", Elmo = "elmo_ferro", Mascara = "mascara_osso", Chapeu = "chapeu_mago", Pistola = "pistola_deserto", Espadao = "espadao_lich", Arco = "arco_presa";
     public const float PorPontoAMais = .05f, PoucaVida = .3f;
-    private const float RaioDaEspada = 2.5f, RaioDaMascara = 5f, TempoDoSusto = 1.5f, RaioDaFila = 6f, LarguraDaFila = 1f;
+    private const float RaioDaEspada = 2.5f, RaioDaMascara = 5f, TempoDoSusto = 1.5f, RaioDaFila = 6f, LarguraDaFila = 1f, RaioDaNevasca = 2.5f, RitmoNoGelo = .6f, TempoNoGelo = 2f;
 
     /// <summary>Para equilibrar, as maestrias de todo mercenário somam isto.</summary>
     public const int SomaDasMaestrias = 25;
@@ -149,6 +149,20 @@ public static class ItensDeHeroi
         new ItemDeHeroi { id = "greva_meia_noite", nome = "Greva da Meia-Noite", lugar = LugarDoItem.Bota, roupa = Placa, chefe = "RainhaFada", menosFisico = .15f },
         new ItemDeHeroi { id = Espadao, nome = "Espadão do Lich", lugar = LugarDoItem.Arma, duasMaos = true, pede = (Maestria.Espada, 8), chefe = "Lich", especial = "40% mais dano em quem tem menos de 30% da vida.", poderes = new Poderes { contraFracos = .4f } },
         new ItemDeHeroi { id = "escudo_gargula", nome = "Escudo da Gárgula", lugar = LugarDoItem.Escudo, pede = (Maestria.Escudo, 4), chefe = "BruxaMestra", bloqueio = .35f },
+        // Caçador do Norte
+        new ItemDeHeroi { id = "capuz_lobo", nome = "Capuz de Lobo", lugar = LugarDoItem.Elmo, roupa = Couro, chefe = "RainhaHarpia", especial = "25% mais dano em quem está lento ou congelado.", poderes = new Poderes { contraLentos = .25f } },
+        new ItemDeHeroi { id = "casaco_pele", nome = "Casaco de Pele", lugar = LugarDoItem.Armadura, roupa = Couro, chefe = "CapeloboAnciao", vida = .25f },
+        new ItemDeHeroi { id = "calca_foca", nome = "Calça de Foca", lugar = LugarDoItem.Calca, roupa = Couro, chefe = "DamaNevasca", especial = "Não fica lento nem congelado.", poderes = new Poderes { semGelo = true } },
+        new ItemDeHeroi { id = "bota_neve", nome = "Bota de Neve", lugar = LugarDoItem.Bota, roupa = Couro, chefe = "LoboAlfa", passo = .15f },
+        new ItemDeHeroi { id = Arco, nome = "Arco de Presa", lugar = LugarDoItem.Arma, duasMaos = true, pede = (Maestria.Arco, 5), chefe = "MamuteCerco", especial = "Atira de longe. 20% de chance de congelar.", poderes = new Poderes { alcance = 12f, congelar = .2f } },
+        new ItemDeHeroi { id = "aljava_gelo", nome = "Aljava de Gelo", lugar = LugarDoItem.Escudo, pede = (Maestria.Arco, 3), chefe = "Yeti", especial = "20% de chance de atirar duas flechas.", poderes = new Poderes { outraFlecha = .2f } },
+        // Nevasca
+        new ItemDeHeroi { id = "coroa_geada", nome = "Coroa de Geada", lugar = LugarDoItem.Elmo, roupa = Tecido, chefe = "SerpenteAncia", dano = .2f },
+        new ItemDeHeroi { id = "manto_nevasca", nome = "Manto da Nevasca", lugar = LugarDoItem.Armadura, roupa = Tecido, chefe = "GeneralCongelado", especial = "Quem bate nele fica lento.", poderes = new Poderes { esfria = true } },
+        new ItemDeHeroi { id = "saia_cristal", nome = "Saia de Cristal", lugar = LugarDoItem.Calca, roupa = Tecido, chefe = "MorsaAlmirante", desvio = .1f },
+        new ItemDeHeroi { id = "sandalia_gelada", nome = "Sandália Gelada", lugar = LugarDoItem.Bota, roupa = Tecido, chefe = "LadraoMor", passo = .15f },
+        new ItemDeHeroi { id = "cajado_inverno", nome = "Cajado do Inverno", lugar = LugarDoItem.Arma, pede = (Maestria.Magia, 6), chefe = "Dragao", especial = "15% de chance de congelar em volta.", poderes = new Poderes { nevasca = .15f } },
+        new ItemDeHeroi { id = "livro_congelado", nome = "Livro Congelado", lugar = LugarDoItem.Escudo, pede = (Maestria.Magia, 4), chefe = "IpupiaraRei", especial = "O gelo dura 2 segundos a mais.", poderes = new Poderes { maisGelo = 2 } },
         // Fora dos sets.
         new ItemDeHeroi { id = Mascara, nome = "Máscara de Osso", lugar = LugarDoItem.Elmo, roupa = Couro, chefe = "Ent", especial = "Inimigos perto causam 15% menos dano.", poderes = new Poderes { menosDosPertos = .15f } },
         new ItemDeHeroi { id = Chapeu, nome = "Chapéu de Mago", lugar = LugarDoItem.Elmo, roupa = Tecido, pede = (Maestria.Magia, 3), chefe = "CurupiraAnciao", dano = .15f }
@@ -195,14 +209,14 @@ public static class ItensDeHeroi
         return true;
     }
 
-    /// <summary>Como o set fica com esta peça: arma de duas mãos tira o escudo, e o escudo tira a arma de duas mãos.</summary>
+    /// <summary>Como o set fica com esta peça: arma de duas mãos tira o escudo, e o escudo tira a arma de duas mãos. Arco e aljava vão juntos.</summary>
     public static string[] Com(string[] set, string id)
     {
         ItemDeHeroi item = Do(id);
         string[] novo = set.ToArray();
         novo[(int)item.lugar] = id;
-        if (item.duasMaos) novo[(int)LugarDoItem.Escudo] = null;
-        else if (item.lugar == LugarDoItem.Escudo && ArmaDeDuasMaos(set)) novo[(int)LugarDoItem.Arma] = null;
+        if (ArmaDeDuasMaos(novo) && novo[(int)LugarDoItem.Escudo] is { } escudo && Do(escudo).pede?.qual != Do(novo[(int)LugarDoItem.Arma]).pede?.qual)
+            novo[(int)(item.lugar == LugarDoItem.Escudo ? LugarDoItem.Arma : LugarDoItem.Escudo)] = null;
         return novo;
     }
 
@@ -258,10 +272,13 @@ public static class ItensDeHeroi
         if (autor.faccao == Faccao.Jogador)
         {
             BonusDoSet b = Bonus(autor);
-            return 1f + b.dano + (PlantaOuFera(alvo) ? b.poderes.contraFeras : 0f) + (alvo.GetVidaAtual() < alvo.vidaMaxima * PoucaVida ? b.poderes.contraFracos : 0f);
+            return 1f + b.dano + (PlantaOuFera(alvo) ? b.poderes.contraFeras : 0f) + (alvo.GetVidaAtual() < alvo.vidaMaxima * PoucaVida ? b.poderes.contraFracos : 0f) + (Gelado(alvo) ? b.poderes.contraLentos : 0f);
         }
         return 1f - Combinacoes.Vizinhos(autor.transform.position, RaioDaMascara, Faccao.Jogador).Select(v => Bonus(v).poderes.menosDosPertos).DefaultIfEmpty(0f).Max();
     }
+
+    /// <summary>Lento, por qualquer motivo, ou congelado.</summary>
+    private static bool Gelado(UnidadeController u) => u.TryGetComponent(out EstadoDaUnidade e) && e.Ritmo < 1f || u.TryGetComponent(out ElementosDaUnidade x) && x.Congelada;
 
     /// <summary>Quanto passa do dano físico, de perto ou de longe.</summary>
     public static float DanoFisicoNo(UnidadeController u) => 1f - Bonus(u).menosFisico;
@@ -276,8 +293,17 @@ public static class ItensDeHeroi
 
     public static bool Imune(UnidadeController u, TipoEfeitoStatusDot mal) => mal == TipoEfeitoStatusDot.Veneno ? Bonus(u).poderes.semVeneno : Bonus(u).poderes.semFogo;
 
+    /// <summary>Nem teia, nem óleo, nem frio o seguram.</summary>
+    public static bool ImuneAoGelo(UnidadeController u) => Bonus(u).poderes.semGelo;
+
+    /// <summary>A chance de o tiro dele sair em dobro.</summary>
+    public static float ChanceDeOutraFlecha(UnidadeController u) => Bonus(u).poderes.outraFlecha;
+
     /// <summary>Segundos a mais da queimadura em um inimigo, com o mercenário do livro na batalha.</summary>
     public static int MaisFogo(UnidadeController u) => u.faccao == Faccao.Inimigo ? NaBatalha().Sum(p => p.maisFogo) : 0;
+
+    /// <summary>O mesmo para o frio e o congelamento.</summary>
+    public static int MaisGelo(UnidadeController u) => u.faccao == Faccao.Inimigo ? NaBatalha().Sum(p => p.maisGelo) : 0;
 
     public static int OuroAMais => NaBatalha().Sum(p => p.maisOuro);
 
@@ -297,6 +323,7 @@ public static class ItensDeHeroi
     /// <summary>Um inimigo bateu no mercenário.</summary>
     public static void AoApanhar(UnidadeController u, UnidadeController autor)
     {
+        if (autor.EstaVivo && Bonus(u).poderes.esfria) EstadoDaUnidade.De(autor).Desacelerar(RitmoNoGelo, TempoNoGelo, "gelo");
         if (autor.EstaVivo && HabilidadeDoJogador.Sorte(Bonus(u).poderes.assustar) && EstadoDaUnidade.De(autor).Assustar(u.transform.position, TempoDoSusto)) Combinacoes.Avisar(autor, "Assustou!", new Color32(255, 154, 52, 255));
     }
 
@@ -314,6 +341,9 @@ public static class ItensDeHeroi
         if (p.rouba > 0f) autor.CurarVida(Mathf.CeilToInt(dano * NoGolpe(autor, alvo) * p.rouba));
         if (HabilidadeDoJogador.Sorte(p.explodir)) HabilidadeDoJogador.Estourar(alvo, dano);
         if (HabilidadeDoJogador.Sorte(p.acender)) ControladorEfeitosStatusUnidade.De(alvo).AplicarOuRenovar(DefinicaoDanoPorTempoSO.Padrao(TipoEfeitoStatusDot.Queimadura));
+        if (HabilidadeDoJogador.Sorte(p.congelar)) ElementosDaUnidade.De(alvo).Congelar();
+        if (HabilidadeDoJogador.Sorte(p.nevasca))
+            foreach (UnidadeController v in Combinacoes.Vizinhos(alvo.transform.position, RaioDaNevasca, Faccao.Inimigo)) ElementosDaUnidade.De(v).Congelar();
         if (!alvo.EstaVivo && HabilidadeDoJogador.Sorte(p.erguer)) ReliquiaDoJogador.ErguerEsqueleto(alvo);
     }
 

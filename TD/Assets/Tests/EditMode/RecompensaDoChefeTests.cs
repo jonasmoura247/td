@@ -130,8 +130,9 @@ public class RecompensaDoChefeTests
         Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "ReiRato", () => .2f), "20% de chance");
         Assert.AreEqual("bota_conves", RecompensaDoChefe.SoltarItens(_d, "ReiRato", () => .19f)[0].id);
         Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "ReiRato", () => 0f), "ja tem");
-        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "Yeti", () => 0f), "ainda sem peca");
+        Assert.IsEmpty(RecompensaDoChefe.SoltarItens(_d, "ChefeDosGoblins", () => 0f), "chefe de raca nao tem peca");
         Assert.AreEqual(2, RecompensaDoChefe.SoltarItens(_d, "Ent", () => 0f).Count);
-        Assert.AreEqual(3, _d.itensDeHeroi.Count);
+        Assert.AreEqual("aljava_gelo", RecompensaDoChefe.SoltarItens(_d, "Yeti", () => .19f)[0].id);
+        Assert.AreEqual(4, _d.itensDeHeroi.Count);
     }
 }

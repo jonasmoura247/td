@@ -160,9 +160,9 @@ public static class HabilidadeDoJogador
         alvo.faccao == Faccao.Jogador && alvo is HumanoGuerreiro && alvo.EstaVivo && autor.EstaVivo && Tem("hum_revide") &&
         Vector2.Distance(alvo.transform.position, autor.transform.position) <= RaioDosIrmaos && !(autor.AtacaDeLonge) && Sorte(ChanceDeRevide);
 
-    /// <summary>A flecha dupla e o eco da magia.</summary>
+    /// <summary>A flecha dupla, o eco da magia e a aljava do mercenário.</summary>
     public static bool RepeteOTiro(UnidadeController u) => u.faccao == Faccao.Jogador &&
-        (u is HumanoArqueiroController && Tem("hum_dupla") && Sorte(ChanceDeDupla) || u is HumanoFeiticeiraController && Tem("hum_eco") && Sorte(ChanceDeEco));
+        (u is HumanoArqueiroController && Tem("hum_dupla") && Sorte(ChanceDeDupla) || u is HumanoFeiticeiraController && Tem("hum_eco") && Sorte(ChanceDeEco) || Sorte(ItensDeHeroi.ChanceDeOutraFlecha(u)));
 
     /// <summary>O inimigo que leva a flecha curva, ou null.</summary>
     public static Transform OutroAlvo(UnidadeController u, Transform alvo)
