@@ -24,7 +24,7 @@ def cap_esc(s): esc(s,0,.21)
 # --- Ferro (placa)
 def fer_arm(s): cota(s,.50,.70); peitoral(s,"placa",.86,1.32,.036); ombro_aco(s); s.bracad(.600,.845,"placa","ferrugem",e=.022); s.cinto(.850,"couro",.046,"aco","aco",.044,1.2)
 def fer_calca(s): x,y,z=s.b.xyz(); s.pele_m("malha",np.maximum(z-.80-s.g.dz,s.Zp(.14)-z),np.where(z<s.Zp(.26),.008,.016),None,K.MALHA); s.pele_m("placa",np.maximum(np.maximum(s.Zp(.52)-z,z-s.Zp(.80)),np.maximum(.02-x,y-.05)),.032,lado_osso("thigh"),lambda P,N:.08*ruido(P,(18,18,18),5)); joelho(s)
-def fer_bota(s): x,y,z=s.b.xyz(); s.botas(.30,"bota_p",None,True,.022,.003); s.pele_m("placa",np.maximum(np.maximum(s.Zp(.07)-z,z-s.Zp(.33)),np.maximum(.02-x,y-.07)),.036,lado_osso("calf"),lambda P,N:.08*ruido(P,(18,18,18),5)); s.pele_m("placa",np.maximum(np.maximum(z-.085,.02-x),y+.06),.034,s.PF,lambda P,N:.10*np.sin(P[:,1]*110))
+def fer_bota(s): x,y,z=s.b.xyz(); s.botas(.30,"bota_p",None,True,.022,.003); s.pele_m("placa",np.maximum(np.maximum(s.Zp(.07)-z,z-s.Zp(.33)),np.maximum(.02-x,y-.07)),.036,s.PF,lambda P,N:.08*ruido(P,(18,18,18),5)); s.pele_m("placa",np.maximum(np.maximum(z-.085,.02-x),y+.06),.034,s.PF,lambda P,N:.10*np.sin(P[:,1]*110))
 def fer_esc(s): esc(s,1,.26)
 SETS=dict(n=(nada,)*6,c=(cap_elmo,cap_arm,cap_calca,cap_bota,espada_capitao,cap_esc),f=(elmo_ferro,fer_arm,fer_calca,fer_bota,machado_lenha,fer_esc))
 # golpe sem giro do tronco (o mesmo da Morsa Almirante): o escudo fica por fora o tempo todo

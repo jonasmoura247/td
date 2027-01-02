@@ -35,7 +35,16 @@ public static class VisualDoHeroi
 
         Sprite Trocar(Sprite s) => Sprite.Create(tudo, s.rect, s.pivot / s.rect.size, s.pixelsPerUnit, 0, SpriteMeshType.FullRect);
         DadosAnimacaoCriatura novo = Object.Instantiate(corpo);
-        (novo.name, novo.quadros, novo.danca) = (chave, corpo.quadros.Select(Trocar).ToArray(), corpo.danca.Select(Trocar).ToArray());
+        Sprite[] quadros = corpo.quadros.ToArray();
+        if (ItensDeHeroi.ArmaDeDuasMaos(set.ToArray())) // por direção: parado, andar, corte e tiro
+        {
+            DadosAnimacaoCriatura.Acao atacar = corpo.Obter(AcaoCriatura.Atacar);
+            int atira = ItensDeHeroi.Do(set[(int)LugarDoItem.Arma]).poderes.alcance > 0f ? atacar.quantidade : 0;
+            for (int d = 0; d < 8; d++)
+                for (int q = 0; q < atacar.inicio + atacar.quantidade; q++)
+                    quadros[d * corpo.quadrosPorDirecao + q] = corpo.duasMaos[d * corpo.duasMaos.Length / 8 + q + (q >= atacar.inicio ? atira : 0)];
+        }
+        (novo.name, novo.quadros, novo.danca, novo.duasMaos) = (chave, quadros.Select(Trocar).ToArray(), corpo.danca.Select(Trocar).ToArray(), new Sprite[0]);
         return Prontos[chave] = novo;
     }
 }

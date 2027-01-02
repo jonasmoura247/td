@@ -18,13 +18,15 @@ public static class StatusDoMercenario
         return new[]
         {
             Numero("Dano", Mathf.RoundToInt(basico.danoBase * (1f + b.dano))),
-            Numero("Contra feras", Mathf.RoundToInt(basico.danoBase * (1f + b.dano + b.contraFeras))),
-            Numero("Alvos por golpe", b.acertaDois ? 2 : 1),
+            Numero("Contra feras", Mathf.RoundToInt(basico.danoBase * (1f + b.dano + b.poderes.contraFeras))),
+            Numero("Alvos por golpe", 1 + b.poderes.maisAlvos),
+            Numero("Alcance", b.poderes.alcance > 0f ? b.poderes.alcance : basico.TryGetComponent(out SistemaIAUnidade ia) ? ia.alcanceAtaque : 0f),
             Numero("Velocidade", basico.GetComponent<MovimentoUnidade>().velocidade * (1f + b.passo)),
             Numero("Vida", Mathf.RoundToInt(basico.vidaMaxima * (1f + b.vida))),
             Porcento("Armadura", b.menosFisico),
             Porcento("Bloqueio", b.bloqueio),
-            Porcento("Dano inimigo", b.menosDosPertos, "-")
+            Porcento("Desvio", b.desvio),
+            Porcento("Dano inimigo", b.poderes.menosDosPertos, "-")
         };
     }
 }

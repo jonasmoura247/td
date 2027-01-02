@@ -28,6 +28,8 @@ public class DadosAnimacaoCriatura : ScriptableObject
     [Tooltip("Dança da vitória, só de frente. Vem de uma folha à parte.")]
     public Sprite[] danca = new Sprite[0];
     public float tempoDaDanca = 0.1f;
+    [Tooltip("Pose com arma de duas mãos, nas 8 direções: parado, andar, corte e tiro. Só os mercenários têm.")]
+    public Sprite[] duasMaos = new Sprite[0];
 
     public bool Tem(AcaoCriatura acao) => (int)acao < acoes.Length;
     public Acao Obter(AcaoCriatura acao) => acoes[(int)acao];

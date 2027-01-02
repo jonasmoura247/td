@@ -78,8 +78,11 @@ public static class ImportadorFolhaBlender
             dados = ScriptableObject.CreateInstance<DadosAnimacaoCriatura>();
             AssetDatabase.CreateAsset(dados, caminho);
         }
-        dados.quadros = folha.sprites.Where(r => !r.nome.StartsWith("danca")).Select(r => porNome[r.nome]).ToArray();
-        if (dados.quadros.Length < folha.sprites.Length) dados.danca = folha.sprites.Where(r => r.nome.StartsWith("danca")).Select(r => porNome[r.nome]).ToArray();
+        Sprite[] Parte(string comeco) => folha.sprites.Where(r => r.nome.StartsWith(comeco)).Select(r => porNome[r.nome]).ToArray();
+        Sprite[] danca = Parte("danca");
+        dados.duasMaos = Parte("maos");
+        dados.quadros = folha.sprites.Where(r => !r.nome.StartsWith("danca") && !r.nome.StartsWith("maos")).Select(r => porNome[r.nome]).ToArray();
+        if (danca.Length > 0) dados.danca = danca;
         dados.quadrosPorDirecao = folha.quadrosPorDirecao;
         dados.quadroDoGolpe = folha.quadroDoGolpe;
         dados.velocidadeDoPasso = folha.velocidadeDoPasso;

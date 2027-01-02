@@ -190,22 +190,22 @@ public partial class MenuLobby
             else
             {
                 Casa(j, onde[i].x, onde[i].y, 146, null, 104, FundoReliquia);
-                Escrever(j, lugar, (int)onde[i].x + 73, (int)onde[i].y + 71, 26, _suave, TextAnchor.MiddleCenter);
+                Escrever(j, i == (int)LugarDoItem.Escudo && ItensDeHeroi.ArmaDeDuasMaos(set) ? "Duas mãos" : lugar, (int)onde[i].x + 73, (int)onde[i].y + 71, 26, _suave, TextAnchor.MiddleCenter);
             }
         }
 
         // ── Status: de um lado o que ele faz, do outro o que ele aguenta ──
         ItemDeHeroi prova = _itemDoHeroi != null && meus.Any(i => i.id == _itemDoHeroi) && !set.Contains(_itemDoHeroi) && ItensDeHeroi.PodeUsar(h.idHeroi, _itemDoHeroi) ? ItensDeHeroi.Do(_itemDoHeroi) : null;
-        string[] novo = set.Select((id, i) => prova != null && (int)prova.lugar == i ? prova.id : id).ToArray();
+        string[] novo = prova != null ? ItensDeHeroi.Com(set, prova.id) : set;
         var basico = h.prefab.GetComponent<UnidadeController>();
         var antes = StatusDoMercenario.De(basico, h.idHeroi, prova != null ? set : new string[0]);
         var depois = StatusDoMercenario.De(basico, h.idHeroi, novo);
         for (int i = 0; i < depois.Length; i++)
         {
-            int x = i < 4 ? 495 : 795, y = 414 + i % 4 * 74;
+            int x = i < 5 ? 495 : 795, y = 410 + i % 5 * 61;
             bool igual = Mathf.Approximately(antes[i].valor, depois[i].valor);
             Escrever(j, depois[i].nome, x, y, 25, _suave, TextAnchor.MiddleCenter);
-            Escrever(j, igual ? depois[i].texto : Colorir(antes[i].texto + " > ", _suave) + Colorir(depois[i].texto, depois[i].valor > antes[i].valor ? Bom : Ruim), x, y + 30, 32, _texto, TextAnchor.MiddleCenter).name = "Status_" + depois[i].nome;
+            Escrever(j, igual ? depois[i].texto : Colorir(antes[i].texto + " > ", _suave) + Colorir(depois[i].texto, depois[i].valor > antes[i].valor ? Bom : Ruim), x, y + 27, 32, _texto, TextAnchor.MiddleCenter).name = "Status_" + depois[i].nome;
         }
         if (prova != null || set.Any(id => id != null)) Escrever(j, prova != null ? "Agora > com " + prova.nome : "Sem nada > com o set", 645, 722, 26, _suave, TextAnchor.MiddleCenter);
 

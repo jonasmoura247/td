@@ -1,3 +1,4 @@
+import os
 """pecas dos aliados: rostos, cabelos, roupas, armas de cada classe, arco com corda e braco que alcanca um ponto (IK)"""
 from c4 import *
 PAL.update({
@@ -202,6 +203,7 @@ def segunda(arm,k):
     """mao esquerda no cano: acha o punho que poe o furo da mao exatamente na arma"""
     B=arm.pose.bones; M=B["arma"].matrix; q_=M.to_quaternion()@arm.data.bones["arma"].matrix_local.to_quaternion().inverted(); alvo=M.translation+q_@V((0,k["duas"],.02)); furo=V((.10,-.03,-.06)); T=alvo+V((.05,.06,.04))
     for _ in range(4): alcanca(arm,"_l",T,k.get("cl",(.9,.2,-.7))); punho(arm,"_l",k["mira"],k.get("miz",0)); h=B["hand_l"]; r=h.matrix.to_quaternion()@arm.data.bones["hand_l"].matrix_local.to_quaternion().inverted(); T=alvo-r@furo
+    if "MEDE" in os.environ: bpy.context.view_layer.update(); print("fim mao",EST["i"],k["duas"],round((h.matrix.translation+r@furo-alvo).length,3),round((h.matrix.translation-B["lowerarm_l"].matrix.translation).normalized().cross((q_@V((0,-1,0)))).length,2))
 def capa_fora(s):
     """a capa nunca entra no corpo: um molde invisivel de tronco e saia empurra o pano para fora em todo quadro"""
     g=s.g; dz=g.dz; b=s.b; x,y,z=b.xyz(); Z=z-dz; cinto=int(np.argmin(np.abs(b.ax[2]-.80-dz))); fat=b.f[:,:,cinto]<0; xs=np.abs(b.ax[0][fat.any(1)]).max(); ys=b.ax[1][fat.any(0)]; cy,ry=(ys.max()+ys.min())/2,(ys.max()-ys.min())/2

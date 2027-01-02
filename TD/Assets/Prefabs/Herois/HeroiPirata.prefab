@@ -233,6 +233,7 @@ MonoBehaviour:
   intervaloAtaque: 1
   chanceCritico: 0.1
   multiplicadorCritico: 1.5
+  bala: {fileID: 655539443612660458, guid: 913c5ec47adb33348a47597b6dc04706, type: 3}
 --- !u!114 &8204454507175718782
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -59,12 +59,13 @@ public class MochilaDeHeroiTests
     [Test]
     public void Should_ShowStatus_BeforeAndAfterItems()
     {
-        CollectionAssert.AreEqual(new[] { "Dano 20", "Contra feras 20", "Alvos por golpe 1", "Velocidade 8", "Vida 150", "Armadura 0%", "Bloqueio 0%", "Dano inimigo 0%" }, Status());
+        CollectionAssert.AreEqual(new[] { "Dano 20", "Contra feras 20", "Alvos por golpe 1", "Alcance 1,8", "Velocidade 8", "Vida 150", "Armadura 0%", "Bloqueio 0%", "Desvio 0%", "Dano inimigo 0%" }, Status());
         CollectionAssert.IsSubsetOf(new[] { "Dano 22", "Contra feras 32" }, Status(null, I.Machado), "10% da maestria que sobra e 50% em feras");
-        CollectionAssert.AreEqual(new[] { "Dano 25", "Contra feras 25", "Alvos por golpe 2", "Velocidade 10", "Vida 172", "Armadura 0%", "Bloqueio 16,5%", "Dano inimigo 0%" },
+        CollectionAssert.AreEqual(new[] { "Dano 25", "Contra feras 25", "Alvos por golpe 2", "Alcance 1,8", "Velocidade 10", "Vida 172", "Armadura 0%", "Bloqueio 16,5%", "Desvio 0%", "Dano inimigo 0%" },
             Status("tricornio_capitao", "casaco_capitao", "calca_listrada", "bota_conves", I.Espada, "broquel_capitao"));
         CollectionAssert.IsSubsetOf(new[] { "Vida 188", "Armadura 40%" }, Status(I.Elmo, "peitoral_ferro", "calca_malha", "greva_ferro"));
         CollectionAssert.Contains(Status(I.Mascara), "Dano inimigo -15%");
+        CollectionAssert.IsSubsetOf(new[] { "Alcance 12", "Desvio 10%" }, Status(null, null, "calca_areia", null, I.Pistola));
     }
 
     [Test]
@@ -99,11 +100,57 @@ public class MochilaDeHeroiTests
     }
 
     [Test]
-    public void Should_DropFullSets_FromNaturalChiefs()
+    public void Should_DropTwoFullSets_InEachWorld([Values("natural", "magma", "deserto", "sombria")] string mundo)
     {
-        string[] chefes = ComposicaoDaOnda.Chefes["natural"];
-        CollectionAssert.IsSubsetOf(chefes, I.Todos.Select(t => t.chefe), "todo chefe tem uma peca");
-        CollectionAssert.IsSubsetOf(I.Todos.Select(t => t.chefe).Distinct(), chefes, "todo item cai de algum chefe");
-        foreach (LugarDoItem l in System.Enum.GetValues(typeof(LugarDoItem))) Assert.GreaterOrEqual(I.Todos.Count(t => t.lugar == l && I.PodeUsar(P, t.id)), 2, l + ": Capitao e Ferro");
+        string[] chefes = ComposicaoDaOnda.Chefes[mundo];
+        ItemDeHeroi[] daqui = I.Todos.Where(t => chefes.Contains(t.chefe)).ToArray();
+        CollectionAssert.IsSubsetOf(chefes, daqui.Select(t => t.chefe), "todo chefe tem uma peca");
+        foreach (LugarDoItem l in System.Enum.GetValues(typeof(LugarDoItem)))
+        {
+            Assert.GreaterOrEqual(daqui.Count(t => t.lugar == l), 2, l.ToString());
+            Assert.AreEqual(mundo is "natural" or "sombria" ? 2 : 1, daqui.Count(t => t.lugar == l && I.PodeUsar(P, t.id) && t.id != I.Mascara), l + ": no Magma e no Deserto, um dos sets e de tecido");
+        }
+    }
+
+    [Test]
+    public void Should_DropEveryItem_FromSomeChief() =>
+        CollectionAssert.IsSubsetOf(I.Todos.Select(t => t.chefe).Distinct(), ComposicaoDaOnda.Chefes.Values.SelectMany(c => c), "sem chefe, o item nunca cairia");
+
+    [Test]
+    public void Should_RefuseMagicAndCloth_OnPirate()
+    {
+        foreach (string id in new[] { "capuz_cultista", "saiote_real", "cetro_sol", "livro_mortos" }) Assert.IsFalse(I.PodeUsar(P, id), id);
+        foreach (string id in new[] { I.Pistola, "espadao_lich", "escudo_gargula", "martelo_vulcao" }) Assert.IsTrue(I.PodeUsar(P, id), id + ": maestria justa basta");
+    }
+
+    [Test]
+    public void Should_NotHoldShield_WithTwoHandedWeapon([Values(I.Pistola, I.Espadao)] string arma)
+    {
+        DadosSlotSave d = Com(arma, "escudo_ferro", I.Elmo, I.Espada);
+        I.Equipar(d, I.Elmo, P);
+        I.Equipar(d, "escudo_ferro", P);
+        Assert.IsTrue(I.Equipar(d, arma, P));
+        Assert.AreEqual((arma, (string)null, I.Elmo), (I.De(d, P, LugarDoItem.Arma), I.De(d, P, LugarDoItem.Escudo), I.De(d, P, LugarDoItem.Elmo)), "so o escudo volta");
+        Assert.IsTrue(I.Equipar(d, "escudo_ferro", P));
+        Assert.AreEqual(((string)null, "escudo_ferro"), (I.De(d, P, LugarDoItem.Arma), I.De(d, P, LugarDoItem.Escudo)), "o escudo tira a arma");
+        Assert.IsTrue(I.Equipar(d, I.Espada, P));
+        Assert.AreEqual("escudo_ferro", I.De(d, P, LugarDoItem.Escudo), "espada de uma mao fica com o escudo");
+        Assert.AreEqual(4, d.itensDeHeroi.Count, "nada se perde");
+    }
+
+    [Test]
+    public void Should_NeedTwoHands_ForEveryGun_AndGreatsword()
+    {
+        Assert.IsTrue(I.Todos.Where(t => t.pede?.qual == Maestria.ArmaDeFogo).All(t => t.duasMaos));
+        CollectionAssert.AreEquivalent(new[] { I.Pistola, I.Espadao }, I.Todos.Where(t => t.duasMaos).Select(t => t.id));
+        StringAssert.Contains("Usa as duas mãos.", I.Do(I.Espadao).Texto);
+    }
+
+    [Test]
+    public void Should_AddPowers_WhenMixingSets()
+    {
+        BonusDoSet b = I.Somar(P, new[] { "elmo_abobora", "bota_lava", "calca_areia", I.Pistola }.Select(I.Do));
+        Assert.AreEqual((.15f, true, 12f, .1f), (b.poderes.assustar, b.poderes.brasas, b.poderes.alcance, b.desvio));
+        Assert.IsFalse(b.poderes.semFogo || b.poderes.semVeneno || b.poderes.emFila);
     }
 }

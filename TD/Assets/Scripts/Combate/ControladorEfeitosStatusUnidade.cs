@@ -37,7 +37,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
             return;
 
         TipoEfeitoStatusDot tipo = definicao.tipoEfeito;
-        if (TryGetComponent(out ResistenciaDano r) && (tipo == TipoEfeitoStatusDot.Veneno ? r.EhImuneVeneno : r.EhImuneFogo)) return;
+        if (TryGetComponent(out ResistenciaDano r) && (tipo == TipoEfeitoStatusDot.Veneno ? r.EhImuneVeneno : r.EhImuneFogo) || ItensDeHeroi.Imune(_unidade, tipo)) return;
         if (tipo == TipoEfeitoStatusDot.Queimadura && TryGetComponent(out ElementosDaUnidade elementos) && elementos.AoPegarFogo() || !_unidade.EstaVivo) return;
 
         TipoEfeitoStatusDot outro = tipo == TipoEfeitoStatusDot.Veneno ? TipoEfeitoStatusDot.Queimadura : TipoEfeitoStatusDot.Veneno;
@@ -54,7 +54,7 @@ public class ControladorEfeitosStatusUnidade : MonoBehaviour
             bool veneno = tipo == TipoEfeitoStatusDot.Veneno;
             e.marca = EfeitoVisual.Tocar(veneno ? "tox" : "queima", transform.position, veneno ? 8f : 10f, 2, float.MaxValue, 0f, transform);
         }
-        (e.def, e.forca, e.ticks) = (definicao, Mathf.Max(forca, e.forca), Mathf.Max(e.ticks, ticks > 0 ? ticks : tipo == TipoEfeitoStatusDot.Veneno ? HabilidadeDoJogador.DuracaoDoVeneno(_unidade, definicao.quantidadeTicks) : definicao.quantidadeTicks));
+        (e.def, e.forca, e.ticks) = (definicao, Mathf.Max(forca, e.forca), Mathf.Max(e.ticks, ticks > 0 ? ticks : tipo == TipoEfeitoStatusDot.Veneno ? HabilidadeDoJogador.DuracaoDoVeneno(_unidade, definicao.quantidadeTicks) : definicao.quantidadeTicks + Mathf.RoundToInt(ItensDeHeroi.MaisFogo(_unidade) / definicao.intervaloSegundos)));
         Pintar();
         e.rotina ??= StartCoroutine(TirarVida(tipo, e));
     }

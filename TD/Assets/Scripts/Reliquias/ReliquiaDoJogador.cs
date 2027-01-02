@@ -233,7 +233,7 @@ public static class ReliquiaDoJogador
                     v.CurarVida(Mathf.CeilToInt(v.vidaMaxima * CuraDaAdaga));
                     if (EfeitoVisual.Tocar("cura", v.transform.position, 1f, 140, 1.1f, 0f, v.transform) is EfeitoVisual cruz) cruz.Desvio = Vector3.up * 2.2f;
                 }
-            if (Saiu("livro", ChanceDoLivro)) Chamar(Resources.Load<GameObject>("Poderes/EsqueletoAliado"), u, "Voltou dos mortos!", ForcaDosInimigos());
+            if (Saiu("livro", ChanceDoLivro)) ErguerEsqueleto(u);
             if (!Tem("frasco")) return;
             foreach (UnidadeController v in Object.FindObjectsByType<UnidadeController>(FindObjectsSortMode.None))
                 if (v != u && v.EstaVivo && v.faccao == Faccao.Jogador && v is not MineiroAliadoController) EstadoDaUnidade.De(v).Rancor = Mathf.Min(1f + MaximoDoFrasco, EstadoDaUnidade.De(v).Rancor + ForcaDoFrasco);
@@ -271,6 +271,9 @@ public static class ReliquiaDoJogador
         Combinacoes.Avisar(alvo, "Pedra do vulcão!", Laranja);
         PoderDoJogador.PedraDeLava(alvo.transform.position, DanoDoVulcao);
     }
+
+    /// <summary>Um esqueleto luta por nós onde esta unidade caiu.</summary>
+    public static void ErguerEsqueleto(UnidadeController u) => Chamar(Resources.Load<GameObject>("Poderes/EsqueletoAliado"), u, "Voltou dos mortos!", ForcaDosInimigos());
 
     private static float ForcaDosInimigos() => Object.FindObjectsByType<UnidadeController>(FindObjectsSortMode.None).Where(v => v.EstaVivo && v.faccao == Faccao.Inimigo).Select(v => v.ForcaDaOnda).DefaultIfEmpty(1f).Max();
 

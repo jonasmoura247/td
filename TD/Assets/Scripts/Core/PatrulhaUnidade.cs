@@ -45,8 +45,7 @@ public class PatrulhaUnidade : MonoBehaviour
         {
             ia = go.AddComponent<SistemaIAUnidade>();
             float alcance = tropa.AlcanceDeTiro;
-            if (alcance > 0f) // atira parada, sem perseguir nem fugir
-                (ia.ehRanged, ia.perseguirAlvo, ia.distanciaSegurancaKite, ia.alcanceAtaque, ia.alcanceDeteccao) = (true, false, 0f, alcance, alcance - 1.5f);
+            if (alcance > 0f) AtirarParada(ia, alcance);
         }
         ia.velocidadePerseguicao = 0f; // persegue no mesmo passo em que anda
         if (!go.TryGetComponent(out PatrulhaUnidade ordem)) ordem = go.AddComponent<PatrulhaUnidade>();
@@ -54,6 +53,10 @@ public class PatrulhaUnidade : MonoBehaviour
         ordem.Ordenar(go.transform.position);
         return ordem;
     }
+
+    /// <summary>Atira de onde está, sem perseguir nem fugir.</summary>
+    public static void AtirarParada(SistemaIAUnidade ia, float alcance) =>
+        (ia.ehRanged, ia.perseguirAlvo, ia.distanciaSegurancaKite, ia.alcanceAtaque, ia.alcanceDeteccao) = (true, false, 0f, alcance, alcance - 1.5f);
 
     /// <summary>Um ponto: posto. Dois ou mais: rota. Larga a luta e vai.</summary>
     public void Ordenar(params Vector2[] pontos)

@@ -40,8 +40,11 @@ public class ItensDeHeroiTests
     {
         var go = new GameObject(typeof(T).Name, typeof(SpriteRenderer), typeof(CircleCollider2D), typeof(Rigidbody2D), typeof(MovimentoUnidade));
         go.GetComponent<CircleCollider2D>().isTrigger = true;
+        go.GetComponent<Rigidbody2D>().gravityScale = 0f;
         go.transform.position = new Vector3(x, 0f);
+        go.SetActive(false); // a IA que vem junto precisa achar a unidade ao acordar
         var u = go.AddComponent<T>();
+        go.SetActive(true);
         (u.vidaMaxima, u.danoBase, u.chanceCritico) = (1000, 100, 0f);
         u.DefinirFaccaoParaSpawn(lado);
         u.enabled = false;
@@ -84,6 +87,7 @@ public class ItensDeHeroiTests
         var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
         Assert.AreEqual(sim ? 160 : 100, Golpe(p, Unidade<MobLobo>(1f, Faccao.Inimigo)));
         Assert.AreEqual(sim ? 160 : 100, Golpe(p, Unidade<MobEnt>(1f, Faccao.Inimigo)));
+        Assert.AreEqual(sim ? 160 : 100, Golpe(p, Unidade<MobAbutreRei>(1f, Faccao.Inimigo)), "chefe fera tambem");
         Assert.AreEqual(sim ? 110 : 100, Golpe(p, Unidade<MobEsqueleto>(1f, Faccao.Inimigo)));
         Assert.AreEqual(100, Golpe(Unidade<HumanoGuerreiro>(0f, Faccao.Jogador), Unidade<MobLobo>(1f, Faccao.Inimigo)), "so o heroi que leva o item");
     }
@@ -168,6 +172,8 @@ public class ItensDeHeroiTests
         Assert.AreEqual(tela["Contra feras"], Golpe(p, Unidade<MobLobo>(1f, Faccao.Inimigo)));
         Assert.AreEqual(tela["Armadura"], 1f - I.DanoFisicoNo(p), .001f);
         Assert.AreEqual(tela["Bloqueio"], I.ChanceDeBloquear(p), .001f);
+        Assert.AreEqual(tela["Desvio"], I.ChanceDeDesviar(p), .001f);
+        Assert.AreEqual(tela["Alcance"], p.AlcanceDeTiro > 0f ? p.AlcanceDeTiro : p.GetComponent<SistemaIAUnidade>().alcanceAtaque);
         I.Vestir(p);
         Assert.AreEqual((tela["Vida"], tela["Velocidade"]), ((float)p.vidaMaxima, p.GetComponent<MovimentoUnidade>().velocidade));
     }
@@ -196,6 +202,229 @@ public class ItensDeHeroiTests
         var g = Unidade<HumanoGuerreiro>(5f, Faccao.Jogador);
         I.Vestir(g);
         Assert.AreEqual(1000, g.vidaMaxima, "so o mercenario que leva");
+    }
+
+    // ─── Itens do Magma, do Deserto e da Sombria ───
+
+    /// <summary>Põe no Pirata mesmo o que ele não sabe usar: a regra da peça vale para quem vier depois.</summary>
+    private void Forcar(bool sim, string id)
+    {
+        if (sim) _dados.itensDeHeroi.Add(new ItemGuardado { id = id, heroi = HeroiIds.Pirata });
+    }
+
+    private static ControladorEfeitosStatusUnidade Males(UnidadeController u) => ControladorEfeitosStatusUnidade.De(u);
+    private static void Pegar(UnidadeController u, TipoEfeitoStatusDot mal) => Males(u).AplicarOuRenovar(DefinicaoDanoPorTempoSO.Padrao(mal));
+
+    [Test]
+    public void Should_DodgeHit_OnlyWithPants_AndLuck([Values] bool calca, [Values(.14f, .15f)] float sorte)
+    {
+        Levar(calca, "calca_nevoa");
+        H.SorteFixa = sorte;
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        ServicoAplicacaoDano.Aplicar(p, Vector3.zero, 100, PedidoDanoFlutuante.Criar(100, TipoDanoCombate.Fisico, false), false);
+        Assert.AreEqual(calca && sorte < .15f ? 1000 : 900, p.GetVidaAtual());
+    }
+
+    [Test]
+    public void Should_ResistPoison_OnlyWithScorpionBoots([Values] bool sim)
+    {
+        Levar(sim, "bota_escorpiao");
+        UnidadeController p = Unidade<HeroiPirataController>(0f, Faccao.Jogador), amigo = Unidade<HumanoGuerreiro>(5f, Faccao.Jogador);
+        Pegar(p, TipoEfeitoStatusDot.Veneno);
+        Pegar(amigo, TipoEfeitoStatusDot.Veneno);
+        Assert.AreEqual(!sim, Males(p).Tem(TipoEfeitoStatusDot.Veneno));
+        Assert.IsTrue(Males(amigo).Tem(TipoEfeitoStatusDot.Veneno), "so quem calca");
+        Males(p).Limpar();
+        Pegar(p, TipoEfeitoStatusDot.Queimadura);
+        Assert.IsTrue(Males(p).Tem(TipoEfeitoStatusDot.Queimadura), "fogo ainda pega");
+    }
+
+    [Test]
+    public void Should_ResistFire_OnlyWithScorchedPants([Values] bool sim)
+    {
+        Forcar(sim, "calca_chamuscada");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        Pegar(p, TipoEfeitoStatusDot.Queimadura);
+        Assert.AreEqual(!sim, Males(p).Tem(TipoEfeitoStatusDot.Queimadura));
+    }
+
+    [Test]
+    public void Should_Explode_AroundTarget_ByChance([Values] bool martelo, [Values(.19f, .2f)] float sorte)
+    {
+        Levar(martelo, "martelo_vulcao");
+        H.SorteFixa = sorte;
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo), perto = Unidade<UnidadeController>(1.5f, Faccao.Inimigo), amigo = Unidade<HumanoGuerreiro>(1.2f, Faccao.Jogador);
+        Physics2D.SyncTransforms();
+        p.ExecutarAtaqueIA(alvo);
+        Assert.AreEqual(900, alvo.GetVidaAtual());
+        Assert.AreEqual(martelo && sorte < .2f ? 900 : 1000, perto.GetVidaAtual());
+        Assert.AreEqual(1000, amigo.GetVidaAtual(), "a explosao nao fere os nossos");
+    }
+
+    [Test]
+    public void Should_Heal_TenPercentOfDamage_OnlyWithSabre([Values] bool sim)
+    {
+        Levar(sim, "sabre_maldito");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        p.ReceberDanoSemProcs(500);
+        p.ExecutarAtaqueIA(Unidade<UnidadeController>(1f, Faccao.Inimigo));
+        Assert.AreEqual(sim ? 511 : 500, p.GetVidaAtual(), "105 de dano, 1 ponto de maestria a mais");
+    }
+
+    [Test]
+    public void Should_HurtWeakEnemiesMore_OnlyWithGreatsword([Values] bool sim)
+    {
+        Levar(sim, "espadao_lich");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        var alvo = Unidade<MobEsqueleto>(1f, Faccao.Inimigo);
+        alvo.ReceberDanoSemProcs(690);
+        Assert.AreEqual(100, Golpe(p, alvo), "31% ainda nao conta");
+        alvo.ReceberDanoSemProcs(20);
+        Assert.AreEqual(sim ? 140 : 100, Golpe(p, alvo));
+    }
+
+    [Test]
+    public void Should_ScareAttacker_ByChance([Values] bool elmo, [Values(.14f, .15f)] float sorte)
+    {
+        Levar(elmo, "elmo_abobora");
+        H.SorteFixa = sorte;
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        UnidadeController inimigo = Unidade<UnidadeController>(1f, Faccao.Inimigo);
+        inimigo.ExecutarAtaqueIA(p);
+        Assert.AreEqual(elmo && sorte < .15f, EstadoDaUnidade.De(inimigo).Presa);
+    }
+
+    [UnityTest]
+    public IEnumerator Should_LeaveEmbers_WhereHeWalks_OnlyWithLavaBoots([Values] bool sim)
+    {
+        Levar(sim, "bota_lava");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        I.Vestir(p);
+        yield return null;
+        Assert.AreEqual(0, AreaDeEfeito.Ativas.Count, "parado nao deixa nada");
+        p.transform.position = new Vector3(RastroDeBrasas.Passo + .1f, 0f);
+        yield return null;
+        Assert.AreEqual(sim ? 1 : 0, AreaDeEfeito.Ativas.Count);
+        if (!sim) yield break;
+        UnidadeController pisou = Unidade<UnidadeController>(p.transform.position.x, Faccao.Inimigo), fora = Unidade<UnidadeController>(30f, Faccao.Inimigo);
+        Physics2D.SyncTransforms();
+        yield return new WaitForSeconds(.7f);
+        Assert.IsTrue(Males(pisou).Tem(TipoEfeitoStatusDot.Queimadura));
+        Assert.IsFalse(Males(fora).Tem(TipoEfeitoStatusDot.Queimadura));
+        Assert.IsFalse(Males(p).Tem(TipoEfeitoStatusDot.Queimadura), "ele nao se queima");
+    }
+
+    private static HeroiPirataController PirataDoJogo()
+    {
+        var p = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Herois/HeroiPirata.prefab")).GetComponent<HeroiPirataController>();
+        p.DefinirFaccaoParaSpawn(Faccao.Jogador);
+        PatrulhaUnidade.Preparar(p);
+        I.Vestir(p);
+        return p;
+    }
+
+    [UnityTest]
+    public IEnumerator Should_ShootFlyerFromAfar_OnlyWithPistol([Values] bool sim)
+    {
+        Levar(sim, I.Pistola);
+        HeroiPirataController p = PirataDoJogo();
+        Assert.AreEqual((sim, sim ? 12f : 0f), (p.AtacaDeLonge, p.AlcanceDeTiro));
+        var voador = Unidade<UnidadeController>(8f, Faccao.Inimigo);
+        voador.gameObject.layer = LayerMask.NameToLayer("Inimigo");
+        voador.GetComponent<Collider2D>().isTrigger = false; // a mira so ve corpo de verdade
+        voador.GetComponent<MovimentoUnidade>().Voar();
+        Physics2D.SyncTransforms();
+        float ate = Time.time + 4f;
+        while (Time.time < ate && voador.GetVidaAtual() == 1000) yield return null;
+        Assert.AreEqual(sim, voador.GetVidaAtual() < 1000);
+        if (sim) Assert.Less(Mathf.Abs(p.transform.position.x), 1f, "atira de onde esta");
+    }
+
+    [Test]
+    public void Should_HoldWithBothHands_OnlyTwoHandedWeapons()
+    {
+        var corpo = Resources.Load<DadosAnimacaoCriatura>("Herois/Pirata/corpo");
+        Assert.AreEqual(272, corpo.duasMaos.Length, "6 parado, 8 andar, 10 corte e 10 tiro em 8 direcoes");
+        DadosAnimacaoCriatura Com(string arma) => VisualDoHeroi.Montar("Pirata", new[] { null, null, null, null, arma, null });
+        int inicio = corpo.Obter(AcaoCriatura.Atacar).inicio;
+        Assert.AreEqual(10, corpo.Obter(AcaoCriatura.Atacar).quantidade);
+        for (int d = 0; d < 8; d++)
+            for (int i = 0; i < 36; i++)
+            {
+                bool queda = i >= inicio + 10; // caindo, larga a arma como qualquer outra
+                Assert.AreEqual(queda ? corpo.quadros[d * 36 + i].rect : corpo.duasMaos[d * 34 + i].rect, Com(I.Espadao).quadros[d * 36 + i].rect, "corta");
+                Assert.AreEqual(queda ? corpo.quadros[d * 36 + i].rect : corpo.duasMaos[d * 34 + (i < inicio ? i : i + 10)].rect, Com(I.Pistola).quadros[d * 36 + i].rect, "aponta");
+                Assert.AreEqual(corpo.quadros[d * 36 + i].rect, Com(I.Espada).quadros[d * 36 + i].rect);
+            }
+    }
+
+    [Test]
+    public void Should_BurnTwoSecondsLonger_OnlyWithFlameBook([Values] bool sim)
+    {
+        Forcar(sim, "livro_chamas");
+        Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        Assert.AreEqual(sim ? 2 : 0, I.MaisFogo(Unidade<UnidadeController>(1f, Faccao.Inimigo)));
+        Assert.AreEqual(0, I.MaisFogo(Unidade<HumanoGuerreiro>(2f, Faccao.Jogador)), "nos nossos nao");
+    }
+
+    [Test]
+    public void Should_SetOnFire_ByChance([Values] bool cajado, [Values(.29f, .3f)] float sorte)
+    {
+        Forcar(cajado, "cajado_brasa");
+        H.SorteFixa = sorte;
+        var alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo);
+        Unidade<HeroiPirataController>(0f, Faccao.Jogador).ExecutarAtaqueIA(alvo);
+        Assert.AreEqual(cajado && sorte < .3f, Males(alvo).Tem(TipoEfeitoStatusDot.Queimadura));
+    }
+
+    [Test]
+    public void Should_PierceThree_InLine_OnlyWithScepter([Values] bool sim)
+    {
+        Forcar(sim, "cetro_sol");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        p.GetComponent<MovimentoUnidade>().Voar(); // alcanca todos
+        UnidadeController alvo = Unidade<UnidadeController>(2f, Faccao.Inimigo), atras1 = Unidade<UnidadeController>(3f, Faccao.Inimigo), atras2 = Unidade<UnidadeController>(4f, Faccao.Inimigo), quarto = Unidade<UnidadeController>(5f, Faccao.Inimigo);
+        UnidadeController antes = Unidade<UnidadeController>(1f, Faccao.Inimigo), aoLado = Unidade<UnidadeController>(2.5f, Faccao.Inimigo);
+        aoLado.transform.position += Vector3.up * 1.5f;
+        Physics2D.SyncTransforms();
+        p.ExecutarAtaqueIA(alvo);
+        Assert.Less(alvo.GetVidaAtual(), 1000);
+        Assert.AreEqual(sim ? (900, 900) : (1000, 1000), (atras1.GetVidaAtual(), atras2.GetVidaAtual()));
+        Assert.AreEqual((1000, 1000, 1000), (quarto.GetVidaAtual(), antes.GetVidaAtual(), aoLado.GetVidaAtual()), "so quem esta na fila, e so 3");
+    }
+
+    [Test]
+    public void Should_RaiseSkeleton_OnlyFromKill_ByChance([Values] bool livro, [Values] bool matou, [Values(.14f, .15f)] float sorte)
+    {
+        Forcar(livro, "livro_mortos");
+        new GameObject("Unidades").AddComponent<UnidadesManager>();
+        H.SorteFixa = sorte;
+        var alvo = Unidade<UnidadeController>(1f, Faccao.Inimigo);
+        if (matou) alvo.ReceberDanoSemProcs(950);
+        Unidade<HeroiPirataController>(0f, Faccao.Jogador).ExecutarAtaqueIA(alvo);
+        Assert.AreEqual(livro && matou && sorte < .15f ? 1 : 0, Object.FindObjectsByType<MobEsqueleto>(FindObjectsSortMode.None).Count(e => e.faccao == Faccao.Jogador));
+    }
+
+    [Test]
+    public void Should_GiveOneMoreGold_PerKill_OnlyWithSandals([Values] bool sim)
+    {
+        Forcar(sim, "sandalia_dourada");
+        Assert.AreEqual(5, H.OuroPorMorte(5), "ele precisa estar na batalha");
+        Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        Assert.AreEqual(sim ? 6 : 5, H.OuroPorMorte(5));
+        Assert.AreEqual(0, H.OuroPorMorte(0), "quem nao vale ouro continua sem valer");
+    }
+
+    [UnityTest]
+    public IEnumerator Should_Regenerate_OnlyWithWraps([Values] bool sim)
+    {
+        Forcar(sim, "faixas_mumia");
+        var p = Unidade<HeroiPirataController>(0f, Faccao.Jogador);
+        I.Vestir(p);
+        p.ReceberDanoSemProcs(500);
+        yield return new WaitForSeconds(1f);
+        Assert.AreEqual(sim ? 510 : 500, p.GetVidaAtual(), sim ? 2 : 0);
     }
 
     [UnityTest]

@@ -1,0 +1,3 @@
+"""id no jogo de cada peca nova, na ordem elmo, armadura, calca, bota, arma, escudo"""
+IDS=dict(j="elmo_obsidiana couraca_forja calca_escoria bota_lava martelo_vulcao escudo_casco",z="capuz_cultista manto_cinza calca_chamuscada sandalia_brasa cajado_brasa livro_chamas",d="turbante_dunas colete_bandoleiro calca_areia bota_escorpiao pistola_deserto broquel_escaravelho",h="nemes_farao faixas_mumia saiote_real sandalia_dourada cetro_sol livro_mortos",k="bandana_rasgada casaco_assombrado calca_nevoa bota_silenciosa sabre_maldito broquel_osso",v="elmo_abobora armadura_negra calca_ossos greva_meia_noite espadao_lich escudo_gargula")
+IDS={l:s.split() for l,s in IDS.items()}

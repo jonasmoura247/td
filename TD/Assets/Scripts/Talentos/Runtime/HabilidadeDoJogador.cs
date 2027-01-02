@@ -90,7 +90,7 @@ public static class HabilidadeDoJogador
     public static bool Escapou(UnidadeController u)
     {
         if (u.faccao != Faccao.Jogador) return false;
-        bool fugiu = Tem("gob_fuga") && Fraco(u) && Sorte(ChanceDeFugir), esquivou = Tem("elf_passo") && Sorte(ChanceDeEsquiva) || ReliquiaDoJogador.Escapou(u);
+        bool fugiu = Tem("gob_fuga") && Fraco(u) && Sorte(ChanceDeFugir), esquivou = Tem("elf_passo") && Sorte(ChanceDeEsquiva) || ReliquiaDoJogador.Escapou(u) || Sorte(ItensDeHeroi.ChanceDeDesviar(u));
         if (!fugiu && !esquivou) return false;
         Combinacoes.Avisar(u, fugiu ? "Escapou!" : "Esquivou!", Claro);
         return true;
@@ -175,7 +175,11 @@ public static class HabilidadeDoJogador
     /// <summary>Depois que o golpe ou tiro de uma tropa pega, tenha ou não matado.</summary>
     public static void AoPegar(UnidadeController autor, UnidadeController alvo)
     {
-        if (autor.faccao == Faccao.Inimigo && alvo.faccao == Faccao.Jogador) ReliquiaDoJogador.AoApanhar(alvo, autor);
+        if (autor.faccao == Faccao.Inimigo && alvo.faccao == Faccao.Jogador)
+        {
+            ReliquiaDoJogador.AoApanhar(alvo, autor);
+            ItensDeHeroi.AoApanhar(alvo, autor);
+        }
         if (autor.faccao != Faccao.Jogador || alvo.faccao == Faccao.Jogador) return;
         ItensDeHeroi.AoPegar(autor, alvo);
         ReliquiaDoJogador.AoBater(autor, alvo);
@@ -201,7 +205,7 @@ public static class HabilidadeDoJogador
     }
 
     /// <summary>Uma explosão pequena: fere quem está em volta do alvo.</summary>
-    private static void Estourar(UnidadeController alvo, int dano)
+    internal static void Estourar(UnidadeController alvo, int dano)
     {
         if (EfeitoVisual.Tocar("fogo", alvo.transform.position, 18f, 24) is EfeitoVisual fogo) fogo.Pintar(Color.white, .7f);
         foreach (UnidadeController v in Combinacoes.Vizinhos(alvo.transform.position, RaioDoTiro, Faccao.Inimigo))
@@ -314,6 +318,7 @@ public static class HabilidadeDoJogador
     {
         if (Tem("gob_saqueador")) ouro *= 2;
         ouro = ReliquiaDoJogador.OuroPorMorte(ouro);
+        if (ouro > 0) ouro += ItensDeHeroi.OuroAMais;
         return Tem("gob_mao_leve") && Sorte(ChanceMaoLeve) ? ouro * 2 : ouro;
     }
 
